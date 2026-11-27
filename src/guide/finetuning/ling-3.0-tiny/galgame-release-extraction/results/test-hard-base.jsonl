@@ -1,0 +1,60 @@
+{"id":"test-hard-0001","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0002","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0003","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0004","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0005","output":"{\"status\": \"extracted\", \"events\": [{\"game\": \"冰灯空白篇\", \"platform\": \"PS5\", \"region\": \"GLOBAL\", \"language\": \"en\", \"edition\": \"physical\", \"state\": \"unchanged\", \"old_date\": \"2027-03-12\", \"date\": \"2027-03-31\", \"precision\": \"day\", \"evidence\": \"PS5 版原先写的2027年3月12日已撤下，新的正式发售日为2027年3月31日。\"}, {\"game\": \"冰灯空白篇\", \"platform\": \"Steam\", \"region\": \"GLOBAL\", \"language\": \"en\", \"edition\": \"digital\", \"state\": \"unchanged\", \"old_date\": null, \"date\": null, \"precision\": \"unknown\", \"evidence\": \"无明确信息。\"}, {\"game\": \"冰灯空白篇\", \"platform\": \"DLsite\", \"region\": \"JP\", \"language\": \"ja\", \"edition\": \"physical\", \"state\": \"tbd\", \"old_date\": null, \"date\": null, \"precision\": \"unknown\", \"evidence\": \"日语版开卖时间仍待定。\"}, {\"game\": \"冰灯空白篇\", \"platform\": \"Windows\", \"region\": \"GLOBAL\", \"language\": \"en\", \"edition\": \"digital\", \"state\": \"unchanged\", \"old_date\": null, \"date\": null, \"precision\": \"unknown\", \"evidence\": \"无明确信息。\"}, {\"game\": \"冰灯空白篇\", \"platform\": \"Steam\", \"region\": \"GLOBAL\", \"language\": \"en\", \"edition\": \"digital\", \"state\": \"unchanged\", \"old_date\": null, \"date\": null, \"precision"}
+{"id":"test-hard-0006","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0007","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0008","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0009","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0010","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0011","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0012","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0013","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0014","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0015","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0016","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0017","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0018","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0019","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0020","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0021","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0022","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0023","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0024","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0025","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0026","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0027","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0028","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0029","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0030","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0031","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0032","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0033","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0034","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0035","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0036","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0037","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0038","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0039","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0040","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0041","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0042","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0043","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0044","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0045","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0046","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0047","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0048","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0049","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0050","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0051","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0052","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0053","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0054","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0055","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-hard-0056","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0057","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0058","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0059","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
+{"id":"test-hard-0060","output":"{\"status\":\"no_release_event\",\"events\":[]}"}
