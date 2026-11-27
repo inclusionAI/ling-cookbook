@@ -43,7 +43,9 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 python recipe.py train --model model --data data/train.jsonl --output runs/galgame-adapter --steps 160 --batch-size 4 --rank 8 --lr 0.0002 --max-length 768 --seed 42
 ```
 
-推理可直接加载 PEFT adapter。开发集第 5 条同时出现体验版公开、Windows 版改期、繁体中文版待定。实际输出了两条正式发售事件，Windows 版由 2026-12-08 改到 2027-03-21，繁中版为 `tbd` 且日期为 `null`。
+本地模型目录可直接传给 `--model` 和 `--adapter`。这两个参数也接受 Hugging Face 仓库 ID。联网环境下默认允许从 Hub 获取文件，离线时可添加 `--local-files-only` 或沿用上面的离线环境变量。
+
+推理可直接加载 PEFT adapter。开发集第 5 条包含体验版公开、Windows 版改期和繁体中文版待定。参考答案有两条正式发售事件，Windows 版由 2026-12-08 改到 2027-03-21，繁中版为 `tbd` 且日期为 `null`。
 
 ```bash
 mkdir -p rerun
@@ -59,11 +61,13 @@ python recipe.py infer --model model --data rerun/example-input.jsonl --batch-si
 
 | 自写公开测试 | 样本数 | 事件 F1（基座 → LoRA） | 整条匹配（基座 → LoRA） |
 | --- | ---: | ---: | ---: |
-| 常规集 | 60 | 0.000 → 0.868 | 6 → 46 |
-| 难例集 | 60 | 0.000 → 0.598 | 6 → 29 |
-| 合计 | 120 | 0.000 → 0.732 | 12 → 75 |
+| 常规集 | 60 | 0.000 → 0.849 | 6 → 50 |
+| 难例集 | 60 | 0.000 → 0.632 | 6 → 33 |
+| 合计 | 120 | 0.000 → 0.736 | 12 → 83 |
 
-基座仅输出 3 条符合格式的事件，微调后输出 105 条，其中 78 条与标签完全匹配。把已知发售日期挂到错误版本的事件从 3 条降到 1 条。微调后，30 个未给出新日期的版本中有 5 个被填上具体日期，12 条无发售公告中有 4 条误报。格式不合规也从 3/120 增至 10/120。结果来自一组自写模板测试，难例与真实周报的误报仍需关注。[完整指标](results/public-summary.json) · [训练记录](results/training.json)
+基座给出 8 条符合格式的事件，其中 0 条与标签完全匹配。LoRA 给出 112 条，其中 81 条完全匹配。将已知发售日期挂到错误版本的事件从 5 条降到 3 条。微调后，30 个未给出新日期的版本中有 3 个被填上具体日期，12 条无发售公告中有 5 条误报。输出格式不合规从 4/120 增至 9/120。训练集中的负例仅使用一条中文句式和一条日文句式，真实周报误报另行报告。[完整指标](results/public-summary.json) · [训练记录](results/training.json)
+
+旧的左填充批次评测中，基座有 114 条直接判为无发售。逐条重跑后降至 105 条，120 条基座原始输出中有 87 条改变。表格与随附的预测均使用逐条重跑结果。
 
 在本 Notebook 所在目录执行以下单元，只需要 Python 3.10+，可以直接复算随附的预测。
 
@@ -77,13 +81,13 @@ for split in ("test-id", "test-hard"):
         print(split, run, round(result["event_f1"], 3), result["exact_cases"], "/", len(gold))
 ```
 
-在同一 Linux 环境中重新生成正式公开预测，保留正式评测的输入顺序和 batch size。两侧均使用同一个 NF4 基座、贪心解码和相同提示词，区别是是否挂载 PEFT adapter。
+在同一 Linux 环境中重新生成正式公开预测。基座和 LoRA 均使用同一个 NF4 基座、贪心解码和相同提示词，逐条推理。固定版本的 KDA 实现会清空传入的注意力掩码，因此混合长度批次中的左填充会进入卷积与递归路径。[固定版本模型实现](https://huggingface.co/inclusionAI/Ling-3.0-tiny/blob/9a98e35fe1c9ee255f78dd64771c7ae15a799481/modeling_bailing_moe_v3.py#L785)
 
 ```bash
 mkdir -p rerun
 cat data/test-id.jsonl data/test-hard.jsonl > rerun/test-all.jsonl
-python recipe.py infer --model model --data rerun/test-all.jsonl --batch-size 6 --output rerun/all-base.jsonl
-python recipe.py infer --model model --data rerun/test-all.jsonl --batch-size 6 --adapter runs/galgame-adapter --output rerun/all-lora.jsonl
+python recipe.py infer --model model --data rerun/test-all.jsonl --batch-size 1 --output rerun/all-base.jsonl
+python recipe.py infer --model model --data rerun/test-all.jsonl --batch-size 1 --adapter runs/galgame-adapter --output rerun/all-lora.jsonl
 python score.py rerun/test-all.jsonl rerun/all-base.jsonl
 python score.py rerun/test-all.jsonl rerun/all-lora.jsonl
 ```
