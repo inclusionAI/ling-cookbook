@@ -53,7 +53,9 @@ sed -n '5p' data/dev.jsonl > rerun/example-input.jsonl
 python recipe.py infer --model model --data rerun/example-input.jsonl --batch-size 1 --adapter runs/galgame-adapter --output rerun/example.jsonl
 ```
 
-公开数据随目录提供。[资产清单](asset-manifest.json) 记录 LoRA adapter 及数据的 SHA-256，校验后可将已有 adapter 解压到 `runs/galgame-adapter` 并直接运行推理命令。
+公开数据随目录提供。也可以下载 v2 资产包，内含 LoRA adapter、数据和评测结果。校验并解压 ZIP 后，将上述推理命令的 `--adapter` 指向解压出的 `adapter/` 目录，即可使用已经训练好的权重。[下载 v2 资产包](https://github.com/kasumi-ppp/ling-galgame-release-assets/releases/download/v2.0.0/ling-galgame-release-v2-assets.zip) · [文件校验清单](asset-manifest.json)
+
+ZIP 的 SHA-256 为 `22a218791600077750d5717c0a9e54e0ea64dcae3f83f3c636fdb58d6262b185`。
 
 ## 复算公开结果
 

@@ -53,7 +53,9 @@ sed -n '5p' data/dev.jsonl > rerun/example-input.jsonl
 python recipe.py infer --model model --data rerun/example-input.jsonl --batch-size 1 --adapter runs/galgame-adapter --output rerun/example.jsonl
 ```
 
-The public data ships with the recipe. The [asset manifest](asset-manifest.json) records SHA-256 hashes for the LoRA adapter and data. After checking the hashes, an existing copy of the adapter can be extracted to `runs/galgame-adapter` for inference.
+The public data ships with the recipe. The v2 asset bundle includes the trained LoRA adapter, data, and evaluation results. Verify and extract the ZIP, then point `--adapter` in the inference command above to the extracted `adapter/` directory. [Download the v2 asset bundle](https://github.com/kasumi-ppp/ling-galgame-release-assets/releases/download/v2.0.0/ling-galgame-release-v2-assets.zip) · [File checksums](asset-manifest.json)
+
+The ZIP's SHA-256 is `22a218791600077750d5717c0a9e54e0ea64dcae3f83f3c636fdb58d6262b185`.
 
 ## Recompute public scores
 
