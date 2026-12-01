@@ -1,0 +1,60 @@
+{"id":"test-id-0001","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0002","output":"{\"status\": \"extracted\", \"events\": [{\"game\": \"雨庭の薄明\", \"platform\": null, \"region\": null, \"language\": \"ja\", \"edition\": null, \"state\": \"unchanged\", \"old_date\": \"2027-04-10\", \"date\": \"2027-07-16\", \"precision\": \"day\", \"evidence\": \"日本語版の旧発売日は2027年4月10日でしたが、2027年7月16日へ変更します。\"}]}"}
+{"id":"test-id-0003","output":"{\"status\": \"extracted\", \"events\": [{\"game\": \"雾岛鸟群纪事\", \"platform\": \"Steam\", \"region\": \"GLOBAL\", \"language\": \"en\", \"edition\": \"digital\", \"state\": \"unchanged\", \"old_date\": null, \"date\": \"2027-07-21\", \"precision\": \"day\", \"evidence\": \"英文版的2027年7月21日发售计划继续执行。\"}]}"}
+{"id":"test-id-0004","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0005","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0006","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0007","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0008","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0009","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0010","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0011","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0012","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0013","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0014","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0015","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0016","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0017","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0018","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0019","output":"{\"status\": \"extracted\", \"events\": [{\"game\": \"霧鐘の切符\", \"platform\": \"Steam\", \"region\": \"GLOBAL\", \"language\": \"en\", \"edition\": \"digital\", \"state\": \"tbd\", \"old_date\": null, \"date\": null, \"precision\": \"unknown\", \"evidence\": \"Steam版は2027年秋のリリースを見込んでいます。\"}]}"}
+{"id":"test-id-0020","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0021","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0022","output":"{\"status\": \"needs_review\", \"events\": []}"}
+{"id":"test-id-0023","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0024","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0025","output":"{\"status\": \"extracted\", \"events\": [{\"game\": \"折光雪线日记\", \"platform\": \"Steam\", \"region\": \"GLOBAL\", \"language\": \"en\", \"edition\": \"digital\", \"state\": \"unchanged\", \"old_date\": null, \"date\": \"2027-04-15\", \"precision\": \"day\", \"evidence\": \"现公布Windows 版的发售日是2027年4月15日。\"}, {\"game\": \"折光雪线日记\", \"platform\": \"null, \"region\": \"JP\", \"language\": \"ja\", \"edition\": \"physical\", \"state\": \"unchanged\", \"old_date\": \"2027-11-08\", \"date\": \"2027-11-08\", \"precision\": \"day\", \"evidence\": \"日本地区实体版的2027年11月8日发售计划继续执行。\"}, {\"game\": \"折光雪线日记\", \"platform\": \"null, \"region\": \"CN/TW\", \"language\": \"zh-Hans/zh-Hant\", \"edition\": \"null\", \"state\": \"unchanged\", \"old_date\": null, \"date\": null, \"precision\": \"unknown\", \"evidence\": \"无其他明确平台、地域、语言、版型信息。\"}, {\"game\": \"折光雪线日记\", \"platform\": \"null, \"region\": \"GLOBAL\", \"language\": \"en\", \"edition\": \"null\", \"state\": \"unchanged\", \"old_date\": null, \"date\": null, \"precision\": \"unknown\", \"evidence\": \"无其他明确平台、地域、语言、版型信息。\"}, {\"game\": \"折光雪线日记\", \"platform\": \"null, \"region\": \"JP\", \"language"}
+{"id":"test-id-0026","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0027","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0028","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0029","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0030","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0031","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0032","output":"{\"status\": \"needs_review\", \"events\": []}"}
+{"id":"test-id-0033","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0034","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0035","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0036","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0037","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0038","output":"{\"status\": \"extracted\", \"events\": [{\"game\": \"旅鸦归途车票\", \"platform\": null, \"region\": \"JP\", \"language\": \"ja\", \"edition\": \"physical\", \"state\": \"unchanged\", \"old_date\": \"2027-07-01\", \"date\": \"2027-07-01\", \"precision\": \"day\", \"evidence\": \"日本地区实体版确定在2027年7月正式发售。\"}]}"}
+{"id":"test-id-0039","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0040","output":"{\"status\": \"needs_review\", \"events\": []}"}
+{"id":"test-id-0041","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0042","output":"{\"status\": \"extracted\", \"events\": [{\"game\": \"青庭の切符\", \"platform\": null, \"region\": null, \"language\": \"zh-Hans\", \"edition\": \"physical\", \"state\": \"unchanged\", \"old_date\": \"2026-12-17\", \"date\": \"2026-12-30\", \"precision\": \"day\", \"evidence\": \"簡体字中国語版の旧発売日は2026年12月17日でしたが、2026年12月30日へ変更します。\"}]}"}
+{"id":"test-id-0043","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0044","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0045","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0046","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0047","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0048","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0049","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0050","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0051","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0052","output":"{\"status\": \"needs_review\", \"events\": []}"}
+{"id":"test-id-0053","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0054","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0055","output":"{\"status\": \"extracted\", \"events\": [{\"game\": \"木陰の日録\", \"platform\": \"Windows\", \"region\": \"JP\", \"language\": \"ja\", \"edition\": \"physical\", \"state\": \"unchanged\", \"old_date\": \"2027-04-15\", \"date\": \"2027-04-15\", \"precision\": \"day\", \"evidence\": \"日本国内パッケージ版は2027年4月15日の予定に沿って発売します。\"}, {\"game\": \"木陰の日録\", \"platform\": \"PS5\", \"region\": \"JP\", \"language\": \"ja\", \"edition\": \"physical\", \"state\": \"unchanged\", \"old_date\": \"2027-09-16\", \"date\": \"2027-09-16\", \"precision\": \"day\", \"evidence\": \"PS5版は2027年9月16日にリリースされます。\"}]}"}
+{"id":"test-id-0056","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0057","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0058","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0059","output":"{\"status\": \"no_release_event\", \"events\": []}"}
+{"id":"test-id-0060","output":"{\"status\": \"no_release_event\", \"events\": []}"}

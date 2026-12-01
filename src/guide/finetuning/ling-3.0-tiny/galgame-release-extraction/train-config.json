@@ -1,0 +1,19 @@
+{
+  "base_model": "inclusionAI/Ling-3.0-tiny",
+  "revision": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
+  "quantization": "NF4 double quantization",
+  "compute_dtype": "bfloat16",
+  "attention": "eager",
+  "thinking": false,
+  "optimizer": "AdamW",
+  "loss": "assistant response and EOS",
+  "steps": 160,
+  "batch_size": 4,
+  "rank": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.0,
+  "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
+  "max_length": 768,
+  "learning_rate": 0.0002,
+  "seed": 42
+}

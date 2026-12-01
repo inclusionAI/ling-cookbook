@@ -1,0 +1,109 @@
+{
+  "base_model": "inclusionAI/Ling-3.0-tiny",
+  "revision": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
+  "upstream_model_license": "mit",
+  "dataset": {
+    "type": "original fictional Chinese and Japanese announcements",
+    "split_counts": {
+      "train": 500,
+      "dev": 60,
+      "test-id": 60,
+      "test-hard": 60
+    }
+  },
+  "files": {
+    "adapter/adapter_config.json": {
+      "bytes": 1044,
+      "sha256": "1b76e06a1775c715c579633c04073c0edec03b0951d115637f7c7f27f605c53d"
+    },
+    "adapter/adapter_model.safetensors": {
+      "bytes": 8276480,
+      "sha256": "c811a2e4384166f89eb0b64fc38701ce1479726242482ae1557c415e875f1973"
+    },
+    "adapter/training.json": {
+      "bytes": 4446,
+      "sha256": "fecb8a300421ef265244d944fd0e09b0496d3586891d94b99052a5b86de4989f"
+    },
+    "data/dev.jsonl": {
+      "bytes": 31235,
+      "sha256": "b9179242be755ebae7c260403b3909f789d2a4bd3cd874521ef17f6541ec9450"
+    },
+    "data/test-hard.jsonl": {
+      "bytes": 37261,
+      "sha256": "ef597ea6c5bab943a1646a453ebb72efa2eacf9395f7eab6defde59b2d8f0a88"
+    },
+    "data/test-id.jsonl": {
+      "bytes": 31611,
+      "sha256": "b6d1f4523f44be481f2a0403aa60d7093bfc857c89ac8ae1969281b580013cfd"
+    },
+    "data/train.jsonl": {
+      "bytes": 257986,
+      "sha256": "0cfcd1583a73aed904118654800f01418a619edfcc3de6b84f364efc35df23ae"
+    },
+    "examples/three-versions-base.jsonl": {
+      "bytes": 1353,
+      "sha256": "ffc278f3d7dd111c807a1f1b11c5a03a67fbf774887bfab0a25f0bbb26855d6d"
+    },
+    "examples/three-versions-lora.jsonl": {
+      "bytes": 938,
+      "sha256": "f8b85a732543b3294378190cc84db690189162ed3047b8f5373f80b849e2f6e0"
+    },
+    "examples/three-versions.jsonl": {
+      "bytes": 1118,
+      "sha256": "723ba4fdd312a43f53d0c4df0249a320746c146a19a4ebf0a545c7f586a118a1"
+    },
+    "recipe/build_dataset.py": {
+      "bytes": 12921,
+      "sha256": "a749f1868c31f9121ef726b8ab83df8e7988460f96055d56d6b5b454941841e1"
+    },
+    "recipe/infer_gguf.py": {
+      "bytes": 2359,
+      "sha256": "ba8b2544650971496462cc432ea87e8f77935d8052c62234b86ed860dd408b3f"
+    },
+    "recipe/merge_gguf_lora.py": {
+      "bytes": 3896,
+      "sha256": "789a13cc3fdab19b4d733a0ac70d9581a15ebafb3e8bc754a3de6b041717d894"
+    },
+    "recipe/recipe.py": {
+      "bytes": 7782,
+      "sha256": "e5f1143342e6c8299eff413a3a43d09266fcc8571eab34d0c55ad00917621bdc"
+    },
+    "recipe/requirements.txt": {
+      "bytes": 120,
+      "sha256": "f89cc3be001408f5d0c6d36a0377d1b24b6f55c9798d4f8a8218881347ce5d0a"
+    },
+    "recipe/score.py": {
+      "bytes": 8799,
+      "sha256": "fd09e335af56333d3a1d16fb589f2ab29696e6325dca91ff488379f35ab3a049"
+    },
+    "recipe/train-config.json": {
+      "bytes": 506,
+      "sha256": "74398cb55b10116c1b5c9641423eaaaa88e37ce5c7c0cc5d721c795bf00e4187"
+    },
+    "results/public-summary.json": {
+      "bytes": 3645,
+      "sha256": "6e35e028e79ba9473897950e4073bb10350b7e8043dbe98f8907b8f050948adb"
+    },
+    "results/test-hard-base.jsonl": {
+      "bytes": 9230,
+      "sha256": "be1d66a47040e7f88e30151aa09f00063ac63ea4758040ff30d01dd1cb9d3cde"
+    },
+    "results/test-hard-lora.jsonl": {
+      "bytes": 24460,
+      "sha256": "9865b0fab022513ca1ea2612075b9afa4b72b8fcef9d837521ae64c96c72efbf"
+    },
+    "results/test-id-base.jsonl": {
+      "bytes": 8524,
+      "sha256": "43c70a4d36aa865d5aa3443f04fba035ef3838ec91c304dbf9e0629d0ac71e2f"
+    },
+    "results/test-id-lora.jsonl": {
+      "bytes": 20400,
+      "sha256": "803246d5b0ec37272ec197d0177533ec7f1b893b8d1b9956d0ed82e1413d2201"
+    },
+    "results/training.json": {
+      "bytes": 4446,
+      "sha256": "fecb8a300421ef265244d944fd0e09b0496d3586891d94b99052a5b86de4989f"
+    }
+  },
+  "asset_version": 2
+}
