@@ -53,9 +53,13 @@ sed -n '5p' data/dev.jsonl > rerun/example-input.jsonl
 python recipe.py infer --model model --data rerun/example-input.jsonl --batch-size 1 --adapter runs/galgame-adapter --output rerun/example.jsonl
 ```
 
-公开数据随目录提供。也可以下载 v2 资产包，内含 LoRA adapter、数据和评测结果。校验并解压 ZIP 后，将上述推理命令的 `--adapter` 指向解压出的 `adapter/` 目录，即可使用已经训练好的权重。[下载 v2 资产包](https://github.com/kasumi-ppp/ling-galgame-release-assets/releases/download/v2.0.0/ling-galgame-release-v2-assets.zip) · [文件校验清单](asset-manifest.json)
+v2 资产包含训练好的 LoRA adapter、公开数据和评测结果。把 ZIP 保存到当前目录，校验 SHA-256 后再解压。使用已训练权重时，把上述推理命令中的参数设为 `--adapter runs/galgame-release-v2/adapter`。[下载 v2 资产包](https://github.com/kasumi-ppp/ling-galgame-release-assets/releases/download/v2.0.0/ling-galgame-release-v2-assets.zip) · [文件校验清单](asset-manifest.json)
 
-ZIP 的 SHA-256 为 `22a218791600077750d5717c0a9e54e0ea64dcae3f83f3c636fdb58d6262b185`。
+```bash
+bundle=ling-galgame-release-v2-assets.zip
+printf '%s  %s\n' '22a218791600077750d5717c0a9e54e0ea64dcae3f83f3c636fdb58d6262b185' "$bundle" | sha256sum -c - &&
+  python -m zipfile -e "$bundle" runs/galgame-release-v2
+```
 
 ## 复算公开结果
 
@@ -71,16 +75,21 @@ ZIP 的 SHA-256 为 `22a218791600077750d5717c0a9e54e0ea64dcae3f83f3c636fdb58d626
 
 旧的左填充批次评测中，基座有 114 条直接判为无发售。逐条重跑后降至 105 条，120 条基座原始输出中有 87 条改变。表格与随附的预测均使用逐条重跑结果。
 
-在本 Notebook 所在目录执行以下单元，只需要 Python 3.10+，可以直接复算随附的预测。
+在本 Notebook 所在目录用 Python 3.10+ 执行以下单元。评分器在 CPU 上读取已保存的预测，输出各测试集的结果，以及合并 120 条公告后的总成绩。
 
 ```{code-cell} ipython3
 from score import evaluate, read_rows
 
-for split in ("test-id", "test-hard"):
-    gold = read_rows(f"data/{split}.jsonl")
+for label, splits in (
+    ("test-id", ("test-id",)),
+    ("test-hard", ("test-hard",)),
+    ("pooled", ("test-id", "test-hard")),
+):
+    gold = [row for split in splits for row in read_rows(f"data/{split}.jsonl")]
     for run in ("base", "lora"):
-        result = evaluate(gold, read_rows(f"results/{split}-{run}.jsonl"))
-        print(split, run, round(result["event_f1"], 3), result["exact_cases"], "/", len(gold))
+        predictions = [row for split in splits for row in read_rows(f"results/{split}-{run}.jsonl")]
+        result = evaluate(gold, predictions)
+        print(f"{label} {run}: event F1 {result['event_f1']:.3f}, exact {result['exact_cases']}/{len(gold)}")
 ```
 
 在同一 Linux 环境中重新生成正式公开预测。基座和 LoRA 均使用同一个 NF4 基座、贪心解码和相同提示词，逐条推理。固定版本的 KDA 实现会清空传入的注意力掩码，因此混合长度批次中的左填充会进入卷积与递归路径。[固定版本模型实现](https://huggingface.co/inclusionAI/Ling-3.0-tiny/blob/9a98e35fe1c9ee255f78dd64771c7ae15a799481/modeling_bailing_moe_v3.py#L785)

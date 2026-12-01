@@ -53,9 +53,13 @@ sed -n '5p' data/dev.jsonl > rerun/example-input.jsonl
 python recipe.py infer --model model --data rerun/example-input.jsonl --batch-size 1 --adapter runs/galgame-adapter --output rerun/example.jsonl
 ```
 
-The public data ships with the recipe. The v2 asset bundle includes the trained LoRA adapter, data, and evaluation results. Verify and extract the ZIP, then point `--adapter` in the inference command above to the extracted `adapter/` directory. [Download the v2 asset bundle](https://github.com/kasumi-ppp/ling-galgame-release-assets/releases/download/v2.0.0/ling-galgame-release-v2-assets.zip) · [File checksums](asset-manifest.json)
+The v2 asset bundle includes the trained LoRA adapter, public data, and evaluation results. Save the ZIP in this directory and verify its SHA-256 before extracting it. To use the published weights, pass `--adapter runs/galgame-release-v2/adapter` to the inference command above. [Download the v2 asset bundle](https://github.com/kasumi-ppp/ling-galgame-release-assets/releases/download/v2.0.0/ling-galgame-release-v2-assets.zip) · [File checksums](asset-manifest.json)
 
-The ZIP's SHA-256 is `22a218791600077750d5717c0a9e54e0ea64dcae3f83f3c636fdb58d6262b185`.
+```bash
+bundle=ling-galgame-release-v2-assets.zip
+printf '%s  %s\n' '22a218791600077750d5717c0a9e54e0ea64dcae3f83f3c636fdb58d6262b185' "$bundle" | sha256sum -c - &&
+  python -m zipfile -e "$bundle" runs/galgame-release-v2
+```
 
 ## Recompute public scores
 
@@ -71,16 +75,21 @@ The base produced eight schema-valid events with zero exact event matches. LoRA 
 
 In the earlier left-padded run, the base returned no release event for 114 examples. The unpadded rerun reduced this to 105 and changed 87 of the 120 raw base outputs. The table and included predictions use the unpadded rerun.
 
-Run the following cell from the notebook directory with Python 3.10+ to score the included predictions on CPU.
+Run the following cell from the notebook directory with Python 3.10+. It scores the saved predictions on CPU and prints results for each split and all 120 announcements combined.
 
 ```{code-cell} ipython3
 from score import evaluate, read_rows
 
-for split in ("test-id", "test-hard"):
-    gold = read_rows(f"data/{split}.jsonl")
+for label, splits in (
+    ("test-id", ("test-id",)),
+    ("test-hard", ("test-hard",)),
+    ("pooled", ("test-id", "test-hard")),
+):
+    gold = [row for split in splits for row in read_rows(f"data/{split}.jsonl")]
     for run in ("base", "lora"):
-        result = evaluate(gold, read_rows(f"results/{split}-{run}.jsonl"))
-        print(split, run, round(result["event_f1"], 3), result["exact_cases"], "/", len(gold))
+        predictions = [row for split in splits for row in read_rows(f"results/{split}-{run}.jsonl")]
+        result = evaluate(gold, predictions)
+        print(f"{label} {run}: event F1 {result['event_f1']:.3f}, exact {result['exact_cases']}/{len(gold)}")
 ```
 
 To regenerate the formal predictions under the same Linux setup, run one example at a time. Use greedy decoding and the same NF4 base with and without the PEFT adapter. The pinned KDA implementation clears its incoming attention mask, so left padding from mixed-length batches can enter the convolutional and recurrent paths. [Pinned model implementation](https://huggingface.co/inclusionAI/Ling-3.0-tiny/blob/9a98e35fe1c9ee255f78dd64771c7ae15a799481/modeling_bailing_moe_v3.py#L785)
