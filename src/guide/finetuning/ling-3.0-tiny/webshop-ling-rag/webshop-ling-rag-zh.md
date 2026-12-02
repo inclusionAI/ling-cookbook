@@ -12,7 +12,7 @@ kernelspec:
 
 # WebShop 电商问答任务规划：Ling-3.0-tiny QLoRA
 
-这份 Recipe 用 Ling-3.0-tiny 将购物问题和上一轮商品清单转换成 JSON 计划。计划包含搜索、商品详情或比较动作，以及预算、尺码、商品序号和需要核对的属性。问答台按计划检索商品目录，再把证据交给 Kaggle 上的 Ling 生成回答。目录缺少历史价格或实时库存时，回答会说明缺项。[项目与交付清单](https://github.com/AaronYue77/webshop-ling-rag/blob/e465eea21b5a472f6caf6db13cb938a247318057/DELIVERY.md)
+这份 Recipe 用 Ling-3.0-tiny 将购物问题和上一轮商品清单转换成 JSON 计划。计划包含搜索、商品详情或比较动作，以及预算、尺码、商品序号和需要核对的属性。问答台按计划检索商品目录，再把证据交给 Kaggle 上的 Ling 生成回答。目录缺少历史价格或实时库存时，回答会说明缺项。[项目与交付清单](https://github.com/AaronYue77/webshop-ling-rag/blob/main/DELIVERY.md)
 
 ## 数据与训练设置
 
@@ -34,11 +34,11 @@ kernelspec:
 |---|---:|---:|
 | 合法计划率 | 71.15% | 94.23% |
 | 任务宏 F1 | 25.40% | 70.41% |
-| 关键约束全对率 | 57.69% | 84.62% |
+| 计划校验与关键约束通过率 | 57.69% | 84.62% |
 | 改写后任务宏 F1 | 30.86% | 68.81% |
 | 正文格式通过率 | 98.72% | 99.36% |
 
-任务宏 F1 按任务类型平均。关键约束按题目指定字段核对。正文格式通过率衡量输出格式。下方脚本复跑原问法和改写问法的规划指标；逐题报告另提供固定目录证据下的正文结果和参考计划 token 损失。[发布指标](results/comparison.json) · [逐题评分与模型输出](https://github.com/AaronYue77/webshop-ling-rag/blob/e465eea21b5a472f6caf6db13cb938a247318057/docs/results/test/per-question.md)
+任务宏 F1 按任务类型平均。计划校验与关键约束通过率按全部 156 道原问法计算。每道题先检查计划是否通过校验。题目指定了关键字段时，还要求这些字段全部与参考计划一致。题目未指定关键字段时，计划通过校验即计为通过。正文格式通过率衡量输出格式。下方脚本复跑原问法和改写问法的规划指标；逐题报告另提供固定目录证据下的正文结果和参考计划 token 损失。[发布指标](results/comparison.json) · [逐题评分与模型输出](https://github.com/AaronYue77/webshop-ling-rag/blob/main/docs/results/test/per-question.md)
 
 ## 准备数据
 
