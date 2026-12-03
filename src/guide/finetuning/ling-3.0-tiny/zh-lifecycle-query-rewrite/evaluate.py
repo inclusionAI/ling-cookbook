@@ -59,7 +59,18 @@ def frozen_inputs(data_dir, split):
             read_jsonl(data_dir / "corpus.jsonl"), digest(manifest_path))
 
 
+def history_baseline_queries(row):
+    follow_up = row["follow_up"]
+    history = row["history"]
+    return {
+        "history_user": " ".join([item["content"] for item in history if item["role"] == "user"] + [follow_up]),
+        "history_all": " ".join([item["content"] for item in history] + [follow_up]),
+    }
+
+
 def measure(rows, corpus, predictions):
+    if not rows:
+        raise ValueError("Evaluation requires at least one labeled case")
     outputs = {row["id"]: row["queries"] for row in predictions}
     if len(outputs) != len(predictions) or set(outputs) != {row["id"] for row in rows}:
         raise ValueError("Predictions must cover each split ID exactly once")
@@ -98,21 +109,44 @@ def measure(rows, corpus, predictions):
     aggregate = {"n": len(scored), "nDCG@10": means(scored),
                  "by_project": grouped("project"), "by_category": grouped("category")}
     if "qlora" in method_names:
-        differences = [item["methods"]["qlora"]["nDCG@10"] - item["methods"]["base"]["nDCG@10"]
-                       for item in scored]
-        aggregate["qlora_minus_base"] = {
-            "mean": statistics.fmean(differences),
-            "improved": sum(delta > 1e-12 for delta in differences),
-            "unchanged": sum(abs(delta) <= 1e-12 for delta in differences),
-            "degraded": sum(delta < -1e-12 for delta in differences),
-        }
+        for baseline in ("base", "history_user"):
+            if baseline not in method_names:
+                continue
+            differences = [
+                item["methods"]["qlora"]["nDCG@10"] - item["methods"][baseline]["nDCG@10"]
+                for item in scored
+            ]
+            aggregate[f"qlora_minus_{baseline}"] = {
+                "mean": statistics.fmean(differences),
+                "improved": sum(delta > 1e-12 for delta in differences),
+                "unchanged": sum(abs(delta) <= 1e-12 for delta in differences),
+                "degraded": sum(delta < -1e-12 for delta in differences),
+            }
     return aggregate, scored
 
 
-def score(args):
+def evaluation_inputs(args):
     rows, corpus, manifest_sha = frozen_inputs(args.data_dir, args.split)
-    result, ranked = measure(rows, corpus, read_jsonl(args.predictions))
+    cases = getattr(args, "diagnostic_cases", None)
+    if cases:
+        return read_jsonl(cases), corpus, manifest_sha, digest(cases)
+    return rows, corpus, manifest_sha, None
+
+
+def score(args):
+    rows, corpus, manifest_sha, diagnostic_sha = evaluation_inputs(args)
+    predictions = read_jsonl(args.predictions)
+    if getattr(args, "history_baselines", False):
+        cases = {row["id"]: row for row in rows}
+        for prediction in predictions:
+            case = cases.get(prediction["id"])
+            if case is None:
+                raise ValueError(f"Unknown evaluation case: {prediction['id']}")
+            prediction["queries"].update(history_baseline_queries(case))
+    result, ranked = measure(rows, corpus, predictions)
     result["data_manifest_sha256"] = manifest_sha
+    if diagnostic_sha:
+        result["diagnostic_cases_sha256"] = diagnostic_sha
     if args.output:
         args.output.mkdir(parents=True, exist_ok=True)
         write_json(args.output / "metrics.json", result)
@@ -145,7 +179,9 @@ def predict(args):
     import os
     from train_qlora import MODEL_REVISION, SYSTEM_PROMPT, prompt_ids, load_base, setup_gpu
 
-    rows, corpus, manifest_sha = frozen_inputs(args.data_dir, args.split)
+    rows, corpus, manifest_sha, diagnostic_sha = evaluation_inputs(args)
+    if diagnostic_sha and args.split != "test":
+        raise SystemExit("Use --split test to keep the selected adapter fixed for diagnostics")
     if args.split == "dev":
         if args.train_run is None:
             raise SystemExit("Pass --train-run to select on dev")
@@ -177,6 +213,8 @@ def predict(args):
     }
     if args.split == "test" and selection["model_index_sha256"] != protocol["model_index_sha256"]:
         raise ValueError("Test base weight index does not match dev")
+    if diagnostic_sha:
+        protocol["diagnostic_cases_sha256"] = diagnostic_sha
     if lock.exists():
         raise FileExistsError(f"Choose an unused prediction output directory: {args.output}")
     write_json(lock, protocol)
@@ -226,6 +264,8 @@ def predict(args):
                     ({"id": row["id"], "rewrite": row["queries"][name]} for row in queries))
     summary, ranked = measure(rows, corpus, queries)
     summary["data_manifest_sha256"] = manifest_sha
+    if diagnostic_sha:
+        summary["diagnostic_cases_sha256"] = diagnostic_sha
     write_jsonl(args.output / "predictions.jsonl", queries)
     write_jsonl(args.output / "ranking.jsonl", ranked)
     write_json(args.output / "metrics.json", summary)
@@ -263,6 +303,8 @@ def main():
     def data_options(command):
         command.add_argument("--data-dir", type=Path, default=ROOT / "data")
         command.add_argument("--split", choices=("dev", "test"), required=True)
+        command.add_argument("--diagnostic-cases", type=Path,
+                             help="Optional labeled cases evaluated with the same frozen corpus")
 
     def model_options(command):
         command.add_argument("--model", type=Path, required=True)
@@ -272,6 +314,8 @@ def main():
     cpu = commands.add_parser("score", help="Replay scores from saved predictions and the fixed corpus")
     data_options(cpu)
     cpu.add_argument("--predictions", type=Path, required=True)
+    cpu.add_argument("--history-baselines", action="store_true",
+                     help="Score user-only and full-history concatenation with the same BM25")
     cpu.add_argument("--output", type=Path)
     cpu.set_defaults(handler=score)
 

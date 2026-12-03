@@ -63,7 +63,7 @@ python download_model.py --output models/Ling-3.0-tiny
 export CUDA_VISIBLE_DEVICES="${RECIPE_GPU:?请先指定一张允许使用的 GPU}"
 ```
 
-`adapter/` 包含验证集选定的 LoRA，权重 SHA-256 为 $4cf3b8460162bdd54cd824d740ec93303f16fa5414d9d3834fad1dac235681f6`。推理和 GPU 复评可直接加载它。
+`adapter/` 包含验证集选定的 LoRA，权重 SHA-256 为 `4cf3b8460162bdd54cd824d740ec93303f16fa5414d9d3834fad1dac235681f6`。推理和 GPU 复评可直接加载它。
 
 ```bash
 python evaluate.py rewrite --model models/Ling-3.0-tiny \
@@ -105,6 +105,35 @@ python evaluate.py predict --split dev --model models/Ling-3.0-tiny \
 - **最大退步**（test-postgresql-entity-007，1.0000 → 0.0000）。第一轮「我正在核对 PostgreSQL 11 的版本公告。旁边还有 PostgreSQL 15，但它是另一张表。」，追问「这个版本官方什么时候停止支持？」。基座生成「PostgreSQL 11 的官方支持在 2023 年 1 月 31 日结束。」，LoRA 生成「PostgreSQL 11 停止维护的时间」。一条相关证据为「PostgreSQL 11 停止维护，日期 2023-11-09（2023 年 11 月）。 官方支持结束，停止接收常规维护更新。」，LoRA 检索首条为「PostgreSQL 15 预计停止维护，计划时间 2027-11-11（2027 年 11 月）。 官方支持结束，停止接收常规维护更新。」。
 
 这个评测衡量两个留出项目上的迁移。对话使用模板，样本之间可能共享版本事实，分数适用于这一语料和任务设置。
+
+## 对话历史基线与补充诊断
+
+全历史拼接把此前用户、助手消息与追问直接交给 BM25。用户历史拼接只拼接此前用户消息与追问。这两组无需模型。补充诊断在正式评测后逐条编写，覆盖版本纠正、时间变更及近邻事件，每个留出项目 12 条。所有分数使用同一份固定语料，并沿用在开发集锁定的第 120 步权重和解码设置。
+
+| 集合 | 原追问 | 全历史拼接 | 用户历史拼接 | 基座改写 | QLoRA 改写 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 正式测试（120） | 0.0661 | 0.7578 | 0.8165 | 0.4680 | 0.8825 |
+| 补充诊断（24） | 0.1383 | 0.3792 | 0.4830 | 0.3244 | 0.4925 |
+| 诊断中的实体切换和指代（8） | 0.2500 | 0.2755 | 0.4618 | 0.5237 | 0.2500 |
+| 诊断中的事件辨别（8） | 0.1272 | 0.5327 | 0.6577 | 0.2827 | 0.6250 |
+| 诊断中的时间调整（8） | 0.0376 | 0.3293 | 0.3293 | 0.1666 | 0.6024 |
+
+在 120 条正式测试中，QLoRA 相对用户历史拼接提升 0.0660，逐条有 20 条提升、92 条持平、8 条下降。在补充诊断中，QLoRA 的时间调整得分为 0.6024，实体切换和指代为 0.2500。对话中提到多个版本时，LoRA 有时沿用最近讨论的版本。
+
+例如 pg04 的对话先列 PostgreSQL 18 和 16，随后讨论 16。用户追问「然后回到第一个，首次发布是哪一天？」，目标版本是 PostgreSQL 18，LoRA 仍生成「PostgreSQL 16 首次发布的时间」。
+
+诊断用例文件的 SHA-256 为 `63eb4a93bf36f19147c8a7f6693cb86d031b59a78f77e7ea19527360d8641324`。使用当前 Recipe 目录中的 `evaluate.py`，将下载包的 `data/` 和 `results/` 放在此目录后，可以在 CPU 上分别复算两张结果。
+
+```bash
+python evaluate.py score --split test --data-dir data \
+  --predictions results/test/predictions.jsonl --history-baselines
+
+python evaluate.py score --split test --data-dir data \
+  --diagnostic-cases diagnostic-cases.jsonl \
+  --predictions diagnostic-predictions.jsonl --history-baselines
+```
+
+在 GPU 上重跑诊断时，给上面的 `predict --split test` 命令加上 `--diagnostic-cases diagnostic-cases.jsonl`，并指定新的输出目录。
 
 ## AI 使用说明
 
