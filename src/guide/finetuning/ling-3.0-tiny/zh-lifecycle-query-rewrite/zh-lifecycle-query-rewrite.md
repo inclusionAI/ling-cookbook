@@ -1,0 +1,109 @@
+---
+jupytext:
+  text_representation:
+    extension: .md
+    format_name: myst
+    format_version: 0.13
+    jupytext_version: 1.19.6
+kernelspec:
+  display_name: Python 3
+  language: python
+  name: python3
+---
+
+# Chinese conversational query rewriting with Ling-3.0-tiny
+
+After asking when Python 3.9 was released, a user follows up with “When did it stop receiving maintenance?” A standalone search query needs the version and the new lifecycle event. The adapter in this recipe generated “Python 3.9 停止维护的时间” for the Chinese dialogue in `example.json`.
+
+## Data and splits
+
+The corpus contains 215 Chinese lifecycle facts derived from official version tables. Each passage records its project, version, event, date precision, schedule status and source. The end-of-support and latest-patch dates for .NET 7 are separate evidence. The snapshot is dated December 3, 2026. [Python version table](https://devguide.python.org/versions/) · [Node.js release schedule](https://github.com/nodejs/Release/blob/main/schedule.json) · [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) · [.NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)
+
+| Split | Projects | Queries |
+|---|---|---:|
+| Train | Python and Node.js | 480 |
+| Development | Python and Node.js, with versions held out from train | 60 |
+| Final test | Entire PostgreSQL and .NET projects held out | 120 |
+
+Templates create dialogues for entity references, time constraints, and their combination. The input is the dialogue followed by the final user turn. The training loss covers the standalone target query and its end marker. The lookup corpus contains facts from all four projects.
+
+## Download the reproducibility assets
+
+[Dataset](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-zh-lifecycle-v1/ling-lifecycle-data.zip) · [LoRA adapter](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-zh-lifecycle-v1/ling-lifecycle-adapter.zip) · [CPU evaluation bundle](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-zh-lifecycle-v1/ling-issue11-evaluation.zip)
+
+Extract the evaluation bundle for CPU replay. For GPU inference or training, work in the directory containing this notebook and extract the data/, adapter/, and results/ directories here from their respective archives.
+
+## CPU replay
+
+The reproducibility bundle includes the fixed corpus and samples in `data/`, and the original predictions, top 10 document IDs and per-query scores in `results/`. Run from the extracted bundle with Python 3.10 or later.
+
+```bash
+python evaluate.py score --split test --data-dir data \
+  --predictions results/test/predictions.jsonl --output replay/cpu
+
+python prepare_data.py --from-corpus data/corpus.jsonl \
+  --manifest data/manifest.json --output replay/data
+```
+
+The data builder reproduced all five JSONL files and the manifest byte for byte.
+
+## GPU inference and training
+
+The measured run used one NVIDIA A40, Python 3.10.20 and CUDA 11.8. Training took about 80 minutes and PyTorch reported 7.13 GiB peak allocated GPU memory. These commands pin the tested stack. FLA 0.5.0 emits its Triton recommendation warning with this 3.2.0 runtime, which was used for training and evaluation. The BF16 base is ModelScope revision `0a9ee734a409577fa0cff0ff48b48df008e7d8d4`. [Official base model](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-tiny)
+
+```bash
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install --index-url https://download.pytorch.org/whl/cu118 'torch==2.6.0'
+python -m pip install -r requirements.txt
+python -m pip install --no-deps 'fla-core==0.5.0'
+python download_model.py --output models/Ling-3.0-tiny
+export CUDA_VISIBLE_DEVICES="${RECIPE_GPU:?set to one GPU you are allowed to use}"
+```
+
+The selected adapter is in `adapter/`. Its weights have SHA-256 $4cf3b8460162bdd54cd824d740ec93303f16fa5414d9d3834fad1dac235681f6`.
+
+```bash
+python evaluate.py rewrite --model models/Ling-3.0-tiny \
+  --adapter adapter --dialogue example.json
+
+python evaluate.py predict --split test --model models/Ling-3.0-tiny \
+  --data-dir data --selection results/selection.json --adapter adapter \
+  --output replay/gpu-test
+```
+
+The training configuration uses NF4 double quantization and rank-8, alpha-16 LoRA on attention projections. Run the following to train and select on development data.
+
+```bash
+python train_qlora.py --config train.json --model models/Ling-3.0-tiny \
+  --data-dir data --run-dir runs/train
+
+python evaluate.py predict --split dev --model models/Ling-3.0-tiny \
+  --data-dir data --train-run runs/train --output replay/dev
+```
+
+## Three-way BM25 comparison
+
+Every method uses the same BM25 index (`k1=1.2`, `b=0.75`), version tokens and Chinese characters and bigrams. Base and adapted models share the same snapshot, NF4 quantization, prompt and greedy decoding. Batches contain equal token lengths and require no padding. The development comparison selects among steps 40, 120 and 240 by nDCG@10, with ties going to the earlier checkpoint. The adapter hash and protocol are locked before final test.
+
+Development base scores 0.6613. The candidates score step-0040 0.8192, step-0120 0.8359, final 0.8359, selecting step-0120.
+
+| Split | Original follow-up | Base rewrite | QLoRA rewrite |
+| --- | ---: | ---: | ---: |
+| Overall (120) | 0.0661 | 0.4680 | 0.8825 |
+| PostgreSQL (60) | 0.0000 | 0.4906 | 0.8786 |
+| .NET (60) | 0.1321 | 0.4454 | 0.8863 |
+| Entity (40) | 0.0740 | 0.4113 | 0.8192 |
+| Time (40) | 0.0809 | 0.4546 | 0.8282 |
+| Entity + time (40) | 0.0433 | 0.5381 | 1.0000 |
+
+The mean QLoRA change relative to base is +0.4145. Per query, 72 improve, 45 tie, and 3 drop.
+
+- **Largest gain** (test-postgresql-time-019, 0.0000 → 1.0000). The first turn is “我在整理 PostgreSQL 2030 年 的版本年表。” and the follow-up is “这个范围内哪些版本有预计停止维护的记录？”. Base generates “请提供具体的软件名称、版本号、时间范围和所问的生命周期事件，以便我为你生成可检索的查询。” and QLoRA generates “PostgreSQL 2030 年 预计停止维护的版本”. One relevant passage is “PostgreSQL 18 预计停止维护，计划时间 2030-11-14（2030 年 11 月）。 官方支持结束，停止接收常规维护更新。”, and the adapted query's top result is 「PostgreSQL 18 预计停止维护，计划时间 2030-11-14（2030 年 11 月）。 官方支持结束，停止接收常规维护更新。」.
+- **Largest drop** (test-postgresql-entity-007, 1.0000 → 0.0000). The first turn is “我正在核对 PostgreSQL 11 的版本公告。旁边还有 PostgreSQL 15，但它是另一张表。” and the follow-up is “这个版本官方什么时候停止支持？”. Base generates “PostgreSQL 11 的官方支持在 2023 年 1 月 31 日结束。” and QLoRA generates “PostgreSQL 11 停止维护的时间”. One relevant passage is “PostgreSQL 11 停止维护，日期 2023-11-09（2023 年 11 月）。 官方支持结束，停止接收常规维护更新。”, and the adapted query's top result is 「PostgreSQL 15 预计停止维护，计划时间 2027-11-11（2027 年 11 月）。 官方支持结束，停止接收常规维护更新。」.
+
+The evaluation measures transfer to two held-out projects. Template-derived queries can share version facts, and the scores characterize this corpus and task.
+
+## AI use
+
+Codex assisted with the experiment design, the data, training and evaluation scripts, the recipe, and debugging the logging and batched decoding. The dataset builder uses facts from official lifecycle tables. The metrics are computed from the frozen splits and relevance labels, and the results table is generated from the completed runs.

@@ -1,0 +1,12 @@
+{
+  "seed": 3017,
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "learning_rate": 0.0001,
+  "max_length": 512,
+  "mode": "formal",
+  "epochs": 2,
+  "gradient_accumulation": 4,
+  "checkpoint_steps": 40
+}
