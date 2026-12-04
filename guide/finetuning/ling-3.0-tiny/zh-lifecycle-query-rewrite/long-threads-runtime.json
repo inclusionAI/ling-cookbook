@@ -1,0 +1,75 @@
+{
+  "n_discussions": 10,
+  "n_windows": 20,
+  "gpu": "NVIDIA A40",
+  "physical_gpu_index": 3,
+  "batch_size": 1,
+  "gpu_cases_sha256": "bfe1957e8a266968cd657af5ffe02abed0fdb3c62b682a551a5b2b5ea194cf7f",
+  "adapter_sha256": "4cf3b8460162bdd54cd824d740ec93303f16fa5414d9d3834fad1dac235681f6",
+  "model_revision": "0a9ee734a409577fa0cff0ff48b48df008e7d8d4",
+  "allocator_limit_GiB": 11.0,
+  "peak_allocated_MiB": 7298,
+  "peak_reserved_MiB": 10844,
+  "shards": [
+    {
+      "n": 4,
+      "batch_size": 1,
+      "cases_sha256": "a11077d373ffdaf1fdbcdd78f5a8e816a92f42261cad5ba1451e2f4000d73144",
+      "adapter_sha256": "4cf3b8460162bdd54cd824d740ec93303f16fa5414d9d3834fad1dac235681f6",
+      "model_revision": "0a9ee734a409577fa0cff0ff48b48df008e7d8d4",
+      "max_prompt_tokens": 405,
+      "max_new_tokens": 48,
+      "peak_allocated_MiB": 7298,
+      "peak_reserved_MiB": 10842,
+      "allocator_limit_GiB": 11.0
+    },
+    {
+      "n": 4,
+      "batch_size": 1,
+      "cases_sha256": "3b1ba58d49b980857d7713367736822ef679db0261e6ed2b88534222cac7fb8f",
+      "adapter_sha256": "4cf3b8460162bdd54cd824d740ec93303f16fa5414d9d3834fad1dac235681f6",
+      "model_revision": "0a9ee734a409577fa0cff0ff48b48df008e7d8d4",
+      "max_prompt_tokens": 400,
+      "max_new_tokens": 48,
+      "peak_allocated_MiB": 7298,
+      "peak_reserved_MiB": 10842,
+      "allocator_limit_GiB": 11.0
+    },
+    {
+      "n": 4,
+      "batch_size": 1,
+      "cases_sha256": "5cc15a680357aca84599a37d567ecfdff6b829ef9f76f03bd789c975a9156d36",
+      "adapter_sha256": "4cf3b8460162bdd54cd824d740ec93303f16fa5414d9d3834fad1dac235681f6",
+      "model_revision": "0a9ee734a409577fa0cff0ff48b48df008e7d8d4",
+      "max_prompt_tokens": 365,
+      "max_new_tokens": 48,
+      "peak_allocated_MiB": 7298,
+      "peak_reserved_MiB": 10844,
+      "allocator_limit_GiB": 11.0
+    },
+    {
+      "n": 4,
+      "batch_size": 1,
+      "cases_sha256": "7b8a1e37ebd467c0482cc2e7ad70c2f26a0b2a854d4068cd20d34ac2325d0a6d",
+      "adapter_sha256": "4cf3b8460162bdd54cd824d740ec93303f16fa5414d9d3834fad1dac235681f6",
+      "model_revision": "0a9ee734a409577fa0cff0ff48b48df008e7d8d4",
+      "max_prompt_tokens": 352,
+      "max_new_tokens": 48,
+      "peak_allocated_MiB": 7298,
+      "peak_reserved_MiB": 10842,
+      "allocator_limit_GiB": 11.0
+    },
+    {
+      "n": 4,
+      "batch_size": 1,
+      "cases_sha256": "cc21b9d4f9aadd766b49372bbbe47281a51034b082be5f848cab9d9346dae392",
+      "adapter_sha256": "4cf3b8460162bdd54cd824d740ec93303f16fa5414d9d3834fad1dac235681f6",
+      "model_revision": "0a9ee734a409577fa0cff0ff48b48df008e7d8d4",
+      "max_prompt_tokens": 344,
+      "max_new_tokens": 48,
+      "peak_allocated_MiB": 7298,
+      "peak_reserved_MiB": 10842,
+      "allocator_limit_GiB": 11.0
+    }
+  ]
+}

@@ -199,6 +199,45 @@ python predict_public_scenarios.py --model models/Ling-3.0-tiny --adapter adapte
 
 前两条命令可在 CPU 上运行，使用公开评测包的 `data/` 与 `results/`。第三条在已选定的 CUDA 设备上以单条批量复跑公开场景。A40 上单条 461 输入 token 的 NF4 推理短测中，nvidia-smi 采样的进程峰值为 11,160 MiB，约 10.9 GiB。PyTorch 已分配峰值为 7,298 MiB，包含缓存的保留峰值为 10,836 MiB。以上采用 11 GiB PyTorch 分配器上限和可扩展内存段。
 
+## 公开讨论的长上下文评测
+
+从 10 个互不重复的公开讨论中选择 PostgreSQL 和 .NET 各 5 个场景。每个场景保留 6–12 条真实先前消息的顺序和来源锚点，以中文逐条简述。真实追问占 1 条，分数仅衡量对应的正式发布日期证据。其余 9 条是在真实讨论上设计的检索问题。两个类别均在推理前冻结。这批讨论与前述 16 个工单场景分别取自不同原帖。
+
+同一问题分别使用完整历史和末两条历史，沿用公开 LoRA、固定 215 条语料及 BM25。完整历史的实际模型输入为 235–405 token，20 个窗口都在 512 token 预算内。表格为 nDCG@10。
+
+| 输入 | 原追问 | 用户历史拼接 | 所有历史拼接 | 基座改写 | QLoRA 改写 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 完整上下文 | 0.0764 | 0.2276 | 0.2746 | 0.4951 | 0.2649 |
+| 末两条历史 | – | – | – | 0.1262 | 0.1500 |
+
+完整历史下，QLoRA 对基座的配对平均差为 -0.2303，逐条结果为 2 条提高、3 条持平、5 条下降。QLoRA 的完整历史与末两条之差为 +0.1149。单条真实追问中基座和 LoRA 分别为 1.0000 和 0.3155。9 条编辑追问的均值分别为 0.4390 和 0.2593。
+
+样例「这些仓库的软件包上线时间不一致，最初讨论的运行时本身哪天正式发布的？只查微软 GA 日期。」的目标为 `net-8-release`。完整上下文排名为 1，只给最近两条时为 –。横线表示未进入前 10。[讨论来源](https://github.com/dotnet/core/issues/8904#issuecomment-1863357040)
+
+样例「准备迁入的那个分支，上游支持计划到哪一天？」的目标为 `postgresql-17-eol`。完整上下文排名为 –，只给最近两条时为 3。横线表示未进入前 10。[讨论来源](https://github.com/lareferencia/lareferencia-platform/issues/101#issuecomment-6523580747)
+
+从 CPU 评测包解压 `data/` 后，和本 Notebook 的脚本放在同一目录。第二条命令复算随附的真实模型输出，同时导出逐条排名。
+
+    python evaluate_long_threads.py prepare --data-dir data --output long-input
+    python evaluate_long_threads.py score --data-dir data \
+      --predictions long-threads-predictions.jsonl --output long-replay
+
+如需重新生成，用第一条命令输出的输入清单运行以下命令。实测按每批两个讨论拆分推理窗口，每次重载同一个基座和 LoRA，CUDA 的 PyTorch 分配上限为 11 GiB。分批推理可以按输入 ID 组织，预测合并后再复算。
+
+    PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+    python predict_public_scenarios.py --model models/Ling-3.0-tiny --adapter adapter \
+      --selection results/selection.json --data-dir data \
+      --cases long-input/gpu-cases.jsonl --protocol long-input/gpu-protocol.json \
+      --allocator-gib 11 --output long-gpu
+
+### 可选的长上下文排序
+
+长对话中，单条改写即使写对版本，固定 BM25 也可能错过对应文档。应用可以保留已有的版本规则，并且在基座和 LoRA 都指向同一版本、对话也有该版本证据时，将同版本官方条目放到前面。其余长对话使用基座改写检索。输出日期只取自官方候选文档。例如 Netdisco 讨论中，两种改写都指向 PostgreSQL 10。新排序将其停止维护文档升至第一，从官方记录读取 2022-11-10。[Netdisco 讨论](https://github.com/netdisco/netdisco/issues/1728#issuecomment-6515181835) · [PostgreSQL 版本政策](https://www.postgresql.org/support/versioning/)
+
+评测脚本另报应用排序的 nDCG@10，为 0.7631。这套规则根据这 10 条诊断样例发现的问题制定，分数用于验证修补效果。此前 16 条较短的工单场景逐条保持既有排序。核对单个对话可运行 `retrieve_long_context.py`，并提供基座及 LoRA 改写和原对话。
+
+真实追问只有一条。整体均值还受编辑追问的选择影响。
+
 ## AI 使用说明
 
-使用 Codex 协助细化实验设计、编写数据和训练评测脚本、构建 Recipe，并排查训练日志写入与批量解码问题。对话样本由代码从公开生命周期事实构造。验证和测试按预先划分的样本与固定相关性标签计算，表格由执行结果生成。 Codex 协助编写序次指代对照并实现纠正逻辑，真实推理和固定评测脚本生成指标。 Codex 协助将公开工单和问答重构为中文场景，并实现版本排序与复算。原始来源和标签依据随样本发布。 Codex 协助实现离线证据演示，并核对正例、歧义例及评测复算。
+使用 Codex 协助细化实验设计、编写数据和训练评测脚本、构建 Recipe，并排查训练日志写入与批量解码问题。对话样本由代码从公开生命周期事实构造。验证和测试按预先划分的样本与固定相关性标签计算，表格由执行结果生成。 Codex 协助编写序次指代对照并实现纠正逻辑，真实推理和固定评测脚本生成指标。 Codex 协助将公开工单和问答重构为中文场景，并实现版本排序与复算。原始来源和标签依据随样本发布。 Codex 协助实现离线证据演示，并核对正例、歧义例及评测复算。 Codex 协助逐条简述公开讨论、设计检索探针和编写复算脚本。原消息锚点、目标出处及真实追问类型随数据发布。

@@ -197,6 +197,45 @@ python predict_public_scenarios.py --model models/Ling-3.0-tiny --adapter adapte
 
 Run the first two commands on a CPU with the release's `data/` and `results/` folders. The third command reruns generation with one request per batch on the configured CUDA device. An NF4 A40 probe with a 461-token input measured an 11,160 MiB process peak (10.9 GiB) in nvidia-smi samples. PyTorch peaked at 7,298 MiB allocated and 10,836 MiB reserved with an 11 GiB allocator limit and expandable segments.
 
+## Long context from public discussions
+
+The 10 cases come from distinct public discussions, with 5 each for PostgreSQL and .NET. Each has 6–12 real preceding messages, paraphrased in Chinese in their source order, with individual links. One follow-up is paraphrased from its source. Its relevance label covers the supporting release-date record. The other 9 questions are editorial retrieval probes on real prefixes. The cases were frozen before decoding and their sources are distinct from the earlier 16 issue scenarios.
+
+Each question is decoded with the full prefix and again with the last two history messages, using the released LoRA, the same 215 records, and fixed BM25. Full prompts take 235–405 tokens. All 20 windows fit within 512 tokens. The table reports nDCG@10.
+
+| Input | Raw follow-up | User history | All history | Base rewrite | QLoRA rewrite |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Full context | 0.0764 | 0.2276 | 0.2746 | 0.4951 | 0.2649 |
+| Last two messages | – | – | – | 0.1262 | 0.1500 |
+
+With full history, the paired QLoRA-minus-base mean is -0.2303, with 2 positive, 3 tied and 5 negative differences. The QLoRA full-minus-last-two mean is +0.1149. The scores for the single source follow-up are 1.0000 and 0.3155 for base and QLoRA. For the 9 editorial probes, the means are 0.4390 and 0.2593.
+
+For `net-8-release`, the full-history rewrite ranks the record 1 and the last-two-message rewrite ranks it –. A dash denotes a miss at rank 10. [Source discussion](https://github.com/dotnet/core/issues/8904#issuecomment-1863357040)
+
+For `postgresql-17-eol`, the full-history rewrite ranks the record – and the last-two-message rewrite ranks it 3. A dash denotes a miss at rank 10. [Source discussion](https://github.com/lareferencia/lareferencia-platform/issues/101#issuecomment-6523580747)
+
+Extract `data/` from the CPU evaluation bundle beside this notebook. The second command scores the saved model outputs and writes per-case rankings.
+
+    python evaluate_long_threads.py prepare --data-dir data --output long-input
+    python evaluate_long_threads.py score --data-dir data \
+      --predictions long-threads-predictions.jsonl --output long-replay
+
+To regenerate the predictions, use the inputs produced by the first command. The measured GPU run processed two conversations at a time with the same base, LoRA and an 11 GiB PyTorch allocator cap. For a sharded rerun, combine predictions by case ID before scoring.
+
+    PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+    python predict_public_scenarios.py --model models/Ling-3.0-tiny --adapter adapter \
+      --selection results/selection.json --data-dir data \
+      --cases long-input/gpu-cases.jsonl --protocol long-input/gpu-protocol.json \
+      --allocator-gib 11 --output long-gpu
+
+### Optional long-context ranking
+
+Keep the existing version rules. For a long dialogue, when both rewrites identify the same version and that version appears in the conversation, promote official records for that version in the BM25 list. Otherwise the application can rank the base rewrite. Dates shown by the retrieval command come from the candidate records. For the Netdisco example, both rewrites refer to PostgreSQL 10. The application ranks its official end-of-support record first. [Discussion](https://github.com/netdisco/netdisco/issues/1728#issuecomment-6515181835) · [Version policy](https://www.postgresql.org/support/versioning/)
+
+The optional application nDCG@10 on these 10 diagnostic cases is 0.7631. The rule was written after inspecting this set, so the score measures the repair on those cases. The previous 16 shorter scenarios return their original ranked lists. To inspect a single dialogue, call `retrieve_long_context.py` with its base and LoRA rewrites.
+
+The source follow-up count is one, and the overall mean is sensitive to the editorial probe selection.
+
 ## AI use
 
-Codex assisted with the experiment design, the data, training and evaluation scripts, the recipe, and debugging the logging and batched decoding. The dataset builder uses facts from official lifecycle tables. The metrics are computed from the frozen splits and relevance labels, and the results table is generated from the completed runs. Codex also helped author the ordinal reference challenge and implement the correction. Model runs and the fixed scoring script produced the reported metrics. Codex also helped reconstruct the linked issue scenarios in Chinese and implement the ranking and replay code. Codex also helped implement the offline evidence demo and verify its positive and ambiguous cases.
+Codex assisted with the experiment design, the data, training and evaluation scripts, the recipe, and debugging the logging and batched decoding. The dataset builder uses facts from official lifecycle tables. The metrics are computed from the frozen splits and relevance labels, and the results table is generated from the completed runs. Codex also helped author the ordinal reference challenge and implement the correction. Model runs and the fixed scoring script produced the reported metrics. Codex also helped reconstruct the linked issue scenarios in Chinese and implement the ranking and replay code. Codex also helped implement the offline evidence demo and verify its positive and ambiguous cases. Codex helped paraphrase the public messages, draft the editorial probes, and implement the scoring script. The published data include the links, label sources, and follow-up origin.

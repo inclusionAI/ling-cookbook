@@ -1,0 +1,20 @@
+{"id":"pg-simplelogin-12:full","queries":{"base":"社区支持在 2024 年 11 月 30 日结束。","qlora":"社区停止维护的时间","raw":"刚才那次备份失败后留下的旧库，社区维护具体在哪一天结束？"}}
+{"id":"pg-simplelogin-12:recent","queries":{"base":"社区维护结束的具体日期是多少？","qlora":"容器和宿主的备份失败后，社区停止维护的时间","raw":"刚才那次备份失败后留下的旧库，社区维护具体在哪一天结束？"}}
+{"id":"pg-netdisco-10:full","queries":{"base":"PostgreSQL 10 的分支在 2023 年 1 月停止维护。","qlora":"PostgreSQL 10 停止维护的时间","raw":"两步提高兼容下限时，第一步用到的那个分支在社区什么时候停止维护？查数据库上游的时间。"}}
+{"id":"pg-netdisco-10:recent","queries":{"base":"第一步用到的分支在社区停止维护的时间是 2023 年 1 月 1 日。","qlora":"PostgreSQL 10 停止维护的时间","raw":"两步提高兼容下限时，第一步用到的那个分支在社区什么时候停止维护？查数据库上游的时间。"}}
+{"id":"pg-lareferencia-17:full","queries":{"base":"计划到 12 月 15 日。","qlora":"PostgreSQL 17 在旧分支的支持截止时间","raw":"准备迁入的那个分支，上游支持计划到哪一天？"}}
+{"id":"pg-lareferencia-17:recent","queries":{"base":"请提供具体的分支名称和版本号，以便我查询上游支持计划。","qlora":"PostgreSQL 17.11 停止维护的时间","raw":"准备迁入的那个分支，上游支持计划到哪一天？"}}
+{"id":"pg-postgrest-12:full","queries":{"base":"PostgreSQL 12 的官方支持在 2023 年 1 月 1 日结束。","qlora":"PostgreSQL 12 停止维护的时间","raw":"构建方案变化后决定不再兼容的这一支，PostgreSQL 社区支持的正式截止日是什么时候？"}}
+{"id":"pg-postgrest-12:recent","queries":{"base":"PostgreSQL 12 的官方支持截止日期是 2023 年 10 月 11 日。","qlora":"PostgreSQL 停止维护 PostgREST 12 的时间","raw":"构建方案变化后决定不再兼容的这一支，PostgreSQL 社区支持的正式截止日是什么时候？"}}
+{"id":"pg-tooljet-13:full","queries":{"base":"这个分支的社区支持结束日期是 2026 年 3 月 1 日。","qlora":"macOS Homebrew 安装的 PostgreSQL 13 在 2026 年 3 月 1 日 停止维护的时间","raw":"回到原来安装文档里推荐的数据库分支。它的社区支持具体是哪天结束的？别把 Homebrew 停用日期算进去。"}}
+{"id":"pg-tooljet-13:recent","queries":{"base":"请提供具体的软件名称、版本号、时间范围以及所问的生命周期事件，以便我为您生成准确的查询。","qlora":"某软件在 Homebrew 停止维护的时间","raw":"回到原来安装文档里推荐的数据库分支。它的社区支持具体是哪天结束的？别把 Homebrew 停用日期算进去。"}}
+{"id":"net-ga-8:full","queries":{"base":".NET 8.0 正式版于 2023 年 1 月 10 日发布。","qlora":".NET 8 运行时首次发布的时间","raw":"这些仓库的软件包上线时间不一致，最初讨论的运行时本身哪天正式发布的？只查微软 GA 日期。"}}
+{"id":"net-ga-8:recent","queries":{"base":"Windows 10 1903 正式发布于 2019 年 5 月 11 日。","qlora":"Windows 10 23.04 停止维护的时间","raw":"这些仓库的软件包上线时间不一致，最初讨论的运行时本身哪天正式发布的？只查微软 GA 日期。"}}
+{"id":"net-vs-os-window-7:full","queries":{"base":"我理解您的问题，但根据对话历史，您提到的“Visual Studio 兼容性”和“旧 IDE 还能不能面向 .NET 7”并未在之前的对话中被明确讨论过。  \n\n如果您想查询 .NET 7 的","qlora":".NET 7 预计 2022 年 11 月 发布时是否停止支持 Windows 7 SP1","raw":"从 .NET 6 预计 2021 年 11 月发布算，Debian 9 在 2022 年 6 月 30 日就停更，被认为太早；Windows 7 的扩展安全支持到 2023 年 1 月 10 日，晚约 14 个月。那预计 2022 年 11 月发布的 .NET 7 是否就不大可能再支持 Windows 7 SP1 ESU，团队已经有具体计划了吗？"}}
+{"id":"net-vs-os-window-7:recent","queries":{"base":".NET 7 官方支持 Windows 7 SP1 吗？","qlora":".NET 7 预计 2022 年 11 月 发布时 Windows 7 停止扩展安全支持对长期维护的影响","raw":"从 .NET 6 预计 2021 年 11 月发布算，Debian 9 在 2022 年 6 月 30 日就停更，被认为太早；Windows 7 的扩展安全支持到 2023 年 1 月 10 日，晚约 14 个月。那预计 2022 年 11 月发布的 .NET 7 是否就不大可能再支持 Windows 7 SP1 ESU，团队已经有具体计划了吗？"}}
+{"id":"net-vs-core-31:full","queries":{"base":".NET Core 3.1 的支持结束日期是 2022 年 12 月 13 日。","qlora":".NET Core 3.1 停止维护的时间","raw":"最初说随旧 IDE 仍会使用的那个 .NET Core 分支，官方支持结束的具体日期是哪天？查运行时，不查 Visual Studio。"}}
+{"id":"net-vs-core-31:recent","queries":{"base":".NET Core 1.0 的官方支持结束日期是 2019 年 1 月 11 日。","qlora":".NET Core 3.1 在 VS 2022 中停止维护的时间","raw":"最初说随旧 IDE 仍会使用的那个 .NET Core 分支，官方支持结束的具体日期是哪天？查运行时，不查 Visual Studio。"}}
+{"id":"net-lts-field-6:full","queries":{"base":"截至2024年，.NET 6 的官方支持到2024年10月。","qlora":".NET 6 停止官方维护的时间","raw":"中间那位说为了客户现场部署而难以赶上维护周期。他提的 LTS 运行时，官方支持到哪天？"}}
+{"id":"net-lts-field-6:recent","queries":{"base":"官方支持到 2025 年 10 月。","qlora":".NET LTS 停止官方维护的时间","raw":"中间那位说为了客户现场部署而难以赶上维护周期。他提的 LTS 运行时，官方支持到哪天？"}}
+{"id":"net-aspnet-fallback-8:full","queries":{"base":"微软官方支持到 2025 年 10 月 14 日。","qlora":".NET 8 停止维护的时间","raw":"如果回到讨论里那个响应速度正常的旧版，微软官方支持到哪一天？"}}
+{"id":"net-aspnet-fallback-8:recent","queries":{"base":".NET 8 官方支持到 2025 年 2 月 28 日。","qlora":".NET 8 停止维护的时间","raw":"如果回到讨论里那个响应速度正常的旧版，微软官方支持到哪一天？"}}
