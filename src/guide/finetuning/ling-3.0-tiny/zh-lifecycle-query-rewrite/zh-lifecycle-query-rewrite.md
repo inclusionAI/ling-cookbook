@@ -47,6 +47,18 @@ python prepare_data.py --from-corpus data/corpus.jsonl \
 
 The data builder reproduced all five JSONL files and the manifest byte for byte.
 
+## Offline retrieval demo
+
+On CPU, generate a standalone browser demo from the 16 public scenarios and saved LoRA rewrites. Extract `data/` from the evaluation bundle beside this notebook, then open the generated HTML in a browser.
+
+```bash
+python demo_lifecycle.py --data-dir data --html lifecycle-demo.html
+```
+
+The first case retrieves the official PostgreSQL 10 end-of-support record dated `2022-11-10`. The second preserves the rewrite for an ambiguous `.NET 8` / `.NET 9` reference and asks for an explicit version. Each candidate shows the event, date precision, planned or recorded status, and official source.
+
+Use `--case-id source-pg-hubs10` for single-case JSON, or supply a dialogue and the raw output of live inference via `--dialogue` and `--query`.
+
 ## GPU inference and training
 
 The measured run used one NVIDIA A40, Python 3.10.20 and CUDA 11.8. Training took about 80 minutes and PyTorch reported 7.13 GiB peak allocated GPU memory. These commands pin the tested stack. FLA 0.5.0 emits its Triton recommendation warning with this 3.2.0 runtime, which was used for training and evaluation. The BF16 base is ModelScope revision `0a9ee734a409577fa0cff0ff48b48df008e7d8d4`. [Official base model](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-tiny)
@@ -187,4 +199,4 @@ Run the first two commands on a CPU with the release's `data/` and `results/` fo
 
 ## AI use
 
-Codex assisted with the experiment design, the data, training and evaluation scripts, the recipe, and debugging the logging and batched decoding. The dataset builder uses facts from official lifecycle tables. The metrics are computed from the frozen splits and relevance labels, and the results table is generated from the completed runs. Codex also helped author the ordinal reference challenge and implement the correction. Model runs and the fixed scoring script produced the reported metrics. Codex also helped reconstruct the linked issue scenarios in Chinese and implement the ranking and replay code.
+Codex assisted with the experiment design, the data, training and evaluation scripts, the recipe, and debugging the logging and batched decoding. The dataset builder uses facts from official lifecycle tables. The metrics are computed from the frozen splits and relevance labels, and the results table is generated from the completed runs. Codex also helped author the ordinal reference challenge and implement the correction. Model runs and the fixed scoring script produced the reported metrics. Codex also helped reconstruct the linked issue scenarios in Chinese and implement the ranking and replay code. Codex also helped implement the offline evidence demo and verify its positive and ambiguous cases.
