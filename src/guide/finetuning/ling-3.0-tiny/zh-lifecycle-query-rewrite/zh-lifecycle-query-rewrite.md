@@ -94,20 +94,22 @@ python evaluate.py predict --split dev --model models/Ling-3.0-tiny \
   --data-dir data --train-run runs/train --output replay/dev
 ```
 
-## Three-way BM25 comparison
+## Fixed BM25 comparison
 
 Every method uses the same BM25 index (`k1=1.2`, `b=0.75`), version tokens and Chinese characters and bigrams. Base and adapted models share the same snapshot, NF4 quantization, prompt and greedy decoding. Batches contain equal token lengths and require no padding. The development comparison selects among steps 40, 120 and 240 by nDCG@10, with ties going to the earlier checkpoint. The adapter hash and protocol are locked before final test.
 
 Development base scores 0.6613. The candidates score step-0040 0.8192, step-0120 0.8359, final 0.8359, selecting step-0120.
 
-| Split | Original follow-up | Base rewrite | QLoRA rewrite |
-| --- | ---: | ---: | ---: |
-| Overall (120) | 0.0661 | 0.4680 | 0.8825 |
-| PostgreSQL (60) | 0.0000 | 0.4906 | 0.8786 |
-| .NET (60) | 0.1321 | 0.4454 | 0.8863 |
-| Entity (40) | 0.0740 | 0.4113 | 0.8192 |
-| Time (40) | 0.0809 | 0.4546 | 0.8282 |
-| Entity + time (40) | 0.0433 | 0.5381 | 1.0000 |
+| Split | Follow-up | Base rewrite | Full history | User turns | QLoRA rewrite |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Overall (120) | 0.0661 | 0.4680 | 0.7578 | 0.8165 | 0.8825 |
+| PostgreSQL (60) | 0.0000 | 0.4906 | 0.7932 | 0.8715 | 0.8786 |
+| .NET (60) | 0.1321 | 0.4454 | 0.7225 | 0.7615 | 0.8863 |
+| Entity (40) | 0.0740 | 0.4113 | 0.6302 | 0.7447 | 0.8192 |
+| Time (40) | 0.0809 | 0.4546 | 0.7631 | 0.7891 | 0.8282 |
+| Entity + time (40) | 0.0433 | 0.5381 | 0.8802 | 0.9158 | 1.0000 |
+
+The user-turn baseline concatenates earlier user messages and the follow-up. QLoRA gains 0.0660 overall, 0.0071 on PostgreSQL and 0.1248 on .NET over this baseline. The final follow-up is a verbatim match to a training follow-up in 104 of 120 test cases. The full histories are distinct. Add `--history-baselines` to the CPU replay command in the repository to reproduce both concatenation baselines.
 
 The mean QLoRA change relative to base is +0.4145. Per query, 72 improve, 45 tie, and 3 drop.
 
@@ -265,3 +267,22 @@ The questions are editorial phrasings on real discussion prefixes. The six pairs
 ## AI use
 
 Codex assisted with the experiment design, the data, training and evaluation scripts, the recipe, and debugging the logging and batched decoding. The dataset builder uses facts from official lifecycle tables. The metrics are computed from the frozen splits and relevance labels, and the results table is generated from the completed runs. Codex also helped author the ordinal reference challenge and implement the correction. Model runs and the fixed scoring script produced the reported metrics. Codex also helped reconstruct the linked issue scenarios in Chinese and implement the ranking and replay code. Codex also helped implement the offline evidence demo and verify its positive and ambiguous cases. Codex helped paraphrase the public messages, draft the editorial probes, and implement the scoring script. The published data include the links, label sources, and follow-up origin. Codex helped prepare equivalent phrasings and summaries of the independent threads. The data include their sources, relevance labels, and frozen protocol.
+
+## Cross-project long-dialogue validation
+
+The transfer benchmark uses six public discussions each from Go and Kubernetes. Both projects are outside the training data and the original test. Each thread has two version targets for the same lifecycle event and two edited Chinese follow-ups per target. Codex summarized the original messages and edited the follow-ups. Go end-of-life dates follow its published release policy, and Kubernetes dates come from its upstream release tables. All 48 questions use the locked decoding and the same supplementary 265-document BM25 index. The 32-step continuation uses Python and Node.js training data only.
+
+| Method | Mean nDCG@10 | Mean of the lowest score per thread |
+| --- | ---: | ---: |
+| User-turn concatenation | 0.3270 | 0.1592 |
+| Base rewrite | 0.3940 | 0.0526 |
+| Submitted LoRA | 0.1747 | 0.0000 |
+| 32-step continuation | 0.3389 | 0.0833 |
+
+The candidate missed the adoption gate. The official comparison uses the development-selected v1 adapter.
+
+The preregistered application baseline uses equally weighted reciprocal rank fusion of the top ten hits for the base rewrite and user turns. It scores 0.4847 per question and 0.1784 on the mean of the thread minima. Both phrasings hit the top ten for 13/24 version intents, compared with 8/24 for the base rewrite.
+
+[Cases and sources](review-transfer/transfer-cases.jsonl) · [Outputs](review-transfer/predictions.jsonl) · [Decision](review-transfer/decision.json)
+
+    PYTHONPATH=. python review-transfer/score_transfer.py --study review-transfer --predictions review-transfer/predictions.jsonl --output replay/transfer

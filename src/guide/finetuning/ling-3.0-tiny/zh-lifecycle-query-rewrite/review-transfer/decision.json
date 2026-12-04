@@ -1,0 +1,16 @@
+{
+  "accepted": false,
+  "development_pass": true,
+  "candidate_minus_v1_topic_min": 0.08333333333333333,
+  "candidate_minus_strongest_required_baseline_topic_min": -0.07588814310516474,
+  "candidate_minus_v1_mean_by_project": {
+    "Go": 0.10976513870822144,
+    "Kubernetes": 0.21850320609737153
+  },
+  "candidate_sha256": "f0eb4498595e567dac4f21490f0dd87d38ff5b9432cf0f528b44bda7dac549cc",
+  "predictions_sha256": "d2b5edc6812b691fa384ceeb950349437467a7dcdf8f91690fe2e52cf28038bb",
+  "transfer_protocol_sha256": "f0b8b06b1de9e9be7a89e670c5dc9a525b3102b97afe8cd391112cdda4927139",
+  "peak_allocated_mib": 7298,
+  "peak_reserved_mib": 10850,
+  "max_prompt_tokens": 323
+}

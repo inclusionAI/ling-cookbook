@@ -1,0 +1,213 @@
+{
+  "questions": 48,
+  "topics": 12,
+  "paraphrase_pairs": 24,
+  "methods": {
+    "base": {
+      "mean_ndcg_at_10": 0.3939702462816744,
+      "topic_min_ndcg_at_10": 0.05257747946428812,
+      "paraphrase_min_ndcg_at_10": 0.27702967976572734,
+      "topics_all_hit_top10": 1,
+      "paraphrases_both_hit_top10": 8
+    },
+    "candidate": {
+      "mean_ndcg_at_10": 0.3388602725535161,
+      "topic_min_ndcg_at_10": 0.08333333333333333,
+      "paraphrase_min_ndcg_at_10": 0.20833333333333334,
+      "topics_all_hit_top10": 1,
+      "paraphrases_both_hit_top10": 5
+    },
+    "v1": {
+      "mean_ndcg_at_10": 0.17472610015071963,
+      "topic_min_ndcg_at_10": 0.0,
+      "paraphrase_min_ndcg_at_10": 0.041666666666666664,
+      "topics_all_hit_top10": 0,
+      "paraphrases_both_hit_top10": 1
+    },
+    "raw": {
+      "mean_ndcg_at_10": 0.1704019166777295,
+      "topic_min_ndcg_at_10": 0.05257747946428812,
+      "paraphrase_min_ndcg_at_10": 0.08353831256189494,
+      "topics_all_hit_top10": 1,
+      "paraphrases_both_hit_top10": 4
+    },
+    "history_user": {
+      "mean_ndcg_at_10": 0.32700134265015646,
+      "topic_min_ndcg_at_10": 0.15922147643849807,
+      "paraphrase_min_ndcg_at_10": 0.19468821768353717,
+      "topics_all_hit_top10": 4,
+      "paraphrases_both_hit_top10": 8
+    },
+    "history_all": {
+      "mean_ndcg_at_10": 0.3016273872217719,
+      "topic_min_ndcg_at_10": 0.08846719263707088,
+      "paraphrase_min_ndcg_at_10": 0.16923359631853543,
+      "topics_all_hit_top10": 2,
+      "paraphrases_both_hit_top10": 6
+    },
+    "base_history_fusion": {
+      "mean_ndcg_at_10": 0.48472138269944276,
+      "topic_min_ndcg_at_10": 0.17841826295355598,
+      "paraphrase_min_ndcg_at_10": 0.3201050304389375,
+      "topics_all_hit_top10": 5,
+      "paraphrases_both_hit_top10": 13
+    },
+    "v1_history_fusion": {
+      "mean_ndcg_at_10": 0.36527675272674315,
+      "topic_min_ndcg_at_10": 0.10742206885982399,
+      "paraphrase_min_ndcg_at_10": 0.19695174862555134,
+      "topics_all_hit_top10": 3,
+      "paraphrases_both_hit_top10": 9
+    }
+  },
+  "by_project": {
+    "Go": {
+      "base": {
+        "mean_ndcg_at_10": 0.32886621919643216,
+        "topic_min_ndcg_at_10": 0.10515495892857624,
+        "paraphrase_min_ndcg_at_10": 0.27182162559524287,
+        "topics_all_hit_top10": 1,
+        "paraphrases_both_hit_top10": 4
+      },
+      "candidate": {
+        "mean_ndcg_at_10": 0.23476513870822144,
+        "topic_min_ndcg_at_10": 0.16666666666666666,
+        "paraphrase_min_ndcg_at_10": 0.16666666666666666,
+        "topics_all_hit_top10": 1,
+        "paraphrases_both_hit_top10": 2
+      },
+      "v1": {
+        "mean_ndcg_at_10": 0.125,
+        "topic_min_ndcg_at_10": 0.0,
+        "paraphrase_min_ndcg_at_10": 0.0,
+        "topics_all_hit_top10": 0,
+        "paraphrases_both_hit_top10": 0
+      },
+      "raw": {
+        "mean_ndcg_at_10": 0.2301257139034704,
+        "topic_min_ndcg_at_10": 0.10515495892857624,
+        "paraphrase_min_ndcg_at_10": 0.13483889118757808,
+        "topics_all_hit_top10": 1,
+        "paraphrases_both_hit_top10": 3
+      },
+      "history_user": {
+        "mean_ndcg_at_10": 0.353662341893709,
+        "topic_min_ndcg_at_10": 0.15773243839286435,
+        "paraphrase_min_ndcg_at_10": 0.17311036532738697,
+        "topics_all_hit_top10": 2,
+        "paraphrases_both_hit_top10": 4
+      },
+      "history_all": {
+        "mean_ndcg_at_10": 0.2772770319940536,
+        "topic_min_ndcg_at_10": 0.0,
+        "paraphrase_min_ndcg_at_10": 0.08333333333333333,
+        "topics_all_hit_top10": 0,
+        "paraphrases_both_hit_top10": 2
+      },
+      "base_history_fusion": {
+        "mean_ndcg_at_10": 0.506616738177028,
+        "topic_min_ndcg_at_10": 0.20150990103453884,
+        "paraphrase_min_ndcg_at_10": 0.3214809767153908,
+        "topics_all_hit_top10": 3,
+        "paraphrases_both_hit_top10": 7
+      },
+      "v1_history_fusion": {
+        "mean_ndcg_at_10": 0.32551081480543104,
+        "topic_min_ndcg_at_10": 0.13151080438631466,
+        "paraphrase_min_ndcg_at_10": 0.1922372822603239,
+        "topics_all_hit_top10": 2,
+        "paraphrases_both_hit_top10": 5
+      }
+    },
+    "Kubernetes": {
+      "base": {
+        "mean_ndcg_at_10": 0.45907427336691664,
+        "topic_min_ndcg_at_10": 0.0,
+        "paraphrase_min_ndcg_at_10": 0.2822377339362118,
+        "topics_all_hit_top10": 0,
+        "paraphrases_both_hit_top10": 4
+      },
+      "candidate": {
+        "mean_ndcg_at_10": 0.44295540639881076,
+        "topic_min_ndcg_at_10": 0.0,
+        "paraphrase_min_ndcg_at_10": 0.25,
+        "topics_all_hit_top10": 0,
+        "paraphrases_both_hit_top10": 3
+      },
+      "v1": {
+        "mean_ndcg_at_10": 0.22445220030143923,
+        "topic_min_ndcg_at_10": 0.0,
+        "paraphrase_min_ndcg_at_10": 0.08333333333333333,
+        "topics_all_hit_top10": 0,
+        "paraphrases_both_hit_top10": 1
+      },
+      "raw": {
+        "mean_ndcg_at_10": 0.11067811945198858,
+        "topic_min_ndcg_at_10": 0.0,
+        "paraphrase_min_ndcg_at_10": 0.0322377339362118,
+        "topics_all_hit_top10": 0,
+        "paraphrases_both_hit_top10": 1
+      },
+      "history_user": {
+        "mean_ndcg_at_10": 0.300340343406604,
+        "topic_min_ndcg_at_10": 0.1607105144841318,
+        "paraphrase_min_ndcg_at_10": 0.21626607003968734,
+        "topics_all_hit_top10": 2,
+        "paraphrases_both_hit_top10": 4
+      },
+      "history_all": {
+        "mean_ndcg_at_10": 0.32597774244949024,
+        "topic_min_ndcg_at_10": 0.17693438527414176,
+        "paraphrase_min_ndcg_at_10": 0.25513385930373755,
+        "topics_all_hit_top10": 2,
+        "paraphrases_both_hit_top10": 4
+      },
+      "base_history_fusion": {
+        "mean_ndcg_at_10": 0.46282602722185756,
+        "topic_min_ndcg_at_10": 0.1553266248725731,
+        "paraphrase_min_ndcg_at_10": 0.31872908416248424,
+        "topics_all_hit_top10": 2,
+        "paraphrases_both_hit_top10": 6
+      },
+      "v1_history_fusion": {
+        "mean_ndcg_at_10": 0.40504269064805526,
+        "topic_min_ndcg_at_10": 0.08333333333333333,
+        "paraphrase_min_ndcg_at_10": 0.20166621499077877,
+        "topics_all_hit_top10": 1,
+        "paraphrases_both_hit_top10": 4
+      }
+    }
+  },
+  "comparisons": {
+    "v1": {
+      "topic_min_gain": 0.08333333333333333,
+      "topic_wins": 1,
+      "topic_losses": 0,
+      "exploratory_topic_bootstrap_95": [
+        0.0,
+        0.25
+      ]
+    },
+    "base": {
+      "topic_min_gain": 0.030755853869045214,
+      "topic_wins": 1,
+      "topic_losses": 0,
+      "exploratory_topic_bootstrap_95": [
+        0.0,
+        0.09226756160713563
+      ]
+    },
+    "history_user": {
+      "topic_min_gain": -0.07588814310516474,
+      "topic_wins": 1,
+      "topic_losses": 4,
+      "exploratory_topic_bootstrap_95": [
+        -0.2861980609623172,
+        0.1696447427579341
+      ]
+    }
+  },
+  "predictions_sha256": "d2b5edc6812b691fa384ceeb950349437467a7dcdf8f91690fe2e52cf28038bb",
+  "cases_sha256": "e7a50c3876c406f1895d95e99fab2123b881087f5a755257337d3f142388e304",
+  "corpus_sha256": "fe126d2b97b6034cc03759973723a246f14f24e49e3329595e3a4f1c02194dc3"
+}
