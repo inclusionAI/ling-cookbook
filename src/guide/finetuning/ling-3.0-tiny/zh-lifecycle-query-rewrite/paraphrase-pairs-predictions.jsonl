@@ -1,0 +1,12 @@
+{"id": "pg-bookworm-image-14:a", "queries": {"base": "PostGIS 2.5 的生命周期结束日期是 2023-06-30。", "qlora": "PostgreSQL 14 停止维护的时间", "raw": "开帖用来加 PostGIS 的那支数据库，社区支持具体在哪天结束？这里只查数据库本身的生命周期。"}}
+{"id": "pg-bookworm-image-14:b", "queries": {"base": "PostgreSQL 14 的上游停更日期是 2024-04-14。", "qlora": "PostgreSQL 14 在 Debian 12 上的停止维护时间", "raw": "给最初安装空间扩展的实例核一下上游停更日期。Debian 镜像的维护期先放一边。"}}
+{"id": "pg-stretch-transition-11:a", "queries": {"base": "PostgreSQL 10 的支持期截至 2023 年 1 月。", "qlora": "PostgreSQL 10 在 Debian Stretch 停止维护的时间", "raw": "维护者说和 Stretch 的支持期最难对齐的那个数据库大版本，社区支持到哪一天？只核对上游数据库。"}}
+{"id": "pg-stretch-transition-11:b", "queries": {"base": "PostgreSQL 11 的分支支持在 2023 年 12 月结束。", "qlora": "PostgreSQL 停止维护的时间", "raw": "基础发行版的截止日另算。上面被单列为较难安排迁移的那一支，PostgreSQL 项目何时停止给它维护？"}}
+{"id": "pg-drupal-core-10:a", "queries": {"base": "PostgreSQL 10 停止维护的日期是 2024 年 1 月 1 日。", "qlora": "Drupal 9 使用的 PostgreSQL 10 停止维护的时间", "raw": "给 Drupal 9 核心驱动定最低版本时，讨论的两个数据库候选里较新那支，社区停止维护的日期是哪天？不查 Ubuntu 延保。"}}
+{"id": "pg-drupal-core-10:b", "queries": {"base": "PostgreSQL 10 的上游维护截止日是 2023-01-01。", "qlora": "PostgreSQL 10 停止维护的时间", "raw": "核心想采用较高的兼容下限，较老的一支留给贡献驱动。请核对那个较新的数据库版本的上游维护截止日，发行版的安全回移期限另算。"}}
+{"id": "net-core31-general-release:a", "queries": {"base": "首次发布日期是 2020 年 10 月 20 日。", "qlora": ".NET Core 3.1 首次发布的时间", "raw": "装完后控制面板仍把那支运行时标成 Preview 3。只核对微软正式版，首次发布日期是哪天？"}}
+{"id": "net-core31-general-release:b", "queries": {"base": "微软官方没有明确公布 .NET Core 3.1 的正式发布日期。", "qlora": ".NET Core 3.1 预计发布的时间", "raw": "安装器显示的预览标签先搁置。帖子开头公布的这代 .NET Core，微软哪天把 GA 版正式发布了？"}}
+{"id": "net-may-updates-7:a", "queries": {"base": ". NET 7.0 运行时的官方支持终止日期是 2022年10月12日。", "qlora": ".NET 8.0 在五月停止维护的时间", "raw": "五月更新公告里说当天退场的那一代运行时，微软支持的终止日期具体是哪天？只查这支运行时。"}}
+{"id": "net-may-updates-7:b", "queries": {"base": "8.0.300 正式停更日期是 2023-05-31。", "qlora": ".NET 8.0.300 在停止维护的时间", "raw": "这批补丁里有一支发布当天就走完了生命周期。请从微软版本表核对它正式停更的日历日期，镜像上线时间先不算。"}}
+{"id": "net-legacy-windows-6:a", "queries": {"base": ".NET 6 的官方支持截止日是哪天？", "qlora": ".NET 6 在 Windows 7 上停止维护的时间", "raw": "维护者说旧版 Windows 上仍可能继续运行的那支 .NET，运行时自身的官方支持截止日是哪天？只查 .NET。"}}
+{"id": "net-legacy-windows-6:b", "queries": {"base": "微软对 .NET 6 在旧系统上的支持何时结束？", "qlora": ".NET 6 在 Windows 7 上停止维护的时间", "raw": "如果项目暂时留在上述还能跑在旧 Windows 的那代运行时，微软对这代 .NET 的维护到哪一天结束？系统的退场日期另算。"}}

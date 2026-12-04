@@ -236,6 +236,32 @@ The optional application nDCG@10 on these 10 diagnostic cases is 0.7631. The rul
 
 The source follow-up count is one, and the overall mean is sensitive to the editorial probe selection.
 
+## Paired phrasings from independent source discussions
+
+Freeze six new public discussions, with three for PostgreSQL and three for .NET. Each has 8–12 real preceding messages. For each topic, two editorial Chinese phrasings express the same target version, event, and scope. The six topic-level pairs use sources disjoint from both earlier public diagnostics. Each message is linked to its original post.
+
+Use the published long-context ranker, the released adapter, the same corpus, and fixed BM25. The ranker and its dependencies were hashed before decoding. The primary statistic averages the lower nDCG@10 of the two phrasings per topic. The 12 prompts use 332–446 tokens.
+
+| Method | Mean pair minimum nDCG@10 | Mean per-question nDCG@10 | Both hit Top 10 |
+| --- | ---: | ---: | ---: |
+| Original follow-up | 0.0718 | 0.0718 | 1/6 |
+| All history concatenation | 0.0000 | 0.0526 | 0/6 |
+| Base rewrite | 0.0000 | 0.3048 | 0/6 |
+| QLoRA rewrite | 0.0718 | 0.1455 | 1/6 |
+| Published long-context ranking | 0.3927 | 0.6130 | 3/6 |
+
+On the pair minimum, the application ranker yields 3 higher scores, 3 ties, and 0 lower scores compared with the full-history base rewrite. The mean paired difference is +0.3927.
+
+For `postgresql-14-eol`, the two ranks are – and 9 with the base rewrite, and 1 and 1 with the application ranker. A dash indicates a miss at 10. [Discussion](https://github.com/docker-library/postgres/issues/1100)
+
+Replay the supplied base and QLoRA predictions on CPU. The preparation command produces inputs and protocol for `predict_public_scenarios.py`. Scoring writes document IDs and per-phrasing scores.
+
+    python evaluate_paraphrase_pairs.py prepare --data-dir data --output pair-input
+    python evaluate_paraphrase_pairs.py score --data-dir data \
+      --predictions paraphrase-pairs-predictions.jsonl --output pair-replay
+
+The questions are editorial phrasings on real discussion prefixes. The six pairs probe transfer to independent sources with limited coverage of spontaneous follow-ups.
+
 ## AI use
 
-Codex assisted with the experiment design, the data, training and evaluation scripts, the recipe, and debugging the logging and batched decoding. The dataset builder uses facts from official lifecycle tables. The metrics are computed from the frozen splits and relevance labels, and the results table is generated from the completed runs. Codex also helped author the ordinal reference challenge and implement the correction. Model runs and the fixed scoring script produced the reported metrics. Codex also helped reconstruct the linked issue scenarios in Chinese and implement the ranking and replay code. Codex also helped implement the offline evidence demo and verify its positive and ambiguous cases. Codex helped paraphrase the public messages, draft the editorial probes, and implement the scoring script. The published data include the links, label sources, and follow-up origin.
+Codex assisted with the experiment design, the data, training and evaluation scripts, the recipe, and debugging the logging and batched decoding. The dataset builder uses facts from official lifecycle tables. The metrics are computed from the frozen splits and relevance labels, and the results table is generated from the completed runs. Codex also helped author the ordinal reference challenge and implement the correction. Model runs and the fixed scoring script produced the reported metrics. Codex also helped reconstruct the linked issue scenarios in Chinese and implement the ranking and replay code. Codex also helped implement the offline evidence demo and verify its positive and ambiguous cases. Codex helped paraphrase the public messages, draft the editorial probes, and implement the scoring script. The published data include the links, label sources, and follow-up origin. Codex helped prepare equivalent phrasings and summaries of the independent threads. The data include their sources, relevance labels, and frozen protocol.
