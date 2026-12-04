@@ -1,0 +1,30 @@
+{
+  "sources": 6,
+  "wording_pairs": 12,
+  "questions": 24,
+  "data_manifest_sha256": "1854bdcb648e06c9e385593676fb3f41d164891057f8e1eab2a7bf88d87e0a1c",
+  "cases_sha256": "b2724ac6798558ee917f90e22e3d0b2c7d7e30ddcbf1629fa8e1046673e93803",
+  "predictions_sha256": "26051a377eabccc080b3644084174e2492d1df4526a2cb6c7a50acd93a58cdc9",
+  "methods": {
+    "raw": {
+      "mean_nDCG@10": 0.2353630130990607,
+      "mean_source_min_nDCG@10": 0.0,
+      "mean_pair_min_nDCG@10": 0.10515495892857624
+    },
+    "base": {
+      "mean_nDCG@10": 0.5533184194978714,
+      "mean_source_min_nDCG@10": 0.16666666666666666,
+      "mean_pair_min_nDCG@10": 0.38591081279762146
+    },
+    "qlora": {
+      "mean_nDCG@10": 0.3682605347841172,
+      "mean_source_min_nDCG@10": 0.0644754678724236,
+      "mean_pair_min_nDCG@10": 0.2375929911782777
+    },
+    "existing_application": {
+      "mean_nDCG@10": 0.7192441461309548,
+      "mean_source_min_nDCG@10": 0.35515495892857624,
+      "mean_pair_min_nDCG@10": 0.48015495892857624
+    }
+  }
+}

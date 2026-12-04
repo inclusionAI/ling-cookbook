@@ -1,0 +1,24 @@
+{"id": "pg10-ansible-matrix:release:a", "queries": {"base": "维护者提到支持的最老数据库大版本是 PostgreSQL 10，社区计划在 2023 年 10 月 10 日发布。", "qlora": "pg_partman 维护者声明支持的最老 PostgreSQL 版本首次发布的时间", "raw": "维护者用自己的扩展举例时，声明支持的最老数据库大版本，社区什么时候首发？"}}
+{"id": "pg10-ansible-matrix:release:b", "queries": {"base": "PostgreSQL 10 首次发布于 2017 年 10 月 24 日。", "qlora": "PostgreSQL 10 首次发布的时间", "raw": "查那位提到旧版可能还能跑的维护者所设的数据库下限，上游首次发布是哪天？"}}
+{"id": "pg10-ansible-matrix:eol:a", "queries": {"base": "维护者声明支持的最老数据库大版本是 PostgreSQL 10。", "qlora": "pg_partman 停止维护后，集合继续支持的最早 PostgreSQL 版本的时间", "raw": "维护者用自己的扩展举例时，声明支持的最老数据库大版本，社区维护何时结束？"}}
+{"id": "pg10-ansible-matrix:eol:b", "queries": {"base": "PostgreSQL 10 停止更新的日期是 2023 年 10 月 11 日。", "qlora": "pg_partman 停止维护的 PostgreSQL 版本", "raw": "查那位提到旧版可能还能跑的维护者所设的数据库下限，上游哪天停止更新？"}}
+{"id": "pg11-rds-module:release:a", "queries": {"base": "PostgreSQL 11 首个正式版于 2019 年 7 月发布。", "qlora": "Metaflow 的 Terraform 数据存储首次使用 PostgreSQL 11 的时间", "raw": "上游记录里，最初默认值那支数据库的首个正式版什么时候推出？"}}
+{"id": "pg11-rds-module:release:b", "queries": {"base": "Metaflow 的 Terraform 数据存储默认使用 PostgreSQL 11，其额外支持费用首次出现在 PostgreSQL 11.22 版本中。", "qlora": "Metaflow 的 Terraform 数据存储首次使用 PostgreSQL 11 的时间", "raw": "排除后来改用的新分支，只查开头那个产生额外支持费的大版本首次发布于何时。"}}
+{"id": "pg11-rds-module:eol:a", "queries": {"base": "2023 年 11 月 15 日。", "qlora": "Metaflow 的 Terraform 数据存储 PostgreSQL 11 在 2023 年 11 月 停止维护的时间", "raw": "上游记录里，最初默认值那支数据库在 2023 年 11 月哪天停止维护？"}}
+{"id": "pg11-rds-module:eol:b", "queries": {"base": "查询：Metaflow 分支中 PostgreSQL 11 社区支持结束日期（2023年11月）。", "qlora": "Metaflow PostgreSQL 11 在 2023 年 11 月 停止社区支持的时间", "raw": "排除后来改用的新分支，只查开头那个产生额外支持费的大版本在 2023 年 11 月何时结束社区支持。"}}
+{"id": "pg16-gitlab18-requirement:release:a", "queries": {"base": "2023 年 9 月 12 日。", "qlora": "GitLab 18 在 2023 年 9 月 首次发布时支持的 PostgreSQL 最低版本", "raw": "为 GitLab 18 设置的数据库下限，它在 2023 年 9 月哪天由上游首次发布？"}}
+{"id": "pg16-gitlab18-requirement:release:b", "queries": {"base": "用户询问 PostgreSQL 14 的首个稳定版在 2023 年 9 月何时推出。", "qlora": "GitLab 18 在 2023 年 9 月 首次稳定版发布时 PostgreSQL 的最低版本", "raw": "只核对数据库上游。目标是新兼容下限那一版，首个稳定版在 2023 年 9 月何时推出？"}}
+{"id": "pg16-gitlab18-requirement:eol:a", "queries": {"base": "GitLab 18 数据库下限的社区维护到期时间未在对话中提供。", "qlora": "GitLab 18 数据库 PostgreSQL 16 停止维护的时间", "raw": "为 GitLab 18 设置的数据库下限，它的社区维护按计划什么时候到期？"}}
+{"id": "pg16-gitlab18-requirement:eol:b", "queries": {"base": "用户询问 GitLab 18.0 的数据库 PostgreSQL 最低版本要求，以及预计的官方支持停止时间。", "qlora": "GitLab 18 预计停止 PostgreSQL 14 官方支持的时间", "raw": "只核对数据库上游。目标是新兼容下限那一版，预计什么时候停止官方支持？"}}
+{"id": "net8-preview-and-stable:release:a", "queries": {"base": ".NET 8 首个正式版预计于 2023 年 11 月 15 日上线。", "qlora": ".NET 8 首次发布的时间（2023 年 11 月）", "raw": "开头收集预览版功能的那个 .NET 主线，2023 年 11 月首个正式版哪天上线？"}}
+{"id": "net8-preview-and-stable:release:b", "queries": {"base": "2023 年 11 月的公开稳定版发布日期是 2023 年 11 月 15 日。", "qlora": ".NET 8 首次预览发布后转为公开稳定的时间", "raw": "把上面的预览公告先归档，同一支在 2023 年 11 月转为公开稳定版的日期是什么时候？"}}
+{"id": "net8-preview-and-stable:eol:a", "queries": {"base": ".NET 8 官方支持结束日期是 2024 年 1 月 1 日。", "qlora": ".NET 8 首次预览发布的时间范围内，微软停止官方支持的时间", "raw": "开头收集预览版功能的那个 .NET 主线，微软什么时候结束官方支持？"}}
+{"id": "net8-preview-and-stable:eol:b", "queries": {"base": ".NET 8 Preview 1 的官方公告归档链接是什么？", "qlora": ".NET 8 首次预览期停止维护的时间", "raw": "把上面的预览公告先归档，同一支真正停止上游维护的日期是哪天？"}}
+{"id": "net6-august-hosting:release:a", "queries": {"base": ".NET 6.0 首个稳定版于 2021 年 11 月 10 日发布。", "qlora": ".NET 6.0 在 Debian 9 armhf 上首次稳定发布的时间", "raw": "Debian 9 的程序无法启动时用到的那个 .NET 主线，首个稳定版什么时候出现？"}}
+{"id": "net6-august-hosting:release:b", "queries": {"base": ".NET 6.0.33 最早正式推出日期为 2021 年 11 月 10 日。", "qlora": ".NET 6.0 在 Debian 9 armhf 上无法启动的时间", "raw": "不用查这次修补包的发布日期。请查最后在旧 Debian 上报错的运行时主版本最早正式推出的日期。"}}
+{"id": "net6-august-hosting:eol:a", "queries": {"base": "2024 年 11 月 1 日。", "qlora": ".NET 6.0 在 Debian 9 armhf 上停止维护的时间", "raw": "Debian 9 的程序无法启动时用到的那个 .NET 主线，2024 年 11 月哪天停止官方维护？"}}
+{"id": "net6-august-hosting:eol:b", "queries": {"base": ".NET 6.0 官方支持在 2024 年 11 月 30 日结束。", "qlora": ".NET 6 在 2024 年 11 月 停止维护的时间", "raw": "不用核对 Debian 的支持政策。请查最后在旧 Debian 上报错的 .NET 主版本的官方支持在 2024 年 11 月何时结束。"}}
+{"id": "net9-announcement-package-gap:release:a", "queries": {"base": "2024年1月23日。", "qlora": ".NET 9 首次发布的时间", "raw": "首帖宣布的那条 .NET 主线，微软的首个普通正式版本是哪天发布的？"}}
+{"id": "net9-announcement-package-gap:release:b", "queries": {"base": ".NET 9 正式可用公告对应的版本最早正式推出在 2023 年 11 月 20 日。", "qlora": ".NET 9 首次在 Windows 正式发布的时间", "raw": "先不查 WinGet 和各云区域的上架。公告对应的版本最早正式推出在哪一天？"}}
+{"id": "net9-announcement-package-gap:eol:a", "queries": {"base": "官方支持在 2026 年 10 月 1 日结束。", "qlora": ".NET 9 停止官方支持的时间", "raw": "首帖宣布的那条 .NET 主线，微软的官方支持在哪一天结束？"}}
+{"id": "net9-announcement-package-gap:eol:b", "queries": {"base": "官方未明确说明 .NET 9 停止官方维护的具体时间。", "qlora": ".NET 9 停止官方维护的时间", "raw": "先不查 WinGet 和各云区域的上架。公告对应的大版本何时停止官方维护？"}}
