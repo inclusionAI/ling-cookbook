@@ -116,9 +116,9 @@ Full history concatenates earlier user and assistant messages with the follow-up
 | Event disambiguation (8) | 0.1272 | 0.5327 | 0.6577 | 0.2827 | 0.6250 |
 | Time changes (8) | 0.0376 | 0.3293 | 0.3293 | 0.1666 | 0.6024 |
 
-On the 120-case test, QLoRA gains 0.0660 over user-history concatenation, with 20 improved, 92 tied and 8 degraded cases. On the diagnostics it reaches 0.6024 on time changes and 0.2500 on entity changes and references. When multiple versions are mentioned, QLoRA can retain the most recently discussed version.
+On the 120-case test, QLoRA gains 0.0660 over user-history concatenation, with 20 improved, 92 tied and 8 degraded cases. On the diagnostics it reaches 0.6024 on time changes and 0.2500 on entity changes and references. Corrected versions and references to earlier entities can still cause entity errors.
 
-In pg04, the history lists PostgreSQL 18 and 16 in that order, then discusses 16. The last turn asks to return to the first entry and look up its initial release date. The target is PostgreSQL 18. QLoRA generates “PostgreSQL 16 首次发布的时间”.
+For example, the last turn in pg01 is “工单填错版本，是 PostgreSQL 14。帮我查它官方支持结束的那天。”. QLoRA generates “PostgreSQL 14 停止维护的时间”.
 
 The diagnostic cases have SHA-256 `63eb4a93bf36f19147c8a7f6693cb86d031b59a78f77e7ea19527360d8641324`. Put the release's `data/` and `results/` directories in the current recipe folder, and use its `evaluate.py` to replay both comparisons on a CPU.
 
@@ -133,6 +133,31 @@ python evaluate.py score --split test --data-dir data \
 
 For GPU replay, add `--diagnostic-cases diagnostic-cases.jsonl` to the earlier `predict --split test` command and use a fresh output directory.
 
+## Ordered version references
+
+The challenge contains 16 dialogue pairs. Both follow-ups in each pair share the same history and lifecycle event and point to different positions. Another 16 cases include explicit corrections, cross-project references, and terms that could be mistaken for an ordinal. The 48 cases were frozen before generation. Labels point to official version entries in the fixed corpus. The base and step-120 adapter used the original decoding setup on the same A40.
+
+The optional `--version-order` flag uses the order of versions in the latest user list to interpret an explicit ordinal reference. It replaces the version text only when QLoRA emits one other version from that same list. It applies to clearly ordered lists of two or three versions from a single project and preserves the generated event and time constraints.
+
+| nDCG@10 | Base rewrite | User history | QLoRA rewrite | QLoRA with ordinal correction |
+| --- | ---: | ---: | ---: | ---: |
+| Paired references (32) | 0.5340 | 0.4956 | 0.5617 | 0.6871 |
+| False-trigger controls (16) | 0.5730 | 0.4700 | 0.6332 | 0.6332 |
+| Held-out test (120) | 0.4680 | 0.8165 | 0.8825 | 0.8825 |
+
+The target version was correct in 25/32 cases originally and 32/32 after correction. Both references were correct in 9/16 pairs originally and 16/16 after correction. The nDCG@10 gain was 0.1254, with a 95% bootstrap interval of [0.0317, 0.2277] across dialogue pairs. All 16 controls and 120 formal test queries were identical when rerun with the correction. The challenge is small and purpose-built. Longer conversations and real user traffic need dedicated evaluation. Two of the seven corrected queries still missed the relevant document in the top ten.
+
+In `ord-pg-c-1`, the user lists PostgreSQL 9.6 and PostgreSQL 13, discusses 13, and then asks for the initial release date of the first entry. Correcting the version from 13 to 9.6 moves the relevant document from outside the top ten to rank one.
+
+```bash
+python evaluate_version_order.py --output version-order-results
+
+python evaluate.py rewrite --model models/Ling-3.0-tiny \
+  --adapter adapter --dialogue version-order-example.json --version-order
+```
+
+The first command replays the published predictions on a CPU with the release's `data/` and `results/` folders. The second runs the selected adapter and correction on a GPU.
+
 ## AI use
 
-Codex assisted with the experiment design, the data, training and evaluation scripts, the recipe, and debugging the logging and batched decoding. The dataset builder uses facts from official lifecycle tables. The metrics are computed from the frozen splits and relevance labels, and the results table is generated from the completed runs.
+Codex assisted with the experiment design, the data, training and evaluation scripts, the recipe, and debugging the logging and batched decoding. The dataset builder uses facts from official lifecycle tables. The metrics are computed from the frozen splits and relevance labels, and the results table is generated from the completed runs. Codex also helped author the ordinal reference challenge and implement the correction. Model runs and the fixed scoring script produced the reported metrics.

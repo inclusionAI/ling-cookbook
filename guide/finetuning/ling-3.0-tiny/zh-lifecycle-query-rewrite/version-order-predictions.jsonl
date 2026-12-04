@@ -1,0 +1,48 @@
+{"id": "ord-pg-a-1", "queries": {"base": "上线时间未在对话中提供。", "qlora": "PostgreSQL 17 正式上线的时间", "raw": "现在回到第一项，正式上线是什么时候？"}}
+{"id": "ord-pg-a-2", "queries": {"base": "上线时间待确认。", "qlora": "PostgreSQL 12 进入正式上线的时间", "raw": "再看第二项，正式上线是什么时候？"}}
+{"id": "ord-pg-b-1", "queries": {"base": "查询：厂商哪天停止支持 PostgreSQL 11？", "qlora": "PostgreSQL 11 停止维护的时间", "raw": "查前者，厂商哪天停止支持？"}}
+{"id": "ord-pg-b-2", "queries": {"base": "查询：厂商停止支持 PostgreSQL 15 的具体日期。", "qlora": "PostgreSQL 15 停止维护的时间", "raw": "查后者，厂商哪天停止支持？"}}
+{"id": "ord-pg-c-1", "queries": {"base": "PostgreSQL 13 的首次发布日期是 2021-07-12。", "qlora": "PostgreSQL 13 首次发布的时间", "raw": "请填第一行的首次发布日期。"}}
+{"id": "ord-pg-c-2", "queries": {"base": "PostgreSQL 13 的首次发布日期是 2021-07-12。", "qlora": "PostgreSQL 13 首次发布的时间", "raw": "请填第二行的首次发布日期。"}}
+{"id": "ord-pg-d-1", "queries": {"base": "PostgreSQL 16 的常规维护截止日期是 2025 年 1 月 1 日。", "qlora": "PostgreSQL 16 停止维护的时间", "raw": "第一条，官方的常规维护到哪天？"}}
+{"id": "ord-pg-d-2", "queries": {"base": "PostgreSQL 16 的常规维护截止到哪一天？", "qlora": "PostgreSQL 16 停止维护的时间", "raw": "第二条，官方的常规维护到哪天？"}}
+{"id": "ord-pg-e-1", "queries": {"base": "首次发布日期是 2022-04-25。", "qlora": "PostgreSQL 18 首次发布的时间", "raw": "切回第一个，只核对首次发布的日期。"}}
+{"id": "ord-pg-e-2", "queries": {"base": "首次发布日期是 2022-07-12。", "qlora": "PostgreSQL 18 首次发布的时间", "raw": "切回第二个，只核对首次发布的日期。"}}
+{"id": "ord-pg-f-1", "queries": {"base": "请提供 PostgreSQL 9.5 的官方支持结束日，以便查询。", "qlora": "PostgreSQL 9.5 停止维护的时间", "raw": "请按第1项的官方支持结束日去查。"}}
+{"id": "ord-pg-f-2", "queries": {"base": "请提供第2项的官方支持结束日，以便查询。", "qlora": "PostgreSQL 9.5 停止维护的时间", "raw": "请按第2项的官方支持结束日去查。"}}
+{"id": "ord-pg-g-1", "queries": {"base": "PostgreSQL 13 的正式版发布日期。", "qlora": "PostgreSQL 13 首次发布的时间", "raw": "回到第一项，最早的正式版是哪天出的？"}}
+{"id": "ord-pg-g-2", "queries": {"base": "PostgreSQL 13 的最早正式版发布日期。", "qlora": "PostgreSQL 15 首次发布的时间", "raw": "回到第三项，最早的正式版是哪天出的？"}}
+{"id": "ord-pg-h-1", "queries": {"base": "PostgreSQL 14 的官方维护终止日期。", "qlora": "PostgreSQL 14 停止维护的时间", "raw": "现在看第二条，何时终止官方维护？"}}
+{"id": "ord-pg-h-2", "queries": {"base": "PostgreSQL 12 的官方维护终止于 2023 年 1 月 1 日。", "qlora": "PostgreSQL 12 停止维护的时间", "raw": "现在看最后一条，何时终止官方维护？"}}
+{"id": "ord-dn-a-1", "queries": {"base": ".NET 9 首次上线日期是 2022年11月15日。", "qlora": ".NET 9 首次上线的时间", "raw": "回到第一项，这个版本哪天首次上线？"}}
+{"id": "ord-dn-a-2", "queries": {"base": ".NET 9 首次上线日期是 2022-11-14。", "qlora": ".NET 9 首次上线的时间", "raw": "回到第二项，这个版本哪天首次上线？"}}
+{"id": "ord-dn-b-1", "queries": {"base": "微软对 .NET 10 常规支持截止日是哪天？", "qlora": ".NET 10 停止维护的时间", "raw": "改查前者，微软常规支持截止日是哪天？"}}
+{"id": "ord-dn-b-2", "queries": {"base": "微软对 .NET 6 的常规支持截止日是哪天？", "qlora": ".NET 6 停止维护的时间", "raw": "改查后者，微软常规支持截止日是哪天？"}}
+{"id": "ord-dn-c-1", "queries": {"base": ".NET Core 2.0 的支持结束时间是多少？", "qlora": ".NET Core 3.1 停止维护的时间", "raw": "按第一行的版本，查下支持什么时候结束。"}}
+{"id": "ord-dn-c-2", "queries": {"base": ".NET Core 2.0 的支持结束时间是多少？", "qlora": ".NET Core 2.0 停止维护的时间", "raw": "按第二行的版本，查下支持什么时候结束。"}}
+{"id": "ord-dn-d-1", "queries": {"base": "请提供 .NET 8 首发年月日。", "qlora": ".NET 8 首次发布的时间", "raw": "看第一个，首发的年月日是什么？"}}
+{"id": "ord-dn-d-2", "queries": {"base": "请提供 .NET 5 的首发年月日。", "qlora": ".NET 5 首次发布的时间", "raw": "看第二个，首发的年月日是什么？"}}
+{"id": "ord-dn-e-1", "queries": {"base": "请提供第一条 SDK 的名称或版本号，以便我查询其最初发布日期。", "qlora": ".NET Core 3.0 首次发布的时间", "raw": "第一条的最初发布日期是哪天？"}}
+{"id": "ord-dn-e-2", "queries": {"base": "请提供具体的 SDK 列表或上下文，以便我查询 .NET Core 3.0 的最初发布日期。", "qlora": ".NET Core 3.0 首次发布的时间", "raw": "第二条的最初发布日期是哪天？"}}
+{"id": "ord-dn-f-1", "queries": {"base": "第1项的厂商支持结束时间未在对话中提供。", "qlora": ".NET Core 2.1 停止维护的时间", "raw": "请查第1项，厂商支持结束时间。"}}
+{"id": "ord-dn-f-2", "queries": {"base": "第2项的厂商支持结束时间未在对话中提供。", "qlora": ".NET Core 2.1 厂商支持结束时间", "raw": "请查第2项，厂商支持结束时间。"}}
+{"id": "ord-dn-g-1", "queries": {"base": "第一行是 .NET 7，首次对外发布是什么时候？", "qlora": ".NET 7 首次对外发布的时间", "raw": "回到第一行，什么时候首次对外发布？"}}
+{"id": "ord-dn-g-2", "queries": {"base": "第三行是 .NET 9，首次对外发布日期是多少？", "qlora": ".NET 9 首次对外发布的时间", "raw": "回到第三行，什么时候首次对外发布？"}}
+{"id": "ord-dn-h-1", "queries": {"base": ".NET Core 2.2 官方维护到 2023 年 1 月 1 日。", "qlora": ".NET Core 2.2 停止维护的时间", "raw": "处理第二项，官方维护到哪一天？"}}
+{"id": "ord-dn-h-2", "queries": {"base": ".NET Core 3.1 官方维护到 2022 年 10 月 12 日。", "qlora": ".NET Core 3.1 停止维护的时间", "raw": "我说最后一个分支，官方维护到哪一天？"}}
+{"id": "ord-pg-c1", "queries": {"base": "请提供 PostgreSQL 13 的第一个正式版发布日期。", "qlora": "PostgreSQL 13 首次发布的时间", "raw": "它发出的第一个正式版是哪一天？"}}
+{"id": "ord-pg-c2", "queries": {"base": "第二项是 PostgreSQL 15。", "qlora": "PostgreSQL 15 停止维护的时间", "raw": "第一项的安排取消，明确改成 PostgreSQL 15。维护截止日是哪天？"}}
+{"id": "ord-pg-c3", "queries": {"base": "预发布 PostgreSQL 16 的首发日期是 2024 年 1 月 30 日。", "qlora": "PostgreSQL 16 在预发布首次发布的时间", "raw": "接下来填预发布那栏，查它的首发日期。"}}
+{"id": "ord-pg-c4", "queries": {"base": "PostgreSQL 11 的官方支持到什么时候？", "qlora": "PostgreSQL 11 停止官方支持的时间", "raw": "回到第一项，官方支持到什么时候？"}}
+{"id": "ord-pg-c5", "queries": {"base": "查询 PostgreSQL 17 官方支持截止日。", "qlora": "PostgreSQL 17 停止维护的时间", "raw": "跳过第一项，查第二项，官方支持截止日是哪天？"}}
+{"id": "ord-pg-c6", "queries": {"base": "2021年10月11日。", "qlora": "PostgreSQL 12 首次上线的时间", "raw": "看第一条，首次正式上线是哪天？"}}
+{"id": "ord-pg-c7", "queries": {"base": "PostgreSQL 18 的初始发布日期是 2023 年 1 月 10 日。", "qlora": "PostgreSQL 18 首次发布的时间", "raw": "两个候选都放弃，改查 PostgreSQL 18 的初始发布日期。"}}
+{"id": "ord-pg-c8", "queries": {"base": "客户实例 PostgreSQL 14 停止常规维护的具体日期是哪一天？", "qlora": "PostgreSQL 14 客户实例停止维护的时间", "raw": "它停止常规维护的具体日期是哪一天？"}}
+{"id": "ord-dn-c1", "queries": {"base": ".NET 8 的第一个稳定版发布于 2022 年 11 月 15 日。", "qlora": ".NET 8 首次发布的时间", "raw": "找这个版本的第一个稳定版的发布时间。"}}
+{"id": "ord-dn-c2", "queries": {"base": ".NET 6 的首次发布日期。", "qlora": ".NET 6 首次发布的时间", "raw": "后者也不用了，明确查 .NET 6 的首次发布日期。"}}
+{"id": "ord-dn-c3", "queries": {"base": ".NET 5 的官方支持在 2022 年 10 月结束。", "qlora": ".NET 5 停止维护的时间", "raw": "归档环境用的版本，微软是在何时结束支持的？"}}
+{"id": "ord-dn-c4", "queries": {"base": ".NET 7 首次正式发布是哪一天？", "qlora": ".NET 7 首次正式发布的时间", "raw": "改查后者，官方首次正式发布是哪天？"}}
+{"id": "ord-dn-c5", "queries": {"base": "请提供具体的软件名称、版本、时间范围和所问的生命周期事件，以便我为您查询。", "qlora": ".NET 9 停止维护的时间", "raw": "别查第一项，回到第二项，厂商支持什么时候结束？"}}
+{"id": "ord-dn-c6", "queries": {"base": ".NET Core 2.1 的官方终止维护日期是 2022 年 1 月 11 日。", "qlora": ".NET Core 2.1 停止维护的时间", "raw": "查第一条的官方终止维护日期。"}}
+{"id": "ord-dn-c7", "queries": {"base": ".NET Core 3.1 首次发布于 2021 年 1 月 25 日。", "qlora": ".NET Core 3.1 首次发布的时间", "raw": "改查 .NET Core 3.1。它首次发布的年月日是什么？"}}
+{"id": "ord-dn-c8", "queries": {"base": "请提供新方案的具体名称或版本号，以便查询其停止支持日期。", "qlora": ".NET 10 停止支持的时间", "raw": "那它停止支持的具体日期是何时？"}}

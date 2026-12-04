@@ -293,7 +293,12 @@ def rewrite(args):
         model = PeftModel.from_pretrained(model, str(args.adapter), is_trainable=False)
     model.eval()
     generate = generator(model, tokenizer, torch, DECODE)
-    print(generate([prompt_ids(tokenizer, example)])[0])
+    query = generate([prompt_ids(tokenizer, example)])[0]
+    if getattr(args, "version_order", False):
+        from version_order import correct_version_order
+
+        query = correct_version_order(example["history"], example["follow_up"], query)
+    print(query)
 
 
 def main():
@@ -330,6 +335,8 @@ def main():
     demo = commands.add_parser("rewrite", help="Rewrite one dialogue")
     model_options(demo)
     demo.add_argument("--dialogue", type=Path, required=True)
+    demo.add_argument("--version-order", action="store_true",
+                      help="Correct explicit ordinal references in same-project version lists")
     demo.set_defaults(handler=rewrite)
 
     args = parser.parse_args()
