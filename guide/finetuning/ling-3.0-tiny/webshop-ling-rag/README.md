@@ -33,14 +33,7 @@ WebShop RAG 是一个基于 779 件 WebShop 商品的电商检索增强生成（
 
 ### 3. 复现训练与评测
 
-使用[训练与评测指南](RECIPE.md)复现 QLoRA 训练和规划对照。
-
-本地回归可在项目根目录运行。
-
-```bash
-node --test tests/rag.test.cjs
-python -m unittest discover -s tests -p "test_*.py"
-```
+使用 [Cookbook Notebook](webshop-ling-rag-zh.ipynb) 或[训练与评测指南](RECIPE.md)复现 QLoRA 训练和规划对照。本地检查命令见[回归测试](RECIPE.md#回归测试)。
 
 ## 问答示例
 
@@ -111,15 +104,11 @@ flowchart TD
 | 正文格式通过率 | 98.72% | 99.36% |
 | 参考规划 token 损失（越低越好） | 0.20694 | 0.10135 |
 
-**合法计划率** 是 156 道原问法中，模型输出能够解析为 JSON 对象并通过规划字段、类型和取值校验的题目占比。
+**计划校验与关键约束通过率** 要求计划通过校验，且题目指定的关键字段均与参考计划一致。题目未指定关键字段时，计划通过校验即计为通过。
 
-**计划校验与关键约束通过率** 按全部 156 道原问法计算。每道题先检查计划是否通过校验。题目指定了关键字段时，还要求这些字段全部与参考计划一致。题目未指定关键字段时，计划通过校验即计为通过。
+**参考规划 token 损失** 是参考计划输出 token 的平均负对数概率，越低表示模型给参考计划分配的概率越高。
 
-**任务宏 F1** 先计算每道题的任务 F1，再对全部题目的 F1 取平均。计划未通过校验的题目按 0 分计入。
-
-**任务微 F1** 先汇总所有题目中识别正确、误报和漏报的任务数，再统一计算 F1。
-
-**参考规划 token 损失** 是 156 道原问法中 13,667 个参考计划 token 的平均负对数概率。数值越低，模型给标准计划分配的概率越高。自由生成的表现见表中的任务 F1 和「计划校验与关键约束通过率」。
+[完整指标定义](DELIVERY.md#评测总结果)
 
 [逐题评分](docs/results/test/per-question.md#逐题评分) · [逐题模型输出](docs/results/test/per-question.md#逐题模型输出) · [汇总指标](docs/results/test/comparison.json) · [完整题目](docs/formal-test-questions.md) · [评测输入 JSONL](data/evaluation/webshop-new-156.jsonl)
 
