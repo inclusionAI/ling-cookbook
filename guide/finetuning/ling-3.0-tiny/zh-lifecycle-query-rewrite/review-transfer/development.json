@@ -1,0 +1,28 @@
+{
+  "long_dev": {
+    "v1": {
+      "mean": 0.6119453439822918,
+      "topic_min": 0.5286120106489585
+    },
+    "candidate": {
+      "mean": 0.668989937583481,
+      "topic_min": 0.6427011978513371
+    }
+  },
+  "long_dev_topic_min_gain": 0.1140891872023786,
+  "original_dev": {
+    "v1": {
+      "mean": 0.8297479440137701,
+      "topic_min": 0.8297479440137701
+    },
+    "candidate": {
+      "mean": 0.8297479440137701,
+      "topic_min": 0.8297479440137701
+    }
+  },
+  "accepted_on_dev": true,
+  "selection_gate": {
+    "minimum_long_dev_pair_gain": 0.02,
+    "maximum_original_dev_regression": 0.01
+  }
+}

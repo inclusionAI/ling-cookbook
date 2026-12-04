@@ -1,0 +1,28 @@
+{
+  "n_pairs": 6,
+  "n_queries": 12,
+  "batch_size": 1,
+  "gpu": "NVIDIA A40",
+  "physical_gpu_index": 3,
+  "seed_query_count": 4,
+  "gpu_cases_sha256": "8933142e7c7a34dda4b73d7aba31cd6470801ddeb47da68a0231ea1016f97111",
+  "adapter_sha256": "4cf3b8460162bdd54cd824d740ec93303f16fa5414d9d3834fad1dac235681f6",
+  "model_revision": "0a9ee734a409577fa0cff0ff48b48df008e7d8d4",
+  "allocator_limit_GiB": 11.0,
+  "input_tokens": {
+    "pg-bookworm-image-14:a": 332,
+    "pg-bookworm-image-14:b": 332,
+    "pg-stretch-transition-11:a": 334,
+    "pg-stretch-transition-11:b": 336,
+    "pg-drupal-core-10:a": 399,
+    "pg-drupal-core-10:b": 400,
+    "net-core31-general-release:a": 340,
+    "net-core31-general-release:b": 341,
+    "net-may-updates-7:a": 441,
+    "net-may-updates-7:b": 446,
+    "net-legacy-windows-6:a": 395,
+    "net-legacy-windows-6:b": 399
+  },
+  "peak_allocated_MiB": 7298,
+  "peak_reserved_MiB": 10838
+}

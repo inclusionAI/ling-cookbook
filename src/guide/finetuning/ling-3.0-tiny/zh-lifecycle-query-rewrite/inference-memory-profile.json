@@ -1,0 +1,13 @@
+{
+  "gpu_index": 3,
+  "operator_batch": 1,
+  "prompt_tokens": 461,
+  "max_new_tokens": 48,
+  "allocated_peak_mib": 7298,
+  "reserved_peak_mib": 10836,
+  "sampled_process_peak_mib": 11160,
+  "gpu_memory_samples": 101,
+  "initial_free_mib_after_context": 45135,
+  "cuda_allocator_limit_gib": 11,
+  "seconds": 71.06
+}

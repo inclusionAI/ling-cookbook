@@ -1,0 +1,16 @@
+{"id": "source-pg-rds96", "queries": {"base": "PostgreSQL 9.6 的官方支持在 2021 年 10 月 12 日结束。", "qlora": "PostgreSQL 9.6 在社区停止维护的时间", "raw": "先帮我核对旧库那一支，社区支持究竟在哪一天结束？"}}
+{"id": "source-pg-zulip14", "queries": {"base": "请提供当前使用的 PostgreSQL 版本号，以便查询其官方支持周期。", "qlora": "Zulip 数据库镜像当前使用的 PostgreSQL 14 在上游停止维护的时间", "raw": "还在用的这个版本，上游最后支持到哪天？"}}
+{"id": "source-pg-freebsd91", "queries": {"base": "PostgreSQL 9.1 的官方支持结束日是哪一天？", "qlora": "FreeBSD 停止支持 PostgreSQL 9.1 的时间", "raw": "先查前者的官方支持结束日。"}}
+{"id": "source-pg-compose12", "queries": {"base": "PostgreSQL 12 的官方支持结束日期是 2023-01-01。", "qlora": "PostgreSQL 12 在社区停止维护的时间", "raw": "我们固定的这个大版本，社区停止更新是具体哪天？"}}
+{"id": "source-pg-azure13", "queries": {"base": "请提供当前使用的 PostgreSQL 版本号，以便查询对应的社区终止维护日期。", "qlora": "Azure 停止维护 PostgreSQL 13 的时间", "raw": "现在只要社区发布的那一项，哪一天终止维护？"}}
+{"id": "source-pg-hubs10", "queries": {"base": "请提供具体的大版本号或版本号范围，以便查询其官方支持结束日期。", "qlora": "PostgreSQL 10 停止维护的时间", "raw": "上游是哪天结束这条大版本的支持的？我只填日期。"}}
+{"id": "source-pg-stalelist11", "queries": {"base": "PostgreSQL 11 的官方结束维护日是多少？", "qlora": "PostgreSQL 11 停止维护的时间", "raw": "先核对 PostgreSQL 11 这一条，上游给的结束维护日呢？"}}
+{"id": "source-pg-wud16", "queries": {"base": "计划支持到哪一天？", "qlora": "PostgreSQL 16 停止维护的时间", "raw": "这支数据库计划支持到哪一天？"}}
+{"id": "source-dn-lifecycle9", "queries": {"base": "请提供具体的 .NET 版本号或标准支持版名称，以便查询官方支持截止日期。", "qlora": ".NET 8 停止维护的时间", "raw": "那一支的支持在什么日期截止？"}}
+{"id": "source-dn-azure6", "queries": {"base": "请提供 .NET 版本号，以便查询对应的官方支持结束日期。", "qlora": ".NET 6 在公共渠道停止维护的时间", "raw": "对公共渠道来说，它的支持到底在哪天结束？"}}
+{"id": "source-dn-sdk5", "queries": {"base": ".NET 5 运行时的停止支持日期为 2023-01-01。", "qlora": ".NET 5 停止维护的时间", "raw": "查前者那个 .NET 5 运行时的停止支持日。"}}
+{"id": "source-dn-appservice31", "queries": {"base": "请提供具体的 .NET Core 版本号，以便查询其官方支持截止日期。", "qlora": ".NET Core 3.1 在 App Service 停止支持的时间", "raw": "微软对现用版本的官方支持是哪天结束的？"}}
+{"id": "source-dn-sts7", "queries": {"base": ". NET 7 的支持截止到 2025 年 11 月，.NET 6 的支持截止到 2022 年 10 月。", "qlora": ".NET 7 停止维护的时间", "raw": "先算后面那个，微软何时不再支持？"}}
+{"id": "source-dn-poc6", "queries": {"base": ". NET 6 是在 2021 年 11 月 17 日正式发布的。", "qlora": ".NET 6 首次发布的时间", "raw": "新出的 LTS 是在哪一天正式发布的？"}}
+{"id": "source-dn-migration8", "queries": {"base": "请提供软件名称、版本号、发布日期和发布渠道，以便我为您查询目标 LTS 首次发布的年月日。", "qlora": ".NET 8 在 11 月 首次发布的时间", "raw": "目标 LTS 首次发布的年月日是哪一天？"}}
+{"id": "source-dn-docs8", "queries": {"base": "旧链接对应的 .NET 8 版本，微软于 2025 年 1 月 14 日结束支持。", "qlora": ".NET 8 停止维护的时间", "raw": "旧链接对应的这个版本，微软哪一天结束支持？"}}

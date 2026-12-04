@@ -1,0 +1,24 @@
+{
+  "frozen_at": "2026-12-04T16:05:41+08:00",
+  "formal_manifest_sha256": "1854bdcb648e06c9e385593676fb3f41d164891057f8e1eab2a7bf88d87e0a1c",
+  "training_protocol_sha256": "7448174a4ceb87babeefb9109bba6854455b231206c9edc109725812b6625562",
+  "cases_sha256": "e7a50c3876c406f1895d95e99fab2123b881087f5a755257337d3f142388e304",
+  "corpus_sha256": "fe126d2b97b6034cc03759973723a246f14f24e49e3329595e3a4f1c02194dc3",
+  "added_docs_sha256": "af71278914b599185ccfb50584ce1a1aa0cc2b3157b050ceef84cd4e36d899b8",
+  "topic_spec_sha256": "d4048056ae11ffcd96b9216c15d2c6306b8bf4169dff095f2bfad52112b8b31f",
+  "projects": [
+    "Go",
+    "Kubernetes"
+  ],
+  "questions": 48,
+  "sources": 12,
+  "documents": 265,
+  "primary_metric": "mean of the minimum nDCG@10 among four questions per discussion",
+  "direct_adoption": {
+    "minimum_candidate_gain_over_v1": 0.02,
+    "candidate_beats_base_and_history_user": true,
+    "maximum_per_project_mean_regression": 0.0,
+    "require_development_gate": true
+  },
+  "supplemental_rank_fusion": "two equal-weight ranks, each at depth 10, constant 60, no label use"
+}

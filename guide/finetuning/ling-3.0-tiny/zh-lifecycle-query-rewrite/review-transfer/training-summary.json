@@ -1,0 +1,16 @@
+{
+  "steps": 32,
+  "adapter_sha256": "f0eb4498595e567dac4f21490f0dd87d38ff5b9432cf0f528b44bda7dac549cc",
+  "initial_adapter_sha256": "4cf3b8460162bdd54cd824d740ec93303f16fa5414d9d3834fad1dac235681f6",
+  "scope_train_sha256": "ef12471787e40fa72fe96a64f49e0a66305605f4e3496c4fbfc2d2dc369b01b6",
+  "last_metrics": {
+    "step": 32,
+    "loss": 0.290830600715708,
+    "grad_norm": 4.437497615814209,
+    "free_mib": 36078,
+    "peak_allocated_mib": 8106,
+    "peak_reserved_mib": 11264,
+    "elapsed_seconds": 694.7
+  },
+  "max_training_tokens": 308
+}

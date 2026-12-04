@@ -1,0 +1,13 @@
+{
+  "history": [
+    {
+      "role": "user",
+      "content": "Python 3.9 什么时候发布？"
+    },
+    {
+      "role": "assistant",
+      "content": "Python 3.9 的首次正式发布在 2020 年。"
+    }
+  ],
+  "follow_up": "那它什么时候停止维护？"
+}

@@ -1,0 +1,22 @@
+{
+  "frozen_at": "2026-12-04T11:36:32+08:00",
+  "cases_sha256": "befda704bb09ac63411193bc63850267277df8066cb88e66570c495514ecc30d",
+  "previous_cases_sha256": "d0e5ee0a107bed2a0475360d19ba3a414309454f41ff4ec96ec017a92fd78a56",
+  "data_manifest_sha256": "1854bdcb648e06c9e385593676fb3f41d164891057f8e1eab2a7bf88d87e0a1c",
+  "adapter_sha256": "4cf3b8460162bdd54cd824d740ec93303f16fa5414d9d3834fad1dac235681f6",
+  "model_revision": "0a9ee734a409577fa0cff0ff48b48df008e7d8d4",
+  "gpu_cases_sha256": "bfe1957e8a266968cd657af5ffe02abed0fdb3c62b682a551a5b2b5ea194cf7f",
+  "n": 10,
+  "recent_history_messages": 2,
+  "generation": {
+    "batch_size": 1,
+    "do_sample": false,
+    "max_prompt_tokens": 512,
+    "max_new_tokens": 48
+  },
+  "primary_contrast": "full-history QLoRA minus full-history base under fixed BM25",
+  "cohorts": {
+    "original_follow_up": "Chinese paraphrase of a source follow-up, evaluated only for the labeled supporting lifecycle record",
+    "editorial_probe": "Editor-written retrieval question over the real discussion prefix"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "n_pairs": 6,
+  "n_queries": 12,
+  "primary_metric": "Mean of per-pair minimum nDCG@10",
+  "methods": {
+    "raw": {
+      "mean_pair_min_nDCG@10": 0.07177942634556551,
+      "mean_nDCG@10": 0.07177942634556551,
+      "both_hit@10": 1,
+      "both_rank1": 0
+    },
+    "history_user": {
+      "mean_pair_min_nDCG@10": 0.10515495892857624,
+      "mean_nDCG@10": 0.16247852583678649,
+      "both_hit@10": 1,
+      "both_rank1": 0
+    },
+    "history_all": {
+      "mean_pair_min_nDCG@10": 0.0,
+      "mean_nDCG@10": 0.05257747946428812,
+      "both_hit@10": 0,
+      "both_rank1": 0
+    },
+    "base": {
+      "mean_pair_min_nDCG@10": 0.0,
+      "mean_nDCG@10": 0.30476976523100024,
+      "both_hit@10": 0,
+      "both_rank1": 0
+    },
+    "qlora": {
+      "mean_pair_min_nDCG@10": 0.07177942634556551,
+      "mean_nDCG@10": 0.14551178623826014,
+      "both_hit@10": 1,
+      "both_rank1": 0
+    },
+    "long_context": {
+      "mean_pair_min_nDCG@10": 0.39270119785133706,
+      "mean_nDCG@10": 0.6130172655923352,
+      "both_hit@10": 3,
+      "both_rank1": 2
+    }
+  },
+  "long_context_minus_base_pair_min": {
+    "mean": 0.39270119785133706,
+    "improved": 3,
+    "unchanged": 3,
+    "degraded": 0
+  },
+  "cases_sha256": "08bca2eb9705090cdb3477894309db546638f593c2180a3b0eb401bb4b0b8779",
+  "predictions_sha256": "72a7885b7b5ce8f2f14f5d63f742dd50096f0689461464f683a4dc94e27d8905",
+  "data_manifest_sha256": "1854bdcb648e06c9e385593676fb3f41d164891057f8e1eab2a7bf88d87e0a1c"
+}

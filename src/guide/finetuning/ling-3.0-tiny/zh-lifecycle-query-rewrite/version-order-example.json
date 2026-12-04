@@ -1,0 +1,13 @@
+{
+  "history": [
+    {
+      "content": "变更单上两行分别是 PostgreSQL 9.6、PostgreSQL 13。这回先定位 13。",
+      "role": "user"
+    },
+    {
+      "content": "我们刚定位的是 PostgreSQL 13。",
+      "role": "assistant"
+    }
+  ],
+  "follow_up": "请填第一行的首次发布日期。"
+}

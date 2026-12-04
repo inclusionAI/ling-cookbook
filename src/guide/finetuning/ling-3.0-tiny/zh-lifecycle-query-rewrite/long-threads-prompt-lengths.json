@@ -1,0 +1,26 @@
+{
+  "n": 20,
+  "limit": 512,
+  "input_tokens": {
+    "pg-simplelogin-12:full": 350,
+    "pg-simplelogin-12:recent": 129,
+    "pg-netdisco-10:full": 400,
+    "pg-netdisco-10:recent": 143,
+    "pg-lareferencia-17:full": 235,
+    "pg-lareferencia-17:recent": 139,
+    "pg-postgrest-12:full": 304,
+    "pg-postgrest-12:recent": 147,
+    "pg-tooljet-13:full": 309,
+    "pg-tooljet-13:recent": 131,
+    "net-ga-8:full": 405,
+    "net-ga-8:recent": 153,
+    "net-vs-os-window-7:full": 394,
+    "net-vs-os-window-7:recent": 236,
+    "net-vs-core-31:full": 365,
+    "net-vs-core-31:recent": 167,
+    "net-lts-field-6:full": 352,
+    "net-lts-field-6:recent": 151,
+    "net-aspnet-fallback-8:full": 344,
+    "net-aspnet-fallback-8:recent": 156
+  }
+}

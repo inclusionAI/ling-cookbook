@@ -1,0 +1,16 @@
+{
+  "frozen_at": "2026-12-04T13:47:48+08:00",
+  "sources": 6,
+  "n": 24,
+  "data_manifest_sha256": "1854bdcb648e06c9e385593676fb3f41d164891057f8e1eab2a7bf88d87e0a1c",
+  "cases_sha256": "b2724ac6798558ee917f90e22e3d0b2c7d7e30ddcbf1629fa8e1046673e93803",
+  "predictions_sha256": "26051a377eabccc080b3644084174e2492d1df4526a2cb6c7a50acd93a58cdc9",
+  "adapter_sha256": "4cf3b8460162bdd54cd824d740ec93303f16fa5414d9d3834fad1dac235681f6",
+  "model_revision": "0a9ee734a409577fa0cff0ff48b48df008e7d8d4",
+  "generation": {
+    "batch_size": 1,
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "question_basis": "two authored phrasings per lifecycle event, with chronologically localized public history"
+}

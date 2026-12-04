@@ -1,0 +1,48 @@
+{"id": "go-x-tools-compile:1.25:1", "queries": {"base": "2025 年 3 月 12 日。", "candidate": "Go 1.25 正式版发布时间", "v1": "Go 1.25 候选版进入正式的时间"}}
+{"id": "go-x-tools-compile:1.25:2", "queries": {"base": "Go 1.25 候选版发布于 2025 年。", "candidate": "Go 1.25 正式版发布时间", "v1": "Go 1.25 首次发布的时间"}}
+{"id": "go-x-tools-compile:1.22:1", "queries": {"base": "Go 1.22 是在 2023 年 1 月发布的。", "candidate": "Go 1.22 首次发布的时间", "v1": "Go 1.22 首次发布的时间"}}
+{"id": "go-x-tools-compile:1.22:2", "queries": {"base": "Go 1.24 正式版发布于 2024-01-25，变更记录可在 https://go.dev/doc/go1.24 中查阅。", "candidate": "Go 1.22 首次发布的时间", "v1": "Go 1.24 首次发布的时间"}}
+{"id": "go-tool-directive:1.23:1", "queries": {"base": "直到上游不再支持该版本。", "candidate": "Go 1.23 停止维护的时间", "v1": "Go 1.23 停止维护的时间"}}
+{"id": "go-tool-directive:1.23:2", "queries": {"base": "在工具链中设置最低版本要求时，需要考虑工具链的稳定性、版本兼容性以及维护成本。", "candidate": "Go 1.23 官方停止维护的时间", "v1": "Go 1.23 无法被工具链识别的时间范围"}}
+{"id": "go-tool-directive:1.24:1", "queries": {"base": "请提供具体的工具名称、版本号、生命周期起始时间、结束时间以及相关分支信息，以便我查询其官方维护状态。", "candidate": "Go 1.23 官方停止维护的时间", "v1": "Go 1.24.0 停止维护的时间"}}
+{"id": "go-tool-directive:1.24:2", "queries": {"base": "请提供具体的 Go 版本号、退出官方支持日期以及提案合入时间，以便定位需要升高的版本线。", "candidate": "Go 1.23 官方停止维护的时间，以及该版本被工具链要求的时间", "v1": "Go 1.23 停止维护的时间，以及该工具链升级提案合并的时间"}}
+{"id": "go-gopls-floor:1.20:1", "queries": {"base": "旧构建器在 Go 1.20 分支的首次发布记录是 2021 年 10 月 12 日。", "candidate": "Go 1.20 首次发布的时间", "v1": "Go 1.20 首次发布的时间"}}
+{"id": "go-gopls-floor:1.20:2", "queries": {"base": "GOPLS 最初稳定版在 2021 年 10 月 13 日发布。", "candidate": "Gopls 首次发布的时间", "v1": "gopls 首次发布的时间"}}
+{"id": "go-gopls-floor:1.21:1", "queries": {"base": "Go 1.21 首次稳定发行日期是 2023-05-29。", "candidate": "Go 1.23 首次稳定发布的时间", "v1": "Go 1.21 首次稳定发行的时间"}}
+{"id": "go-gopls-floor:1.21:2", "queries": {"base": "Go 1.21 的最早正式发布日期是 2023 年 10 月 24 日。", "candidate": "Go 1.23 正式发布时间", "v1": "Go 1.23 首次发布的时间"}}
+{"id": "go-gotip-toolchain:1.21:1", "queries": {"base": "官方维护期限的查询。", "candidate": "Go 1.21.5 官方维护期结束的时间", "v1": "Go 1.21.5 在环境变量中固定后，预期会进入维护期的时间"}}
+{"id": "go-gotip-toolchain:1.21:2", "queries": {"base": "用户配置里 Go 1.21.5 的默认工具链和 auto 模式导致下载包装器行为异常。", "candidate": "Go 1.21.5 官方维护期结束时间", "v1": "Go 1.21.5 在用户配置里停止维护的时间"}}
+{"id": "go-gotip-toolchain:1.22:1", "queries": {"base": "Go 1.22 分支的官方维护结束日期是 2023 年 8 月 20 日。", "candidate": "Go 1.21.5 停止维护的时间", "v1": "Go 1.21.5 在 gotip 中停止维护的时间"}}
+{"id": "go-gotip-toolchain:1.22:2", "queries": {"base": "Go 1.21.5 的语言分支生命周期终点是 2023-09-01。", "candidate": "Go 1.21.5 官方维护期结束时间", "v1": "Go 1.21.5 在 auto 模式下停止维护的时间"}}
+{"id": "go-update-deps:1.21:1", "queries": {"base": "Go 1.23 最早稳定版公告是 2022 年 10 月 11 日。", "candidate": "Go 1.23 首次在 Fedora 41 发布时提供的时间", "v1": "Go 1.23 在 Fedora 41 首次发布的时间"}}
+{"id": "go-update-deps:1.21:2", "queries": {"base": "Go 1.23 首次发布于 2022-06-22。", "candidate": "Go 1.23 在 Fedora 41 首次上架的时间", "v1": "Go 1.23 在 Fedora 41 上首次上架的时间"}}
+{"id": "go-update-deps:1.24:1", "queries": {"base": "Go 1.24 是在 2023 年 10 月 23 日正式发布的。", "candidate": "Go 1.23 在 Fedora 41 正式发布的时间", "v1": "Go 1.23 在 Fedora 41 停止维护的时间"}}
+{"id": "go-update-deps:1.24:2", "queries": {"base": "Go 1.24 首次在 Fedora 41 发布。", "candidate": "Go 1.23 在 Fedora 41 首次发布的时间", "v1": "Go 1.24 在 Fedora 41 首次引入的时间"}}
+{"id": "go-profiler-downgrade:1.23:1", "queries": {"base": "维护者表示官方没有公布该日期。", "candidate": "Go 1.23 停止官方维护的时间", "v1": "Go 1.23.1 预计停止维护的时间"}}
+{"id": "go-profiler-downgrade:1.23:2", "queries": {"base": "请提供目标分支名称，以便我定位其对应的 Go 版本支持周期。", "candidate": "Go 1.23 正式版预计停止维护的时间", "v1": "Go 1.23.1 在 2025 年 停止维护的时间"}}
+{"id": "go-profiler-downgrade:1.22:1", "queries": {"base": "维护者表示，Go 1.23 将在 2025 年 10 月正式发布。", "candidate": "Go 1.22 官方停止维护的时间", "v1": "Go 1.22.x 在 2025 年 停止维护的时间"}}
+{"id": "go-profiler-downgrade:1.22:2", "queries": {"base": "请提供 Go 1.22.x 的具体版本号，以便查询其官方终止维护的日期。", "candidate": "Go 1.22.x 停止维护的时间", "v1": "Go 1.22.x 在 2025 年 停止维护的时间"}}
+{"id": "kube-capi-skew:1.34:1", "queries": {"base": "Kubernetes 1.35 版本的官方首发日期是 2025 年 3 月 11 日。", "candidate": "Kubernetes 2025 年正式发布的日期", "v1": "Kubernetes 2025 年首次发布的时间"}}
+{"id": "kube-capi-skew:1.34:2", "queries": {"base": "2025年发布的Kubernetes 1.35控制面第一个正式版本是什么？", "candidate": "2025 年 Kubernetes 1.35 首次发布的时间", "v1": "Cluster API 2025 年 首次发布的版本"}}
+{"id": "kube-capi-skew:1.35:1", "queries": {"base": "2025 年 3 月的 Kubernetes 1.35 稳定版。", "candidate": "Kubernetes 1.35 2025 年首次正式发布的版本", "v1": "Cluster API 2025 年首次发布的新节点模板的时间"}}
+{"id": "kube-capi-skew:1.35:2", "queries": {"base": "请提供具体的软件名称、版本号以及时间范围，以便我为您查询滚动切换最终落到的版本在2025年的官方正式发行日期。", "candidate": "Kubernetes 1.35 在 2025 年首次正式发布的时间", "v1": "Cluster API 在 2025 年首次正式发布的日期"}}
+{"id": "kube-kubespray-notready:1.31:1", "queries": {"base": "2025 年 1 月 1 日。", "candidate": "Kubespray 2.28 停止维护的时间", "v1": "Kubespray 2.28 在 2025 年 停止维护的时间"}}
+{"id": "kube-kubespray-notready:1.31:2", "queries": {"base": "维护者问如何查 Kubernetes 1.31.7 的上游支持结束时间，并限定 2025 年。", "candidate": "Kubernetes 1.31.7 2025 年 停止维护的时间", "v1": "Kubespray 2.28 升级 Kubernetes 1.31.7 失败后，保留的节点状态"}}
+{"id": "kube-kubespray-notready:1.32:1", "queries": {"base": "维护者问是否该用 kubeadm 升级到 1.32.4 的新版本。", "candidate": "Kubespray 2.28 停止维护的时间", "v1": "Kubespray 2.28 升级到 1.32.4 后，节点未就绪的时间范围"}}
+{"id": "kube-kubespray-notready:1.32:2", "queries": {"base": "维护者需要查 Kubernetes 1.32.4 的官方 EOL 日期。", "candidate": "Kubespray 2.28 官方停止维护的时间", "v1": "Kubespray 2.28 停止维护的时间"}}
+{"id": "kube-dockershim:1.24:1", "queries": {"base": "Kubernetes 1.25 正式发布于 2023 年 7 月 11 日。", "candidate": "Kubernetes 1.24 正式发布日期", "v1": "Kubernetes 1.24 首次移除 dockershim 的时间"}}
+{"id": "kube-dockershim:1.24:2", "queries": {"base": "Kubernetes 1.25 移除旧运行时桥接的合并请求。", "candidate": "Kubernetes 1.25 移除旧运行时桥接的时间", "v1": "Kubernetes 1.25 移除旧运行时桥接的时间"}}
+{"id": "kube-dockershim:1.25:1", "queries": {"base": "Kubernetes 1.25 正式版于 2023 年 1 月 10 日发布。", "candidate": "Kubernetes 1.25 正式发布时间", "v1": "Kubernetes 1.25 移除旧参数的时间"}}
+{"id": "kube-dockershim:1.25:2", "queries": {"base": "维护者建议对照 Kubernetes 1.25 发布历史，查找正式版首发时间。", "candidate": "Kubernetes 1.25 移除 dockershim 的时间线", "v1": "Kubernetes 1.25 移除旧参数的时间"}}
+{"id": "kube-node-skew:1.28:1", "queries": {"base": "维护者表示目前仍接受社区维护，但计划在下个版本中引入新的分支。", "candidate": "Kubernetes 1.28 稳定版停止维护的时间", "v1": "控制面 Kubernetes 1.28 搭配 1.25/1.26 kubelet 的维护时间窗口"}}
+{"id": "kube-node-skew:1.28:2", "queries": {"base": "Kubernetes 1.28 生命周期终点为 2023 年 10 月 19 日。", "candidate": "Kubernetes 1.28 官方维护终止时间", "v1": "Kubernetes 1.28 停止维护的时间"}}
+{"id": "kube-node-skew:1.25:1", "queries": {"base": "Kubernetes 1.25 分支的维护截止日期是 2023 年 7 月 20 日。", "candidate": "Kubernetes 1.25 停止维护的时间", "v1": "Kubernetes 1.25 和 1.26 停止维护的时间"}}
+{"id": "kube-node-skew:1.25:2", "queries": {"base": "Kubernetes 1.25 的 EOL 日期是 2023 年 7 月 19 日。", "candidate": "Kubernetes 1.25 停止维护的时间", "v1": "Kubernetes 1.25 停止维护的时间"}}
+{"id": "kube-spray-default:1.28:1", "queries": {"base": "Kubernetes 1.28 的维护期在 2023 年 10 月 22 日结束。", "candidate": "Kubernetes 1.28 官方维护期结束时间", "v1": "Kubernetes 1.28 在 Kubespray 2.26 停止维护的时间"}}
+{"id": "kube-spray-default:1.28:2", "queries": {"base": "Kubernetes 1.27 的支持结束时间是多少？", "candidate": "Kubernetes 1.28 官方维护期结束时间", "v1": "Kubernetes 1.28 停止维护的时间"}}
+{"id": "kube-spray-default:1.30:1", "queries": {"base": "Kubernetes 1.28 的维护截止日期是 2023-04-29。", "candidate": "Kubernetes 1.30 官方维护终止时间", "v1": "Kubernetes 1.30 在 Kubespray 2.26 中 预计停止维护的时间"}}
+{"id": "kube-spray-default:1.30:2", "queries": {"base": "Kubernetes 1.30 的 1.28 分支已更新，1.27 分支已退出兼容范围。", "candidate": "Kubernetes 1.28 停止维护的时间", "v1": "Kubernetes 1.30 停止维护的时间"}}
+{"id": "kube-release-package:1.32:1", "queries": {"base": "Kubernetes 1.32 的首发日期是 2022 年 10 月 11 日。", "candidate": "Kubernetes 1.27 首次发布时间", "v1": "Kubernetes 1.27 首次发布的时间"}}
+{"id": "kube-release-package:1.32:2", "queries": {"base": "Kubernetes 1.27 首次发布。", "candidate": "Kubernetes 1.27 首次引入 CRI 兼容的 CNI 插件", "v1": "Kubernetes 1.27 首次引入 cri-tools 不再作为强制依赖的时间"}}
+{"id": "kube-release-package:1.27:1", "queries": {"base": "Kubernetes 1.27 的正式发布日期是 2023 年 10 月 10 日。", "candidate": "Kubernetes 1.27 首次发布时间", "v1": "Kubernetes 1.27 首次发布的时间"}}
+{"id": "kube-release-package:1.27:2", "queries": {"base": "Kubernetes 1.27 发布公告：cri-tools 不再作为安装依赖。", "candidate": "Kubernetes 1.27 发布时移除 CRI-O 官方支持的时间", "v1": "Kubernetes 1.32 引入 cri-tools 不再作为强制依赖的时间"}}

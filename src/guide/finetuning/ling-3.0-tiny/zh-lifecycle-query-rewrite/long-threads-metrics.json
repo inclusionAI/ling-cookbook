@@ -1,0 +1,136 @@
+{
+  "n": 10,
+  "nDCG@10": {
+    "base": 0.49514000275842707,
+    "base_recent": 0.12618595071429148,
+    "history_all": 0.2746141434859122,
+    "history_user": 0.22762017669973672,
+    "qlora": 0.2648798210119062,
+    "qlora_recent": 0.15,
+    "raw": 0.07640098914067264
+  },
+  "by_project": {
+    ".NET": {
+      "n": 5,
+      "nDCG@10": {
+        "base": 0.7261859507142915,
+        "base_recent": 0.12618595071429148,
+        "history_all": 0.2,
+        "history_user": 0.32618595071429146,
+        "qlora": 0.4630929753571458,
+        "qlora_recent": 0.2,
+        "raw": 0.15280197828134529
+      }
+    },
+    "PostgreSQL": {
+      "n": 5,
+      "nDCG@10": {
+        "base": 0.2640940548025626,
+        "base_recent": 0.12618595071429148,
+        "history_all": 0.34922828697182434,
+        "history_user": 0.129054402685182,
+        "qlora": 0.06666666666666667,
+        "qlora_recent": 0.1,
+        "raw": 0.0
+      }
+    }
+  },
+  "by_category": {
+    "eol": {
+      "n": 8,
+      "nDCG@10": {
+        "base": 0.4150587842516016,
+        "base_recent": 0.15773243839286435,
+        "history_all": 0.3432676793573902,
+        "history_user": 0.2845252208746709,
+        "qlora": 0.16666666666666666,
+        "qlora_recent": 0.1875,
+        "raw": 0.0955012364258408
+      }
+    },
+    "release": {
+      "n": 2,
+      "nDCG@10": {
+        "base": 0.8154648767857287,
+        "base_recent": 0.0,
+        "history_all": 0.0,
+        "history_user": 0.0,
+        "qlora": 0.6577324383928643,
+        "qlora_recent": 0.0,
+        "raw": 0.0
+      }
+    }
+  },
+  "qlora_minus_base": {
+    "mean": -0.23026018174652085,
+    "improved": 2,
+    "unchanged": 3,
+    "degraded": 5
+  },
+  "qlora_minus_history_user": {
+    "mean": 0.03725964431216946,
+    "improved": 4,
+    "unchanged": 3,
+    "degraded": 3
+  },
+  "by_cohort": {
+    "editorial_probe": {
+      "n": 9,
+      "nDCG@10": {
+        "base": 0.4390444475093634,
+        "base_recent": 0.14020661190476832,
+        "history_all": 0.305126826095458,
+        "history_user": 0.2529113074441519,
+        "qlora": 0.2592592592592593,
+        "qlora_recent": 0.16666666666666666,
+        "raw": 0.0848899879340807
+      },
+      "qlora_minus_base": {
+        "mean": -0.17978518825010412,
+        "improved": 2,
+        "unchanged": 3,
+        "degraded": 4
+      }
+    },
+    "original_follow_up": {
+      "n": 1,
+      "nDCG@10": {
+        "base": 1.0,
+        "base_recent": 0.0,
+        "history_all": 0.0,
+        "history_user": 0.0,
+        "qlora": 0.3154648767857287,
+        "qlora_recent": 0.0,
+        "raw": 0.0
+      },
+      "qlora_minus_base": {
+        "mean": -0.6845351232142713,
+        "improved": 0,
+        "unchanged": 0,
+        "degraded": 1
+      }
+    }
+  },
+  "optional_application": {
+    "nDCG@10": 0.7630929753571458,
+    "by_rule": {
+      "base_rewrite": 5,
+      "existing_version_evidence": 3,
+      "rewrite_agreement": 2
+    },
+    "developed_on_this_diagnostic": true
+  },
+  "qlora_full_minus_recent": {
+    "mean": 0.11487982101190619,
+    "improved": 3,
+    "unchanged": 6,
+    "degraded": 1
+  },
+  "history_messages": [
+    6,
+    12
+  ],
+  "cases_sha256": "befda704bb09ac63411193bc63850267277df8066cb88e66570c495514ecc30d",
+  "data_manifest_sha256": "1854bdcb648e06c9e385593676fb3f41d164891057f8e1eab2a7bf88d87e0a1c",
+  "predictions_sha256": "ac94ba51e4a32aaba1ed495182a653711c4cd08b373ec35e1943b2a62ab6f7a1"
+}
