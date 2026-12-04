@@ -158,6 +158,33 @@ python evaluate.py rewrite --model models/Ling-3.0-tiny \
 
 The first command replays the published predictions on a CPU with the release's `data/` and `results/` folders. The second runs the selected adapter and correction on a GPU.
 
+## Public issue scenarios and version-aware ranking
+
+The supplement covers 16 linked public issue and Q&A scenarios, with eight cases per project and nine cases containing at least four history messages. Each Chinese dialogue is reconstructed from the linked scenario. Its label refers to an official version record in the fixed corpus. The cases and ranking rule were frozen before inference. Scenarios include release dates, support dates, and the distinction between upstream support and a cloud vendor's extended support.
+
+`retrieve_version.py` prioritizes documents for the exact project and version when the corrected query has a single version grounded in the user's messages. It uses the same full-corpus BM25 scores and keeps BM25 ordering within the prioritized results. Ambiguous, comparative, and ungrounded queries use the original order. The formal three-way comparison uses global BM25.
+
+| nDCG@10 | Base rewrite | User history | QLoRA with ordinal correction | Plus version-aware ranking |
+| --- | ---: | ---: | ---: | ---: |
+| Held-out test (120) | 0.4680 | 0.8165 | 0.8825 | 0.9069 |
+| Ordinal challenge (48) | 0.5470 | 0.4871 | 0.6691 | 0.7185 |
+| Public issue scenarios (16) | 0.3021 | 0.3969 | 0.3258 | 0.7098 |
+
+Four formal cases and three ordinal challenge cases improve with zero declines in both groups. The PostgreSQL 10 and .NET 6 end-of-support documents move from outside the top ten to rank one. In the public scenarios, 7 improve and 0 decline. Each case provides links to the original source and official record. The sample is a small reconstruction of publicly documented scenarios.
+
+```bash
+python evaluate_grounded_retrieval.py --cases public-scenarios.jsonl \
+  --protocol public-scenarios-protocol.json --predictions public-scenarios-predictions.jsonl
+
+python evaluate_grounded_retrieval.py --predictions results/test/predictions.jsonl
+
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+python predict_public_scenarios.py --model models/Ling-3.0-tiny --adapter adapter \
+  --selection results/selection.json --output public-scenarios-rerun
+```
+
+Run the first two commands on a CPU with the release's `data/` and `results/` folders. The third command reruns generation with one request per batch on the configured CUDA device. An NF4 A40 probe with a 461-token input measured an 11,160 MiB process peak (10.9 GiB) in nvidia-smi samples. PyTorch peaked at 7,298 MiB allocated and 10,836 MiB reserved with an 11 GiB allocator limit and expandable segments.
+
 ## AI use
 
-Codex assisted with the experiment design, the data, training and evaluation scripts, the recipe, and debugging the logging and batched decoding. The dataset builder uses facts from official lifecycle tables. The metrics are computed from the frozen splits and relevance labels, and the results table is generated from the completed runs. Codex also helped author the ordinal reference challenge and implement the correction. Model runs and the fixed scoring script produced the reported metrics.
+Codex assisted with the experiment design, the data, training and evaluation scripts, the recipe, and debugging the logging and batched decoding. The dataset builder uses facts from official lifecycle tables. The metrics are computed from the frozen splits and relevance labels, and the results table is generated from the completed runs. Codex also helped author the ordinal reference challenge and implement the correction. Model runs and the fixed scoring script produced the reported metrics. Codex also helped reconstruct the linked issue scenarios in Chinese and implement the ranking and replay code.

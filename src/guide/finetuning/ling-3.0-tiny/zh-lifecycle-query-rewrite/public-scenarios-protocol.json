@@ -1,0 +1,14 @@
+{
+  "cases_sha256": "d0e5ee0a107bed2a0475360d19ba3a414309454f41ff4ec96ec017a92fd78a56",
+  "data_manifest_sha256": "1854bdcb648e06c9e385593676fb3f41d164891057f8e1eab2a7bf88d87e0a1c",
+  "generation": {
+    "batch_size": 1,
+    "do_sample": false,
+    "max_new_tokens": 48,
+    "max_prompt_tokens": 512
+  },
+  "n": 16,
+  "n_with_four_or_more_history_messages": 9,
+  "order_sha256": "f2269b4329d0854fcd22c427dd59d71ce75a7fd8937b7e72274c69c5b888616b",
+  "reranker_sha256": "cb8d940939a4e52a7d99d47d6f54f9da518a41899b7a7341c91ed39465dae387"
+}
