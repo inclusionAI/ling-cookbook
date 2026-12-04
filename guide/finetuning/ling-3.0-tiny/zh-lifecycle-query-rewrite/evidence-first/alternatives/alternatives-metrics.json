@@ -1,0 +1,16 @@
+{
+  "existing": {
+    "mean_nDCG@10": 0.7025259555103677,
+    "pair_min_nDCG@10": 0.606160631164485,
+    "pairs_both_hit_top10": 7
+  },
+  "alternatives": {
+    "mean_nDCG@10": 0.8008891280402999,
+    "pair_min_nDCG@10": 0.7517782560805999,
+    "pairs_both_hit_top10": 9
+  },
+  "paired_gain": 0.14561762491611485,
+  "wins": 4,
+  "losses": 1,
+  "protocol_sha256": "6488a2917f2eaae6b00afbaab2237cb1e95e1f90a00b6468b3a409420657001b"
+}

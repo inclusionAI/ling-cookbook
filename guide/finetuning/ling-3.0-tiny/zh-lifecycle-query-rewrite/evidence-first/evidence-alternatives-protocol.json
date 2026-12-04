@@ -1,0 +1,10 @@
+{
+  "frozen_at": "2026-12-04T14:53:26+08:00",
+  "script_sha256": "912d2298d09888f84e74f8fa7088383a95b28f94103a5903db678deb5064e981",
+  "requires_explicit_event": true,
+  "minimum_grounded_mass": 0.32,
+  "candidate_minimum_relative_score": 0.25,
+  "keeps_existing_first_two": true,
+  "max_insertions": 2,
+  "basis": "compare ranker abstention policy with a constrained alternatives list; no held-out predictions inspected"
+}

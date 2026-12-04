@@ -1,0 +1,10 @@
+{
+  "frozen_at": "2026-12-04T14:52:11+08:00",
+  "script_sha256": "e8eb1c85709798b4044a8b174481bac2c8de7a8748a909b5eebcf8b04f38a384",
+  "basis": "two development smoke samples from Python/Node.js only; no external outputs were read",
+  "minimum_raw_grounded_probability": 0.12,
+  "minimum_conditional_probability": 0.72,
+  "minimum_conditional_margin": 0.2,
+  "requires_same_grounded_winner_in_both_orders": true,
+  "requires_at_least_one_raw_winner_over_abstention": true
+}

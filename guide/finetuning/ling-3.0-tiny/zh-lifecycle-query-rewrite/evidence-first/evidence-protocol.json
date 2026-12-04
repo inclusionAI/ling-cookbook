@@ -1,0 +1,35 @@
+{
+  "frozen_at": "2026-12-04T14:45:58+08:00",
+  "formal_manifest_sha256": "1854bdcb648e06c9e385593676fb3f41d164891057f8e1eab2a7bf88d87e0a1c",
+  "cases_sha256": "a758452f5a8ebc2def998ecd7dfbee293fb6b86cbb54ed02ae7682965f7f43f6",
+  "source_spec_sha256": "0f74c12edd40fb8f90be870cc218b30c5498cd6e4be81bb0fd2749ec0e0106e5",
+  "method_sha256": "0724ffe35366bcd7131f7764dbcdfdd6eed3025cc28dc6c84616d3ac5cfa3282",
+  "base_model_revision": "0a9ee734a409577fa0cff0ff48b48df008e7d8d4",
+  "initial_adapter_sha256": "4cf3b8460162bdd54cd824d740ec93303f16fa5414d9d3834fad1dac235681f6",
+  "dev_cases_sha256": "12a75c5645f42c8f742e599143a3b2f9811767e28137c901604ac9877619f299",
+  "n": 20,
+  "sources": 10,
+  "short_history": 3,
+  "allocator_gib": 11.0,
+  "rewrite_max_prompt_tokens": 512,
+  "choice": {
+    "max_prompt_tokens": 768,
+    "minimum_margin": 0.1,
+    "minimum_probability": 0.53,
+    "minimum_option_mass": 0.025,
+    "order": [
+      "chronological",
+      "reversed"
+    ]
+  },
+  "success": {
+    "minimum_pair_min_ndcg_gain": 0.02,
+    "maximum_old_pair_regression": 0.0
+  },
+  "historical_guards": {
+    "pairs_cases": "08bca2eb9705090cdb3477894309db546638f593c2180a3b0eb401bb4b0b8779",
+    "pairs_predictions": "72a7885b7b5ce8f2f14f5d63f742dd50096f0689461464f683a4dc94e27d8905",
+    "event_cases": "b2724ac6798558ee917f90e22e3d0b2c7d7e30ddcbf1629fa8e1046673e93803",
+    "event_predictions": "26051a377eabccc080b3644084174e2492d1df4526a2cb6c7a50acd93a58cdc9"
+  }
+}
