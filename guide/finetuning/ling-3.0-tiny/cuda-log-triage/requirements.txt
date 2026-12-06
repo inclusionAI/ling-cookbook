@@ -1,0 +1,8 @@
+# Install PyTorch with a CUDA build for your GPU before these dependencies.
+transformers>=4.56,<5
+peft>=0.17,<0.20
+bitsandbytes>=0.46,<0.50
+accelerate>=1.7,<2
+datasets>=3,<5
+flash-linear-attention>=0.4,<0.6
+einops>=0.8,<1
