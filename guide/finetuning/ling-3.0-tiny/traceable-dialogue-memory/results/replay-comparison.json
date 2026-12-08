@@ -1,0 +1,26 @@
+{
+  "base": {
+    "correct": 70,
+    "probes": 500,
+    "probe_accuracy": 0.14,
+    "chains_all_probes_correct": 0,
+    "chains": 50,
+    "invalid_proposals": 214
+  },
+  "adapter": {
+    "correct": 407,
+    "probes": 500,
+    "probe_accuracy": 0.814,
+    "chains_all_probes_correct": 22,
+    "chains": 50,
+    "invalid_proposals": 13
+  },
+  "base_append_only": {
+    "correct": 70,
+    "probes": 500,
+    "probe_accuracy": 0.14,
+    "chains_all_probes_correct": 0,
+    "chains": 50,
+    "invalid_proposals": 212
+  }
+}

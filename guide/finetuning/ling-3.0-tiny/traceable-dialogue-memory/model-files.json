@@ -1,0 +1,179 @@
+{
+  "source": "ModelScope",
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "revision": "master",
+  "files": {
+    "README.md": {
+      "size": 10113,
+      "sha256": "f86dd6517632df8cc98eaf3599d8524ccf63ba345413251a826d8ef450c0ffb5"
+    },
+    "chat_template.jinja": {
+      "size": 6041,
+      "sha256": "eb6226c94ae38058f875d159f86a206b3a165828c0e7d6bda664ae14667f798a"
+    },
+    "config.json": {
+      "size": 2130,
+      "sha256": "9750d847957913f665a13c0b5a6537199e33c6f3ec970d9fcb55a0e5076d4012"
+    },
+    "configuration.json": {
+      "size": 64,
+      "sha256": "625c81a3527ce4f7a739854b431f380a987dc4af5e07e099b568e50e2e3b248c"
+    },
+    "configuration_bailing_moe_v3.py": {
+      "size": 4725,
+      "sha256": "f2c048966aec8a2f042cfeb1351f74d51a28589b409c55baae7d24e841c1f6c4"
+    },
+    "generation_config.json": {
+      "size": 56,
+      "sha256": "64752c5973a55faf4cfc02604c7587c38b090f00013f91191f52362dcc79a4a8"
+    },
+    "model-00000-of-00032.safetensors": {
+      "size": 1132407184,
+      "sha256": "9bb303a6dd00e834995ea7be63edbd8558f46dece92bd1c0f8f0eaa57bf39693"
+    },
+    "model-00001-of-00032.safetensors": {
+      "size": 377516376,
+      "sha256": "1c1ad79385a0ec2a9ee7be3314b829c80040c9f001f9595a75645ca666bb556b"
+    },
+    "model-00002-of-00032.safetensors": {
+      "size": 377516376,
+      "sha256": "4d01a9623f463083dc79975a809b7517b12126a85a6572d6368076824ba8cf59"
+    },
+    "model-00003-of-00032.safetensors": {
+      "size": 377516376,
+      "sha256": "4575f56fe8bb9532062fc11eda2321ec19392dc0d3a36a042fcb1a970be89561"
+    },
+    "model-00004-of-00032.safetensors": {
+      "size": 377516376,
+      "sha256": "ecf2a369a93260d360a5c7a1a1bd71786a97f030e35de59bb92a88976808498f"
+    },
+    "model-00005-of-00032.safetensors": {
+      "size": 377516376,
+      "sha256": "ccd22ff95a3d10ecb0e0b923c5d8cd47471e0bf380e68fa7c24bf2328b7b89f0"
+    },
+    "model-00006-of-00032.safetensors": {
+      "size": 377516560,
+      "sha256": "4b0201280c34b6d2602d2167a7661ae4f4d27725584bace09b88e035c5ce9b21"
+    },
+    "model-00007-of-00032.safetensors": {
+      "size": 377516616,
+      "sha256": "a61e330da0464fb2f50a1415e6352a0f679366d5fe58c8fb3b0c93ec6dcec04a"
+    },
+    "model-00008-of-00032.safetensors": {
+      "size": 664495552,
+      "sha256": "c4459b350bc325bcefc53a2096e80e8a834fd22d33e5540c61dfd2d7e6dcdb48"
+    },
+    "model-00009-of-00032.safetensors": {
+      "size": 453019768,
+      "sha256": "b98ac4cace09ec8b28f85ccb308f5a42cc954630eba774c38eded1d79860512e"
+    },
+    "model-00010-of-00032.safetensors": {
+      "size": 453019768,
+      "sha256": "6a4ddb41133474bc344fc0c4d80c6f762d9de196a51f882fb7079e6336e1b3ca"
+    },
+    "model-00011-of-00032.safetensors": {
+      "size": 453019768,
+      "sha256": "bd63440d9640fab5e2d8edda678c0086b459dd1705b3b534d1dfb448f95fff33"
+    },
+    "model-00012-of-00032.safetensors": {
+      "size": 453019768,
+      "sha256": "59586d8ac45397a511a0111255c95ff0473e8f6a0fe2d0528d547f943453d5f3"
+    },
+    "model-00013-of-00032.safetensors": {
+      "size": 453019768,
+      "sha256": "3fd40d58f7272b0a38dc098ed888921c26f4efefa9ecbcce967f253d2a514eda"
+    },
+    "model-00014-of-00032.safetensors": {
+      "size": 453019984,
+      "sha256": "df1f857798f12a2798b254a894d042c0d9e07516ec14ed6d5c95aa77c69a9db9"
+    },
+    "model-00015-of-00032.safetensors": {
+      "size": 453020056,
+      "sha256": "70214d7ffc0ed438ba4504a87dcb2399f081b5833bc75f1791d0a26e206e9b0b"
+    },
+    "model-00016-of-00032.safetensors": {
+      "size": 687686672,
+      "sha256": "ff24ebf8c9c2608e954f8a9c8558e4e0a2f9f18841e1be0ed73022d04f607740"
+    },
+    "model-00017-of-00032.safetensors": {
+      "size": 453019960,
+      "sha256": "631b6ffb07fe81a01aee5d9c4ba6cd88a0fc7ab48d1d763b74b6fc1abbb12e7e"
+    },
+    "model-00018-of-00032.safetensors": {
+      "size": 453019960,
+      "sha256": "e59906f46355f089081a99008ed5633710cc2ac19fda7cfda67a1211eb64509c"
+    },
+    "model-00019-of-00032.safetensors": {
+      "size": 453019960,
+      "sha256": "8181a52c54d0a4f49e24ceebf2a87856b23cdf01c2425f1ff1913edc04f6d87b"
+    },
+    "model-00020-of-00032.safetensors": {
+      "size": 453019960,
+      "sha256": "784e6251f7c9acaf0417b1081fe21c12cbea07003b42c95a5190b3e7ea34ca24"
+    },
+    "model-00021-of-00032.safetensors": {
+      "size": 453019960,
+      "sha256": "dedef14f97ba246fb1696167ec2db8f7a48a16b9f41314a3d8ec5b81b427ee1e"
+    },
+    "model-00022-of-00032.safetensors": {
+      "size": 453020176,
+      "sha256": "c12c6aaa5f6d18fa19509c14f15fd691b37a4b2256a7e8bc106947c50c331357"
+    },
+    "model-00023-of-00032.safetensors": {
+      "size": 453020248,
+      "sha256": "453ba0fac8d0bcc1cf29686f44bbc1d96ac637146cffbff8b4afdfe70caf8bd0"
+    },
+    "model-00024-of-00032.safetensors": {
+      "size": 1147368624,
+      "sha256": "242ab0ba19233eb65e5d2cbeb8d577cbceeadc01ffa98beb85d8d4b855f06b56"
+    },
+    "model-00025-of-00032.safetensors": {
+      "size": 453019960,
+      "sha256": "b64ad179cd994e1c1a6e1f638ba05d1b1d8af0619f2f70dc6af792437823cd61"
+    },
+    "model-00026-of-00032.safetensors": {
+      "size": 453019960,
+      "sha256": "208264e994d79a7c016f342c57ad7bd737d7b1ddd48ad5ef107d9f8b87eee6c2"
+    },
+    "model-00027-of-00032.safetensors": {
+      "size": 453019960,
+      "sha256": "c332b5b2190d21411d3864de489dc192c42f1a48869b969c09ccf7a0dc46c75d"
+    },
+    "model-00028-of-00032.safetensors": {
+      "size": 453019960,
+      "sha256": "292bbc8a22035864018762a389f36d33495737b4530aef69db414809e56964f6"
+    },
+    "model-00029-of-00032.safetensors": {
+      "size": 453019960,
+      "sha256": "c561e7d76d9bc6422109c47aadc0c73bbb5c2b8b498f6accd7921be7c9ce90b1"
+    },
+    "model-00030-of-00032.safetensors": {
+      "size": 453020176,
+      "sha256": "9aaf7272165764d0895d2c85e8ad26aff0b26ee155129ccfef0acdbd22908ce7"
+    },
+    "model-00031-of-00032.safetensors": {
+      "size": 453020248,
+      "sha256": "411913f6502724d0cb94783aec90e0e3788fbd5be8195573a2769be8c41285f4"
+    },
+    "model.safetensors.index.json": {
+      "size": 833614,
+      "sha256": "84ef9fe8ef967eeb0545deb1d23c0ce54e86e6b18fa943a7903d7354a79f9cf9"
+    },
+    "modeling_bailing_moe_v3.py": {
+      "size": 73194,
+      "sha256": "c2509bf7ac580c262e2581d34d6403aa21682d2e10beb9ad85ad8820a7e33a40"
+    },
+    "special_tokens_map.json": {
+      "size": 580,
+      "sha256": "69b63b9f81044ead642d16a5fdc01bcc737dc1183746485c8397ab14d3126614"
+    },
+    "tokenizer.json": {
+      "size": 12205732,
+      "sha256": "40fb9d7d7795b8bd305aeff39ce9963f3f450915b9553f2938e009be9a1fed60"
+    },
+    "tokenizer_config.json": {
+      "size": 49671,
+      "sha256": "2456b0372956cd3e82f17e33372148b115a94970bfd4878ba5e7e60cd3204f74"
+    }
+  }
+}

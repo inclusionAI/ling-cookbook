@@ -1,0 +1,28 @@
+{
+  "topic": "接送宠物日",
+  "timezone": "Asia/Shanghai",
+  "messages": [
+    {
+      "id": "ctx-01",
+      "role": "assistant",
+      "text": "宠物接送提醒还放周三？",
+      "timestamp": "2027-03-31T09:00:00+08:00"
+    },
+    {
+      "id": "source",
+      "role": "user",
+      "text": "对呀，还是每周三接送。",
+      "timestamp": "2027-03-31T09:01:00+08:00"
+    }
+  ],
+  "memories": [
+    {
+      "id": "m688",
+      "slot": "接送宠物日",
+      "value": "周三",
+      "scope": "durable",
+      "valid_from": null,
+      "valid_until": null
+    }
+  ]
+}

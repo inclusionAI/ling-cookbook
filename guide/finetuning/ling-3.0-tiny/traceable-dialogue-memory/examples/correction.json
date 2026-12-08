@@ -1,0 +1,28 @@
+{
+  "topic": "备份日期",
+  "timezone": "Asia/Shanghai",
+  "messages": [
+    {
+      "id": "ctx-01",
+      "role": "assistant",
+      "text": "你备份的日子是周六，对吗？",
+      "timestamp": "2027-08-16T09:00:00+08:00"
+    },
+    {
+      "id": "u803",
+      "role": "user",
+      "text": "周六是你填错了，我从一开始就固定周四备份。",
+      "timestamp": "2027-08-16T09:01:00+08:00"
+    }
+  ],
+  "memories": [
+    {
+      "id": "m468",
+      "slot": "备份日期",
+      "value": "周六",
+      "scope": "durable",
+      "valid_from": null,
+      "valid_until": null
+    }
+  ]
+}
