@@ -1,0 +1,53 @@
+{
+  "before": [
+    {
+      "id": "m50",
+      "slot": "晨间签到日期",
+      "value": "周六",
+      "scope": "durable",
+      "valid_from": null,
+      "valid_until": null
+    }
+  ],
+  "proposal": {
+    "operations": [
+      {
+        "evidence_ids": [
+          "u178"
+        ],
+        "kind": "add",
+        "memory": {
+          "scope": "interval",
+          "slot": "晨间签到日期",
+          "valid_from": "2027-08-02",
+          "valid_until": "2027-08-09",
+          "value": "周五"
+        },
+        "reason": "temporary_exception",
+        "target_id": "m50"
+      }
+    ],
+    "status": "propose"
+  },
+  "after": [
+    {
+      "id": "m50",
+      "slot": "晨间签到日期",
+      "value": "周六",
+      "scope": "durable",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "id": "added-1",
+      "scope": "interval",
+      "slot": "晨间签到日期",
+      "valid_from": "2027-08-02",
+      "valid_until": "2027-08-09",
+      "value": "周五"
+    }
+  ],
+  "evidence": {
+    "u178": "这周得提前到周五签到，但只提前这一次，下周起照常周六。"
+  }
+}

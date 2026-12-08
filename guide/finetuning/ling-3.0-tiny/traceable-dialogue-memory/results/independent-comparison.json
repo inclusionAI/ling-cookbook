@@ -1,0 +1,45 @@
+{
+  "base": {
+    "n": 450,
+    "valid_json_and_schema": 0.13777777777777778,
+    "state_accuracy": 0.08,
+    "operation_accuracy": 0.05333333333333334,
+    "wrong_overwrite_rate": 0.0,
+    "unsupported_change_rate": 0.08444444444444445,
+    "evidence_exact_recall": 0.07692307692307693,
+    "counts": {
+      "valid": 62,
+      "state": 36,
+      "operation": 24,
+      "unsupported": 38,
+      "wrong_overwrite": 0,
+      "source_hits": 24,
+      "source_total": 312
+    }
+  },
+  "adapter": {
+    "n": 450,
+    "valid_json_and_schema": 0.9977777777777778,
+    "state_accuracy": 0.8,
+    "operation_accuracy": 0.7955555555555556,
+    "wrong_overwrite_rate": 0.015555555555555555,
+    "unsupported_change_rate": 0.18,
+    "evidence_exact_recall": 0.6826923076923077,
+    "counts": {
+      "valid": 449,
+      "state": 360,
+      "operation": 358,
+      "unsupported": 81,
+      "wrong_overwrite": 7,
+      "source_hits": 213,
+      "source_total": 312
+    }
+  },
+  "delta": {
+    "state_accuracy": 0.7200000000000001,
+    "operation_accuracy": 0.7422222222222222,
+    "wrong_overwrite_rate": 0.015555555555555555,
+    "unsupported_change_rate": 0.09555555555555555
+  },
+  "acceptance_met": false
+}

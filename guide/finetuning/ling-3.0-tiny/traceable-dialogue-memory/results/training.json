@@ -1,0 +1,17 @@
+{
+  "precision": "nf4",
+  "rank": 8,
+  "max_length": 1024,
+  "data_manifest_sha256": "5c12ffed34fa95026342103b3fee982a26553869eef09de39e8fe3256c1288d7",
+  "seed": 42,
+  "lr": 0.0001,
+  "epochs": 2,
+  "accumulation": 8,
+  "smoke": false,
+  "steps": 400,
+  "best_dev_loss": 0.009826777514594142,
+  "best_adapter": "checkpoint-0400/adapter",
+  "peak_allocated_gib": 7.43839168548584,
+  "peak_reserved_gib": 10.671875,
+  "elapsed_seconds_this_session": 11154.566904977895
+}
