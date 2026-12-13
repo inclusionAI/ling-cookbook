@@ -1,0 +1,12 @@
+# Tested on NVIDIA A10 (24GB, CUDA 13.0, Python 3.12, PyTorch 2.13)
+transformers==4.57.6
+peft==0.18.1
+trl==0.19.1
+accelerate==1.10.1
+datasets>=3.0.0
+modelscope>=1.20.0
+flash-linear-attention>=0.4.0
+matplotlib>=3.8.0
+pyyaml>=6.0
+# Optional (CPU official AST scoring; install with --no-deps to keep transformers 4.57.6 intact):
+# pip install --no-deps bfcl-eval==2026.3.23
