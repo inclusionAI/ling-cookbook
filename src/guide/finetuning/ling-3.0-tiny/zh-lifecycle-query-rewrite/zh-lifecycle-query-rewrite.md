@@ -15,7 +15,65 @@ kernelspec:
 
 After asking when Python 3.9 was released, a user follows up with “When did it stop receiving maintenance?” A standalone search query needs the version and the new lifecycle event. The adapter in this recipe generated “Python 3.9 停止维护的时间” for the Chinese dialogue in `example.json`.
 
-## Which version belongs in the search?
+## Which reports warrant a version search?
+
+One person suggests an upgrade. Another reports that it still crashes. We want a search for every version with a reported failure. With two reports, this can mean zero, one or two searches. If neither report gives evidence of failure, the assistant asks for reproduction details.
+
+[Download the replay bundle](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-dialogue-20261214/ling-issue11-dialogue-20261214.zip), extract it and open **工单复核.html** to compare individual decisions offline. Or run the following commands with Python 3.10+ and its standard library in the extracted folder. The first verifies all 17 result groups. The next two replay [a correction](https://github.com/Moriafly/SaltPlayerSource/issues/1178) and [a mistake](https://github.com/lkyero/GitHubDesktop_zh/issues/43). Try `d131` for two failures or `d017` for a clarification. No requests are sent by the viewer unless you follow a link.
+
+    python -B -S verify_recipe.py
+    python -B -S dialogue_query.py --id d149
+    python -B -S dialogue_query.py --id d011
+
+### Correct only if the entire set matches
+
+Each issue has two chronological public GitHub comments with different dotted versions, sometimes written by different authors about different components or environments. There are 221 new issues from 206 repositories excluded from all three development panels. Of these, 81 pairs are consecutive in their source threads. The final three columns reuse the same test set with different labels or restrictions.
+
+| Standalone method | All 221 | Blind majority 221 | Adjacent 81 | Single failure 82 |
+| --- | ---: | ---: | ---: | ---: |
+| Failure and negation rules | 151 | 152 | 54 | 51 |
+| Character SVM | 144 | 148 | 56 | 45 |
+| Rules + SVM | 163 | 164 | 58 | 55 |
+| Native Ling, comment only | 63 | 64 | 27 | 17 |
+| Native Ling, quote in context | 92 | 95 | 40 | 32 |
+| Native Ling, two prompts | 77 | 79 | 33 | 21 |
+| Two scales and one intercept | 136 | 138 | 60 | 38 |
+| **Tuned Ling output layer** | **174** | **174** | **66** | **58** |
+
+Native Ling, two prompts vs tuned, counted as tuned wins and losses, gives 102 wins and 5 losses for tuned. The difference is +43.89 pp, 95% interval [+36.61, +50.92]. Rules + SVM vs tuned, counted as tuned wins and losses, gives 26 wins and 15 losses for tuned. The difference is +4.98 pp, 95% interval [−0.48, +10.8]. The paired intervals use 5,000 bootstrap samples of entire repositories. Intervals spanning zero do not establish a stable lead. See the `dialogue` entry of `replay/summary.json` for all comparisons, including the fixed review budget.
+
+By gold set, tuned got 25/39 with a first-only report, 33/43 with a second-only report, 32/39 with two reports and 84/100 with no positive evidence. It proposed 132 annotated searches, included 30 extra versions and missed 28 versions.
+
+**Forced choice is a separate diagnostic.** If told that exactly one report is positive, taking the larger tuned score yields 75/82 vs 62/82 for the native questions and 62/82 for the original native failure / recovery pair. On the earlier 63 cases, the re-run gave 62/63 for native Ling and 62/63 for a new forced-choice layer fitted on the original 195 examples. The previous LoRA system had 60/63. Those outcomes were already known during design.
+
+The native margin on e027 moved from +0.058 to −0.180 when batching these 63 examples with the 221 new ones. We also replayed the original ordering of 195 and 63 with the same new forced-choice weights. Native got 61/63 and tuned got 62/63. A one-case change on this sample is fragile. To repeat, pass `dialogue/original-order.jsonl` to the forced-choice prediction command below with a separate output directory. Run `python -B -S order_check.py` to inspect the saved comparison.
+
+There is a recall trade-off. Native Ling missed 12 reports vs 28 for tuned, but included 172 extra versions vs 30. The hybrid won on first-only failures (27 vs 25). Native won on dual failures (35 vs 32). A recall-critical use case needs its own threshold study.
+
+### Labels and an actual search check
+
+We sampled short public Chinese version discussions. We removed quoted blocks, handles, URLs and formatting. Direct reports, reproduction and agreement with an existing symptom count. Questions alone, suggestions, an environment without symptoms and recoveries do not. An authoring AI labeled each comment. Three isolated AI reviewers from the same family then judged all pairs from text alone. Their votes were unanimous on 213 pairs. Majority and initial labels agreed on 215/221 pairs and 436/442 comments. All disagreements are retained. Independent human validation is still missing. The sample is enriched for version discussions and may overlap pretraining data.
+
+We sorted issue IDs by SHA-256 and queried both versions for the first 60 cases using GitHub issue search. For versions with reports, the source appeared in the first five results 39/47 times. The corresponding rate for other versions was 58/73. Either query can retrieve the source thread. This is a reachability check. It cannot establish correct attribution, resolution or which version was faulty. See `dialogue/search.jsonl` for the snapshot of public issue numbers.
+
+We fetched all 442 public comments again before release, checked their cleaned text, positions and timestamps, and saved SHA-256 digests of the original bodies. Offline verification checks the packaged receipts. For an optional live comparison, run `python -B -S dialogue_source.py --id d149`. Edits, deletions and API limits can affect the live check.
+
+### Refit from the native checkpoint
+
+Mask dotted versions. For each comment, ask about it alone, then provide both comments in order and quote the target explicitly with the A/B labels reversed. The native score averages the oriented margins. Calibration only learns two scales and an intercept. The tuned layer additionally learns two 1,536-dimensional projections on final hidden states, equivalent to a rank-one A/B output correction per prompt. This totals 3,075 parameters. Both arms share frozen NF4 Ling with BF16 computation. The new model uses no earlier adapter, version ordering heuristic, rules or repository names. We compared two prompt designs by five-fold development accuracy grouped by repository. Referring to comment positions gave 176/230. Explicit quotations gave 188/230. We refit the second on 230 training issues from 183 repositories. Details and penalty selection are in `dialogue/protocol.txt`.
+
+Use the GPU dependencies below. Select one BF16-capable CUDA device and place the original model in `models/Ling-3.0-tiny`. Test inference on one A40 took 285.83 seconds including loading and reserved up to 10834 MiB in PyTorch. Batching and hardware can change floating-point results. Compare the output files by ID with `dialogue/`. The live command uses the packaged head. The CPU verifier always uses the published snapshot.
+
+    python fit_dialogue.py --model models/Ling-3.0-tiny --inputs dialogue/train-inputs.jsonl --labels dialogue/train-labels.jsonl --output fitted
+    python fit_dialogue.py --model models/Ling-3.0-tiny --inputs dialogue/inputs.jsonl --weights fitted/dialogue-head.json --output predicted
+    python dialogue_query.py --model models/Ling-3.0-tiny --repo example/app --turns "1.2.0 打不开" "升级到 1.2.1 正常了"
+
+To rerun the historical two-choice experiment with a separately fitted native head, use the same checkpoint.
+
+    python contrast_transfer.py --model models/Ling-3.0-tiny --inputs focus/inputs.jsonl --labels focus/labels.jsonl --output historical
+    python contrast_transfer.py --model models/Ling-3.0-tiny --inputs dialogue/both.jsonl --weights historical/contrast-head.json --output historical
+
+## Historical experiment with a known failure and recovery
 
 A [kernel build report](https://github.com/hangc0276/Linux-Kernel-Learning/issues/1) describes an error in 2.6.24 and says it does not occur in 2.6.26. A nearby keyword points to 2.6.26. The model proposes `repo:hangc0276/Linux-Kernel-Learning is:issue "2.6.24"`. Replay this correction, a Kotlin upgrade that the model gets wrong, and a case where both fail.
 
@@ -79,7 +137,7 @@ If a version appears only in assistant messages, it is offered separately as unv
 
     python verify_recipe.py --fetch
 
-[Download the integrated replay bundle](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-focus-20261214/ling-issue11-focus-20261214.zip) and run `python -B verify_recipe.py` after extraction. The verifier checks 103 files and 16 result groups covering history baselines, diagnostics, transfer and automatic answer coverage. A mismatch returns a nonzero exit code. See `replay/` for per-case results and summaries. Interpret overlapping panels separately. CPU reranking uses saved generations. GPU regeneration is described below.
+[Download the integrated replay bundle](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-dialogue-20261214/ling-issue11-dialogue-20261214.zip) and run `python -B verify_recipe.py` after extraction. The verifier checks 140 files and 17 result groups covering history baselines, diagnostics, transfer and automatic answer coverage. A mismatch returns a nonzero exit code. See `replay/` for per-case results and summaries. Interpret overlapping panels separately. CPU reranking uses saved generations. GPU regeneration is described below.
 
 ## When can we skip a clarification?
 

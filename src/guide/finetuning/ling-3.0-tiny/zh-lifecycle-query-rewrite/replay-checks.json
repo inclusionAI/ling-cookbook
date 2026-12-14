@@ -6,9 +6,43 @@
     "results/test/predictions.jsonl": "5623dacc5dd8ba1310accfb05f1ef5c30d2fd1237d0eb0194b46e18c111e4229",
     "confirmation.py": "d7c496a2d059f9f625160985da018fe7b356f42b178e0ce6973f467921382d44",
     "context_rank.py": "34d44064b362d5b7ad27e0daa54e602e8fa74de9b54eab1957d4bf8e0765f407",
+    "contrast_transfer.py": "c5718e4efbf60cc9b8c45a160460693a7eed4f6c6014be14aed548dae6db723f",
     "coverage_check.py": "59f228a6728a98397b5360494354becd4bb13f90deceaa38b0c1541b177b15af",
     "diagnostic-cases.jsonl": "63eb4a93bf36f19147c8a7f6693cb86d031b59a78f77e7ea19527360d8641324",
     "diagnostic-predictions.jsonl": "c209cb93b2247004cdef97ba45263a38432c128ded2b8a9d6cc89a7f912dd042",
+    "dialogue/blind.jsonl": "f4ca08183e99c49a3ec3c00d2b7d2b29e33224343ac88d97dd8a4bc26534f0a1",
+    "dialogue/both.jsonl": "3a7f3f4c8257f58feac5d85370592721339de6a500fa7ebf53b04808e18f81e8",
+    "dialogue/contrast-head.json": "8bd91d7caeba02b3422b4f3ca70b5d4cb696879ddc1dbca9c8f27e2df2024c74",
+    "dialogue/contrast-lock.json": "b735f2306929da2aca34d3110461aec96af00181739c57e94924120e0243db5c",
+    "dialogue/contrast-run.json": "22585c5eab06587c9eb2711cf6a6d6095ca61121c4ba043ed291ef993342e7fa",
+    "dialogue/contrast-train-run.json": "7ae6b4d690cffb85907db29235f63b81bc8316a38f5e91ce64e1ab192b0d41ca",
+    "dialogue/contrast-train.jsonl": "13fb533c6cbe3199f71eae21cd68e60d3d06049b7a5d71ef9d671989a64aea3d",
+    "dialogue/contrast.jsonl": "06764b20f8be3265a629186532bf5f3145605b07ecc4129da1fac7b396d9bca4",
+    "dialogue/data-lock.json": "11d444f845c4eb062faa914c8430ca220470142e03b1c92979a6acaeb5efa56d",
+    "dialogue/dialogue-head.json": "acd70c94645de069b131618b967b9aef6fbb0275693b86231edd0954c4f65e2b",
+    "dialogue/external-run.json": "6807895e332ff96bd14d61697e05b21203579df546ee590920445a038dde4b7e",
+    "dialogue/external.jsonl": "a93fb1483b67426f91b27ea979ccd5667b7b3a7f8346fffe0dbbe4bcd362fc0b",
+    "dialogue/inputs.jsonl": "9f9df2fc1908e390346e112228210fb739df4d3b0f48101eb53f06479ba92fa3",
+    "dialogue/labels.jsonl": "7b345fa99cb04deb7039c510065afbb454064cc9ceb67adef56cf70063f740ae",
+    "dialogue/locked.json": "bbfcadbfdccd96a2bace6772e7011112874de2fbd725fd713f5f9e845210fd9a",
+    "dialogue/ordinal-run.json": "1b9fd3fccba693e8ad98c246043fe31175c71ccebc18f6e3000bd173cce61c0a",
+    "dialogue/ordinal-train.jsonl": "ea42ff4bf4aee51cc97098a8f807608f764f9c004fa4eaa738c33a850bbcb0bb",
+    "dialogue/ordinal.py.txt": "0ea39ed4f73384fa3766d6d73792b6461446233bf535764263cdfccb135351ec",
+    "dialogue/original-order.jsonl": "5127f1d97ca4cf6f01830cf5f74aa66cd51d590dcd246b5c5a9479311be9f53e",
+    "dialogue/original-run.json": "24e5875689dfd0c546e602e1e98697f9155cbb1823f05cf56bef9dcc025f22db",
+    "dialogue/original.jsonl": "87209c699a39f3a5cb13fc08fce7026f9f5d196fb4c80cb0b2f41ab28642da63",
+    "dialogue/protocol.txt": "856fea0ec39bd0f326716bbd475cf1df959dac1eb76ff1ab756b9dc4cf9fbf9a",
+    "dialogue/receipts.jsonl": "5e8833f45ac1b3be3d8c1225fbcff670f3e3c8f5069ae4cb65320cfc07b202d2",
+    "dialogue/search.jsonl": "a48489a067b1a2e8d5ac6daa64dc82302e2737ab7e48f110116ba9fc27004b61",
+    "dialogue/train-inputs.jsonl": "1a9fb3ccc42c8833992de9506edbd678224b56bd6723e4da947f18de242dd975",
+    "dialogue/train-labels.jsonl": "91569c6034bb418571c707e44fde4daa97ea7d9269c5a2453d9dc3e4bb724b2c",
+    "dialogue/train-run.json": "4acca7b67b0d556d73bf78be4144bc3c52052aff555e9c688e3a8c8bd83c86a9",
+    "dialogue/train.jsonl": "d308595b0cc917876d86ff9a7d4de50a9e5692b2e6cd15f6131375c6e5209033",
+    "dialogue_check.py": "233d2f97833c60f994f7d3a15fea842a3add84694d828021f59a55f8379895f0",
+    "dialogue_query.py": "f18717d4c38e6d29eb09b6a0ac508069cffcefbfa9573e8b95a8c74c90917974",
+    "dialogue_report.py": "92be7d3a638182b7111015da8cb221992d51c909245ef8f5495e7e054a3fb5b8",
+    "dialogue_rules.py": "87a209a61da721e0d82c130f443d4f1bfbdf43d9819399f64b68093c20c76373",
+    "dialogue_source.py": "0e7aa95984dcdc8d15f428471076b9b4cf3ed2ae032d5eb9432b427b1224e738",
     "evaluate.py": "b48e85bf9db9eb40ca3a1369c15762eb831d992ee3247e9b94027a53cc3a2d8d",
     "event-contrast-cases.jsonl": "b2724ac6798558ee917f90e22e3d0b2c7d7e30ddcbf1629fa8e1046673e93803",
     "event-contrast-predictions.jsonl": "26051a377eabccc080b3644084174e2492d1df4526a2cb6c7a50acd93a58cdc9",
@@ -25,6 +59,7 @@
     "field/run.json": "1a176b3c62e19be12484f6ced24fa5fa52371999cbac5d1acfdc93b4e9fbcb5b",
     "field/v1.jsonl": "bb6407958c010ea06ee241e0c343ebc25e6c3bf8171570a39cd6d508a898b0cb",
     "field_check.py": "f713a3e360e7bf606947bf0fc1577c1c945e9e8d42166f9cb80013c3cdeabbcf",
+    "fit_dialogue.py": "c59441419baaa6a85bf1a3ff3b3e40f36de32ac39b737bb1a9ef6fdd4d97474d",
     "fit_tickets.py": "1b0cff3fe1ec62d708fa256dc8755225e199f0e19f54fd908c02c490ca9b0ce7",
     "focus/base-delta.json": "d773527138c09aba3a932c07ad46a9f5b05b9e49639779fd6ce595a4f9b070df",
     "focus/base-scores.jsonl": "631e70cc43bf4871cd5bbbaf3f35bc2495b92b4ce85385d5ce1eef2ce882a547",
@@ -45,6 +80,7 @@
     "lifecycle_answer.py": "167b0d282892af78054f30b0d711255b747c56e46fc613e5ff4b8f561398ab42",
     "long-threads-predictions.jsonl": "ac94ba51e4a32aaba1ed495182a653711c4cd08b373ec35e1943b2a62ab6f7a1",
     "long-threads.jsonl": "befda704bb09ac63411193bc63850267277df8066cb88e66570c495514ecc30d",
+    "order_check.py": "752f769243184474aec8ecdccae58d64c9292709c9701a5df389ee9517e0f040",
     "paired/base.jsonl": "492f9694cd44347389a757d0beb5a29179c816100334ec0dbd22cdbfb93cd50c",
     "paired/corpus.jsonl": "d5f95b5e08f5751b9011a8220c6bcd80f545e2251f507e7d8280159cff37f3a8",
     "paired/inputs.jsonl": "eb6f6439dc8b824f30e8fa86ce7dd6001e8e92b0e01234441401cf21d06db1e8",
@@ -79,6 +115,7 @@
     "reviewer-cases/protocol.txt": "3cfa619b50507c710d63b72edb620b0015a0012bcb775d41e369ff4d7014d2f4",
     "reviewer-cases/run.json": "a1054ac4983af0a77ed982f4985d442ad5b6137d429230ec252b234cc2dc6d24",
     "reviewer-cases/v1.jsonl": "a5cb411673a4217a9a2b144e79e3c09f17493ab700b7685f4145b9e327000726",
+    "test_dialogue.py": "8fa1beccd3bb131f509289a7b214d6eccb11fa5926eab8369eaef9b4d4f6fb4c",
     "test_focus.py": "8a8b0dc9c7e5b65762ef92cde49f5516cd83525fdb9538c595afcf8202aee04c",
     "test_recipe.py": "13076a93f0beb8171631fc12d7f36a64f0af7a3658cf6a64a8482b989008243f",
     "ticket_check.py": "b13be7d25cd9631417cdeaa380279be9f72fe09e62c0da295a836e4d49aaa485",
@@ -100,7 +137,7 @@
     "tune_focus.py": "08762fd9aedbfd8074589e0433e70c97d3205387475252167ffc83892de19c52",
     "untuned_tickets.py": "9992da48dee57d024236022b83ed63d5857f1c259a332bab3c998bf8c4bb617e",
     "verify_pairs.py": "0bea696277745f501f68e1ee70d54001686aef8a9bdae2fd6fc7124fac0f7b55",
-    "verify_recipe.py": "fba30f20183bab278cc17344c94b5430a15fe2e037d6679ee05564d8d40ed6fc",
+    "verify_recipe.py": "1a78842f8a350b168711bb9f73869e25a325726b9da696c8c73ff4857ab1bb31",
     "version-order-cases.jsonl": "01ef960c511ea6c217eaf35e2a57033308098088f24116d05987067f2e5ddd20",
     "version-order-predictions.jsonl": "f296e475ee15ea29c03e1dcf4e06582b9f2f66a52822ed8342b391ec6c3a7e9e"
   },
@@ -4470,6 +4507,856 @@
           }
         }
       }
+    },
+    "dialogue": {
+      "training": {
+        "issues": 230,
+        "repositories": 183,
+        "exact": {
+          "direct": 80,
+          "inverse": 87,
+          "native": 83,
+          "calibrated": 129,
+          "tuned": 188
+        }
+      },
+      "original": {
+        "all": {
+          "n": 221,
+          "repositories": 206,
+          "exact": {
+            "neither": 100,
+            "both": 39,
+            "first": 39,
+            "last": 43,
+            "rule": 151,
+            "svm": 144,
+            "hybrid": 163,
+            "direct": 63,
+            "inverse": 92,
+            "native": 77,
+            "calibrated": 136,
+            "tuned": 174
+          }
+        },
+        "paired": {
+          "native": {
+            "win": 102,
+            "loss": 5,
+            "tied": 114,
+            "net_pp": 43.89,
+            "cluster95_pp": [
+              36.61,
+              50.92
+            ]
+          },
+          "direct": {
+            "win": 117,
+            "loss": 6,
+            "tied": 98,
+            "net_pp": 50.23,
+            "cluster95_pp": [
+              42.6,
+              57.6
+            ]
+          },
+          "inverse": {
+            "win": 89,
+            "loss": 7,
+            "tied": 125,
+            "net_pp": 37.1,
+            "cluster95_pp": [
+              29.95,
+              44.19
+            ]
+          },
+          "calibrated": {
+            "win": 48,
+            "loss": 10,
+            "tied": 163,
+            "net_pp": 17.19,
+            "cluster95_pp": [
+              10.67,
+              23.64
+            ]
+          },
+          "rule": {
+            "win": 37,
+            "loss": 14,
+            "tied": 170,
+            "net_pp": 10.41,
+            "cluster95_pp": [
+              4.17,
+              16.82
+            ]
+          },
+          "svm": {
+            "win": 46,
+            "loss": 16,
+            "tied": 159,
+            "net_pp": 13.57,
+            "cluster95_pp": [
+              6.85,
+              20.28
+            ]
+          },
+          "hybrid": {
+            "win": 26,
+            "loss": 15,
+            "tied": 180,
+            "net_pp": 4.98,
+            "cluster95_pp": [
+              -0.48,
+              10.8
+            ]
+          }
+        },
+        "single": {
+          "n": 82,
+          "repositories": 79,
+          "exact": {
+            "neither": 0,
+            "both": 0,
+            "first": 39,
+            "last": 43,
+            "rule": 51,
+            "svm": 45,
+            "hybrid": 55,
+            "direct": 17,
+            "inverse": 32,
+            "native": 21,
+            "calibrated": 38,
+            "tuned": 58
+          }
+        },
+        "forced": {
+          "n": 82,
+          "repositories": 79,
+          "exact": {
+            "first": 39,
+            "last": 43,
+            "rule": 65,
+            "svm": 67,
+            "hybrid": 73,
+            "direct": 57,
+            "inverse": 57,
+            "native": 62,
+            "calibrated": 62,
+            "tuned": 75,
+            "distance": 57,
+            "original_native": 62,
+            "original_tuned": 64
+          }
+        },
+        "forced_paired": {
+          "native": {
+            "win": 14,
+            "loss": 1,
+            "tied": 67,
+            "net_pp": 15.85,
+            "cluster95_pp": [
+              7.5,
+              24.39
+            ]
+          },
+          "original_native": {
+            "win": 20,
+            "loss": 7,
+            "tied": 55,
+            "net_pp": 15.85,
+            "cluster95_pp": [
+              3.7,
+              27.85
+            ]
+          },
+          "hybrid": {
+            "win": 6,
+            "loss": 4,
+            "tied": 72,
+            "net_pp": 2.44,
+            "cluster95_pp": [
+              -4.94,
+              10.0
+            ]
+          },
+          "rule": {
+            "win": 16,
+            "loss": 6,
+            "tied": 60,
+            "net_pp": 12.2,
+            "cluster95_pp": [
+              1.2,
+              23.17
+            ]
+          }
+        },
+        "adjacent": {
+          "n": 81,
+          "repositories": 80,
+          "exact": {
+            "neither": 38,
+            "both": 14,
+            "first": 12,
+            "last": 17,
+            "rule": 54,
+            "svm": 56,
+            "hybrid": 58,
+            "direct": 27,
+            "inverse": 40,
+            "native": 33,
+            "calibrated": 60,
+            "tuned": 66
+          }
+        },
+        "10": {
+          "n": 39,
+          "repositories": 38,
+          "exact": {
+            "neither": 0,
+            "both": 0,
+            "first": 39,
+            "last": 0,
+            "rule": 26,
+            "svm": 18,
+            "hybrid": 27,
+            "direct": 10,
+            "inverse": 3,
+            "native": 4,
+            "calibrated": 5,
+            "tuned": 25
+          }
+        },
+        "01": {
+          "n": 43,
+          "repositories": 43,
+          "exact": {
+            "neither": 0,
+            "both": 0,
+            "first": 0,
+            "last": 43,
+            "rule": 25,
+            "svm": 27,
+            "hybrid": 28,
+            "direct": 7,
+            "inverse": 29,
+            "native": 17,
+            "calibrated": 33,
+            "tuned": 33
+          }
+        },
+        "11": {
+          "n": 39,
+          "repositories": 39,
+          "exact": {
+            "neither": 0,
+            "both": 39,
+            "first": 0,
+            "last": 0,
+            "rule": 26,
+            "svm": 18,
+            "hybrid": 26,
+            "direct": 36,
+            "inverse": 28,
+            "native": 35,
+            "calibrated": 19,
+            "tuned": 32
+          }
+        },
+        "00": {
+          "n": 100,
+          "repositories": 95,
+          "exact": {
+            "neither": 100,
+            "both": 0,
+            "first": 0,
+            "last": 0,
+            "rule": 74,
+            "svm": 81,
+            "hybrid": 82,
+            "direct": 10,
+            "inverse": 32,
+            "native": 21,
+            "calibrated": 79,
+            "tuned": 84
+          }
+        }
+      },
+      "majority": {
+        "all": {
+          "n": 221,
+          "repositories": 206,
+          "exact": {
+            "neither": 99,
+            "both": 40,
+            "first": 37,
+            "last": 45,
+            "rule": 152,
+            "svm": 148,
+            "hybrid": 164,
+            "direct": 64,
+            "inverse": 95,
+            "native": 79,
+            "calibrated": 138,
+            "tuned": 174
+          }
+        },
+        "paired": {
+          "native": {
+            "win": 101,
+            "loss": 6,
+            "tied": 114,
+            "net_pp": 42.99,
+            "cluster95_pp": [
+              35.68,
+              50.23
+            ]
+          },
+          "direct": {
+            "win": 116,
+            "loss": 6,
+            "tied": 99,
+            "net_pp": 49.77,
+            "cluster95_pp": [
+              42.27,
+              57.08
+            ]
+          },
+          "inverse": {
+            "win": 88,
+            "loss": 9,
+            "tied": 124,
+            "net_pp": 35.75,
+            "cluster95_pp": [
+              28.57,
+              42.86
+            ]
+          },
+          "calibrated": {
+            "win": 47,
+            "loss": 11,
+            "tied": 163,
+            "net_pp": 16.29,
+            "cluster95_pp": [
+              9.68,
+              22.81
+            ]
+          },
+          "rule": {
+            "win": 36,
+            "loss": 14,
+            "tied": 171,
+            "net_pp": 9.95,
+            "cluster95_pp": [
+              3.65,
+              16.3
+            ]
+          },
+          "svm": {
+            "win": 44,
+            "loss": 18,
+            "tied": 159,
+            "net_pp": 11.76,
+            "cluster95_pp": [
+              5.0,
+              18.55
+            ]
+          },
+          "hybrid": {
+            "win": 25,
+            "loss": 15,
+            "tied": 181,
+            "net_pp": 4.52,
+            "cluster95_pp": [
+              -0.93,
+              10.23
+            ]
+          }
+        },
+        "single": {
+          "n": 82,
+          "repositories": 80,
+          "exact": {
+            "neither": 0,
+            "both": 0,
+            "first": 37,
+            "last": 45,
+            "rule": 52,
+            "svm": 47,
+            "hybrid": 56,
+            "direct": 17,
+            "inverse": 34,
+            "native": 22,
+            "calibrated": 40,
+            "tuned": 58
+          }
+        },
+        "forced": {
+          "n": 82,
+          "repositories": 80,
+          "exact": {
+            "first": 37,
+            "last": 45,
+            "rule": 65,
+            "svm": 67,
+            "hybrid": 73,
+            "direct": 58,
+            "inverse": 59,
+            "native": 64,
+            "calibrated": 63,
+            "tuned": 76,
+            "distance": 56,
+            "original_native": 60,
+            "original_tuned": 62
+          }
+        },
+        "forced_paired": {
+          "native": {
+            "win": 13,
+            "loss": 1,
+            "tied": 68,
+            "net_pp": 14.63,
+            "cluster95_pp": [
+              6.17,
+              23.17
+            ]
+          },
+          "original_native": {
+            "win": 22,
+            "loss": 6,
+            "tied": 54,
+            "net_pp": 19.51,
+            "cluster95_pp": [
+              7.41,
+              31.33
+            ]
+          },
+          "hybrid": {
+            "win": 6,
+            "loss": 3,
+            "tied": 73,
+            "net_pp": 3.66,
+            "cluster95_pp": [
+              -3.66,
+              10.98
+            ]
+          },
+          "rule": {
+            "win": 16,
+            "loss": 5,
+            "tied": 61,
+            "net_pp": 13.41,
+            "cluster95_pp": [
+              2.47,
+              24.1
+            ]
+          }
+        },
+        "adjacent": {
+          "n": 81,
+          "repositories": 80,
+          "exact": {
+            "neither": 37,
+            "both": 15,
+            "first": 12,
+            "last": 17,
+            "rule": 55,
+            "svm": 58,
+            "hybrid": 59,
+            "direct": 29,
+            "inverse": 42,
+            "native": 35,
+            "calibrated": 61,
+            "tuned": 66
+          }
+        },
+        "10": {
+          "n": 37,
+          "repositories": 37,
+          "exact": {
+            "neither": 0,
+            "both": 0,
+            "first": 37,
+            "last": 0,
+            "rule": 25,
+            "svm": 18,
+            "hybrid": 26,
+            "direct": 9,
+            "inverse": 3,
+            "native": 3,
+            "calibrated": 5,
+            "tuned": 24
+          }
+        },
+        "01": {
+          "n": 45,
+          "repositories": 45,
+          "exact": {
+            "neither": 0,
+            "both": 0,
+            "first": 0,
+            "last": 45,
+            "rule": 27,
+            "svm": 29,
+            "hybrid": 30,
+            "direct": 8,
+            "inverse": 31,
+            "native": 19,
+            "calibrated": 35,
+            "tuned": 34
+          }
+        },
+        "11": {
+          "n": 40,
+          "repositories": 39,
+          "exact": {
+            "neither": 0,
+            "both": 40,
+            "first": 0,
+            "last": 0,
+            "rule": 27,
+            "svm": 20,
+            "hybrid": 27,
+            "direct": 37,
+            "inverse": 28,
+            "native": 36,
+            "calibrated": 19,
+            "tuned": 33
+          }
+        },
+        "00": {
+          "n": 99,
+          "repositories": 95,
+          "exact": {
+            "neither": 99,
+            "both": 0,
+            "first": 0,
+            "last": 0,
+            "rule": 73,
+            "svm": 81,
+            "hybrid": 81,
+            "direct": 10,
+            "inverse": 33,
+            "native": 21,
+            "calibrated": 79,
+            "tuned": 83
+          }
+        }
+      },
+      "unanimous": {
+        "n": 213,
+        "repositories": 200,
+        "exact": {
+          "neither": 95,
+          "both": 39,
+          "first": 37,
+          "last": 42,
+          "rule": 149,
+          "svm": 142,
+          "hybrid": 161,
+          "direct": 62,
+          "inverse": 92,
+          "native": 76,
+          "calibrated": 135,
+          "tuned": 170
+        }
+      },
+      "agreement": 215,
+      "turn_agreement": 436,
+      "query_counts": {
+        "neither": {
+          "correct_queries": 0,
+          "wrong_queries": 0,
+          "missed": 160,
+          "precision": 0.0,
+          "recall": 0.0,
+          "clarify": 221,
+          "false_clarify": 121
+        },
+        "both": {
+          "correct_queries": 160,
+          "wrong_queries": 282,
+          "missed": 0,
+          "precision": 0.362,
+          "recall": 1.0,
+          "clarify": 0,
+          "false_clarify": 0
+        },
+        "first": {
+          "correct_queries": 78,
+          "wrong_queries": 143,
+          "missed": 82,
+          "precision": 0.3529,
+          "recall": 0.4875,
+          "clarify": 0,
+          "false_clarify": 0
+        },
+        "last": {
+          "correct_queries": 82,
+          "wrong_queries": 139,
+          "missed": 78,
+          "precision": 0.371,
+          "recall": 0.5125,
+          "clarify": 0,
+          "false_clarify": 0
+        },
+        "rule": {
+          "correct_queries": 128,
+          "wrong_queries": 46,
+          "missed": 32,
+          "precision": 0.7356,
+          "recall": 0.8,
+          "clarify": 92,
+          "false_clarify": 18
+        },
+        "svm": {
+          "correct_queries": 103,
+          "wrong_queries": 35,
+          "missed": 57,
+          "precision": 0.7464,
+          "recall": 0.6438,
+          "clarify": 111,
+          "false_clarify": 30
+        },
+        "hybrid": {
+          "correct_queries": 124,
+          "wrong_queries": 29,
+          "missed": 36,
+          "precision": 0.8105,
+          "recall": 0.775,
+          "clarify": 104,
+          "false_clarify": 22
+        },
+        "direct": {
+          "correct_queries": 151,
+          "wrong_queries": 206,
+          "missed": 9,
+          "precision": 0.423,
+          "recall": 0.9437,
+          "clarify": 13,
+          "false_clarify": 3
+        },
+        "inverse": {
+          "correct_queries": 131,
+          "wrong_queries": 128,
+          "missed": 29,
+          "precision": 0.5058,
+          "recall": 0.8187,
+          "clarify": 38,
+          "false_clarify": 6
+        },
+        "native": {
+          "correct_queries": 148,
+          "wrong_queries": 172,
+          "missed": 12,
+          "precision": 0.4625,
+          "recall": 0.925,
+          "clarify": 23,
+          "false_clarify": 2
+        },
+        "calibrated": {
+          "correct_queries": 97,
+          "wrong_queries": 37,
+          "missed": 63,
+          "precision": 0.7239,
+          "recall": 0.6062,
+          "clarify": 114,
+          "false_clarify": 35
+        },
+        "tuned": {
+          "correct_queries": 132,
+          "wrong_queries": 30,
+          "missed": 28,
+          "precision": 0.8148,
+          "recall": 0.825,
+          "clarify": 102,
+          "false_clarify": 18
+        }
+      },
+      "explicit_recovery": {
+        "n": 24,
+        "repositories": 24,
+        "exact": {
+          "neither": 0,
+          "both": 0,
+          "first": 9,
+          "last": 15,
+          "rule": 16,
+          "svm": 17,
+          "hybrid": 18,
+          "direct": 2,
+          "inverse": 11,
+          "native": 7,
+          "calibrated": 11,
+          "tuned": 18
+        }
+      },
+      "recovery_forced": {
+        "n": 24,
+        "repositories": 24,
+        "exact": {
+          "first": 9,
+          "last": 15,
+          "rule": 20,
+          "svm": 20,
+          "hybrid": 23,
+          "direct": 15,
+          "inverse": 19,
+          "native": 19,
+          "calibrated": 20,
+          "tuned": 23,
+          "distance": 20,
+          "original_native": 21,
+          "original_tuned": 22
+        }
+      },
+      "historical": {
+        "n": 63,
+        "native": 62,
+        "tuned": 62
+      },
+      "search": {
+        "reported_queries": 47,
+        "reported_top5": 39,
+        "reported_top1": 21,
+        "other_queries": 73,
+        "other_top5": 58,
+        "other_top1": 44,
+        "single": 23,
+        "neither": 0,
+        "both": 0,
+        "first": 9,
+        "last": 11,
+        "rule": 13,
+        "svm": 9,
+        "hybrid": 12,
+        "direct": 6,
+        "inverse": 8,
+        "native": 3,
+        "calibrated": 10,
+        "tuned": 13
+      },
+      "review_budget": {
+        "native": [
+          {
+            "manual": 0,
+            "correct": 77,
+            "wrong": 144
+          },
+          {
+            "manual": 22,
+            "correct": 71,
+            "wrong": 128
+          },
+          {
+            "manual": 44,
+            "correct": 68,
+            "wrong": 109
+          }
+        ],
+        "calibrated": [
+          {
+            "manual": 0,
+            "correct": 136,
+            "wrong": 85
+          },
+          {
+            "manual": 22,
+            "correct": 131,
+            "wrong": 68
+          },
+          {
+            "manual": 44,
+            "correct": 120,
+            "wrong": 57
+          }
+        ],
+        "tuned": [
+          {
+            "manual": 0,
+            "correct": 174,
+            "wrong": 47
+          },
+          {
+            "manual": 22,
+            "correct": 164,
+            "wrong": 35
+          },
+          {
+            "manual": 44,
+            "correct": 152,
+            "wrong": 25
+          }
+        ],
+        "svm": [
+          {
+            "manual": 0,
+            "correct": 144,
+            "wrong": 77
+          },
+          {
+            "manual": 22,
+            "correct": 132,
+            "wrong": 67
+          },
+          {
+            "manual": 44,
+            "correct": 122,
+            "wrong": 55
+          }
+        ],
+        "hybrid": [
+          {
+            "manual": 0,
+            "correct": 163,
+            "wrong": 58
+          },
+          {
+            "manual": 22,
+            "correct": 153,
+            "wrong": 46
+          },
+          {
+            "manual": 44,
+            "correct": 140,
+            "wrong": 37
+          }
+        ],
+        "rule": [
+          {
+            "manual": 0,
+            "correct": 151,
+            "wrong": 70
+          },
+          {
+            "manual": 22,
+            "correct": 135,
+            "wrong": 64
+          },
+          {
+            "manual": 44,
+            "correct": 121,
+            "wrong": 56
+          }
+        ]
+      },
+      "order_check": {
+        "n": 63,
+        "exact": {
+          "published": 61,
+          "native": 61,
+          "tuned": 62
+        },
+        "tuned_only": [
+          "e027"
+        ],
+        "native_only": [],
+        "native_flips_vs_published": [],
+        "native_flips_vs_new_batches": [
+          "e027"
+        ],
+        "max_abs_change": 0.0
+      },
+      "comment_receipts": 442
     }
   }
 }

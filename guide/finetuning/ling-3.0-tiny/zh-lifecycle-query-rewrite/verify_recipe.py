@@ -119,6 +119,12 @@ def compute(data, output):
     report['focus'] = focus_compute(output)
     from ticket_check import compute as ticket_compute
     report['tickets'] = ticket_compute(output)
+    from dialogue_check import compute as dialogue_compute
+    report['dialogue'] = dialogue_compute(output)
+    from order_check import compute as order_compute
+    report['dialogue']['order_check'] = order_compute()
+    from dialogue_source import replay as check_sources
+    report['dialogue']['comment_receipts'] = check_sources()
     return report
 
 
@@ -146,7 +152,7 @@ def main():
     write_json(output / 'summary.json', report)
     print('panel                     n     user     base       v1  train matches')
     for name, stats in report.items():
-        if name in ('coverage', 'focus', 'tickets'):
+        if name in ('coverage', 'focus', 'tickets', 'dialogue'):
             continue
         group = stats.get('all', stats)
         metrics = group['methods']
@@ -162,6 +168,9 @@ def main():
     show(report['focus']['panels']['all'])
     print('Real-trained follow-up | external repositories')
     show(report['tickets']['external']['panels']['all'])
+    from dialogue_check import show as show_dialogue
+    show_dialogue(report['dialogue'])
+    print('Original batch composition:', report['dialogue']['order_check']['exact'])
     print('PASS | All input checks and expected metrics matched. Results:', output)
 
 
