@@ -42,19 +42,20 @@ select{width:69%}.filters>.flex:last-child{justify-content:space-between;width:1
 </style></head>
 <body><header><div class="wide flex space"><div class="brand">Ling <small>3.0-tiny / 检索查询改写</small></div><span>公开工单 · 离线复核</span></div></header>
 <main><section class="intro flex space"><div><h1>工单里，哪一版出了问题？</h1><p id="intro"></p></div>
-<div class="flex"><label>对照<select id="method"><option value="native">原生 Ling 双问</option><option value="direct">原生 Ling 第一问</option>
+<div class="flex"><label>指标<select id="metric"><option value="0">整单选版</option><option value="5">选对且前五找回</option><option value="1">选对且首条找回</option></select></label>
+<label>对照<select id="method"><option value="native">原生 Ling 双问</option><option value="direct">原生 Ling 第一问</option>
 <option value="inverse">原生 Ling 第二问</option><option value="calibrated">只校准原生分数</option><option value="rule">故障词规则</option>
 <option value="svm">字符 SVM</option><option value="hybrid">规则与 SVM</option></select></label>
 <label>依据<select id="truth"><option value="gold">初始标注</option><option value="blind">三位 AI 盲评多数票</option></select></label></div></section>
 <section class="stats">
-<div class="card" id="tuned"><h3>输出层微调 · 整单正确</h3><div class="big" id="tRate"></div><div class="bar"><i id="tBar"></i></div><small id="tCount"></small></div>
+<div class="card" id="tuned"><h3 id="tName">输出层微调 · 整单正确</h3><div class="big" id="tRate"></div><div class="bar"><i id="tBar"></i></div><small id="tCount"></small></div>
 <div class="card" id="control"><h3 id="cName"></h3><div class="big" id="cRate"></div><div class="bar"><i id="cBar"></i></div><small id="cCount"></small></div>
 <div class="card" id="net"><h3>同一批工单 · 净多答对</h3><div class="big" id="nRate"></div><small id="nCount"></small></div>
 </section>
 <section class="flex space filters"><div class="flex">
 <label>看哪些工单<select id="slice"><option value="all">所有工单</option><option value="10">仅第一条故障</option>
 <option value="01">仅第二条故障</option><option value="11">两条都有故障</option><option value="00">都没有明确证据</option>
-<option value="adj">相邻评论</option><option value="diff">标注有分歧</option></select></label>
+<option value="adj">相邻评论</option><option value="single">仅一条故障</option><option value="prior">原抽样部分</option><option value="extra">原抽样以外</option><option value="diff">标注有分歧</option></select></label>
 <label>逐例筛选<select id="filter"><option value="all">所有结果</option><option value="win">只有微调对</option>
 <option value="loss">只有对照对</option><option value="fail">两者都错</option><option value="right">两者都对</option></select></label>
 <input type="search" id="search" placeholder="编号、仓库或原文" aria-label="搜索编号仓库或原文"></div>
@@ -63,7 +64,7 @@ select{width:69%}.filters>.flex:last-child{justify-content:space-between;width:1
 <div class="casehead flex space"><span id="thread"></span><small id="gap"></small></div>
 <div class="inside"><div class="turns" id="turns"></div>
 <table><thead><tr><th>判断依据</th><th>第一条</th><th>第二条</th><th>整单</th></tr></thead><tbody id="results"></tbody></table>
-<div class="advice"><h2>微调模型建议的检索</h2><div id="queries"></div></div></div></div></article>
+<div class="advice"><h2>微调模型建议的检索</h2><div id="queries"></div><p id="reason"></p></div></div></div></article>
 <footer>上方统计随工单范围和标注依据更新，逐例筛选和文字搜索仅改变下方列表。每条评论各有一个版本号，全部选对才计一单。原文已去除部分格式和链接，评论可能来自不同作者。工单中提到的版本可能是运行环境。检索前请核对组件与原文。离线页面读取已保存的分数，只在点击链接时打开 GitHub。</footer>
 </main><script id="dataset" type="application/json">__DATA__</script>
 <script>
@@ -75,7 +76,10 @@ const add=(parent,tag,value,cls='')=>{const e=document.createElement(tag);e.text
 const link=(parent,t,url)=>{const a=add(parent,'a',t);a.href=url;a.target='_blank';a.rel='noreferrer noopener';return a};
 const describe=v=>v==='1'?'有报告':'无明确报告';
 const method=()=>$('method').value, label=()=>$('truth').value;
-const result=r=>r.choices.tuned===r[label()]?(r.choices[method()]===r[label()]?'right':'win'):(r.choices[method()]===r[label()]?'loss':'fail');
+const limit=()=>Number($('metric').value);
+const reachable=r=>!limit()||[0,1].every(i=>r[label()][i]==='0'||(r.ranks[i]>0&&r.ranks[i]<=limit()));
+const pass=(r,m)=>r.choices[m]===r[label()]&&reachable(r);
+const result=r=>pass(r,'tuned')?(pass(r,method())?'right':'win'):(pass(r,method())?'loss':'fail');
 const name=()=>$('method').selectedOptions[0].textContent;
 let items=[],index=0;
 function show(){
@@ -91,21 +95,31 @@ function show(){
    const panel=add(t,'section','','turn'+(r[label()][i]==='1'?' positive':''));
    const h=add(panel,'div','','flex space');
    add(h,'span',(i?'后':'先')+'  ·  '+r.versions[i],'version');link(h,'查看原评论 ↗',r.source[i]);add(panel,'blockquote',r.turns[i]);
+   const snap=add(panel,'div','','flex space');
+   add(snap,'small',r.ranks[i]?'快照中原帖排第 '+r.ranks[i]+' 位':'快照前五条未见原帖');
+   link(snap,'实时检索 ↗',r.queries[i].url);
    if(r.choices.tuned[i]==='1')link(add(q,'div',''),r.queries[i].query+' ↗',r.queries[i].url);
  }
  if(!q.childElementCount)add(q,'p','先请用户说明复现版本和具体症状。');
+ set('reason',!reachable(r)?'即使选对全部版本，本单仍无法在指定范围内找回原帖。':'找回原帖只说明检索可达。同一帖子可以包含正常版本和故障版本。');
  for(const [title,bits,model] of [['输出层微调',r.choices.tuned,true],[name(),r.choices[method()],true],['初始标注',r.gold,false],['盲评多数票',r.blind,false]]){
    const tr=add(body,'tr','');add(tr,'td',title);
    for(let j=0;j<2;j++)add(tr,'td',describe(bits[j]),bits[j]===r[label()][j]?'':'bad');
-   add(tr,'td',model?(bits===r[label()]?'正确':'错误'):(bits===r[label()]?'一致':'分歧'),bits===r[label()]?'ok':'bad');
+   const correct=bits===r[label()]&&(!model||reachable(r));
+   add(tr,'td',model?(correct?'通过':(bits===r[label()]?'未找回':'选版错')):(correct?'一致':'分歧'),correct?'ok':'bad');
  }
 }
 function refresh(){
  const s=$('slice').value,f=$('filter').value,t=$('search').value.trim().toLowerCase();
- const group=rows.filter(r=>s==='all'||s===r[label()]||(s==='adj'&&r.gap===1)||(s==='diff'&&(r.blind!==r.gold||!r.unanimous)));
+ const group=rows.filter(r=>(!limit()||r[label()]!=='00')&&(s==='all'||s===r[label()]||
+   (s==='adj'&&r.gap===1)||(s==='prior'&&r.prior)||(s==='extra'&&!r.prior)||
+   (s==='single'&&['01','10'].includes(r[label()]))||(s==='diff'&&(r.blind!==r.gold||!r.unanimous))));
  const c=k=>group.filter(r=>result(r)===k).length;
  const a=c('win'),b=c('loss'),d=c('right'),n=group.length;
- set('cName',name()+' · 整单正确');
+ const title=limit()?' · 选对且找回':' · 整单正确';
+ set('tName','输出层微调'+title);set('cName',name()+title);
+ set('intro',limit()?'只计有故障报告的 '+n+' 单。全部选对时，最多找回 '+group.filter(reachable).length+' 单。':
+   n+' 单，来自 '+new Set(group.map(r=>r.repo)).size+' 个未参与训练的仓库。两条都判对才得分。');
  for(const [key,num] of [['t',a+d],['c',b+d]]){
    const pct=n?(100*num/n).toFixed(1)+'%':'0%';
    set(key+'Rate',n?pct:'—');set(key+'Count',num+' / '+n+' 单');$(key+'Bar').style.width=pct;
@@ -115,8 +129,7 @@ function refresh(){
  items=group.filter(r=>(f==='all'||result(r)===f)&&[r.id,r.repo,...r.turns].join(' ').toLowerCase().includes(t));
  index=0;show();
 }
-set('intro',rows.length+' 个工单，来自 '+new Set(rows.map(r=>r.repo)).size+' 个未参与训练的仓库。');
-for(const id of ['truth','method','filter','slice'])$(id).onchange=refresh;
+for(const id of ['truth','method','filter','slice','metric'])$(id).onchange=refresh;
 $('search').oninput=refresh;$('prev').onclick=()=>{if(index>0){index--;show()}};
 $('next').onclick=()=>{if(index+1<items.length){index++;show()}};
 refresh();
@@ -126,7 +139,7 @@ refresh();
 def render(rows):
     compact = []
     for r in rows:
-        view = {k:r[k] for k in ('id','turns','repo','source','gap','versions','choices','gold','blind','unanimous')}
+        view = {k:r[k] for k in ('id','turns','repo','source','gap','versions','choices','gold','blind','unanimous','ranks','prior')}
         view['queries'] = [query(r['repo'],v) for v in r['versions']]
         compact.append(view)
     data = json.dumps(compact, ensure_ascii=False, separators=(',',':')).replace('<',r'\u003c')
@@ -135,7 +148,7 @@ def render(rows):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--input', type=Path, default=Path('replay/dialogue.jsonl'))
+    parser.add_argument('--input', type=Path, default=Path('replay/cases.jsonl'))
     parser.add_argument('--output', type=Path, default=Path('工单复核.html'))
     args = parser.parse_args()
     args.output.write_bytes((render(lines(args.input))+'\n').encode())
