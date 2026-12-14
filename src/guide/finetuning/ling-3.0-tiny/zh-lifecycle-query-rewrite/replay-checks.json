@@ -25,6 +25,23 @@
     "field/run.json": "1a176b3c62e19be12484f6ced24fa5fa52371999cbac5d1acfdc93b4e9fbcb5b",
     "field/v1.jsonl": "bb6407958c010ea06ee241e0c343ebc25e6c3bf8171570a39cd6d508a898b0cb",
     "field_check.py": "f713a3e360e7bf606947bf0fc1577c1c945e9e8d42166f9cb80013c3cdeabbcf",
+    "fit_tickets.py": "1b0cff3fe1ec62d708fa256dc8755225e199f0e19f54fd908c02c490ca9b0ce7",
+    "focus/base-delta.json": "d773527138c09aba3a932c07ad46a9f5b05b9e49639779fd6ce595a4f9b070df",
+    "focus/base-scores.jsonl": "631e70cc43bf4871cd5bbbaf3f35bc2495b92b4ce85385d5ce1eef2ce882a547",
+    "focus/before-replay.json": "7dbe05dcce65f9868b2a85edc821d80a40c0894349d824d2a7e7e8c150b64d21",
+    "focus/fit.json": "824f84fccef17d48bf19b905207b7284cdfa6125617feafae96a6bcc851b8974",
+    "focus/freeze.json": "a3cb8bb8da375f51ae74eaaee60d1941a6a43d68049f083b6f0171306f402770",
+    "focus/inputs.jsonl": "cae9595465f22e0b0c03d3305c95b656d95f8292da2a7e147808202c81341412",
+    "focus/labels.jsonl": "c7f2b2e17b44ee814c04cc7faa3227f72f2f0a0a788e116870c2f943cd38d70d",
+    "focus/protocol.txt": "1118a55a0c536d6f6a64b3295bf67d01d654e5123cc5722db43d9101a92116e4",
+    "focus/run.json": "318bad6cf6c558f9d32fb86ca3eda2f3f3ddf591b6d688b5a0583584c2139f4b",
+    "focus/train.jsonl": "532421c535a91632afc466b62976fd3b23301ba2b28f2918cb961718cb120eff",
+    "focus/v1-delta.json": "a00659f5949bd6a0b228e50cc42b926538f30724a6f08af92b52d2c7fd91361c",
+    "focus/v1-scores.jsonl": "644c1b71ad4f916c7e9c88fe2133f61ce7c3d521c4dd5dc1a5b38176ff00f70c",
+    "focus_check.py": "f30bc22512206d597d6d2a5d3ced315acff70db4de2290101dfdd7d1729ff292",
+    "focus_data.py": "ec6a9fe5921c03a2448ef3fb6e9055b33d10f885eb91db2d75e61b40b0c50ffd",
+    "focus_query.py": "14240ca4bb4f6d8dd712be4c5e13be82959f54786936f36b767911c61d9b9bb5",
+    "focus_rules.py": "b954c6b7334dd2addd0cb4c93691b3c8f57e59d9a3f7bcbd34a9c4d36cd78fc4",
     "lifecycle_answer.py": "167b0d282892af78054f30b0d711255b747c56e46fc613e5ff4b8f561398ab42",
     "long-threads-predictions.jsonl": "ac94ba51e4a32aaba1ed495182a653711c4cd08b373ec35e1943b2a62ab6f7a1",
     "long-threads.jsonl": "befda704bb09ac63411193bc63850267277df8066cb88e66570c495514ecc30d",
@@ -62,10 +79,28 @@
     "reviewer-cases/protocol.txt": "3cfa619b50507c710d63b72edb620b0015a0012bcb775d41e369ff4d7014d2f4",
     "reviewer-cases/run.json": "a1054ac4983af0a77ed982f4985d442ad5b6137d429230ec252b234cc2dc6d24",
     "reviewer-cases/v1.jsonl": "a5cb411673a4217a9a2b144e79e3c09f17493ab700b7685f4145b9e327000726",
+    "test_focus.py": "8a8b0dc9c7e5b65762ef92cde49f5516cd83525fdb9538c595afcf8202aee04c",
     "test_recipe.py": "13076a93f0beb8171631fc12d7f36a64f0af7a3658cf6a64a8482b989008243f",
+    "ticket_check.py": "b13be7d25cd9631417cdeaa380279be9f72fe09e62c0da295a836e4d49aaa485",
+    "ticket_query.py": "6d1e393e6416a6ddb92c783d0887408a0d0de410ebbf347cb7062387d8f1607b",
+    "tickets/cross-run.json": "3b77dfe5252552fce1806080992f8c9aee1c6d9b9e3ef3093af90fb6fc724f26",
+    "tickets/cross.jsonl": "022a69bf5eb0ccbb63e194ac53647072c44cbd96496ff949a4c09d58964316bf",
+    "tickets/external-run.json": "4b4cf225b68bae39e99dc5f4fe9a99d2d4b23c2127217141fec0e4e95ec6ab04",
+    "tickets/external.jsonl": "553800503af43491692c836b40925c8449424634d01c318b9c438aade95b514b",
+    "tickets/fusion.json": "b0144f3cced878e0735fc484d7865f80d01cd5b681048201ac825426ac298eba",
+    "tickets/inputs.jsonl": "3054cf0ca1883880f3a373209de77688e60280620b1b4c1b615eb609391f5f69",
+    "tickets/labels.jsonl": "fe7a9b119341059d531d93f6d50d0ec5432809762adfa7034bdbbfc8753c9027",
+    "tickets/lexical.jsonl": "0efab64292b19af877a844e0396b64afa48cc9b0ccb0dd42ce30549f84be9adb",
+    "tickets/locked.json": "4a0afa9d3f7cbb898ec613c41079e3456cc8a9a856f117405c28f4ea372854f1",
+    "tickets/protocol.txt": "0664b536df12dcddd306fc7df8ea50385649daedc24b9f94054c1dbc64e9a29b",
+    "tickets/ticket-head.json": "78533c916dc7d352ee35027b51ead991500e0872b6e85b64d7da342cedc40aff",
+    "tickets/untuned-run.json": "710640e7b8f98cbaf94228e8b06c2512358c4a79bf55076e67a104f4b60434ff",
+    "tickets/untuned.jsonl": "f7a4b96b96d22a665ed028d8bf575d88f9529a017aa0b6785f08edf602dd5b35",
     "train_qlora.py": "9e93ba41b95c6bc1fdc1f581ec09d4ccee855209ba7abb2729b88c1bcdff48ad",
+    "tune_focus.py": "08762fd9aedbfd8074589e0433e70c97d3205387475252167ffc83892de19c52",
+    "untuned_tickets.py": "9992da48dee57d024236022b83ed63d5857f1c259a332bab3c998bf8c4bb617e",
     "verify_pairs.py": "0bea696277745f501f68e1ee70d54001686aef8a9bdae2fd6fc7124fac0f7b55",
-    "verify_recipe.py": "84466f776f0e61b10e0969bb1b57073a789d53d2ab2ae6e7cc3f3dfff3138569",
+    "verify_recipe.py": "fba30f20183bab278cc17344c94b5430a15fe2e037d6679ee05564d8d40ed6fc",
     "version-order-cases.jsonl": "01ef960c511ea6c217eaf35e2a57033308098088f24116d05987067f2e5ddd20",
     "version-order-predictions.jsonl": "f296e475ee15ea29c03e1dcf4e06582b9f2f66a52822ed8342b391ec6c3a7e9e"
   },
@@ -1703,6 +1738,2735 @@
             "wrong": 0,
             "confirm": 137,
             "unavailable": 0
+          }
+        }
+      }
+    },
+    "focus": {
+      "repositories": 168,
+      "panels": {
+        "all": {
+          "first": {
+            "correct": 113,
+            "total": 195,
+            "accuracy": 0.5794871794871795,
+            "balanced": 0.6177383997077092,
+            "older": [
+              23,
+              34
+            ],
+            "newer": [
+              90,
+              161
+            ]
+          },
+          "last": {
+            "correct": 82,
+            "total": 195,
+            "accuracy": 0.4205128205128205,
+            "balanced": 0.38226160029229084,
+            "older": [
+              11,
+              34
+            ],
+            "newer": [
+              71,
+              161
+            ]
+          },
+          "newer": {
+            "correct": 161,
+            "total": 195,
+            "accuracy": 0.8256410256410256,
+            "balanced": 0.5,
+            "older": [
+              0,
+              34
+            ],
+            "newer": [
+              161,
+              161
+            ]
+          },
+          "older": {
+            "correct": 34,
+            "total": 195,
+            "accuracy": 0.17435897435897435,
+            "balanced": 0.5,
+            "older": [
+              34,
+              34
+            ],
+            "newer": [
+              0,
+              161
+            ]
+          },
+          "cues": {
+            "correct": 178,
+            "total": 195,
+            "accuracy": 0.9128205128205128,
+            "balanced": 0.8544026306174644,
+            "older": [
+              26,
+              34
+            ],
+            "newer": [
+              152,
+              161
+            ]
+          },
+          "ngram": {
+            "correct": 115,
+            "total": 195,
+            "accuracy": 0.5897435897435898,
+            "balanced": 0.5311472415052978,
+            "older": [
+              15,
+              34
+            ],
+            "newer": [
+              100,
+              161
+            ]
+          },
+          "ngram_prior": {
+            "correct": 159,
+            "total": 195,
+            "accuracy": 0.8153846153846154,
+            "balanced": 0.5053891121666058,
+            "older": [
+              1,
+              34
+            ],
+            "newer": [
+              158,
+              161
+            ]
+          },
+          "base": {
+            "correct": 174,
+            "total": 195,
+            "accuracy": 0.8923076923076924,
+            "balanced": 0.8419802703690171,
+            "older": [
+              26,
+              34
+            ],
+            "newer": [
+              148,
+              161
+            ]
+          },
+          "base_prior": {
+            "correct": 176,
+            "total": 195,
+            "accuracy": 0.9025641025641026,
+            "balanced": 0.8017902813299234,
+            "older": [
+              22,
+              34
+            ],
+            "newer": [
+              154,
+              161
+            ]
+          },
+          "focus": {
+            "correct": 172,
+            "total": 195,
+            "accuracy": 0.882051282051282,
+            "balanced": 0.8357690902447936,
+            "older": [
+              26,
+              34
+            ],
+            "newer": [
+              146,
+              161
+            ]
+          },
+          "focus_prior": {
+            "correct": 174,
+            "total": 195,
+            "accuracy": 0.8923076923076924,
+            "balanced": 0.7027767628790647,
+            "older": [
+              14,
+              34
+            ],
+            "newer": [
+              160,
+              161
+            ]
+          },
+          "v1": {
+            "correct": 172,
+            "total": 195,
+            "accuracy": 0.882051282051282,
+            "balanced": 0.8125685056631349,
+            "older": [
+              24,
+              34
+            ],
+            "newer": [
+              148,
+              161
+            ]
+          },
+          "v1_prior": {
+            "correct": 175,
+            "total": 195,
+            "accuracy": 0.8974358974358975,
+            "balanced": 0.7754841066861528,
+            "older": [
+              20,
+              34
+            ],
+            "newer": [
+              155,
+              161
+            ]
+          },
+          "v1_focus": {
+            "correct": 175,
+            "total": 195,
+            "accuracy": 0.8974358974358975,
+            "balanced": 0.8682864450127876,
+            "older": [
+              28,
+              34
+            ],
+            "newer": [
+              147,
+              161
+            ]
+          },
+          "v1_focus_prior": {
+            "correct": 176,
+            "total": 195,
+            "accuracy": 0.9025641025641026,
+            "balanced": 0.7437888198757764,
+            "older": [
+              17,
+              34
+            ],
+            "newer": [
+              159,
+              161
+            ]
+          }
+        },
+        "thread": {
+          "first": {
+            "correct": 12,
+            "total": 21,
+            "accuracy": 0.5714285714285714,
+            "balanced": 0.5772727272727273,
+            "older": [
+              7,
+              10
+            ],
+            "newer": [
+              5,
+              11
+            ]
+          },
+          "last": {
+            "correct": 9,
+            "total": 21,
+            "accuracy": 0.42857142857142855,
+            "balanced": 0.42272727272727273,
+            "older": [
+              3,
+              10
+            ],
+            "newer": [
+              6,
+              11
+            ]
+          },
+          "newer": {
+            "correct": 11,
+            "total": 21,
+            "accuracy": 0.5238095238095238,
+            "balanced": 0.5,
+            "older": [
+              0,
+              10
+            ],
+            "newer": [
+              11,
+              11
+            ]
+          },
+          "older": {
+            "correct": 10,
+            "total": 21,
+            "accuracy": 0.47619047619047616,
+            "balanced": 0.5,
+            "older": [
+              10,
+              10
+            ],
+            "newer": [
+              0,
+              11
+            ]
+          },
+          "cues": {
+            "correct": 20,
+            "total": 21,
+            "accuracy": 0.9523809523809523,
+            "balanced": 0.95,
+            "older": [
+              9,
+              10
+            ],
+            "newer": [
+              11,
+              11
+            ]
+          },
+          "ngram": {
+            "correct": 10,
+            "total": 21,
+            "accuracy": 0.47619047619047616,
+            "balanced": 0.4636363636363636,
+            "older": [
+              2,
+              10
+            ],
+            "newer": [
+              8,
+              11
+            ]
+          },
+          "ngram_prior": {
+            "correct": 10,
+            "total": 21,
+            "accuracy": 0.47619047619047616,
+            "balanced": 0.45454545454545453,
+            "older": [
+              0,
+              10
+            ],
+            "newer": [
+              10,
+              11
+            ]
+          },
+          "base": {
+            "correct": 19,
+            "total": 21,
+            "accuracy": 0.9047619047619048,
+            "balanced": 0.9045454545454545,
+            "older": [
+              9,
+              10
+            ],
+            "newer": [
+              10,
+              11
+            ]
+          },
+          "base_prior": {
+            "correct": 18,
+            "total": 21,
+            "accuracy": 0.8571428571428571,
+            "balanced": 0.85,
+            "older": [
+              7,
+              10
+            ],
+            "newer": [
+              11,
+              11
+            ]
+          },
+          "focus": {
+            "correct": 18,
+            "total": 21,
+            "accuracy": 0.8571428571428571,
+            "balanced": 0.8545454545454545,
+            "older": [
+              8,
+              10
+            ],
+            "newer": [
+              10,
+              11
+            ]
+          },
+          "focus_prior": {
+            "correct": 15,
+            "total": 21,
+            "accuracy": 0.7142857142857143,
+            "balanced": 0.7,
+            "older": [
+              4,
+              10
+            ],
+            "newer": [
+              11,
+              11
+            ]
+          },
+          "v1": {
+            "correct": 20,
+            "total": 21,
+            "accuracy": 0.9523809523809523,
+            "balanced": 0.9545454545454546,
+            "older": [
+              10,
+              10
+            ],
+            "newer": [
+              10,
+              11
+            ]
+          },
+          "v1_prior": {
+            "correct": 19,
+            "total": 21,
+            "accuracy": 0.9047619047619048,
+            "balanced": 0.9,
+            "older": [
+              8,
+              10
+            ],
+            "newer": [
+              11,
+              11
+            ]
+          },
+          "v1_focus": {
+            "correct": 20,
+            "total": 21,
+            "accuracy": 0.9523809523809523,
+            "balanced": 0.9545454545454546,
+            "older": [
+              10,
+              10
+            ],
+            "newer": [
+              10,
+              11
+            ]
+          },
+          "v1_focus_prior": {
+            "correct": 17,
+            "total": 21,
+            "accuracy": 0.8095238095238095,
+            "balanced": 0.8,
+            "older": [
+              6,
+              10
+            ],
+            "newer": [
+              11,
+              11
+            ]
+          }
+        },
+        "comment": {
+          "first": {
+            "correct": 35,
+            "total": 65,
+            "accuracy": 0.5384615384615384,
+            "balanced": 0.5735294117647058,
+            "older": [
+              11,
+              17
+            ],
+            "newer": [
+              24,
+              48
+            ]
+          },
+          "last": {
+            "correct": 30,
+            "total": 65,
+            "accuracy": 0.46153846153846156,
+            "balanced": 0.42647058823529416,
+            "older": [
+              6,
+              17
+            ],
+            "newer": [
+              24,
+              48
+            ]
+          },
+          "newer": {
+            "correct": 48,
+            "total": 65,
+            "accuracy": 0.7384615384615385,
+            "balanced": 0.5,
+            "older": [
+              0,
+              17
+            ],
+            "newer": [
+              48,
+              48
+            ]
+          },
+          "older": {
+            "correct": 17,
+            "total": 65,
+            "accuracy": 0.26153846153846155,
+            "balanced": 0.5,
+            "older": [
+              17,
+              17
+            ],
+            "newer": [
+              0,
+              48
+            ]
+          },
+          "cues": {
+            "correct": 53,
+            "total": 65,
+            "accuracy": 0.8153846153846154,
+            "balanced": 0.7610294117647058,
+            "older": [
+              11,
+              17
+            ],
+            "newer": [
+              42,
+              48
+            ]
+          },
+          "ngram": {
+            "correct": 45,
+            "total": 65,
+            "accuracy": 0.6923076923076923,
+            "balanced": 0.6776960784313726,
+            "older": [
+              11,
+              17
+            ],
+            "newer": [
+              34,
+              48
+            ]
+          },
+          "ngram_prior": {
+            "correct": 48,
+            "total": 65,
+            "accuracy": 0.7384615384615385,
+            "balanced": 0.5189950980392156,
+            "older": [
+              1,
+              17
+            ],
+            "newer": [
+              47,
+              48
+            ]
+          },
+          "base": {
+            "correct": 57,
+            "total": 65,
+            "accuracy": 0.8769230769230769,
+            "balanced": 0.8026960784313726,
+            "older": [
+              11,
+              17
+            ],
+            "newer": [
+              46,
+              48
+            ]
+          },
+          "base_prior": {
+            "correct": 57,
+            "total": 65,
+            "accuracy": 0.8769230769230769,
+            "balanced": 0.7837009803921569,
+            "older": [
+              10,
+              17
+            ],
+            "newer": [
+              47,
+              48
+            ]
+          },
+          "focus": {
+            "correct": 54,
+            "total": 65,
+            "accuracy": 0.8307692307692308,
+            "balanced": 0.7714460784313726,
+            "older": [
+              11,
+              17
+            ],
+            "newer": [
+              43,
+              48
+            ]
+          },
+          "focus_prior": {
+            "correct": 54,
+            "total": 65,
+            "accuracy": 0.8307692307692308,
+            "balanced": 0.6764705882352942,
+            "older": [
+              6,
+              17
+            ],
+            "newer": [
+              48,
+              48
+            ]
+          },
+          "v1": {
+            "correct": 54,
+            "total": 65,
+            "accuracy": 0.8307692307692308,
+            "balanced": 0.7334558823529411,
+            "older": [
+              9,
+              17
+            ],
+            "newer": [
+              45,
+              48
+            ]
+          },
+          "v1_prior": {
+            "correct": 55,
+            "total": 65,
+            "accuracy": 0.8461538461538461,
+            "balanced": 0.7248774509803921,
+            "older": [
+              8,
+              17
+            ],
+            "newer": [
+              47,
+              48
+            ]
+          },
+          "v1_focus": {
+            "correct": 56,
+            "total": 65,
+            "accuracy": 0.8615384615384616,
+            "balanced": 0.8112745098039216,
+            "older": [
+              12,
+              17
+            ],
+            "newer": [
+              44,
+              48
+            ]
+          },
+          "v1_focus_prior": {
+            "correct": 55,
+            "total": 65,
+            "accuracy": 0.8461538461538461,
+            "balanced": 0.7058823529411764,
+            "older": [
+              7,
+              17
+            ],
+            "newer": [
+              48,
+              48
+            ]
+          }
+        },
+        "opening": {
+          "first": {
+            "correct": 66,
+            "total": 109,
+            "accuracy": 0.6055045871559633,
+            "balanced": 0.6561624649859944,
+            "older": [
+              5,
+              7
+            ],
+            "newer": [
+              61,
+              102
+            ]
+          },
+          "last": {
+            "correct": 43,
+            "total": 109,
+            "accuracy": 0.3944954128440367,
+            "balanced": 0.3438375350140056,
+            "older": [
+              2,
+              7
+            ],
+            "newer": [
+              41,
+              102
+            ]
+          },
+          "newer": {
+            "correct": 102,
+            "total": 109,
+            "accuracy": 0.9357798165137615,
+            "balanced": 0.5,
+            "older": [
+              0,
+              7
+            ],
+            "newer": [
+              102,
+              102
+            ]
+          },
+          "older": {
+            "correct": 7,
+            "total": 109,
+            "accuracy": 0.06422018348623854,
+            "balanced": 0.5,
+            "older": [
+              7,
+              7
+            ],
+            "newer": [
+              0,
+              102
+            ]
+          },
+          "cues": {
+            "correct": 105,
+            "total": 109,
+            "accuracy": 0.963302752293578,
+            "balanced": 0.9138655462184874,
+            "older": [
+              6,
+              7
+            ],
+            "newer": [
+              99,
+              102
+            ]
+          },
+          "ngram": {
+            "correct": 60,
+            "total": 109,
+            "accuracy": 0.5504587155963303,
+            "balanced": 0.4271708683473389,
+            "older": [
+              2,
+              7
+            ],
+            "newer": [
+              58,
+              102
+            ]
+          },
+          "ngram_prior": {
+            "correct": 101,
+            "total": 109,
+            "accuracy": 0.926605504587156,
+            "balanced": 0.4950980392156863,
+            "older": [
+              0,
+              7
+            ],
+            "newer": [
+              101,
+              102
+            ]
+          },
+          "base": {
+            "correct": 98,
+            "total": 109,
+            "accuracy": 0.8990825688073395,
+            "balanced": 0.8795518207282913,
+            "older": [
+              6,
+              7
+            ],
+            "newer": [
+              92,
+              102
+            ]
+          },
+          "base_prior": {
+            "correct": 101,
+            "total": 109,
+            "accuracy": 0.926605504587156,
+            "balanced": 0.8277310924369747,
+            "older": [
+              5,
+              7
+            ],
+            "newer": [
+              96,
+              102
+            ]
+          },
+          "focus": {
+            "correct": 100,
+            "total": 109,
+            "accuracy": 0.9174311926605505,
+            "balanced": 0.9558823529411764,
+            "older": [
+              7,
+              7
+            ],
+            "newer": [
+              93,
+              102
+            ]
+          },
+          "focus_prior": {
+            "correct": 105,
+            "total": 109,
+            "accuracy": 0.963302752293578,
+            "balanced": 0.780812324929972,
+            "older": [
+              4,
+              7
+            ],
+            "newer": [
+              101,
+              102
+            ]
+          },
+          "v1": {
+            "correct": 98,
+            "total": 109,
+            "accuracy": 0.8990825688073395,
+            "balanced": 0.8130252100840336,
+            "older": [
+              5,
+              7
+            ],
+            "newer": [
+              93,
+              102
+            ]
+          },
+          "v1_prior": {
+            "correct": 101,
+            "total": 109,
+            "accuracy": 0.926605504587156,
+            "balanced": 0.761204481792717,
+            "older": [
+              4,
+              7
+            ],
+            "newer": [
+              97,
+              102
+            ]
+          },
+          "v1_focus": {
+            "correct": 99,
+            "total": 109,
+            "accuracy": 0.908256880733945,
+            "balanced": 0.884453781512605,
+            "older": [
+              6,
+              7
+            ],
+            "newer": [
+              93,
+              102
+            ]
+          },
+          "v1_focus_prior": {
+            "correct": 104,
+            "total": 109,
+            "accuracy": 0.9541284403669725,
+            "balanced": 0.7759103641456582,
+            "older": [
+              4,
+              7
+            ],
+            "newer": [
+              100,
+              102
+            ]
+          }
+        }
+      },
+      "paired": {
+        "newer": {
+          "won": 26,
+          "lost": 15,
+          "tied": 154,
+          "accuracy_ci": [
+            -0.009950248756218905,
+            0.1179245283018868
+          ],
+          "balanced_ci": [
+            0.2462422634836428,
+            0.41362608976428805
+          ]
+        },
+        "cues": {
+          "won": 10,
+          "lost": 16,
+          "tied": 169,
+          "accuracy_ci": [
+            -0.08542713567839195,
+            0.02
+          ],
+          "balanced_ci": [
+            -0.08453496755587599,
+            0.046949760765550234
+          ]
+        },
+        "ngram": {
+          "won": 70,
+          "lost": 13,
+          "tied": 112,
+          "accuracy_ci": [
+            0.20408163265306123,
+            0.3811881188118812
+          ],
+          "balanced_ci": [
+            0.17470300489168414,
+            0.4342857142857143
+          ]
+        },
+        "ngram_prior": {
+          "won": 28,
+          "lost": 15,
+          "tied": 152,
+          "accuracy_ci": [
+            0.0,
+            0.12953367875647667
+          ],
+          "balanced_ci": [
+            0.23906432748538015,
+            0.4118116520351157
+          ]
+        },
+        "base": {
+          "won": 13,
+          "lost": 15,
+          "tied": 167,
+          "accuracy_ci": [
+            -0.07065217391304347,
+            0.04784688995215311
+          ],
+          "balanced_ci": [
+            -0.10608108108108108,
+            0.09691119691119691
+          ]
+        },
+        "v1": {
+          "won": 15,
+          "lost": 15,
+          "tied": 165,
+          "accuracy_ci": [
+            -0.0582010582010582,
+            0.05759162303664921
+          ],
+          "balanced_ci": [
+            -0.07381748686096512,
+            0.11628919860627177
+          ]
+        },
+        "v1_focus": {
+          "won": 7,
+          "lost": 10,
+          "tied": 178,
+          "accuracy_ci": [
+            -0.05851063829787234,
+            0.024509803921568627
+          ],
+          "balanced_ci": [
+            -0.09539270253555968,
+            0.026041666666666664
+          ]
+        }
+      }
+    },
+    "tickets": {
+      "cross": {
+        "repositories": 168,
+        "panels": {
+          "comment": {
+            "v1_dual": {
+              "correct": 61,
+              "total": 65,
+              "accuracy": 0.9384615384615385,
+              "balanced": 0.9013480392156863,
+              "older": [
+                14,
+                17
+              ],
+              "newer": [
+                47,
+                48
+              ]
+            },
+            "v1_bias": {
+              "correct": 59,
+              "total": 65,
+              "accuracy": 0.9076923076923077,
+              "balanced": 0.8425245098039216,
+              "older": [
+                12,
+                17
+              ],
+              "newer": [
+                47,
+                48
+              ]
+            },
+            "semantic": {
+              "correct": 61,
+              "total": 65,
+              "accuracy": 0.9384615384615385,
+              "balanced": 0.9013480392156863,
+              "older": [
+                14,
+                17
+              ],
+              "newer": [
+                47,
+                48
+              ]
+            },
+            "ticket": {
+              "correct": 61,
+              "total": 65,
+              "accuracy": 0.9384615384615385,
+              "balanced": 0.9013480392156863,
+              "older": [
+                14,
+                17
+              ],
+              "newer": [
+                47,
+                48
+              ]
+            },
+            "char_real": {
+              "correct": 47,
+              "total": 65,
+              "accuracy": 0.7230769230769231,
+              "balanced": 0.7175245098039216,
+              "older": [
+                12,
+                17
+              ],
+              "newer": [
+                35,
+                48
+              ]
+            },
+            "char_prior": {
+              "correct": 50,
+              "total": 65,
+              "accuracy": 0.7692307692307693,
+              "balanced": 0.5588235294117647,
+              "older": [
+                2,
+                17
+              ],
+              "newer": [
+                48,
+                48
+              ]
+            },
+            "cues": {
+              "correct": 53,
+              "total": 65,
+              "accuracy": 0.8153846153846154,
+              "balanced": 0.7610294117647058,
+              "older": [
+                11,
+                17
+              ],
+              "newer": [
+                42,
+                48
+              ]
+            },
+            "newer": {
+              "correct": 48,
+              "total": 65,
+              "accuracy": 0.7384615384615385,
+              "balanced": 0.5,
+              "older": [
+                0,
+                17
+              ],
+              "newer": [
+                48,
+                48
+              ]
+            },
+            "first": {
+              "correct": 35,
+              "total": 65,
+              "accuracy": 0.5384615384615384,
+              "balanced": 0.5735294117647058,
+              "older": [
+                11,
+                17
+              ],
+              "newer": [
+                24,
+                48
+              ]
+            },
+            "last": {
+              "correct": 30,
+              "total": 65,
+              "accuracy": 0.46153846153846156,
+              "balanced": 0.42647058823529416,
+              "older": [
+                6,
+                17
+              ],
+              "newer": [
+                24,
+                48
+              ]
+            },
+            "ling": {
+              "correct": 60,
+              "total": 65,
+              "accuracy": 0.9230769230769231,
+              "balanced": 0.8719362745098038,
+              "older": [
+                13,
+                17
+              ],
+              "newer": [
+                47,
+                48
+              ]
+            }
+          },
+          "opening": {
+            "v1_dual": {
+              "correct": 101,
+              "total": 109,
+              "accuracy": 0.926605504587156,
+              "balanced": 0.8942577030812324,
+              "older": [
+                6,
+                7
+              ],
+              "newer": [
+                95,
+                102
+              ]
+            },
+            "v1_bias": {
+              "correct": 106,
+              "total": 109,
+              "accuracy": 0.9724770642201835,
+              "balanced": 0.9187675070028011,
+              "older": [
+                6,
+                7
+              ],
+              "newer": [
+                100,
+                102
+              ]
+            },
+            "semantic": {
+              "correct": 103,
+              "total": 109,
+              "accuracy": 0.944954128440367,
+              "balanced": 0.9705882352941176,
+              "older": [
+                7,
+                7
+              ],
+              "newer": [
+                96,
+                102
+              ]
+            },
+            "ticket": {
+              "correct": 104,
+              "total": 109,
+              "accuracy": 0.9541284403669725,
+              "balanced": 0.9754901960784313,
+              "older": [
+                7,
+                7
+              ],
+              "newer": [
+                97,
+                102
+              ]
+            },
+            "char_real": {
+              "correct": 92,
+              "total": 109,
+              "accuracy": 0.8440366972477065,
+              "balanced": 0.7836134453781513,
+              "older": [
+                5,
+                7
+              ],
+              "newer": [
+                87,
+                102
+              ]
+            },
+            "char_prior": {
+              "correct": 104,
+              "total": 109,
+              "accuracy": 0.9541284403669725,
+              "balanced": 0.6428571428571428,
+              "older": [
+                2,
+                7
+              ],
+              "newer": [
+                102,
+                102
+              ]
+            },
+            "cues": {
+              "correct": 105,
+              "total": 109,
+              "accuracy": 0.963302752293578,
+              "balanced": 0.9138655462184874,
+              "older": [
+                6,
+                7
+              ],
+              "newer": [
+                99,
+                102
+              ]
+            },
+            "newer": {
+              "correct": 102,
+              "total": 109,
+              "accuracy": 0.9357798165137615,
+              "balanced": 0.5,
+              "older": [
+                0,
+                7
+              ],
+              "newer": [
+                102,
+                102
+              ]
+            },
+            "first": {
+              "correct": 66,
+              "total": 109,
+              "accuracy": 0.6055045871559633,
+              "balanced": 0.6561624649859944,
+              "older": [
+                5,
+                7
+              ],
+              "newer": [
+                61,
+                102
+              ]
+            },
+            "last": {
+              "correct": 43,
+              "total": 109,
+              "accuracy": 0.3944954128440367,
+              "balanced": 0.3438375350140056,
+              "older": [
+                2,
+                7
+              ],
+              "newer": [
+                41,
+                102
+              ]
+            },
+            "ling": {
+              "correct": 102,
+              "total": 109,
+              "accuracy": 0.9357798165137615,
+              "balanced": 0.8991596638655461,
+              "older": [
+                6,
+                7
+              ],
+              "newer": [
+                96,
+                102
+              ]
+            }
+          },
+          "thread": {
+            "v1_dual": {
+              "correct": 20,
+              "total": 21,
+              "accuracy": 0.9523809523809523,
+              "balanced": 0.95,
+              "older": [
+                9,
+                10
+              ],
+              "newer": [
+                11,
+                11
+              ]
+            },
+            "v1_bias": {
+              "correct": 19,
+              "total": 21,
+              "accuracy": 0.9047619047619048,
+              "balanced": 0.9,
+              "older": [
+                8,
+                10
+              ],
+              "newer": [
+                11,
+                11
+              ]
+            },
+            "semantic": {
+              "correct": 19,
+              "total": 21,
+              "accuracy": 0.9047619047619048,
+              "balanced": 0.9,
+              "older": [
+                8,
+                10
+              ],
+              "newer": [
+                11,
+                11
+              ]
+            },
+            "ticket": {
+              "correct": 19,
+              "total": 21,
+              "accuracy": 0.9047619047619048,
+              "balanced": 0.9,
+              "older": [
+                8,
+                10
+              ],
+              "newer": [
+                11,
+                11
+              ]
+            },
+            "char_real": {
+              "correct": 13,
+              "total": 21,
+              "accuracy": 0.6190476190476191,
+              "balanced": 0.6181818181818182,
+              "older": [
+                6,
+                10
+              ],
+              "newer": [
+                7,
+                11
+              ]
+            },
+            "char_prior": {
+              "correct": 10,
+              "total": 21,
+              "accuracy": 0.47619047619047616,
+              "balanced": 0.45454545454545453,
+              "older": [
+                0,
+                10
+              ],
+              "newer": [
+                10,
+                11
+              ]
+            },
+            "cues": {
+              "correct": 20,
+              "total": 21,
+              "accuracy": 0.9523809523809523,
+              "balanced": 0.95,
+              "older": [
+                9,
+                10
+              ],
+              "newer": [
+                11,
+                11
+              ]
+            },
+            "newer": {
+              "correct": 11,
+              "total": 21,
+              "accuracy": 0.5238095238095238,
+              "balanced": 0.5,
+              "older": [
+                0,
+                10
+              ],
+              "newer": [
+                11,
+                11
+              ]
+            },
+            "first": {
+              "correct": 12,
+              "total": 21,
+              "accuracy": 0.5714285714285714,
+              "balanced": 0.5772727272727273,
+              "older": [
+                7,
+                10
+              ],
+              "newer": [
+                5,
+                11
+              ]
+            },
+            "last": {
+              "correct": 9,
+              "total": 21,
+              "accuracy": 0.42857142857142855,
+              "balanced": 0.42272727272727273,
+              "older": [
+                3,
+                10
+              ],
+              "newer": [
+                6,
+                11
+              ]
+            },
+            "ling": {
+              "correct": 20,
+              "total": 21,
+              "accuracy": 0.9523809523809523,
+              "balanced": 0.95,
+              "older": [
+                9,
+                10
+              ],
+              "newer": [
+                11,
+                11
+              ]
+            }
+          },
+          "all": {
+            "v1_dual": {
+              "correct": 182,
+              "total": 195,
+              "accuracy": 0.9333333333333333,
+              "balanced": 0.9016258677383997,
+              "older": [
+                29,
+                34
+              ],
+              "newer": [
+                153,
+                161
+              ]
+            },
+            "v1_bias": {
+              "correct": 184,
+              "total": 195,
+              "accuracy": 0.9435897435897436,
+              "balanced": 0.8730361709901351,
+              "older": [
+                26,
+                34
+              ],
+              "newer": [
+                158,
+                161
+              ]
+            },
+            "semantic": {
+              "correct": 183,
+              "total": 195,
+              "accuracy": 0.9384615384615385,
+              "balanced": 0.9047314578005115,
+              "older": [
+                29,
+                34
+              ],
+              "newer": [
+                154,
+                161
+              ]
+            },
+            "ticket": {
+              "correct": 184,
+              "total": 195,
+              "accuracy": 0.9435897435897436,
+              "balanced": 0.9078370478626233,
+              "older": [
+                29,
+                34
+              ],
+              "newer": [
+                155,
+                161
+              ]
+            },
+            "char_real": {
+              "correct": 152,
+              "total": 195,
+              "accuracy": 0.7794871794871795,
+              "balanced": 0.7388564121300694,
+              "older": [
+                23,
+                34
+              ],
+              "newer": [
+                129,
+                161
+              ]
+            },
+            "char_prior": {
+              "correct": 164,
+              "total": 195,
+              "accuracy": 0.841025641025641,
+              "balanced": 0.5557179393496529,
+              "older": [
+                4,
+                34
+              ],
+              "newer": [
+                160,
+                161
+              ]
+            },
+            "cues": {
+              "correct": 178,
+              "total": 195,
+              "accuracy": 0.9128205128205128,
+              "balanced": 0.8544026306174644,
+              "older": [
+                26,
+                34
+              ],
+              "newer": [
+                152,
+                161
+              ]
+            },
+            "newer": {
+              "correct": 161,
+              "total": 195,
+              "accuracy": 0.8256410256410256,
+              "balanced": 0.5,
+              "older": [
+                0,
+                34
+              ],
+              "newer": [
+                161,
+                161
+              ]
+            },
+            "first": {
+              "correct": 113,
+              "total": 195,
+              "accuracy": 0.5794871794871795,
+              "balanced": 0.6177383997077092,
+              "older": [
+                23,
+                34
+              ],
+              "newer": [
+                90,
+                161
+              ]
+            },
+            "last": {
+              "correct": 82,
+              "total": 195,
+              "accuracy": 0.4205128205128205,
+              "balanced": 0.38226160029229084,
+              "older": [
+                11,
+                34
+              ],
+              "newer": [
+                71,
+                161
+              ]
+            },
+            "ling": {
+              "correct": 182,
+              "total": 195,
+              "accuracy": 0.9333333333333333,
+              "balanced": 0.8900255754475703,
+              "older": [
+                28,
+                34
+              ],
+              "newer": [
+                154,
+                161
+              ]
+            }
+          }
+        },
+        "paired": {
+          "ticket-ling": {
+            "won": 4,
+            "lost": 2,
+            "tied": 189,
+            "net_count_ci": [
+              -2,
+              7
+            ]
+          },
+          "ticket-cues": {
+            "won": 13,
+            "lost": 7,
+            "tied": 175,
+            "net_count_ci": [
+              -3,
+              14
+            ]
+          },
+          "ticket-newer": {
+            "won": 29,
+            "lost": 6,
+            "tied": 160,
+            "net_count_ci": [
+              13,
+              34
+            ]
+          },
+          "ticket-v1_dual": {
+            "won": 3,
+            "lost": 1,
+            "tied": 191,
+            "net_count_ci": [
+              -2,
+              6
+            ]
+          },
+          "ticket-v1_bias": {
+            "won": 3,
+            "lost": 3,
+            "tied": 189,
+            "net_count_ci": [
+              -5,
+              4
+            ]
+          },
+          "ticket-char_real": {
+            "won": 40,
+            "lost": 8,
+            "tied": 147,
+            "net_count_ci": [
+              19,
+              45
+            ]
+          },
+          "ticket-char_prior": {
+            "won": 26,
+            "lost": 6,
+            "tied": 163,
+            "net_count_ci": [
+              10,
+              31
+            ]
+          }
+        }
+      },
+      "external": {
+        "repositories": 60,
+        "panels": {
+          "comment": {
+            "v1_dual": {
+              "correct": 2,
+              "total": 2,
+              "accuracy": 1.0,
+              "balanced": null,
+              "older": [
+                0,
+                0
+              ],
+              "newer": [
+                2,
+                2
+              ]
+            },
+            "v1_bias": {
+              "correct": 2,
+              "total": 2,
+              "accuracy": 1.0,
+              "balanced": null,
+              "older": [
+                0,
+                0
+              ],
+              "newer": [
+                2,
+                2
+              ]
+            },
+            "semantic": {
+              "correct": 2,
+              "total": 2,
+              "accuracy": 1.0,
+              "balanced": null,
+              "older": [
+                0,
+                0
+              ],
+              "newer": [
+                2,
+                2
+              ]
+            },
+            "ticket": {
+              "correct": 2,
+              "total": 2,
+              "accuracy": 1.0,
+              "balanced": null,
+              "older": [
+                0,
+                0
+              ],
+              "newer": [
+                2,
+                2
+              ]
+            },
+            "char_real": {
+              "correct": 2,
+              "total": 2,
+              "accuracy": 1.0,
+              "balanced": null,
+              "older": [
+                0,
+                0
+              ],
+              "newer": [
+                2,
+                2
+              ]
+            },
+            "char_prior": {
+              "correct": 2,
+              "total": 2,
+              "accuracy": 1.0,
+              "balanced": null,
+              "older": [
+                0,
+                0
+              ],
+              "newer": [
+                2,
+                2
+              ]
+            },
+            "local": {
+              "correct": 2,
+              "total": 2,
+              "accuracy": 1.0,
+              "balanced": null,
+              "older": [
+                0,
+                0
+              ],
+              "newer": [
+                2,
+                2
+              ]
+            },
+            "with_v1": {
+              "correct": 2,
+              "total": 2,
+              "accuracy": 1.0,
+              "balanced": null,
+              "older": [
+                0,
+                0
+              ],
+              "newer": [
+                2,
+                2
+              ]
+            },
+            "with_tune": {
+              "correct": 2,
+              "total": 2,
+              "accuracy": 1.0,
+              "balanced": null,
+              "older": [
+                0,
+                0
+              ],
+              "newer": [
+                2,
+                2
+              ]
+            },
+            "cues": {
+              "correct": 2,
+              "total": 2,
+              "accuracy": 1.0,
+              "balanced": null,
+              "older": [
+                0,
+                0
+              ],
+              "newer": [
+                2,
+                2
+              ]
+            },
+            "newer": {
+              "correct": 2,
+              "total": 2,
+              "accuracy": 1.0,
+              "balanced": null,
+              "older": [
+                0,
+                0
+              ],
+              "newer": [
+                2,
+                2
+              ]
+            },
+            "first": {
+              "correct": 0,
+              "total": 2,
+              "accuracy": 0.0,
+              "balanced": null,
+              "older": [
+                0,
+                0
+              ],
+              "newer": [
+                0,
+                2
+              ]
+            },
+            "last": {
+              "correct": 2,
+              "total": 2,
+              "accuracy": 1.0,
+              "balanced": null,
+              "older": [
+                0,
+                0
+              ],
+              "newer": [
+                2,
+                2
+              ]
+            },
+            "ling": {
+              "correct": 2,
+              "total": 2,
+              "accuracy": 1.0,
+              "balanced": null,
+              "older": [
+                0,
+                0
+              ],
+              "newer": [
+                2,
+                2
+              ]
+            }
+          },
+          "opening": {
+            "v1_dual": {
+              "correct": 47,
+              "total": 50,
+              "accuracy": 0.94,
+              "balanced": 0.9615384615384616,
+              "older": [
+                11,
+                11
+              ],
+              "newer": [
+                36,
+                39
+              ]
+            },
+            "v1_bias": {
+              "correct": 47,
+              "total": 50,
+              "accuracy": 0.94,
+              "balanced": 0.8962703962703963,
+              "older": [
+                9,
+                11
+              ],
+              "newer": [
+                38,
+                39
+              ]
+            },
+            "semantic": {
+              "correct": 48,
+              "total": 50,
+              "accuracy": 0.96,
+              "balanced": 0.9743589743589743,
+              "older": [
+                11,
+                11
+              ],
+              "newer": [
+                37,
+                39
+              ]
+            },
+            "ticket": {
+              "correct": 47,
+              "total": 50,
+              "accuracy": 0.94,
+              "balanced": 0.9289044289044288,
+              "older": [
+                10,
+                11
+              ],
+              "newer": [
+                37,
+                39
+              ]
+            },
+            "char_real": {
+              "correct": 38,
+              "total": 50,
+              "accuracy": 0.76,
+              "balanced": 0.7156177156177156,
+              "older": [
+                7,
+                11
+              ],
+              "newer": [
+                31,
+                39
+              ]
+            },
+            "char_prior": {
+              "correct": 40,
+              "total": 50,
+              "accuracy": 0.8,
+              "balanced": 0.5454545454545454,
+              "older": [
+                1,
+                11
+              ],
+              "newer": [
+                39,
+                39
+              ]
+            },
+            "local": {
+              "correct": 45,
+              "total": 50,
+              "accuracy": 0.9,
+              "balanced": 0.8706293706293706,
+              "older": [
+                9,
+                11
+              ],
+              "newer": [
+                36,
+                39
+              ]
+            },
+            "with_v1": {
+              "correct": 49,
+              "total": 50,
+              "accuracy": 0.98,
+              "balanced": 0.9871794871794872,
+              "older": [
+                11,
+                11
+              ],
+              "newer": [
+                38,
+                39
+              ]
+            },
+            "with_tune": {
+              "correct": 49,
+              "total": 50,
+              "accuracy": 0.98,
+              "balanced": 0.9871794871794872,
+              "older": [
+                11,
+                11
+              ],
+              "newer": [
+                38,
+                39
+              ]
+            },
+            "cues": {
+              "correct": 44,
+              "total": 50,
+              "accuracy": 0.88,
+              "balanced": 0.8904428904428905,
+              "older": [
+                10,
+                11
+              ],
+              "newer": [
+                34,
+                39
+              ]
+            },
+            "newer": {
+              "correct": 39,
+              "total": 50,
+              "accuracy": 0.78,
+              "balanced": 0.5,
+              "older": [
+                0,
+                11
+              ],
+              "newer": [
+                39,
+                39
+              ]
+            },
+            "first": {
+              "correct": 38,
+              "total": 50,
+              "accuracy": 0.76,
+              "balanced": 0.7156177156177156,
+              "older": [
+                7,
+                11
+              ],
+              "newer": [
+                31,
+                39
+              ]
+            },
+            "last": {
+              "correct": 12,
+              "total": 50,
+              "accuracy": 0.24,
+              "balanced": 0.2843822843822844,
+              "older": [
+                4,
+                11
+              ],
+              "newer": [
+                8,
+                39
+              ]
+            },
+            "ling": {
+              "correct": 48,
+              "total": 50,
+              "accuracy": 0.96,
+              "balanced": 0.9743589743589743,
+              "older": [
+                11,
+                11
+              ],
+              "newer": [
+                37,
+                39
+              ]
+            }
+          },
+          "thread": {
+            "v1_dual": {
+              "correct": 3,
+              "total": 3,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                2,
+                2
+              ],
+              "newer": [
+                1,
+                1
+              ]
+            },
+            "v1_bias": {
+              "correct": 3,
+              "total": 3,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                2,
+                2
+              ],
+              "newer": [
+                1,
+                1
+              ]
+            },
+            "semantic": {
+              "correct": 3,
+              "total": 3,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                2,
+                2
+              ],
+              "newer": [
+                1,
+                1
+              ]
+            },
+            "ticket": {
+              "correct": 3,
+              "total": 3,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                2,
+                2
+              ],
+              "newer": [
+                1,
+                1
+              ]
+            },
+            "char_real": {
+              "correct": 2,
+              "total": 3,
+              "accuracy": 0.6666666666666666,
+              "balanced": 0.75,
+              "older": [
+                1,
+                2
+              ],
+              "newer": [
+                1,
+                1
+              ]
+            },
+            "char_prior": {
+              "correct": 1,
+              "total": 3,
+              "accuracy": 0.3333333333333333,
+              "balanced": 0.5,
+              "older": [
+                0,
+                2
+              ],
+              "newer": [
+                1,
+                1
+              ]
+            },
+            "local": {
+              "correct": 3,
+              "total": 3,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                2,
+                2
+              ],
+              "newer": [
+                1,
+                1
+              ]
+            },
+            "with_v1": {
+              "correct": 3,
+              "total": 3,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                2,
+                2
+              ],
+              "newer": [
+                1,
+                1
+              ]
+            },
+            "with_tune": {
+              "correct": 3,
+              "total": 3,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                2,
+                2
+              ],
+              "newer": [
+                1,
+                1
+              ]
+            },
+            "cues": {
+              "correct": 3,
+              "total": 3,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                2,
+                2
+              ],
+              "newer": [
+                1,
+                1
+              ]
+            },
+            "newer": {
+              "correct": 1,
+              "total": 3,
+              "accuracy": 0.3333333333333333,
+              "balanced": 0.5,
+              "older": [
+                0,
+                2
+              ],
+              "newer": [
+                1,
+                1
+              ]
+            },
+            "first": {
+              "correct": 3,
+              "total": 3,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                2,
+                2
+              ],
+              "newer": [
+                1,
+                1
+              ]
+            },
+            "last": {
+              "correct": 0,
+              "total": 3,
+              "accuracy": 0.0,
+              "balanced": 0.0,
+              "older": [
+                0,
+                2
+              ],
+              "newer": [
+                0,
+                1
+              ]
+            },
+            "ling": {
+              "correct": 3,
+              "total": 3,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                2,
+                2
+              ],
+              "newer": [
+                1,
+                1
+              ]
+            }
+          },
+          "title_reply": {
+            "v1_dual": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                4,
+                4
+              ],
+              "newer": [
+                4,
+                4
+              ]
+            },
+            "v1_bias": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                4,
+                4
+              ],
+              "newer": [
+                4,
+                4
+              ]
+            },
+            "semantic": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                4,
+                4
+              ],
+              "newer": [
+                4,
+                4
+              ]
+            },
+            "ticket": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                4,
+                4
+              ],
+              "newer": [
+                4,
+                4
+              ]
+            },
+            "char_real": {
+              "correct": 6,
+              "total": 8,
+              "accuracy": 0.75,
+              "balanced": 0.75,
+              "older": [
+                2,
+                4
+              ],
+              "newer": [
+                4,
+                4
+              ]
+            },
+            "char_prior": {
+              "correct": 5,
+              "total": 8,
+              "accuracy": 0.625,
+              "balanced": 0.625,
+              "older": [
+                1,
+                4
+              ],
+              "newer": [
+                4,
+                4
+              ]
+            },
+            "local": {
+              "correct": 7,
+              "total": 8,
+              "accuracy": 0.875,
+              "balanced": 0.875,
+              "older": [
+                3,
+                4
+              ],
+              "newer": [
+                4,
+                4
+              ]
+            },
+            "with_v1": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                4,
+                4
+              ],
+              "newer": [
+                4,
+                4
+              ]
+            },
+            "with_tune": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                4,
+                4
+              ],
+              "newer": [
+                4,
+                4
+              ]
+            },
+            "cues": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                4,
+                4
+              ],
+              "newer": [
+                4,
+                4
+              ]
+            },
+            "newer": {
+              "correct": 4,
+              "total": 8,
+              "accuracy": 0.5,
+              "balanced": 0.5,
+              "older": [
+                0,
+                4
+              ],
+              "newer": [
+                4,
+                4
+              ]
+            },
+            "first": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                4,
+                4
+              ],
+              "newer": [
+                4,
+                4
+              ]
+            },
+            "last": {
+              "correct": 0,
+              "total": 8,
+              "accuracy": 0.0,
+              "balanced": 0.0,
+              "older": [
+                0,
+                4
+              ],
+              "newer": [
+                0,
+                4
+              ]
+            },
+            "ling": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0,
+              "balanced": 1.0,
+              "older": [
+                4,
+                4
+              ],
+              "newer": [
+                4,
+                4
+              ]
+            }
+          },
+          "all": {
+            "v1_dual": {
+              "correct": 60,
+              "total": 63,
+              "accuracy": 0.9523809523809523,
+              "balanced": 0.9673913043478262,
+              "older": [
+                17,
+                17
+              ],
+              "newer": [
+                43,
+                46
+              ]
+            },
+            "v1_bias": {
+              "correct": 60,
+              "total": 63,
+              "accuracy": 0.9523809523809523,
+              "balanced": 0.9303069053708439,
+              "older": [
+                15,
+                17
+              ],
+              "newer": [
+                45,
+                46
+              ]
+            },
+            "semantic": {
+              "correct": 61,
+              "total": 63,
+              "accuracy": 0.9682539682539683,
+              "balanced": 0.9782608695652174,
+              "older": [
+                17,
+                17
+              ],
+              "newer": [
+                44,
+                46
+              ]
+            },
+            "ticket": {
+              "correct": 60,
+              "total": 63,
+              "accuracy": 0.9523809523809523,
+              "balanced": 0.948849104859335,
+              "older": [
+                16,
+                17
+              ],
+              "newer": [
+                44,
+                46
+              ]
+            },
+            "char_real": {
+              "correct": 48,
+              "total": 63,
+              "accuracy": 0.7619047619047619,
+              "balanced": 0.7071611253196931,
+              "older": [
+                10,
+                17
+              ],
+              "newer": [
+                38,
+                46
+              ]
+            },
+            "char_prior": {
+              "correct": 48,
+              "total": 63,
+              "accuracy": 0.7619047619047619,
+              "balanced": 0.5588235294117647,
+              "older": [
+                2,
+                17
+              ],
+              "newer": [
+                46,
+                46
+              ]
+            },
+            "local": {
+              "correct": 57,
+              "total": 63,
+              "accuracy": 0.9047619047619048,
+              "balanced": 0.879156010230179,
+              "older": [
+                14,
+                17
+              ],
+              "newer": [
+                43,
+                46
+              ]
+            },
+            "with_v1": {
+              "correct": 62,
+              "total": 63,
+              "accuracy": 0.9841269841269841,
+              "balanced": 0.9891304347826086,
+              "older": [
+                17,
+                17
+              ],
+              "newer": [
+                45,
+                46
+              ]
+            },
+            "with_tune": {
+              "correct": 62,
+              "total": 63,
+              "accuracy": 0.9841269841269841,
+              "balanced": 0.9891304347826086,
+              "older": [
+                17,
+                17
+              ],
+              "newer": [
+                45,
+                46
+              ]
+            },
+            "cues": {
+              "correct": 57,
+              "total": 63,
+              "accuracy": 0.9047619047619048,
+              "balanced": 0.9162404092071611,
+              "older": [
+                16,
+                17
+              ],
+              "newer": [
+                41,
+                46
+              ]
+            },
+            "newer": {
+              "correct": 46,
+              "total": 63,
+              "accuracy": 0.7301587301587301,
+              "balanced": 0.5,
+              "older": [
+                0,
+                17
+              ],
+              "newer": [
+                46,
+                46
+              ]
+            },
+            "first": {
+              "correct": 49,
+              "total": 63,
+              "accuracy": 0.7777777777777778,
+              "balanced": 0.7736572890025575,
+              "older": [
+                13,
+                17
+              ],
+              "newer": [
+                36,
+                46
+              ]
+            },
+            "last": {
+              "correct": 14,
+              "total": 63,
+              "accuracy": 0.2222222222222222,
+              "balanced": 0.22634271099744246,
+              "older": [
+                4,
+                17
+              ],
+              "newer": [
+                10,
+                46
+              ]
+            },
+            "ling": {
+              "correct": 61,
+              "total": 63,
+              "accuracy": 0.9682539682539683,
+              "balanced": 0.9782608695652174,
+              "older": [
+                17,
+                17
+              ],
+              "newer": [
+                44,
+                46
+              ]
+            }
+          }
+        },
+        "paired": {
+          "ticket-ling": {
+            "won": 1,
+            "lost": 2,
+            "tied": 60,
+            "net_count_ci": [
+              -5,
+              2
+            ]
+          },
+          "ticket-cues": {
+            "won": 5,
+            "lost": 2,
+            "tied": 56,
+            "net_count_ci": [
+              -2,
+              8
+            ]
+          },
+          "ticket-newer": {
+            "won": 16,
+            "lost": 2,
+            "tied": 45,
+            "net_count_ci": [
+              6,
+              21
+            ]
+          },
+          "ticket-v1_dual": {
+            "won": 1,
+            "lost": 1,
+            "tied": 61,
+            "net_count_ci": [
+              -3,
+              3
+            ]
+          },
+          "ticket-v1_bias": {
+            "won": 1,
+            "lost": 1,
+            "tied": 61,
+            "net_count_ci": [
+              -3,
+              3
+            ]
+          },
+          "ticket-char_real": {
+            "won": 13,
+            "lost": 1,
+            "tied": 49,
+            "net_count_ci": [
+              6,
+              19
+            ]
+          },
+          "ticket-char_prior": {
+            "won": 14,
+            "lost": 2,
+            "tied": 47,
+            "net_count_ci": [
+              5,
+              19
+            ]
+          },
+          "with_tune-local": {
+            "won": 5,
+            "lost": 0,
+            "tied": 58,
+            "net_count_ci": [
+              1,
+              9
+            ]
+          },
+          "with_tune-with_v1": {
+            "won": 0,
+            "lost": 0,
+            "tied": 63,
+            "net_count_ci": [
+              0,
+              0
+            ]
+          },
+          "with_tune-cues": {
+            "won": 5,
+            "lost": 0,
+            "tied": 58,
+            "net_count_ci": [
+              1,
+              10
+            ]
           }
         }
       }

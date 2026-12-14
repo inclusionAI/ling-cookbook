@@ -15,6 +15,54 @@ kernelspec:
 
 After asking when Python 3.9 was released, a user follows up with “When did it stop receiving maintenance?” A standalone search query needs the version and the new lifecycle event. The adapter in this recipe generated “Python 3.9 停止维护的时间” for the Chinese dialogue in `example.json`.
 
+## Which version belongs in the search?
+
+A [kernel build report](https://github.com/hangc0276/Linux-Kernel-Learning/issues/1) describes an error in 2.6.24 and says it does not occur in 2.6.26. A nearby keyword points to 2.6.26. The model proposes `repo:hangc0276/Linux-Kernel-Learning is:issue "2.6.24"`. Replay this correction, a Kotlin upgrade that the model gets wrong, and a case where both fail.
+
+    python -B ticket_query.py --id e044
+    python -B ticket_query.py --id e039
+    python -B ticket_query.py --id e033
+    python -B ticket_check.py
+
+Run these with Python 3.10+ and the standard library. The first three print the candidate, competing choices, evidence URLs and annotation. The last prints the external panel. Use only when two numeric versions refer to the same component and the report contrasts one failing version with one working or fixed version. Ask for clarification otherwise. The metric checks the affected version string. The program never runs the suggested search. Retrieval success, causality, release dates and resolution are untested here.
+
+| Exact version matches | Five-fold development | New repositories |
+| --- | ---: | ---: |
+| Higher version | 161/195 | 46/63 |
+| Nearby failure and recovery cues | 178/195 | 57/63 |
+| Character logistic model, same training data | 152/195 | 48/63 |
+| Raw Ling, two prompts | 182/195 | 61/63 |
+| Step-120 LoRA, two prompts | 182/195 | 60/63 |
+| New residuals without the version-order term | 183/195 | 61/63 |
+| **Prespecified LoRA plus residuals and order term** | **184/195** | **60/63** |
+
+**Raw Ling with the same prompts got one more external case right.** Always picking the first mention, the cue rule, raw Ling and the adapted system all matched all 11 two-part examples. The net gain over cues came from openings (47 vs 44). These results do not establish an advantage from fine-tuning itself or on multi-turn requests.
+
+The new panel spans 60 repositories, with 50 opening excerpts, 2 comments, 8 title/reply pairs and 3 pairs of comments. Only the last 11 have two turns. The primary system identified 16/17 older and 44/46 newer failures. It gained five and lost two against the cue heuristic, with 56 ties. Resampling repositories 3,000 times gave a 95% interval of −2 to +8 net cases. The standalone gain remains uncertain. The adapted and unmodified two-prompt LoRA each won once against the other. Removing the order term got 61. This is an ablation and did not change the primary choice.
+
+A separate logistic combination of version order, cues and character scores trained on out-of-fold predictions got 57/63. Adding either two-prompt LoRA score gave 62/63. The adapted combination gained five cases and lost none against the local combination. Keep this separate from the standalone result and the 19 release questions below.
+
+### How to repeat both experiments
+
+First, a rank-one update of the A/B output rows trained on 130 synthetic contrasts fell from 174 to 172 matches on the 195 public issues. The cue rule got 178. We then treated all 195 as development, with exploratory five-fold splits by repository across 168 repositories. A final head trained on all development data was frozen before evaluation on separate repositories and disjoint version-masked texts. A duplicate id keyword crashed the first CPU replay. The original lock is `focus/before-replay.json`. Only the replay script digest changed in `focus/freeze.json`.
+
+Ask separately about failure and recovery with version numbers replaced by A and B, then exchange the aliases. For each prompt subtract final non-padding representations across the two orders, reversing the recovery contrast. Fit two rank-one residuals on the A/B output rows and one order coefficient by binary cross-entropy, 3,073 parameters in total. Keep the trunk and step-120 LoRA frozen. The primary score does not consume any cue scores. Adding only the learned order coefficient to the unmodified LoRA matched 60/63. No external labels entered training.
+
+[Development sources](focus/labels.jsonl) · [External inputs](tickets/inputs.jsonl) · [Labels and links](tickets/labels.jsonl) · [Protocol](tickets/protocol.txt) · [Head](tickets/ticket-head.json) · [Scores](tickets/external.jsonl) · [Untuned control](tickets/untuned.jsonl). Codex helped search, select, label and verify excerpts. One AI annotated this sample. There was no second human annotation. Markup and links were removed. Two comments may come from different users, with intervening posts omitted. Targeted search limits generalization and does not rule out pretraining overlap.
+
+Use the GPU environment below, select one BF16-capable CUDA device by UUID in CUDA_VISIBLE_DEVICES and put the [step-120 weights](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-zh-lifecycle-v1) in `adapter/`. In order, these commands train the folds and final head, predict without labels, score raw Ling on matching prompts and run a new request. With NF4 and BF16 on one A40, extracting the development and external features took about 196 and 77 seconds excluding loading. Compare outputs by id against the corresponding files in `tickets/`. Floating-point scores may vary by device and batch. The packaged replay continues to read the original records.
+
+    python fit_tickets.py --inputs focus/inputs.jsonl --labels focus/labels.jsonl --model models/Ling-3.0-tiny --adapter adapter --output refit
+    python fit_tickets.py --inputs tickets/inputs.jsonl --weights refit/ticket-head.json --model models/Ling-3.0-tiny --adapter adapter --output retest
+    python untuned_tickets.py --inputs focus/inputs.jsonl tickets/inputs.jsonl --model models/Ling-3.0-tiny --output raw-control
+    python ticket_query.py --model models/Ling-3.0-tiny --adapter adapter --repo demo/editor --text "之前 3.6.2 打不开共享目录，刚才装了 3.7.1 可以正常进了"
+
+Repeat the initial synthetic experiment in a working copy. To refit the combination on CPU, run `python ticket_check.py --fit-fusion` in a copy containing the desired `tickets/cross.jsonl`. This replaces the combination coefficients and character scores.
+
+    python focus_data.py
+    python tune_focus.py --fit --inputs focus/train.jsonl --model models/Ling-3.0-tiny --adapter adapter --output synthetic
+    python tune_focus.py --inputs focus/inputs.jsonl --weights synthetic --model models/Ling-3.0-tiny --adapter adapter --output synthetic-test
+
 ## Start with a wrong version
 
 A user mentions NumPy 1.23, then finds 1.25 in the lockfile. Asked when the lockfile version first shipped, the adapter still selects 1.23. Replay the failure and then confirm what to look up. The second command returns the snapshot date and provenance. A user correction earns no model credit.
@@ -31,7 +79,7 @@ If a version appears only in assistant messages, it is offered separately as unv
 
     python verify_recipe.py --fetch
 
-[Download the integrated replay bundle](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-review-20261214/ling-issue11-review-20261214.zip) and run `python -B verify_recipe.py` after extraction. The verifier checks 68 files and 14 result groups covering history baselines, diagnostics, transfer and automatic answer coverage. A mismatch returns a nonzero exit code. See `replay/` for per-case results and summaries. Interpret overlapping panels separately. CPU reranking uses saved generations. GPU regeneration is described below.
+[Download the integrated replay bundle](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-focus-20261214/ling-issue11-focus-20261214.zip) and run `python -B verify_recipe.py` after extraction. The verifier checks 103 files and 16 result groups covering history baselines, diagnostics, transfer and automatic answer coverage. A mismatch returns a nonzero exit code. See `replay/` for per-case results and summaries. Interpret overlapping panels separately. CPU reranking uses saved generations. GPU regeneration is described below.
 
 ## When can we skip a clarification?
 

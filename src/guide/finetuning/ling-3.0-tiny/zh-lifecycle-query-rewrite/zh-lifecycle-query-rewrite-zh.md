@@ -15,6 +15,54 @@ kernelspec:
 
 用户先问「Python 3.9 什么时候发布」，随后追问「那它什么时候停止维护」。独立检索需要补回版本，并保留这轮问的生命周期事件。加载本 Recipe 的 LoRA 后，示例输出为「Python 3.9 停止维护的时间」。
 
+## 工单说升级后恢复了，应该检索哪一版？
+
+[内核编译工单](https://github.com/hangc0276/Linux-Kernel-Learning/issues/1)在 2.6.24 遇到错误，2.6.26 没有该问题。按词与版本之间的距离匹配会选 2.6.26。模型选中 2.6.24，并生成 `repo:hangc0276/Linux-Kernel-Learning is:issue "2.6.24"`。另一个例子里，Kotlin 升级后恢复，模型却选了恢复后的版本。第三例中所有主要方法都错。点击检索前请核对原文。程序本身不发起搜索。
+
+    python -B ticket_query.py --id e044
+    python -B ticket_query.py --id e039
+    python -B ticket_query.py --id e033
+    python -B ticket_check.py
+
+命令在复核包或配套目录内用 Python 3.10+ 标准库重算。前三条显示候选、对照、来源和标注。末条打印各方法在外部集的表现。判对只要求定位工单中被报告故障的版本号。未评估搜索结果、归因、修复效果或发布日期。输入应当是同一组件的两个版本，一版出现故障，另一版正常或已修复。若两个都失败、版本涉及不同软件，或信息不足，请先澄清。
+
+| 同批真实工单上的版本命中数 | 开发集按仓库五折 | 独立仓库复测 |
+| --- | ---: | ---: |
+| 总选版本号较高者 | 161/195 | 46/63 |
+| 故障词与恢复词就近匹配 | 178/195 | 57/63 |
+| 字符分类器，同一批训练数据 | 152/195 | 48/63 |
+| Ling 基座，相同两问 | 182/195 | 61/63 |
+| 第 120 步 LoRA，相同两问 | 182/195 | 60/63 |
+| LoRA 加新输出权重，不用版本顺序项 | 183/195 | 61/63 |
+| **LoRA 加新输出权重，含版本顺序项，预定主方案** | **184/195** | **60/63** |
+
+**相同提示下，原生 Ling 在外测比主方案多答对一条。** 双片段的 11 例中，始终选首次提及的版本、就近规则、基座和主方案都全部命中。主方案相对就近规则多出的三条来自首帖（47 对 44）。现有证据支持在这个样本上提升版本定位，不能把差异归因于微调本身，也不能推断跨轮问答领先。
+
+外部集共 60 个训练外仓库。其中 50 条是首帖、2 条是评论、8 条是标题配回复、3 条是两条评论。只有后两类包含两个片段。命中较旧故障版本 16/17，较新版本 44/46。相对就近规则，主方案多答对 5 条、少答对 2 条、持平 56 条。按仓库重采样 3,000 次，净增条数的 95% 区间为 −2 至 8。看到了样本内优势，尚不足以确认稳定领先。新输出权重与双问 LoRA 总数相同，互有一胜。移除顺序项的 61 条属于消融，不据此改选主方案。
+
+另将版本顺序、词距和字符得分在开发集折外预测上拟合成无 Ling 组合，外部命中 57/63。加双问 LoRA 得分或加新模型得分均命中 62/63。新模型组合相对原组合净增 5 条，未损失原有命中。该数字只描述组合。它与前面 19 个日期追问的自动回答率分开统计。
+
+### 失败的第一轮与第二轮怎么复现
+
+第一轮使用 130 条合成对照，冻结基座，只学习 A/B 两个输出行的秩一增量。在 195 条公开工单上，原生单问 174 条，更新后 172 条，就近规则 178 条。此后把这 195 条转为开发数据，按 168 个仓库做五折验证，并在全部开发样本上训练一份用于外测的参数。五折数字有事后设计因素。另取 63 条，按仓库和版本替换后的文本排重，预测前固定输入、标注与权重。首轮复算曾因合并记录时传入两个 id 报错，已保留原清单 `focus/before-replay.json`，`focus/freeze.json` 只更新了这一处修正后的复算脚本摘要。
+
+第二轮沿用第 120 步 LoRA，分别问故障版和恢复版。将版本数字替换为 A、B，再交换代号，每条工单共四次前向计算。两问各取最后一个非填充位置的隐藏状态差，恢复版一问反向记分。用二元交叉熵拟合两组秩一输出增量与一个版本顺序系数，共 3,073 个参数。没有更新主干或原 LoRA，主方案不读规则得分。只加顺序系数的对照 `v1_bias` 在外测中命中 60/63。用开发集折外输出训练组合，外部标签不进入训练。
+
+[开发来源](focus/labels.jsonl) · [外测输入](tickets/inputs.jsonl) · [外测标注及链接](tickets/labels.jsonl) · [协议](tickets/protocol.txt) · [权重](tickets/ticket-head.json) · [逐条输出](tickets/external.jsonl) · [基座对照](tickets/untuned.jsonl)。Codex 协助检索中文公开讨论、筛选短摘、标注和写复算代码。摘录经过链接、标记和空白清理，有些评论来自不同用户，可能省略中间轮次。标注来自单个 AI，未经第二位人工标注者验证。定向检索可能偏向易识别的反馈，不能据此推算生产流量或排除预训练重叠。
+
+沿用下文的 GPU 环境，选定单张支持 BF16 的 CUDA 设备并按 UUID 设置 CUDA_VISIBLE_DEVICES。将基座放入 `models/Ling-3.0-tiny`，[原 LoRA](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-zh-lifecycle-v1) 解压到 `adapter/`。以下命令分别做五折与全量训练、无标签外测、同提示基座对照和单条在线计算。实测为 A40 上 NF4 主干、BF16 计算，开发集抽取特征约 196 秒，外测约 77 秒，均不含加载。新输出写入独立目录，复核包仍重放原始记录。复跑结果可按 id 与 `tickets/` 中同名文件比较，设备和批次可能影响浮点值。
+
+    python fit_tickets.py --inputs focus/inputs.jsonl --labels focus/labels.jsonl --model models/Ling-3.0-tiny --adapter adapter --output refit
+    python fit_tickets.py --inputs tickets/inputs.jsonl --weights refit/ticket-head.json --model models/Ling-3.0-tiny --adapter adapter --output retest
+    python untuned_tickets.py --inputs focus/inputs.jsonl tickets/inputs.jsonl --model models/Ling-3.0-tiny --output raw-control
+    python ticket_query.py --model models/Ling-3.0-tiny --adapter adapter --repo demo/editor --text "之前 3.6.2 打不开共享目录，刚才装了 3.7.1 可以正常进了"
+
+首轮可在工作副本中按以下顺序重跑。CPU 组合重拟合使用 `python ticket_check.py --fit-fusion`，它读取当前目录下 `tickets/cross.jsonl` 并重写组合系数和字符得分。请在副本中实验，保留原始复核包。
+
+    python focus_data.py
+    python tune_focus.py --fit --inputs focus/train.jsonl --model models/Ling-3.0-tiny --adapter adapter --output synthetic
+    python tune_focus.py --inputs focus/inputs.jsonl --weights synthetic --model models/Ling-3.0-tiny --adapter adapter --output synthetic-test
+
 ## 从一次查错版本开始
 
 用户先提到 NumPy 1.23，随后指出锁文件里写的是 1.25。追问「锁文件里那个版本第一次出正式版是哪天？」时，微调模型却选了 1.23。下面先重放这次失败，再由用户确认目标。后一条命令返回 1.25 的快照日期和出处。人工确认不计入模型命中。
@@ -31,7 +79,7 @@ kernelspec:
 
     python verify_recipe.py --fetch
 
-[下载整合复核包](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-review-20261214/ling-issue11-review-20261214.zip)，解压后直接运行 `python -B verify_recipe.py`。可校验 68 个文件及 14 组结果，包含历史基线、诊断、迁移和自动回答检查。失败时返回非零退出码。逐题记录与汇总在 `replay/`。面板有交集，请分组阅读。CPU 重排使用保存的生成结果，GPU 重新生成另见下文。
+[下载整合复核包](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-focus-20261214/ling-issue11-focus-20261214.zip)，解压后直接运行 `python -B verify_recipe.py`。可校验 103 个文件及 16 组结果，包含历史基线、诊断、迁移和自动回答检查。失败时返回非零退出码。逐题记录与汇总在 `replay/`。面板有交集，请分组阅读。CPU 重排使用保存的生成结果，GPU 重新生成另见下文。
 
 ## 什么时候能少问用户一次？
 

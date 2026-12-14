@@ -115,6 +115,10 @@ def compute(data, output):
         questions = {row['id']: row['follow_up'] for row in read_jsonl(directory / 'inputs.jsonl')}
         report[name]['train_question_matches'] = sum(questions[row['id']] in prompts for row in rows)
     report['coverage'] = coverage(output)
+    from focus_check import compute as focus_compute
+    report['focus'] = focus_compute(output)
+    from ticket_check import compute as ticket_compute
+    report['tickets'] = ticket_compute(output)
     return report
 
 
@@ -142,7 +146,7 @@ def main():
     write_json(output / 'summary.json', report)
     print('panel                     n     user     base       v1  train matches')
     for name, stats in report.items():
-        if name == 'coverage':
+        if name in ('coverage', 'focus', 'tickets'):
             continue
         group = stats.get('all', stats)
         metrics = group['methods']
@@ -154,6 +158,10 @@ def main():
         for method, counts in result['answers'].items():
             print(f"{panel:15} {method:14} {counts['correct']:6} {counts['wrong']:6}"
                   f" {counts['confirm']:8} {counts['unavailable']:12}")
+    from focus_check import show
+    show(report['focus']['panels']['all'])
+    print('Real-trained follow-up | external repositories')
+    show(report['tickets']['external']['panels']['all'])
     print('PASS | All input checks and expected metrics matched. Results:', output)
 
 
