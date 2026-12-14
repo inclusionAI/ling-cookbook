@@ -1,0 +1,30 @@
+{
+  "inputs_sha256": "477d99a534a623f23a2347331da814003313cccd6394c0d6057322e4c102b176",
+  "adapter_sha256": "4cf3b8460162bdd54cd824d740ec93303f16fa5414d9d3834fad1dac235681f6",
+  "model_revision": "0a9ee734a409577fa0cff0ff48b48df008e7d8d4",
+  "model_index_sha256": "84ef9fe8ef967eeb0545deb1d23c0ce54e86e6b18fa943a7903d7354a79f9cf9",
+  "gpu": "NVIDIA A40",
+  "decode": {
+    "batch_size": 8,
+    "batching": "equal_token_length",
+    "max_new_tokens": 48,
+    "use_cache": true,
+    "do_sample": false
+  },
+  "max_input": 208,
+  "n": 24,
+  "arms": {
+    "base": {
+      "sha256": "fd4b36f1985b20a1b14958f0608d5dfdd0fd08c1afcb9336f31dd82d87e2052a",
+      "seconds": 126.06,
+      "peak_reserved_mib": 10832,
+      "peak_allocated_mib": 7298
+    },
+    "v1": {
+      "sha256": "a5cb411673a4217a9a2b144e79e3c09f17493ab700b7685f4145b9e327000726",
+      "seconds": 75.92,
+      "peak_reserved_mib": 10844,
+      "peak_allocated_mib": 7298
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{"id":"t01","history":[{"role":"user","content":"weenas/castbay | sony+iPhone投屏直播，会不间断暂停"},{"role":"assistant","content":"你给的网页我这边打不开，所以没法用同一个直播源直接复现。"}],"follow_up":"什么时候发版呢"}
+{"id":"t02","history":[{"role":"user","content":"lukelwai/dbx-todo | 新建分组失败"},{"role":"assistant","content":"问题定位到了，不是数据/权限问题，是前端把点击事件对象当成了父分组 id。"}],"follow_up":"什么时候发布个修复版本呢"}
+{"id":"t03","history":[{"role":"user","content":"shihabal3amri/DiPlay | [Bug] 开机自启卡在carplay 已连接界面， 需要手动点打开carplay 才能进入"},{"role":"assistant","content":"我已经审核通过，会进下一个版本。"}],"follow_up":"下一版本什么时候发布呀， 好久没有发新版本了"}
+{"id":"t04","history":[{"role":"user","content":"opendatalab/MinerU | 图片上的公章内容识别不了"},{"role":"assistant","content":"4以后会整合backend，pipeline和vlm都会被整合进hybrid中并会提供多个档位"}],"follow_up":"4.0 版本预计什么时候发布？"}
+{"id":"t05","history":[{"role":"user","content":"dromara/Sa-Token | SpringBoot4版本适配"},{"role":"assistant","content":"适配中, 请大家耐心等待"}],"follow_up":"看到代码里已经有springboot4了 什么时候发布"}
+{"id":"t06","history":[{"role":"user","content":"PaddlePaddle/PaddleOCR | PPStructureV3，CPU版本内存泄漏且内存占用过大"},{"role":"assistant","content":"是的，这个问题在下个版本会得到解决"}],"follow_up":"请问3.0.2会在什么时候发布？有发布计划吗？"}
+{"id":"t07","history":[{"role":"user","content":"wuwentao/midea_ac_lan | 热水器无法设置温度。数值类型bug"},{"role":"assistant","content":"温度结果的问题，你需要配置"}],"follow_up":"请问0.6.8大概什么时候发布？目前我的热水器自动化暂时处于不可用的状态。"}
+{"id":"t08","history":[{"role":"user","content":"oldj/SwitchHosts | 应用后台会发起连接至199.59.243.225"},{"role":"assistant","content":"SwitchHosts 不会从网络上下载或执行代码"}],"follow_up":"4.2.0正式版什么时候发布呀"}
+{"id":"t09","history":[{"role":"user","content":"alibaba/fastjson2 | [BUG] fastjson2生成有$ref引用关系的数据序列化到文件后，解析json文件，不能转换为引用的对象，仍然是$ref"},{"role":"assistant","content":"请帮2.0.45-SNAPSHOT验证问题是否已经修复，我会尽快发布新版本"}],"follow_up":"2.0.45-SNAPSHOT验证没问题了，正式版本什么时候发布呢"}
+{"id":"t10","history":[{"role":"user","content":"DataLinkDC/dinky | [Bug] [Flink] After K8s Session runs the job, the console is always in the state of executing the job."},{"role":"assistant","content":"重启一下dinky，就可以了，这个会在1.0.2修复"}],"follow_up":"请问 1.0.2 预计什么时候发布，谢谢"}
+{"id":"t11","history":[{"role":"user","content":"1Panel-dev/1Panel | [FEATURE] OpenResty 支持HTTP3"},{"role":"assistant","content":"暂定 1Panel v2.0 版本支持。"}],"follow_up":"计划什么时候发布2.0版本呢,http3已经发布很久了"}
+{"id":"t12","history":[{"role":"user","content":"junjiem/dify-plugin-agent-mcp_sse | 模型不能选择本地部署的模型吗？"},{"role":"assistant","content":"下个版本我会将ReAct策略的LLM放开，不需要支持function call 或 tool call"}],"follow_up":"额外问一句，大佬，下个版本预计什么时候发布？"}
+{"id":"t13","history":[{"role":"user","content":"codexu/note-gen | 【help】mermaid部分格式还是有问题"},{"role":"assistant","content":"你是指设置Y轴范围？"}],"follow_up":"完美，预计什么时候发布？😄😄😄"}
+{"id":"t14","history":[{"role":"user","content":"NG-ZORRO/ng-zorro-antd | Angular 14 support"},{"role":"assistant","content":"We're already past early July, so any updates on when we can expect the new release?"}],"follow_up":"各位大哥，什么时候发布V14版本呢，期待~"}
+{"id":"t15","history":[{"role":"user","content":"Tencent/tdesign-react | [Form] FormList动态添加表单项默认数据不正确"},{"role":"assistant","content":"可以复现…争取这两周修一下，下次发版带上"}],"follow_up":"大概什么时候发版，我们现在有个需求被这个bug卡住了，可以给个具体时间吗？"}
+{"id":"t16","history":[{"role":"user","content":"jd-opensource/micro-app | 1.0.0-rc.4版本，不使用虚拟路由的情况下，子应用跳转，路由变化，页面内容没变"},{"role":"assistant","content":"问题已修复，近期会更新，感谢反馈"}],"follow_up":"您好，请问什么时候发版呢？我也遇到这个问题了"}
+{"id":"t17","history":[{"role":"user","content":"gptlink/gptlink | 登录问题"},{"role":"assistant","content":"已经在制作了，下一个版本就会发布。"}],"follow_up":"下个版本大概什么时候发布啊"}
+{"id":"t18","history":[{"role":"user","content":"blackholll/loonflow | loonflow v3.0.x的一些规划了解"},{"role":"assistant","content":"project 已经更新， 大家随时查看3.0的项目进度"}],"follow_up":"大佬，新版本什么时候发布，期待中"}
+{"id":"t19","history":[{"role":"user","content":"getActivity/Toaster | LeakCanary报内存泄露，该咋办呀？"},{"role":"assistant","content":"小伙子，你试试看这个包会不会"}],"follow_up":"新版本啥时候发布呀？"}
+{"id":"t20","history":[{"role":"user","content":"apache/dubbo | The Dubbo registration center uses nacos, the service display is normal, and the log keeps reporting errors."},{"role":"assistant","content":"It will be fixed in dubbo 2.7.3."}],"follow_up":"这个问题很困扰啊，2.7.3 计划啥时候发布"}

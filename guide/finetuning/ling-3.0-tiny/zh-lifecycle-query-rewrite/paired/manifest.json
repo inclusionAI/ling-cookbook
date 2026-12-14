@@ -1,0 +1,156 @@
+{
+  "projects": {
+    "angular": {
+      "project": "Angular",
+      "sha": "6748e7f155b2f53d0b88aa86bef6dbce1f675600",
+      "policy": "https://angular.dev/reference/releases",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/angular.md"
+    },
+    "ansible-core": {
+      "project": "Ansible-core",
+      "sha": "a605de67ee649bafaed560ef366000769dc843ce",
+      "policy": "https://docs.ansible.com/projects/ansible-core/devel/reference_appendices/release_and_maintenance.html",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/ansible-core.md"
+    },
+    "debian": {
+      "project": "Debian",
+      "sha": "a173bb2aebc1fe376b98fd55e29ad162b134158d",
+      "policy": "https://wiki.debian.org/DebianReleases",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/debian.md"
+    },
+    "drupal": {
+      "project": "Drupal",
+      "sha": "4f307804540530972d8bc4bf662218bc6da13a65",
+      "policy": "https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/drupal.md"
+    },
+    "elasticsearch": {
+      "project": "Elasticsearch",
+      "sha": "7dd3d49d0833d212480bcfe51f293ed7af8f9eb2",
+      "policy": "https://www.elastic.co/support_policy",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/elasticsearch.md"
+    },
+    "electron": {
+      "project": "Electron",
+      "sha": "214f49d4e7597fc26dd7b94f0f50bf379faa5bba",
+      "policy": "https://www.electronjs.org/docs/latest/tutorial/electron-timelines",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/electron.md"
+    },
+    "gitlab": {
+      "project": "GitLab",
+      "sha": "59db42f770068f45e567fb23350d596255f29c67",
+      "policy": "https://docs.gitlab.com/policy/maintenance/",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/gitlab.md"
+    },
+    "grafana": {
+      "project": "Grafana",
+      "sha": "bd43d51a82b99391aa0bd19d9e36709f0fd30595",
+      "policy": "https://grafana.com/docs/grafana/latest/upgrade-guide/when-to-upgrade/",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/grafana.md"
+    },
+    "jenkins": {
+      "project": "Jenkins",
+      "sha": "169cbd5f085022fabb6fafdbf0d96bc30eb5a9d3",
+      "policy": "https://www.jenkins.io/download/lts/",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/jenkins.md"
+    },
+    "kotlin": {
+      "project": "Kotlin",
+      "sha": "d80a797557e361a58da07ddef8ec092ca1d05079",
+      "policy": "https://kotlinlang.org/docs/releases.html#standard-library-security-support",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/kotlin.md"
+    },
+    "mariadb": {
+      "project": "MariaDB",
+      "sha": "e257106e05539a6e962afcacd3763bd218d9968c",
+      "policy": "https://mariadb.org/about/#maintenance-policy",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/mariadb.md"
+    },
+    "mongodb": {
+      "project": "MongoDB Server",
+      "sha": "9e033b5748ed7a694b45ff66dbf5eb2c82aed57d",
+      "policy": "https://www.mongodb.com/legal/support-policy",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/mongodb.md"
+    },
+    "mysql": {
+      "project": "MySQL",
+      "sha": "2d1f38f244b1e7e42c1aa85323621d2527e18e62",
+      "policy": "https://www.oracle.com/us/support/library/lifetime-support-technology-069183.pdf",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/mysql.md"
+    },
+    "nextjs": {
+      "project": "Next.js",
+      "sha": "a41730ac499a9b180323562f6abcd13a4429f995",
+      "policy": "https://nextjs.org/support-policy",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/nextjs.md"
+    },
+    "nginx": {
+      "project": "nginx",
+      "sha": "47c2edea5785931fcda7467c8f565bb106caef1a",
+      "policy": "https://web.archive.org/web/20240404205903/https://www.nginx.com/blog/nginx-1-18-1-19-released/#NGINX-Versioning-Explained",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/nginx.md"
+    },
+    "numpy": {
+      "project": "NumPy",
+      "sha": "ef67522b30ac1ef67ce1452db48418e16d876510",
+      "policy": "https://numpy.org/neps/nep-0029-deprecation_policy.html",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/numpy.md"
+    },
+    "openssl": {
+      "project": "OpenSSL",
+      "sha": "35b7151bdeac9789af02da6424fd19bec7da8418",
+      "policy": "https://openssl-library.org/policies/releasestrat/index.html",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/openssl.md"
+    },
+    "redis": {
+      "project": "Redis",
+      "sha": "b4e9dce48df602a81ab5aa8c768187a25c210318",
+      "policy": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/redis.md"
+    },
+    "rust": {
+      "project": "Rust",
+      "sha": "cb826fb87ad0baeee8a506b428731c6b36f724ae",
+      "policy": "https://rust-lang.github.io/rustup/concepts/channels.html",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/rust.md"
+    },
+    "spring-boot": {
+      "project": "Spring Boot",
+      "sha": "5965a0a74490ef01844ab19d0d2c7c86f4e22d09",
+      "policy": "https://github.com/spring-projects/spring-boot/wiki/Supported-Versions",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/spring-boot.md"
+    },
+    "symfony": {
+      "project": "Symfony",
+      "sha": "b64aa2e679c0d1e254a622c3c59f42ae82ae250b",
+      "policy": "https://symfony.com/releases",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/symfony.md"
+    },
+    "terraform": {
+      "project": "Hashicorp Terraform",
+      "sha": "73289d9aad9351434999fe6f796ea54cfc51ea04",
+      "policy": "https://support.hashicorp.com/hc/en-us/articles/360021185113-Support-Period-and-End-of-Life-EOL-Policy",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/terraform.md"
+    },
+    "tomcat": {
+      "project": "Apache Tomcat",
+      "sha": "b167780326351d3ab2f28a46b10b4d280c4a34e9",
+      "policy": "https://tomcat.apache.org/whichversion.html",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/tomcat.md"
+    },
+    "vue": {
+      "project": "Vue",
+      "sha": "cb9b5cd5007b74dac9c04a9b99622a616f6d2fba",
+      "policy": "https://vuejs.org/about/releases.html",
+      "snapshot": "https://github.com/endoflife-date/endoflife.date/blob/594edcc7185ddea78b1ac4c46a9836eaa2cb2996/products/vue.md"
+    }
+  },
+  "files": {
+    "inputs.jsonl": "eb6f6439dc8b824f30e8fa86ce7dd6001e8e92b0e01234441401cf21d06db1e8",
+    "labels.jsonl": "cac33cff0f800f476a59698e15336be4b4d64cb6647972b88d22e246b9ec375a",
+    "corpus.jsonl": "d5f95b5e08f5751b9011a8220c6bcd80f545e2251f507e7d8280159cff37f3a8"
+  },
+  "train_sha256": "5446ea4e8467dd921898df4c93361d4cddea1280b63a0fb7de6ed22fe5dc8470",
+  "train_final_turn_matches": 0,
+  "published_adapter_sha256": "4cf3b8460162bdd54cd824d740ec93303f16fa5414d9d3834fad1dac235681f6"
+}

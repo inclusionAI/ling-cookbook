@@ -1,0 +1,24 @@
+{"id": "j1-1", "rewrite": "Angular 18 停止维护的时间"}
+{"id": "j1-2", "rewrite": "Debian 8 首次发布的时间"}
+{"id": "j1-3", "rewrite": "GitLab 18.2 在外网停止维护的时间"}
+{"id": "j1-4", "rewrite": "Jenkins 2.492 首次发布的时间"}
+{"id": "j1-5", "rewrite": "MariaDB 11.2 停止维护的时间"}
+{"id": "j1-6", "rewrite": "NumPy 1.23 首次发布的时间"}
+{"id": "j1-7", "rewrite": "Redis 6.0 在开源社区停止维护的时间"}
+{"id": "j1-8", "rewrite": "Vue 3.2 首次发布的时间"}
+{"id": "j2-1", "rewrite": "Ansible-core 2.17 停止维护的时间"}
+{"id": "j2-2", "rewrite": "Drupal 10.1 停止官方支持的时间"}
+{"id": "j2-3", "rewrite": "Grafana 11.4 首次发布的时间"}
+{"id": "j2-4", "rewrite": "Kotlin 2.0 正式发布的时间"}
+{"id": "j2-5", "rewrite": "MongoDB 6.0 在生产库停止支持的时间"}
+{"id": "j2-6", "rewrite": "代理目录下 OpenSSL 3.1 停止维护的时间"}
+{"id": "j2-7", "rewrite": "nginx 1.86 进入稳定的时间"}
+{"id": "j2-8", "rewrite": "旧机房交接表上 nginx 1.24 的时间"}
+{"id": "j3-1", "rewrite": "Apache Tomcat 8.5 停止维护的时间"}
+{"id": "j3-2", "rewrite": "Elasticsearch 6 首次发布的时间"}
+{"id": "j3-3", "rewrite": "Electron 38 首次发布的时间"}
+{"id": "j3-4", "rewrite": "Terraform 1.7 在西区的首次正式发布时间"}
+{"id": "j3-5", "rewrite": "MySQL 8.2 停止官方维护的时间"}
+{"id": "j3-6", "rewrite": "Next.js 在商家后台停止官方维护的时间"}
+{"id": "j3-7", "rewrite": "Spring Boot 2.7 停止维护的时间"}
+{"id": "j3-8", "rewrite": "Symfony 6.2 首次要求不低于 6.3 的时间"}

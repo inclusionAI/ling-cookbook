@@ -1,0 +1,1036 @@
+{"date": "2025-05-28", "doc_id": "angular-20-release", "event": "release", "project": "Angular", "text": "Angular 20 首次正式发布。日期：2025-05-28。", "version": "20"}
+{"date": "2026-11-28", "doc_id": "angular-20-eol", "event": "eol", "project": "Angular", "text": "Angular 20 停止维护，支持结束。日期：2026-11-28。", "version": "20"}
+{"date": "2024-11-19", "doc_id": "angular-19-release", "event": "release", "project": "Angular", "text": "Angular 19 首次正式发布。日期：2024-11-19。", "version": "19"}
+{"date": "2026-05-19", "doc_id": "angular-19-eol", "event": "eol", "project": "Angular", "text": "Angular 19 停止维护，支持结束。日期：2026-05-19。", "version": "19"}
+{"date": "2024-05-22", "doc_id": "angular-18-release", "event": "release", "project": "Angular", "text": "Angular 18 首次正式发布。日期：2024-05-22。", "version": "18"}
+{"date": "2025-11-21", "doc_id": "angular-18-eol", "event": "eol", "project": "Angular", "text": "Angular 18 停止维护，支持结束。日期：2025-11-21。", "version": "18"}
+{"date": "2023-11-08", "doc_id": "angular-17-release", "event": "release", "project": "Angular", "text": "Angular 17 首次正式发布。日期：2023-11-08。", "version": "17"}
+{"date": "2025-05-15", "doc_id": "angular-17-eol", "event": "eol", "project": "Angular", "text": "Angular 17 停止维护，支持结束。日期：2025-05-15。", "version": "17"}
+{"date": "2023-05-03", "doc_id": "angular-16-release", "event": "release", "project": "Angular", "text": "Angular 16 首次正式发布。日期：2023-05-03。", "version": "16"}
+{"date": "2024-11-08", "doc_id": "angular-16-eol", "event": "eol", "project": "Angular", "text": "Angular 16 停止维护，支持结束。日期：2024-11-08。", "version": "16"}
+{"date": "2022-11-16", "doc_id": "angular-15-release", "event": "release", "project": "Angular", "text": "Angular 15 首次正式发布。日期：2022-11-16。", "version": "15"}
+{"date": "2024-05-18", "doc_id": "angular-15-eol", "event": "eol", "project": "Angular", "text": "Angular 15 停止维护，支持结束。日期：2024-05-18。", "version": "15"}
+{"date": "2022-06-02", "doc_id": "angular-14-release", "event": "release", "project": "Angular", "text": "Angular 14 首次正式发布。日期：2022-06-02。", "version": "14"}
+{"date": "2023-11-18", "doc_id": "angular-14-eol", "event": "eol", "project": "Angular", "text": "Angular 14 停止维护，支持结束。日期：2023-11-18。", "version": "14"}
+{"date": "2021-11-03", "doc_id": "angular-13-release", "event": "release", "project": "Angular", "text": "Angular 13 首次正式发布。日期：2021-11-03。", "version": "13"}
+{"date": "2023-05-04", "doc_id": "angular-13-eol", "event": "eol", "project": "Angular", "text": "Angular 13 停止维护，支持结束。日期：2023-05-04。", "version": "13"}
+{"date": "2021-05-13", "doc_id": "angular-12-release", "event": "release", "project": "Angular", "text": "Angular 12 首次正式发布。日期：2021-05-13。", "version": "12"}
+{"date": "2022-11-12", "doc_id": "angular-12-eol", "event": "eol", "project": "Angular", "text": "Angular 12 停止维护，支持结束。日期：2022-11-12。", "version": "12"}
+{"date": "2020-11-11", "doc_id": "angular-11-release", "event": "release", "project": "Angular", "text": "Angular 11 首次正式发布。日期：2020-11-11。", "version": "11"}
+{"date": "2022-05-11", "doc_id": "angular-11-eol", "event": "eol", "project": "Angular", "text": "Angular 11 停止维护，支持结束。日期：2022-05-11。", "version": "11"}
+{"date": "2020-06-24", "doc_id": "angular-10-release", "event": "release", "project": "Angular", "text": "Angular 10 首次正式发布。日期：2020-06-24。", "version": "10"}
+{"date": "2021-12-24", "doc_id": "angular-10-eol", "event": "eol", "project": "Angular", "text": "Angular 10 停止维护，支持结束。日期：2021-12-24。", "version": "10"}
+{"date": "2020-02-06", "doc_id": "angular-9-release", "event": "release", "project": "Angular", "text": "Angular 9 首次正式发布。日期：2020-02-06。", "version": "9"}
+{"date": "2021-08-06", "doc_id": "angular-9-eol", "event": "eol", "project": "Angular", "text": "Angular 9 停止维护，支持结束。日期：2021-08-06。", "version": "9"}
+{"date": "2025-07-21", "doc_id": "ansible-core-2.19-release", "event": "release", "project": "Ansible-core", "text": "Ansible-core 2.19 首次正式发布。日期：2025-07-21。", "version": "2.19"}
+{"date": "2026-11-30", "doc_id": "ansible-core-2.19-eol", "event": "eol", "project": "Ansible-core", "text": "Ansible-core 2.19 停止维护，支持结束。日期：2026-11-30。", "version": "2.19"}
+{"date": "2024-11-04", "doc_id": "ansible-core-2.18-release", "event": "release", "project": "Ansible-core", "text": "Ansible-core 2.18 首次正式发布。日期：2024-11-04。", "version": "2.18"}
+{"date": "2026-05-31", "doc_id": "ansible-core-2.18-eol", "event": "eol", "project": "Ansible-core", "text": "Ansible-core 2.18 停止维护，支持结束。日期：2026-05-31。", "version": "2.18"}
+{"date": "2024-05-20", "doc_id": "ansible-core-2.17-release", "event": "release", "project": "Ansible-core", "text": "Ansible-core 2.17 首次正式发布。日期：2024-05-20。", "version": "2.17"}
+{"date": "2025-11-30", "doc_id": "ansible-core-2.17-eol", "event": "eol", "project": "Ansible-core", "text": "Ansible-core 2.17 停止维护，支持结束。日期：2025-11-30。", "version": "2.17"}
+{"date": "2023-11-06", "doc_id": "ansible-core-2.16-release", "event": "release", "project": "Ansible-core", "text": "Ansible-core 2.16 首次正式发布。日期：2023-11-06。", "version": "2.16"}
+{"date": "2025-07-31", "doc_id": "ansible-core-2.16-eol", "event": "eol", "project": "Ansible-core", "text": "Ansible-core 2.16 停止维护，支持结束。日期：2025-07-31。", "version": "2.16"}
+{"date": "2023-05-22", "doc_id": "ansible-core-2.15-release", "event": "release", "project": "Ansible-core", "text": "Ansible-core 2.15 首次正式发布。日期：2023-05-22。", "version": "2.15"}
+{"date": "2024-11-30", "doc_id": "ansible-core-2.15-eol", "event": "eol", "project": "Ansible-core", "text": "Ansible-core 2.15 停止维护，支持结束。日期：2024-11-30。", "version": "2.15"}
+{"date": "2022-11-07", "doc_id": "ansible-core-2.14-release", "event": "release", "project": "Ansible-core", "text": "Ansible-core 2.14 首次正式发布。日期：2022-11-07。", "version": "2.14"}
+{"date": "2024-05-20", "doc_id": "ansible-core-2.14-eol", "event": "eol", "project": "Ansible-core", "text": "Ansible-core 2.14 停止维护，支持结束。日期：2024-05-20。", "version": "2.14"}
+{"date": "2022-05-23", "doc_id": "ansible-core-2.13-release", "event": "release", "project": "Ansible-core", "text": "Ansible-core 2.13 首次正式发布。日期：2022-05-23。", "version": "2.13"}
+{"date": "2023-11-06", "doc_id": "ansible-core-2.13-eol", "event": "eol", "project": "Ansible-core", "text": "Ansible-core 2.13 停止维护，支持结束。日期：2023-11-06。", "version": "2.13"}
+{"date": "2021-11-08", "doc_id": "ansible-core-2.12-release", "event": "release", "project": "Ansible-core", "text": "Ansible-core 2.12 首次正式发布。日期：2021-11-08。", "version": "2.12"}
+{"date": "2023-05-22", "doc_id": "ansible-core-2.12-eol", "event": "eol", "project": "Ansible-core", "text": "Ansible-core 2.12 停止维护，支持结束。日期：2023-05-22。", "version": "2.12"}
+{"date": "2021-04-26", "doc_id": "ansible-core-2.11-release", "event": "release", "project": "Ansible-core", "text": "Ansible-core 2.11 首次正式发布。日期：2021-04-26。", "version": "2.11"}
+{"date": "2022-11-07", "doc_id": "ansible-core-2.11-eol", "event": "eol", "project": "Ansible-core", "text": "Ansible-core 2.11 停止维护，支持结束。日期：2022-11-07。", "version": "2.11"}
+{"date": "2020-08-13", "doc_id": "ansible-core-2.10-release", "event": "release", "project": "Ansible-core", "text": "Ansible-core 2.10 首次正式发布。日期：2020-08-13。", "version": "2.10"}
+{"date": "2022-05-23", "doc_id": "ansible-core-2.10-eol", "event": "eol", "project": "Ansible-core", "text": "Ansible-core 2.10 停止维护，支持结束。日期：2022-05-23。", "version": "2.10"}
+{"date": "2019-10-31", "doc_id": "ansible-core-2.9-release", "event": "release", "project": "Ansible-core", "text": "Ansible-core 2.9 首次正式发布。日期：2019-10-31。", "version": "2.9"}
+{"date": "2022-05-23", "doc_id": "ansible-core-2.9-eol", "event": "eol", "project": "Ansible-core", "text": "Ansible-core 2.9 停止维护，支持结束。日期：2022-05-23。", "version": "2.9"}
+{"date": "2021-08-14", "doc_id": "debian-11-release", "event": "release", "project": "Debian", "text": "Debian 11 首次正式发布。日期：2021-08-14。", "version": "11"}
+{"date": "2026-08-31", "doc_id": "debian-11-eol", "event": "eol", "project": "Debian", "text": "Debian 11 停止维护，支持结束。日期：2026-08-31。", "version": "11"}
+{"date": "2019-07-06", "doc_id": "debian-10-release", "event": "release", "project": "Debian", "text": "Debian 10 首次正式发布。日期：2019-07-06。", "version": "10"}
+{"date": "2024-06-30", "doc_id": "debian-10-eol", "event": "eol", "project": "Debian", "text": "Debian 10 停止维护，支持结束。日期：2024-06-30。", "version": "10"}
+{"date": "2017-06-17", "doc_id": "debian-9-release", "event": "release", "project": "Debian", "text": "Debian 9 首次正式发布。日期：2017-06-17。", "version": "9"}
+{"date": "2022-07-01", "doc_id": "debian-9-eol", "event": "eol", "project": "Debian", "text": "Debian 9 停止维护，支持结束。日期：2022-07-01。", "version": "9"}
+{"date": "2015-04-25", "doc_id": "debian-8-release", "event": "release", "project": "Debian", "text": "Debian 8 首次正式发布。日期：2015-04-25。", "version": "8"}
+{"date": "2020-06-30", "doc_id": "debian-8-eol", "event": "eol", "project": "Debian", "text": "Debian 8 停止维护，支持结束。日期：2020-06-30。", "version": "8"}
+{"date": "2013-05-04", "doc_id": "debian-7-release", "event": "release", "project": "Debian", "text": "Debian 7 首次正式发布。日期：2013-05-04。", "version": "7"}
+{"date": "2018-05-31", "doc_id": "debian-7-eol", "event": "eol", "project": "Debian", "text": "Debian 7 停止维护，支持结束。日期：2018-05-31。", "version": "7"}
+{"date": "2011-02-06", "doc_id": "debian-6-release", "event": "release", "project": "Debian", "text": "Debian 6 首次正式发布。日期：2011-02-06。", "version": "6"}
+{"date": "2016-02-29", "doc_id": "debian-6-eol", "event": "eol", "project": "Debian", "text": "Debian 6 停止维护，支持结束。日期：2016-02-29。", "version": "6"}
+{"date": "2009-02-14", "doc_id": "debian-5-release", "event": "release", "project": "Debian", "text": "Debian 5 首次正式发布。日期：2009-02-14。", "version": "5"}
+{"date": "2012-02-06", "doc_id": "debian-5-eol", "event": "eol", "project": "Debian", "text": "Debian 5 停止维护，支持结束。日期：2012-02-06。", "version": "5"}
+{"date": "2007-04-08", "doc_id": "debian-4-release", "event": "release", "project": "Debian", "text": "Debian 4 首次正式发布。日期：2007-04-08。", "version": "4"}
+{"date": "2010-02-15", "doc_id": "debian-4-eol", "event": "eol", "project": "Debian", "text": "Debian 4 停止维护，支持结束。日期：2010-02-15。", "version": "4"}
+{"date": "2005-06-06", "doc_id": "debian-3.1-release", "event": "release", "project": "Debian", "text": "Debian 3.1 首次正式发布。日期：2005-06-06。", "version": "3.1"}
+{"date": "2008-03-31", "doc_id": "debian-3.1-eol", "event": "eol", "project": "Debian", "text": "Debian 3.1 停止维护，支持结束。日期：2008-03-31。", "version": "3.1"}
+{"date": "2002-07-19", "doc_id": "debian-3.0-release", "event": "release", "project": "Debian", "text": "Debian 3.0 首次正式发布。日期：2002-07-19。", "version": "3.0"}
+{"date": "2006-06-30", "doc_id": "debian-3.0-eol", "event": "eol", "project": "Debian", "text": "Debian 3.0 停止维护，支持结束。日期：2006-06-30。", "version": "3.0"}
+{"date": "2000-08-15", "doc_id": "debian-2.2-release", "event": "release", "project": "Debian", "text": "Debian 2.2 首次正式发布。日期：2000-08-15。", "version": "2.2"}
+{"date": "2003-06-30", "doc_id": "debian-2.2-eol", "event": "eol", "project": "Debian", "text": "Debian 2.2 停止维护，支持结束。日期：2003-06-30。", "version": "2.2"}
+{"date": "1999-03-09", "doc_id": "debian-2.1-release", "event": "release", "project": "Debian", "text": "Debian 2.1 首次正式发布。日期：1999-03-09。", "version": "2.1"}
+{"date": "2000-10-30", "doc_id": "debian-2.1-eol", "event": "eol", "project": "Debian", "text": "Debian 2.1 停止维护，支持结束。日期：2000-10-30。", "version": "2.1"}
+{"date": "1998-07-24", "doc_id": "debian-2.0-release", "event": "release", "project": "Debian", "text": "Debian 2.0 首次正式发布。日期：1998-07-24。", "version": "2.0"}
+{"date": "1999-02-15", "doc_id": "debian-2.0-eol", "event": "eol", "project": "Debian", "text": "Debian 2.0 停止维护，支持结束。日期：1999-02-15。", "version": "2.0"}
+{"date": "1997-07-02", "doc_id": "debian-1.3-release", "event": "release", "project": "Debian", "text": "Debian 1.3 首次正式发布。日期：1997-07-02。", "version": "1.3"}
+{"date": "1998-12-08", "doc_id": "debian-1.3-eol", "event": "eol", "project": "Debian", "text": "Debian 1.3 停止维护，支持结束。日期：1998-12-08。", "version": "1.3"}
+{"date": "1996-12-12", "doc_id": "debian-1.2-release", "event": "release", "project": "Debian", "text": "Debian 1.2 首次正式发布。日期：1996-12-12。", "version": "1.2"}
+{"date": "1997-10-23", "doc_id": "debian-1.2-eol", "event": "eol", "project": "Debian", "text": "Debian 1.2 停止维护，支持结束。日期：1997-10-23。", "version": "1.2"}
+{"date": "1996-06-17", "doc_id": "debian-1.1-release", "event": "release", "project": "Debian", "text": "Debian 1.1 首次正式发布。日期：1996-06-17。", "version": "1.1"}
+{"date": "1996-12-12", "doc_id": "debian-1.1-eol", "event": "eol", "project": "Debian", "text": "Debian 1.1 停止维护，支持结束。日期：1996-12-12。", "version": "1.1"}
+{"date": "2025-06-18", "doc_id": "drupal-11.2-release", "event": "release", "project": "Drupal", "text": "Drupal 11.2 首次正式发布。日期：2025-06-18。", "version": "11.2"}
+{"date": "2026-07-01", "doc_id": "drupal-11.2-eol", "event": "eol", "project": "Drupal", "text": "Drupal 11.2 停止维护，支持结束。日期：2026-07-01。", "version": "11.2"}
+{"date": "2025-06-18", "doc_id": "drupal-10.5-release", "event": "release", "project": "Drupal", "text": "Drupal 10.5 首次正式发布。日期：2025-06-18。", "version": "10.5"}
+{"date": "2026-07-01", "doc_id": "drupal-10.5-eol", "event": "eol", "project": "Drupal", "text": "Drupal 10.5 停止维护，支持结束。日期：2026-07-01。", "version": "10.5"}
+{"date": "2024-12-17", "doc_id": "drupal-10.4-release", "event": "release", "project": "Drupal", "text": "Drupal 10.4 首次正式发布。日期：2024-12-17。", "version": "10.4"}
+{"date": "2025-12-17", "doc_id": "drupal-10.4-eol", "event": "eol", "project": "Drupal", "text": "Drupal 10.4 停止维护，支持结束。日期：2025-12-17。", "version": "10.4"}
+{"date": "2024-12-16", "doc_id": "drupal-11.1-release", "event": "release", "project": "Drupal", "text": "Drupal 11.1 首次正式发布。日期：2024-12-16。", "version": "11.1"}
+{"date": "2025-12-17", "doc_id": "drupal-11.1-eol", "event": "eol", "project": "Drupal", "text": "Drupal 11.1 停止维护，支持结束。日期：2025-12-17。", "version": "11.1"}
+{"date": "2024-08-02", "doc_id": "drupal-11.0-release", "event": "release", "project": "Drupal", "text": "Drupal 11.0 首次正式发布。日期：2024-08-02。", "version": "11.0"}
+{"date": "2025-06-16", "doc_id": "drupal-11.0-eol", "event": "eol", "project": "Drupal", "text": "Drupal 11.0 停止维护，支持结束。日期：2025-06-16。", "version": "11.0"}
+{"date": "2024-06-20", "doc_id": "drupal-10.3-release", "event": "release", "project": "Drupal", "text": "Drupal 10.3 首次正式发布。日期：2024-06-20。", "version": "10.3"}
+{"date": "2025-06-16", "doc_id": "drupal-10.3-eol", "event": "eol", "project": "Drupal", "text": "Drupal 10.3 停止维护，支持结束。日期：2025-06-16。", "version": "10.3"}
+{"date": "2023-12-15", "doc_id": "drupal-10.2-release", "event": "release", "project": "Drupal", "text": "Drupal 10.2 首次正式发布。日期：2023-12-15。", "version": "10.2"}
+{"date": "2024-12-17", "doc_id": "drupal-10.2-eol", "event": "eol", "project": "Drupal", "text": "Drupal 10.2 停止维护，支持结束。日期：2024-12-17。", "version": "10.2"}
+{"date": "2023-06-22", "doc_id": "drupal-10.1-release", "event": "release", "project": "Drupal", "text": "Drupal 10.1 首次正式发布。日期：2023-06-22。", "version": "10.1"}
+{"date": "2024-06-20", "doc_id": "drupal-10.1-eol", "event": "eol", "project": "Drupal", "text": "Drupal 10.1 停止维护，支持结束。日期：2024-06-20。", "version": "10.1"}
+{"date": "2022-12-15", "doc_id": "drupal-10.0-release", "event": "release", "project": "Drupal", "text": "Drupal 10.0 首次正式发布。日期：2022-12-15。", "version": "10.0"}
+{"date": "2023-12-15", "doc_id": "drupal-10.0-eol", "event": "eol", "project": "Drupal", "text": "Drupal 10.0 停止维护，支持结束。日期：2023-12-15。", "version": "10.0"}
+{"date": "2022-12-15", "doc_id": "drupal-9.5-release", "event": "release", "project": "Drupal", "text": "Drupal 9.5 首次正式发布。日期：2022-12-15。", "version": "9.5"}
+{"date": "2023-11-01", "doc_id": "drupal-9.5-eol", "event": "eol", "project": "Drupal", "text": "Drupal 9.5 停止维护，支持结束。日期：2023-11-01。", "version": "9.5"}
+{"date": "2022-06-15", "doc_id": "drupal-9.4-release", "event": "release", "project": "Drupal", "text": "Drupal 9.4 首次正式发布。日期：2022-06-15。", "version": "9.4"}
+{"date": "2023-06-21", "doc_id": "drupal-9.4-eol", "event": "eol", "project": "Drupal", "text": "Drupal 9.4 停止维护，支持结束。日期：2023-06-21。", "version": "9.4"}
+{"date": "2021-12-08", "doc_id": "drupal-9.3-release", "event": "release", "project": "Drupal", "text": "Drupal 9.3 首次正式发布。日期：2021-12-08。", "version": "9.3"}
+{"date": "2022-12-14", "doc_id": "drupal-9.3-eol", "event": "eol", "project": "Drupal", "text": "Drupal 9.3 停止维护，支持结束。日期：2022-12-14。", "version": "9.3"}
+{"date": "2021-06-16", "doc_id": "drupal-9.2-release", "event": "release", "project": "Drupal", "text": "Drupal 9.2 首次正式发布。日期：2021-06-16。", "version": "9.2"}
+{"date": "2022-06-15", "doc_id": "drupal-9.2-eol", "event": "eol", "project": "Drupal", "text": "Drupal 9.2 停止维护，支持结束。日期：2022-06-15。", "version": "9.2"}
+{"date": "2020-12-02", "doc_id": "drupal-9.1-release", "event": "release", "project": "Drupal", "text": "Drupal 9.1 首次正式发布。日期：2020-12-02。", "version": "9.1"}
+{"date": "2021-12-08", "doc_id": "drupal-9.1-eol", "event": "eol", "project": "Drupal", "text": "Drupal 9.1 停止维护，支持结束。日期：2021-12-08。", "version": "9.1"}
+{"date": "2020-06-03", "doc_id": "drupal-9.0-release", "event": "release", "project": "Drupal", "text": "Drupal 9.0 首次正式发布。日期：2020-06-03。", "version": "9.0"}
+{"date": "2021-06-16", "doc_id": "drupal-9.0-eol", "event": "eol", "project": "Drupal", "text": "Drupal 9.0 停止维护，支持结束。日期：2021-06-16。", "version": "9.0"}
+{"date": "2020-06-03", "doc_id": "drupal-8.9-release", "event": "release", "project": "Drupal", "text": "Drupal 8.9 首次正式发布。日期：2020-06-03。", "version": "8.9"}
+{"date": "2021-11-02", "doc_id": "drupal-8.9-eol", "event": "eol", "project": "Drupal", "text": "Drupal 8.9 停止维护，支持结束。日期：2021-11-02。", "version": "8.9"}
+{"date": "2019-12-04", "doc_id": "drupal-8.8-release", "event": "release", "project": "Drupal", "text": "Drupal 8.8 首次正式发布。日期：2019-12-04。", "version": "8.8"}
+{"date": "2020-12-01", "doc_id": "drupal-8.8-eol", "event": "eol", "project": "Drupal", "text": "Drupal 8.8 停止维护，支持结束。日期：2020-12-01。", "version": "8.8"}
+{"date": "2011-01-05", "doc_id": "drupal-7-release", "event": "release", "project": "Drupal", "text": "Drupal 7 首次正式发布。日期：2011-01-05。", "version": "7"}
+{"date": "2025-01-05", "doc_id": "drupal-7-eol", "event": "eol", "project": "Drupal", "text": "Drupal 7 停止维护，支持结束。日期：2025-01-05。", "version": "7"}
+{"date": "2026-02-03", "doc_id": "elasticsearch-9.3-release", "event": "release", "project": "Elasticsearch", "text": "Elasticsearch 9.3 首次正式发布。日期：2026-02-03。", "version": "9.3"}
+{"date": "2026-08-04", "doc_id": "elasticsearch-9.3-eol", "event": "eol", "project": "Elasticsearch", "text": "Elasticsearch 9.3 停止维护，支持结束。日期：2026-08-04。", "version": "9.3"}
+{"date": "2025-10-23", "doc_id": "elasticsearch-9.2-release", "event": "release", "project": "Elasticsearch", "text": "Elasticsearch 9.2 首次正式发布。日期：2025-10-23。", "version": "9.2"}
+{"date": "2026-05-05", "doc_id": "elasticsearch-9.2-eol", "event": "eol", "project": "Elasticsearch", "text": "Elasticsearch 9.2 停止维护，支持结束。日期：2026-05-05。", "version": "9.2"}
+{"date": "2025-07-29", "doc_id": "elasticsearch-9.1-release", "event": "release", "project": "Elasticsearch", "text": "Elasticsearch 9.1 首次正式发布。日期：2025-07-29。", "version": "9.1"}
+{"date": "2026-02-03", "doc_id": "elasticsearch-9.1-eol", "event": "eol", "project": "Elasticsearch", "text": "Elasticsearch 9.1 停止维护，支持结束。日期：2026-02-03。", "version": "9.1"}
+{"date": "2025-04-15", "doc_id": "elasticsearch-8.18-release", "event": "release", "project": "Elasticsearch", "text": "Elasticsearch 8.18 首次正式发布。日期：2025-04-15。", "version": "8.18"}
+{"date": "2025-10-21", "doc_id": "elasticsearch-8.18-eol", "event": "eol", "project": "Elasticsearch", "text": "Elasticsearch 8.18 停止维护，支持结束。日期：2025-10-21。", "version": "8.18"}
+{"date": "2025-04-15", "doc_id": "elasticsearch-9.0-release", "event": "release", "project": "Elasticsearch", "text": "Elasticsearch 9.0 首次正式发布。日期：2025-04-15。", "version": "9.0"}
+{"date": "2025-10-23", "doc_id": "elasticsearch-9.0-eol", "event": "eol", "project": "Elasticsearch", "text": "Elasticsearch 9.0 停止维护，支持结束。日期：2025-10-23。", "version": "9.0"}
+{"date": "2024-12-12", "doc_id": "elasticsearch-8.17-release", "event": "release", "project": "Elasticsearch", "text": "Elasticsearch 8.17 首次正式发布。日期：2024-12-12。", "version": "8.17"}
+{"date": "2025-08-12", "doc_id": "elasticsearch-8.17-eol", "event": "eol", "project": "Elasticsearch", "text": "Elasticsearch 8.17 停止维护，支持结束。日期：2025-08-12。", "version": "8.17"}
+{"date": "2024-11-12", "doc_id": "elasticsearch-8.16-release", "event": "release", "project": "Elasticsearch", "text": "Elasticsearch 8.16 首次正式发布。日期：2024-11-12。", "version": "8.16"}
+{"date": "2025-04-15", "doc_id": "elasticsearch-8.16-eol", "event": "eol", "project": "Elasticsearch", "text": "Elasticsearch 8.16 停止维护，支持结束。日期：2025-04-15。", "version": "8.16"}
+{"date": "2019-04-10", "doc_id": "elasticsearch-7-release", "event": "release", "project": "Elasticsearch", "text": "Elasticsearch 7 首次正式发布。日期：2019-04-10。", "version": "7"}
+{"date": "2026-01-15", "doc_id": "elasticsearch-7-eol", "event": "eol", "project": "Elasticsearch", "text": "Elasticsearch 7 停止维护，支持结束。日期：2026-01-15。", "version": "7"}
+{"date": "2017-11-14", "doc_id": "elasticsearch-6-release", "event": "release", "project": "Elasticsearch", "text": "Elasticsearch 6 首次正式发布。日期：2017-11-14。", "version": "6"}
+{"date": "2022-02-10", "doc_id": "elasticsearch-6-eol", "event": "eol", "project": "Elasticsearch", "text": "Elasticsearch 6 停止维护，支持结束。日期：2022-02-10。", "version": "6"}
+{"date": "2026-05-05", "doc_id": "electron-42-release", "event": "release", "project": "Electron", "text": "Electron 42 首次正式发布。日期：2026-05-05。", "version": "42"}
+{"date": "2026-10-20", "doc_id": "electron-42-eol", "event": "eol", "project": "Electron", "text": "Electron 42 停止维护，支持结束。日期：2026-10-20。", "version": "42"}
+{"date": "2026-03-10", "doc_id": "electron-41-release", "event": "release", "project": "Electron", "text": "Electron 41 首次正式发布。日期：2026-03-10。", "version": "41"}
+{"date": "2026-08-24", "doc_id": "electron-41-eol", "event": "eol", "project": "Electron", "text": "Electron 41 停止维护，支持结束。日期：2026-08-24。", "version": "41"}
+{"date": "2026-01-15", "doc_id": "electron-40-release", "event": "release", "project": "Electron", "text": "Electron 40 首次正式发布。日期：2026-01-15。", "version": "40"}
+{"date": "2026-07-01", "doc_id": "electron-40-eol", "event": "eol", "project": "Electron", "text": "Electron 40 停止维护，支持结束。日期：2026-07-01。", "version": "40"}
+{"date": "2025-10-27", "doc_id": "electron-39-release", "event": "release", "project": "Electron", "text": "Electron 39 首次正式发布。日期：2025-10-27。", "version": "39"}
+{"date": "2026-05-05", "doc_id": "electron-39-eol", "event": "eol", "project": "Electron", "text": "Electron 39 停止维护，支持结束。日期：2026-05-05。", "version": "39"}
+{"date": "2025-09-02", "doc_id": "electron-38-release", "event": "release", "project": "Electron", "text": "Electron 38 首次正式发布。日期：2025-09-02。", "version": "38"}
+{"date": "2026-03-10", "doc_id": "electron-38-eol", "event": "eol", "project": "Electron", "text": "Electron 38 停止维护，支持结束。日期：2026-03-10。", "version": "38"}
+{"date": "2025-06-23", "doc_id": "electron-37-release", "event": "release", "project": "Electron", "text": "Electron 37 首次正式发布。日期：2025-06-23。", "version": "37"}
+{"date": "2026-01-15", "doc_id": "electron-37-eol", "event": "eol", "project": "Electron", "text": "Electron 37 停止维护，支持结束。日期：2026-01-15。", "version": "37"}
+{"date": "2025-04-28", "doc_id": "electron-36-release", "event": "release", "project": "Electron", "text": "Electron 36 首次正式发布。日期：2025-04-28。", "version": "36"}
+{"date": "2025-10-27", "doc_id": "electron-36-eol", "event": "eol", "project": "Electron", "text": "Electron 36 停止维护，支持结束。日期：2025-10-27。", "version": "36"}
+{"date": "2025-03-03", "doc_id": "electron-35-release", "event": "release", "project": "Electron", "text": "Electron 35 首次正式发布。日期：2025-03-03。", "version": "35"}
+{"date": "2025-09-02", "doc_id": "electron-35-eol", "event": "eol", "project": "Electron", "text": "Electron 35 停止维护，支持结束。日期：2025-09-02。", "version": "35"}
+{"date": "2025-01-14", "doc_id": "electron-34-release", "event": "release", "project": "Electron", "text": "Electron 34 首次正式发布。日期：2025-01-14。", "version": "34"}
+{"date": "2025-06-23", "doc_id": "electron-34-eol", "event": "eol", "project": "Electron", "text": "Electron 34 停止维护，支持结束。日期：2025-06-23。", "version": "34"}
+{"date": "2024-10-14", "doc_id": "electron-33-release", "event": "release", "project": "Electron", "text": "Electron 33 首次正式发布。日期：2024-10-14。", "version": "33"}
+{"date": "2025-04-28", "doc_id": "electron-33-eol", "event": "eol", "project": "Electron", "text": "Electron 33 停止维护，支持结束。日期：2025-04-28。", "version": "33"}
+{"date": "2024-08-19", "doc_id": "electron-32-release", "event": "release", "project": "Electron", "text": "Electron 32 首次正式发布。日期：2024-08-19。", "version": "32"}
+{"date": "2025-03-03", "doc_id": "electron-32-eol", "event": "eol", "project": "Electron", "text": "Electron 32 停止维护，支持结束。日期：2025-03-03。", "version": "32"}
+{"date": "2024-06-10", "doc_id": "electron-31-release", "event": "release", "project": "Electron", "text": "Electron 31 首次正式发布。日期：2024-06-10。", "version": "31"}
+{"date": "2025-01-14", "doc_id": "electron-31-eol", "event": "eol", "project": "Electron", "text": "Electron 31 停止维护，支持结束。日期：2025-01-14。", "version": "31"}
+{"date": "2024-04-15", "doc_id": "electron-30-release", "event": "release", "project": "Electron", "text": "Electron 30 首次正式发布。日期：2024-04-15。", "version": "30"}
+{"date": "2024-10-14", "doc_id": "electron-30-eol", "event": "eol", "project": "Electron", "text": "Electron 30 停止维护，支持结束。日期：2024-10-14。", "version": "30"}
+{"date": "2024-02-19", "doc_id": "electron-29-release", "event": "release", "project": "Electron", "text": "Electron 29 首次正式发布。日期：2024-02-19。", "version": "29"}
+{"date": "2024-08-19", "doc_id": "electron-29-eol", "event": "eol", "project": "Electron", "text": "Electron 29 停止维护，支持结束。日期：2024-08-19。", "version": "29"}
+{"date": "2023-12-04", "doc_id": "electron-28-release", "event": "release", "project": "Electron", "text": "Electron 28 首次正式发布。日期：2023-12-04。", "version": "28"}
+{"date": "2024-06-10", "doc_id": "electron-28-eol", "event": "eol", "project": "Electron", "text": "Electron 28 停止维护，支持结束。日期：2024-06-10。", "version": "28"}
+{"date": "2023-10-09", "doc_id": "electron-27-release", "event": "release", "project": "Electron", "text": "Electron 27 首次正式发布。日期：2023-10-09。", "version": "27"}
+{"date": "2024-04-16", "doc_id": "electron-27-eol", "event": "eol", "project": "Electron", "text": "Electron 27 停止维护，支持结束。日期：2024-04-16。", "version": "27"}
+{"date": "2023-08-14", "doc_id": "electron-26-release", "event": "release", "project": "Electron", "text": "Electron 26 首次正式发布。日期：2023-08-14。", "version": "26"}
+{"date": "2024-02-19", "doc_id": "electron-26-eol", "event": "eol", "project": "Electron", "text": "Electron 26 停止维护，支持结束。日期：2024-02-19。", "version": "26"}
+{"date": "2023-05-29", "doc_id": "electron-25-release", "event": "release", "project": "Electron", "text": "Electron 25 首次正式发布。日期：2023-05-29。", "version": "25"}
+{"date": "2023-12-05", "doc_id": "electron-25-eol", "event": "eol", "project": "Electron", "text": "Electron 25 停止维护，支持结束。日期：2023-12-05。", "version": "25"}
+{"date": "2023-04-03", "doc_id": "electron-24-release", "event": "release", "project": "Electron", "text": "Electron 24 首次正式发布。日期：2023-04-03。", "version": "24"}
+{"date": "2023-10-11", "doc_id": "electron-24-eol", "event": "eol", "project": "Electron", "text": "Electron 24 停止维护，支持结束。日期：2023-10-11。", "version": "24"}
+{"date": "2023-02-06", "doc_id": "electron-23-release", "event": "release", "project": "Electron", "text": "Electron 23 首次正式发布。日期：2023-02-06。", "version": "23"}
+{"date": "2023-08-16", "doc_id": "electron-23-eol", "event": "eol", "project": "Electron", "text": "Electron 23 停止维护，支持结束。日期：2023-08-16。", "version": "23"}
+{"date": "2022-11-29", "doc_id": "electron-22-release", "event": "release", "project": "Electron", "text": "Electron 22 首次正式发布。日期：2022-11-29。", "version": "22"}
+{"date": "2023-10-09", "doc_id": "electron-22-eol", "event": "eol", "project": "Electron", "text": "Electron 22 停止维护，支持结束。日期：2023-10-09。", "version": "22"}
+{"date": "2022-09-26", "doc_id": "electron-21-release", "event": "release", "project": "Electron", "text": "Electron 21 首次正式发布。日期：2022-09-26。", "version": "21"}
+{"date": "2023-04-04", "doc_id": "electron-21-eol", "event": "eol", "project": "Electron", "text": "Electron 21 停止维护，支持结束。日期：2023-04-04。", "version": "21"}
+{"date": "2022-08-01", "doc_id": "electron-20-release", "event": "release", "project": "Electron", "text": "Electron 20 首次正式发布。日期：2022-08-01。", "version": "20"}
+{"date": "2023-02-08", "doc_id": "electron-20-eol", "event": "eol", "project": "Electron", "text": "Electron 20 停止维护，支持结束。日期：2023-02-08。", "version": "20"}
+{"date": "2022-05-23", "doc_id": "electron-19-release", "event": "release", "project": "Electron", "text": "Electron 19 首次正式发布。日期：2022-05-23。", "version": "19"}
+{"date": "2022-11-30", "doc_id": "electron-19-eol", "event": "eol", "project": "Electron", "text": "Electron 19 停止维护，支持结束。日期：2022-11-30。", "version": "19"}
+{"date": "2022-03-28", "doc_id": "electron-18-release", "event": "release", "project": "Electron", "text": "Electron 18 首次正式发布。日期：2022-03-28。", "version": "18"}
+{"date": "2022-09-27", "doc_id": "electron-18-eol", "event": "eol", "project": "Electron", "text": "Electron 18 停止维护，支持结束。日期：2022-09-27。", "version": "18"}
+{"date": "2022-01-31", "doc_id": "electron-17-release", "event": "release", "project": "Electron", "text": "Electron 17 首次正式发布。日期：2022-01-31。", "version": "17"}
+{"date": "2022-08-01", "doc_id": "electron-17-eol", "event": "eol", "project": "Electron", "text": "Electron 17 停止维护，支持结束。日期：2022-08-01。", "version": "17"}
+{"date": "2021-11-15", "doc_id": "electron-16-release", "event": "release", "project": "Electron", "text": "Electron 16 首次正式发布。日期：2021-11-15。", "version": "16"}
+{"date": "2022-05-24", "doc_id": "electron-16-eol", "event": "eol", "project": "Electron", "text": "Electron 16 停止维护，支持结束。日期：2022-05-24。", "version": "16"}
+{"date": "2021-09-21", "doc_id": "electron-15-release", "event": "release", "project": "Electron", "text": "Electron 15 首次正式发布。日期：2021-09-21。", "version": "15"}
+{"date": "2022-05-24", "doc_id": "electron-15-eol", "event": "eol", "project": "Electron", "text": "Electron 15 停止维护，支持结束。日期：2022-05-24。", "version": "15"}
+{"date": "2021-08-30", "doc_id": "electron-14-release", "event": "release", "project": "Electron", "text": "Electron 14 首次正式发布。日期：2021-08-30。", "version": "14"}
+{"date": "2022-03-29", "doc_id": "electron-14-eol", "event": "eol", "project": "Electron", "text": "Electron 14 停止维护，支持结束。日期：2022-03-29。", "version": "14"}
+{"date": "2021-05-24", "doc_id": "electron-13-release", "event": "release", "project": "Electron", "text": "Electron 13 首次正式发布。日期：2021-05-24。", "version": "13"}
+{"date": "2022-02-01", "doc_id": "electron-13-eol", "event": "eol", "project": "Electron", "text": "Electron 13 停止维护，支持结束。日期：2022-02-01。", "version": "13"}
+{"date": "2021-03-01", "doc_id": "electron-12-release", "event": "release", "project": "Electron", "text": "Electron 12 首次正式发布。日期：2021-03-01。", "version": "12"}
+{"date": "2021-11-15", "doc_id": "electron-12-eol", "event": "eol", "project": "Electron", "text": "Electron 12 停止维护，支持结束。日期：2021-11-15。", "version": "12"}
+{"date": "2020-11-16", "doc_id": "electron-11-release", "event": "release", "project": "Electron", "text": "Electron 11 首次正式发布。日期：2020-11-16。", "version": "11"}
+{"date": "2021-08-31", "doc_id": "electron-11-eol", "event": "eol", "project": "Electron", "text": "Electron 11 停止维护，支持结束。日期：2021-08-31。", "version": "11"}
+{"date": "2020-08-24", "doc_id": "electron-10-release", "event": "release", "project": "Electron", "text": "Electron 10 首次正式发布。日期：2020-08-24。", "version": "10"}
+{"date": "2021-05-24", "doc_id": "electron-10-eol", "event": "eol", "project": "Electron", "text": "Electron 10 停止维护，支持结束。日期：2021-05-24。", "version": "10"}
+{"date": "2020-05-18", "doc_id": "electron-9-release", "event": "release", "project": "Electron", "text": "Electron 9 首次正式发布。日期：2020-05-18。", "version": "9"}
+{"date": "2021-03-03", "doc_id": "electron-9-eol", "event": "eol", "project": "Electron", "text": "Electron 9 停止维护，支持结束。日期：2021-03-03。", "version": "9"}
+{"date": "2020-02-03", "doc_id": "electron-8-release", "event": "release", "project": "Electron", "text": "Electron 8 首次正式发布。日期：2020-02-03。", "version": "8"}
+{"date": "2020-11-18", "doc_id": "electron-8-eol", "event": "eol", "project": "Electron", "text": "Electron 8 停止维护，支持结束。日期：2020-11-18。", "version": "8"}
+{"date": "2019-10-21", "doc_id": "electron-7-release", "event": "release", "project": "Electron", "text": "Electron 7 首次正式发布。日期：2019-10-21。", "version": "7"}
+{"date": "2020-08-25", "doc_id": "electron-7-eol", "event": "eol", "project": "Electron", "text": "Electron 7 停止维护，支持结束。日期：2020-08-25。", "version": "7"}
+{"date": "2019-07-29", "doc_id": "electron-6-release", "event": "release", "project": "Electron", "text": "Electron 6 首次正式发布。日期：2019-07-29。", "version": "6"}
+{"date": "2020-05-18", "doc_id": "electron-6-eol", "event": "eol", "project": "Electron", "text": "Electron 6 停止维护，支持结束。日期：2020-05-18。", "version": "6"}
+{"date": "2019-04-23", "doc_id": "electron-5-release", "event": "release", "project": "Electron", "text": "Electron 5 首次正式发布。日期：2019-04-23。", "version": "5"}
+{"date": "2020-02-03", "doc_id": "electron-5-eol", "event": "eol", "project": "Electron", "text": "Electron 5 停止维护，支持结束。日期：2020-02-03。", "version": "5"}
+{"date": "2018-12-20", "doc_id": "electron-4-release", "event": "release", "project": "Electron", "text": "Electron 4 首次正式发布。日期：2018-12-20。", "version": "4"}
+{"date": "2019-10-21", "doc_id": "electron-4-eol", "event": "eol", "project": "Electron", "text": "Electron 4 停止维护，支持结束。日期：2019-10-21。", "version": "4"}
+{"date": "2018-09-18", "doc_id": "electron-3-release", "event": "release", "project": "Electron", "text": "Electron 3 首次正式发布。日期：2018-09-18。", "version": "3"}
+{"date": "2019-07-30", "doc_id": "electron-3-eol", "event": "eol", "project": "Electron", "text": "Electron 3 停止维护，支持结束。日期：2019-07-30。", "version": "3"}
+{"date": "2018-05-01", "doc_id": "electron-2-release", "event": "release", "project": "Electron", "text": "Electron 2 首次正式发布。日期：2018-05-01。", "version": "2"}
+{"date": "2019-04-23", "doc_id": "electron-2-eol", "event": "eol", "project": "Electron", "text": "Electron 2 停止维护，支持结束。日期：2019-04-23。", "version": "2"}
+{"date": "2026-08-20", "doc_id": "gitlab-19.3-release", "event": "release", "project": "GitLab", "text": "GitLab 19.3 首次正式发布。日期：2026-08-20。", "version": "19.3"}
+{"date": "2026-11-19", "doc_id": "gitlab-19.3-eol", "event": "eol", "project": "GitLab", "text": "GitLab 19.3 停止维护，支持结束。日期：2026-11-19。", "version": "19.3"}
+{"date": "2026-07-16", "doc_id": "gitlab-19.2-release", "event": "release", "project": "GitLab", "text": "GitLab 19.2 首次正式发布。日期：2026-07-16。", "version": "19.2"}
+{"date": "2026-10-15", "doc_id": "gitlab-19.2-eol", "event": "eol", "project": "GitLab", "text": "GitLab 19.2 停止维护，支持结束。日期：2026-10-15。", "version": "19.2"}
+{"date": "2026-06-18", "doc_id": "gitlab-19.1-release", "event": "release", "project": "GitLab", "text": "GitLab 19.1 首次正式发布。日期：2026-06-18。", "version": "19.1"}
+{"date": "2026-09-17", "doc_id": "gitlab-19.1-eol", "event": "eol", "project": "GitLab", "text": "GitLab 19.1 停止维护，支持结束。日期：2026-09-17。", "version": "19.1"}
+{"date": "2026-05-21", "doc_id": "gitlab-19.0-release", "event": "release", "project": "GitLab", "text": "GitLab 19.0 首次正式发布。日期：2026-05-21。", "version": "19.0"}
+{"date": "2026-08-20", "doc_id": "gitlab-19.0-eol", "event": "eol", "project": "GitLab", "text": "GitLab 19.0 停止维护，支持结束。日期：2026-08-20。", "version": "19.0"}
+{"date": "2026-04-16", "doc_id": "gitlab-18.11-release", "event": "release", "project": "GitLab", "text": "GitLab 18.11 首次正式发布。日期：2026-04-16。", "version": "18.11"}
+{"date": "2026-07-16", "doc_id": "gitlab-18.11-eol", "event": "eol", "project": "GitLab", "text": "GitLab 18.11 停止维护，支持结束。日期：2026-07-16。", "version": "18.11"}
+{"date": "2026-03-19", "doc_id": "gitlab-18.10-release", "event": "release", "project": "GitLab", "text": "GitLab 18.10 首次正式发布。日期：2026-03-19。", "version": "18.10"}
+{"date": "2026-06-18", "doc_id": "gitlab-18.10-eol", "event": "eol", "project": "GitLab", "text": "GitLab 18.10 停止维护，支持结束。日期：2026-06-18。", "version": "18.10"}
+{"date": "2026-02-19", "doc_id": "gitlab-18.9-release", "event": "release", "project": "GitLab", "text": "GitLab 18.9 首次正式发布。日期：2026-02-19。", "version": "18.9"}
+{"date": "2026-05-21", "doc_id": "gitlab-18.9-eol", "event": "eol", "project": "GitLab", "text": "GitLab 18.9 停止维护，支持结束。日期：2026-05-21。", "version": "18.9"}
+{"date": "2026-01-15", "doc_id": "gitlab-18.8-release", "event": "release", "project": "GitLab", "text": "GitLab 18.8 首次正式发布。日期：2026-01-15。", "version": "18.8"}
+{"date": "2026-04-16", "doc_id": "gitlab-18.8-eol", "event": "eol", "project": "GitLab", "text": "GitLab 18.8 停止维护，支持结束。日期：2026-04-16。", "version": "18.8"}
+{"date": "2025-12-18", "doc_id": "gitlab-18.7-release", "event": "release", "project": "GitLab", "text": "GitLab 18.7 首次正式发布。日期：2025-12-18。", "version": "18.7"}
+{"date": "2026-03-19", "doc_id": "gitlab-18.7-eol", "event": "eol", "project": "GitLab", "text": "GitLab 18.7 停止维护，支持结束。日期：2026-03-19。", "version": "18.7"}
+{"date": "2025-11-20", "doc_id": "gitlab-18.6-release", "event": "release", "project": "GitLab", "text": "GitLab 18.6 首次正式发布。日期：2025-11-20。", "version": "18.6"}
+{"date": "2026-02-19", "doc_id": "gitlab-18.6-eol", "event": "eol", "project": "GitLab", "text": "GitLab 18.6 停止维护，支持结束。日期：2026-02-19。", "version": "18.6"}
+{"date": "2025-10-16", "doc_id": "gitlab-18.5-release", "event": "release", "project": "GitLab", "text": "GitLab 18.5 首次正式发布。日期：2025-10-16。", "version": "18.5"}
+{"date": "2026-01-15", "doc_id": "gitlab-18.5-eol", "event": "eol", "project": "GitLab", "text": "GitLab 18.5 停止维护，支持结束。日期：2026-01-15。", "version": "18.5"}
+{"date": "2025-09-18", "doc_id": "gitlab-18.4-release", "event": "release", "project": "GitLab", "text": "GitLab 18.4 首次正式发布。日期：2025-09-18。", "version": "18.4"}
+{"date": "2025-12-18", "doc_id": "gitlab-18.4-eol", "event": "eol", "project": "GitLab", "text": "GitLab 18.4 停止维护，支持结束。日期：2025-12-18。", "version": "18.4"}
+{"date": "2025-08-21", "doc_id": "gitlab-18.3-release", "event": "release", "project": "GitLab", "text": "GitLab 18.3 首次正式发布。日期：2025-08-21。", "version": "18.3"}
+{"date": "2025-11-20", "doc_id": "gitlab-18.3-eol", "event": "eol", "project": "GitLab", "text": "GitLab 18.3 停止维护，支持结束。日期：2025-11-20。", "version": "18.3"}
+{"date": "2025-07-16", "doc_id": "gitlab-18.2-release", "event": "release", "project": "GitLab", "text": "GitLab 18.2 首次正式发布。日期：2025-07-16。", "version": "18.2"}
+{"date": "2025-10-16", "doc_id": "gitlab-18.2-eol", "event": "eol", "project": "GitLab", "text": "GitLab 18.2 停止维护，支持结束。日期：2025-10-16。", "version": "18.2"}
+{"date": "2025-06-18", "doc_id": "gitlab-18.1-release", "event": "release", "project": "GitLab", "text": "GitLab 18.1 首次正式发布。日期：2025-06-18。", "version": "18.1"}
+{"date": "2025-09-18", "doc_id": "gitlab-18.1-eol", "event": "eol", "project": "GitLab", "text": "GitLab 18.1 停止维护，支持结束。日期：2025-09-18。", "version": "18.1"}
+{"date": "2025-05-14", "doc_id": "gitlab-18.0-release", "event": "release", "project": "GitLab", "text": "GitLab 18.0 首次正式发布。日期：2025-05-14。", "version": "18.0"}
+{"date": "2025-08-21", "doc_id": "gitlab-18.0-eol", "event": "eol", "project": "GitLab", "text": "GitLab 18.0 停止维护，支持结束。日期：2025-08-21。", "version": "18.0"}
+{"date": "2025-04-16", "doc_id": "gitlab-17.11-release", "event": "release", "project": "GitLab", "text": "GitLab 17.11 首次正式发布。日期：2025-04-16。", "version": "17.11"}
+{"date": "2025-07-17", "doc_id": "gitlab-17.11-eol", "event": "eol", "project": "GitLab", "text": "GitLab 17.11 停止维护，支持结束。日期：2025-07-17。", "version": "17.11"}
+{"date": "2025-03-19", "doc_id": "gitlab-17.10-release", "event": "release", "project": "GitLab", "text": "GitLab 17.10 首次正式发布。日期：2025-03-19。", "version": "17.10"}
+{"date": "2025-06-19", "doc_id": "gitlab-17.10-eol", "event": "eol", "project": "GitLab", "text": "GitLab 17.10 停止维护，支持结束。日期：2025-06-19。", "version": "17.10"}
+{"date": "2025-02-19", "doc_id": "gitlab-17.9-release", "event": "release", "project": "GitLab", "text": "GitLab 17.9 首次正式发布。日期：2025-02-19。", "version": "17.9"}
+{"date": "2025-05-15", "doc_id": "gitlab-17.9-eol", "event": "eol", "project": "GitLab", "text": "GitLab 17.9 停止维护，支持结束。日期：2025-05-15。", "version": "17.9"}
+{"date": "2025-01-15", "doc_id": "gitlab-17.8-release", "event": "release", "project": "GitLab", "text": "GitLab 17.8 首次正式发布。日期：2025-01-15。", "version": "17.8"}
+{"date": "2025-04-17", "doc_id": "gitlab-17.8-eol", "event": "eol", "project": "GitLab", "text": "GitLab 17.8 停止维护，支持结束。日期：2025-04-17。", "version": "17.8"}
+{"date": "2024-12-18", "doc_id": "gitlab-17.7-release", "event": "release", "project": "GitLab", "text": "GitLab 17.7 首次正式发布。日期：2024-12-18。", "version": "17.7"}
+{"date": "2025-03-20", "doc_id": "gitlab-17.7-eol", "event": "eol", "project": "GitLab", "text": "GitLab 17.7 停止维护，支持结束。日期：2025-03-20。", "version": "17.7"}
+{"date": "2024-11-20", "doc_id": "gitlab-17.6-release", "event": "release", "project": "GitLab", "text": "GitLab 17.6 首次正式发布。日期：2024-11-20。", "version": "17.6"}
+{"date": "2025-02-20", "doc_id": "gitlab-17.6-eol", "event": "eol", "project": "GitLab", "text": "GitLab 17.6 停止维护，支持结束。日期：2025-02-20。", "version": "17.6"}
+{"date": "2024-10-16", "doc_id": "gitlab-17.5-release", "event": "release", "project": "GitLab", "text": "GitLab 17.5 首次正式发布。日期：2024-10-16。", "version": "17.5"}
+{"date": "2025-01-16", "doc_id": "gitlab-17.5-eol", "event": "eol", "project": "GitLab", "text": "GitLab 17.5 停止维护，支持结束。日期：2025-01-16。", "version": "17.5"}
+{"date": "2024-09-18", "doc_id": "gitlab-17.4-release", "event": "release", "project": "GitLab", "text": "GitLab 17.4 首次正式发布。日期：2024-09-18。", "version": "17.4"}
+{"date": "2024-12-19", "doc_id": "gitlab-17.4-eol", "event": "eol", "project": "GitLab", "text": "GitLab 17.4 停止维护，支持结束。日期：2024-12-19。", "version": "17.4"}
+{"date": "2024-08-14", "doc_id": "gitlab-17.3-release", "event": "release", "project": "GitLab", "text": "GitLab 17.3 首次正式发布。日期：2024-08-14。", "version": "17.3"}
+{"date": "2024-11-21", "doc_id": "gitlab-17.3-eol", "event": "eol", "project": "GitLab", "text": "GitLab 17.3 停止维护，支持结束。日期：2024-11-21。", "version": "17.3"}
+{"date": "2024-07-17", "doc_id": "gitlab-17.2-release", "event": "release", "project": "GitLab", "text": "GitLab 17.2 首次正式发布。日期：2024-07-17。", "version": "17.2"}
+{"date": "2024-10-17", "doc_id": "gitlab-17.2-eol", "event": "eol", "project": "GitLab", "text": "GitLab 17.2 停止维护，支持结束。日期：2024-10-17。", "version": "17.2"}
+{"date": "2024-06-19", "doc_id": "gitlab-17.1-release", "event": "release", "project": "GitLab", "text": "GitLab 17.1 首次正式发布。日期：2024-06-19。", "version": "17.1"}
+{"date": "2024-09-19", "doc_id": "gitlab-17.1-eol", "event": "eol", "project": "GitLab", "text": "GitLab 17.1 停止维护，支持结束。日期：2024-09-19。", "version": "17.1"}
+{"date": "2024-05-15", "doc_id": "gitlab-17.0-release", "event": "release", "project": "GitLab", "text": "GitLab 17.0 首次正式发布。日期：2024-05-15。", "version": "17.0"}
+{"date": "2024-08-15", "doc_id": "gitlab-17.0-eol", "event": "eol", "project": "GitLab", "text": "GitLab 17.0 停止维护，支持结束。日期：2024-08-15。", "version": "17.0"}
+{"date": "2024-04-17", "doc_id": "gitlab-16.11-release", "event": "release", "project": "GitLab", "text": "GitLab 16.11 首次正式发布。日期：2024-04-17。", "version": "16.11"}
+{"date": "2024-07-18", "doc_id": "gitlab-16.11-eol", "event": "eol", "project": "GitLab", "text": "GitLab 16.11 停止维护，支持结束。日期：2024-07-18。", "version": "16.11"}
+{"date": "2024-03-20", "doc_id": "gitlab-16.10-release", "event": "release", "project": "GitLab", "text": "GitLab 16.10 首次正式发布。日期：2024-03-20。", "version": "16.10"}
+{"date": "2024-06-20", "doc_id": "gitlab-16.10-eol", "event": "eol", "project": "GitLab", "text": "GitLab 16.10 停止维护，支持结束。日期：2024-06-20。", "version": "16.10"}
+{"date": "2024-02-14", "doc_id": "gitlab-16.9-release", "event": "release", "project": "GitLab", "text": "GitLab 16.9 首次正式发布。日期：2024-02-14。", "version": "16.9"}
+{"date": "2024-05-16", "doc_id": "gitlab-16.9-eol", "event": "eol", "project": "GitLab", "text": "GitLab 16.9 停止维护，支持结束。日期：2024-05-16。", "version": "16.9"}
+{"date": "2024-01-17", "doc_id": "gitlab-16.8-release", "event": "release", "project": "GitLab", "text": "GitLab 16.8 首次正式发布。日期：2024-01-17。", "version": "16.8"}
+{"date": "2024-04-18", "doc_id": "gitlab-16.8-eol", "event": "eol", "project": "GitLab", "text": "GitLab 16.8 停止维护，支持结束。日期：2024-04-18。", "version": "16.8"}
+{"date": "2023-12-20", "doc_id": "gitlab-16.7-release", "event": "release", "project": "GitLab", "text": "GitLab 16.7 首次正式发布。日期：2023-12-20。", "version": "16.7"}
+{"date": "2024-03-21", "doc_id": "gitlab-16.7-eol", "event": "eol", "project": "GitLab", "text": "GitLab 16.7 停止维护，支持结束。日期：2024-03-21。", "version": "16.7"}
+{"date": "2023-11-15", "doc_id": "gitlab-16.6-release", "event": "release", "project": "GitLab", "text": "GitLab 16.6 首次正式发布。日期：2023-11-15。", "version": "16.6"}
+{"date": "2024-02-15", "doc_id": "gitlab-16.6-eol", "event": "eol", "project": "GitLab", "text": "GitLab 16.6 停止维护，支持结束。日期：2024-02-15。", "version": "16.6"}
+{"date": "2023-10-20", "doc_id": "gitlab-16.5-release", "event": "release", "project": "GitLab", "text": "GitLab 16.5 首次正式发布。日期：2023-10-20。", "version": "16.5"}
+{"date": "2024-01-18", "doc_id": "gitlab-16.5-eol", "event": "eol", "project": "GitLab", "text": "GitLab 16.5 停止维护，支持结束。日期：2024-01-18。", "version": "16.5"}
+{"date": "2023-09-21", "doc_id": "gitlab-16.4-release", "event": "release", "project": "GitLab", "text": "GitLab 16.4 首次正式发布。日期：2023-09-21。", "version": "16.4"}
+{"date": "2023-12-21", "doc_id": "gitlab-16.4-eol", "event": "eol", "project": "GitLab", "text": "GitLab 16.4 停止维护，支持结束。日期：2023-12-21。", "version": "16.4"}
+{"date": "2023-08-21", "doc_id": "gitlab-16.3-release", "event": "release", "project": "GitLab", "text": "GitLab 16.3 首次正式发布。日期：2023-08-21。", "version": "16.3"}
+{"date": "2023-11-16", "doc_id": "gitlab-16.3-eol", "event": "eol", "project": "GitLab", "text": "GitLab 16.3 停止维护，支持结束。日期：2023-11-16。", "version": "16.3"}
+{"date": "2023-07-21", "doc_id": "gitlab-16.2-release", "event": "release", "project": "GitLab", "text": "GitLab 16.2 首次正式发布。日期：2023-07-21。", "version": "16.2"}
+{"date": "2023-10-22", "doc_id": "gitlab-16.2-eol", "event": "eol", "project": "GitLab", "text": "GitLab 16.2 停止维护，支持结束。日期：2023-10-22。", "version": "16.2"}
+{"date": "2023-06-21", "doc_id": "gitlab-16.1-release", "event": "release", "project": "GitLab", "text": "GitLab 16.1 首次正式发布。日期：2023-06-21。", "version": "16.1"}
+{"date": "2023-09-22", "doc_id": "gitlab-16.1-eol", "event": "eol", "project": "GitLab", "text": "GitLab 16.1 停止维护，支持结束。日期：2023-09-22。", "version": "16.1"}
+{"date": "2023-05-18", "doc_id": "gitlab-16.0-release", "event": "release", "project": "GitLab", "text": "GitLab 16.0 首次正式发布。日期：2023-05-18。", "version": "16.0"}
+{"date": "2023-08-22", "doc_id": "gitlab-16.0-eol", "event": "eol", "project": "GitLab", "text": "GitLab 16.0 停止维护，支持结束。日期：2023-08-22。", "version": "16.0"}
+{"date": "2023-04-21", "doc_id": "gitlab-15.11-release", "event": "release", "project": "GitLab", "text": "GitLab 15.11 首次正式发布。日期：2023-04-21。", "version": "15.11"}
+{"date": "2023-07-22", "doc_id": "gitlab-15.11-eol", "event": "eol", "project": "GitLab", "text": "GitLab 15.11 停止维护，支持结束。日期：2023-07-22。", "version": "15.11"}
+{"date": "2023-03-21", "doc_id": "gitlab-15.10-release", "event": "release", "project": "GitLab", "text": "GitLab 15.10 首次正式发布。日期：2023-03-21。", "version": "15.10"}
+{"date": "2023-06-22", "doc_id": "gitlab-15.10-eol", "event": "eol", "project": "GitLab", "text": "GitLab 15.10 停止维护，支持结束。日期：2023-06-22。", "version": "15.10"}
+{"date": "2023-02-21", "doc_id": "gitlab-15.9-release", "event": "release", "project": "GitLab", "text": "GitLab 15.9 首次正式发布。日期：2023-02-21。", "version": "15.9"}
+{"date": "2023-05-22", "doc_id": "gitlab-15.9-eol", "event": "eol", "project": "GitLab", "text": "GitLab 15.9 停止维护，支持结束。日期：2023-05-22。", "version": "15.9"}
+{"date": "2023-01-20", "doc_id": "gitlab-15.8-release", "event": "release", "project": "GitLab", "text": "GitLab 15.8 首次正式发布。日期：2023-01-20。", "version": "15.8"}
+{"date": "2023-04-22", "doc_id": "gitlab-15.8-eol", "event": "eol", "project": "GitLab", "text": "GitLab 15.8 停止维护，支持结束。日期：2023-04-22。", "version": "15.8"}
+{"date": "2022-12-21", "doc_id": "gitlab-15.7-release", "event": "release", "project": "GitLab", "text": "GitLab 15.7 首次正式发布。日期：2022-12-21。", "version": "15.7"}
+{"date": "2023-03-22", "doc_id": "gitlab-15.7-eol", "event": "eol", "project": "GitLab", "text": "GitLab 15.7 停止维护，支持结束。日期：2023-03-22。", "version": "15.7"}
+{"date": "2022-11-21", "doc_id": "gitlab-15.6-release", "event": "release", "project": "GitLab", "text": "GitLab 15.6 首次正式发布。日期：2022-11-21。", "version": "15.6"}
+{"date": "2023-02-22", "doc_id": "gitlab-15.6-eol", "event": "eol", "project": "GitLab", "text": "GitLab 15.6 停止维护，支持结束。日期：2023-02-22。", "version": "15.6"}
+{"date": "2022-10-21", "doc_id": "gitlab-15.5-release", "event": "release", "project": "GitLab", "text": "GitLab 15.5 首次正式发布。日期：2022-10-21。", "version": "15.5"}
+{"date": "2023-01-22", "doc_id": "gitlab-15.5-eol", "event": "eol", "project": "GitLab", "text": "GitLab 15.5 停止维护，支持结束。日期：2023-01-22。", "version": "15.5"}
+{"date": "2022-09-21", "doc_id": "gitlab-15.4-release", "event": "release", "project": "GitLab", "text": "GitLab 15.4 首次正式发布。日期：2022-09-21。", "version": "15.4"}
+{"date": "2022-12-22", "doc_id": "gitlab-15.4-eol", "event": "eol", "project": "GitLab", "text": "GitLab 15.4 停止维护，支持结束。日期：2022-12-22。", "version": "15.4"}
+{"date": "2022-08-19", "doc_id": "gitlab-15.3-release", "event": "release", "project": "GitLab", "text": "GitLab 15.3 首次正式发布。日期：2022-08-19。", "version": "15.3"}
+{"date": "2022-11-22", "doc_id": "gitlab-15.3-eol", "event": "eol", "project": "GitLab", "text": "GitLab 15.3 停止维护，支持结束。日期：2022-11-22。", "version": "15.3"}
+{"date": "2022-07-21", "doc_id": "gitlab-15.2-release", "event": "release", "project": "GitLab", "text": "GitLab 15.2 首次正式发布。日期：2022-07-21。", "version": "15.2"}
+{"date": "2022-10-22", "doc_id": "gitlab-15.2-eol", "event": "eol", "project": "GitLab", "text": "GitLab 15.2 停止维护，支持结束。日期：2022-10-22。", "version": "15.2"}
+{"date": "2022-06-21", "doc_id": "gitlab-15.1-release", "event": "release", "project": "GitLab", "text": "GitLab 15.1 首次正式发布。日期：2022-06-21。", "version": "15.1"}
+{"date": "2022-09-22", "doc_id": "gitlab-15.1-eol", "event": "eol", "project": "GitLab", "text": "GitLab 15.1 停止维护，支持结束。日期：2022-09-22。", "version": "15.1"}
+{"date": "2022-05-20", "doc_id": "gitlab-15.0-release", "event": "release", "project": "GitLab", "text": "GitLab 15.0 首次正式发布。日期：2022-05-20。", "version": "15.0"}
+{"date": "2022-08-22", "doc_id": "gitlab-15.0-eol", "event": "eol", "project": "GitLab", "text": "GitLab 15.0 停止维护，支持结束。日期：2022-08-22。", "version": "15.0"}
+{"date": "2022-04-21", "doc_id": "gitlab-14.10-release", "event": "release", "project": "GitLab", "text": "GitLab 14.10 首次正式发布。日期：2022-04-21。", "version": "14.10"}
+{"date": "2022-07-22", "doc_id": "gitlab-14.10-eol", "event": "eol", "project": "GitLab", "text": "GitLab 14.10 停止维护，支持结束。日期：2022-07-22。", "version": "14.10"}
+{"date": "2022-03-21", "doc_id": "gitlab-14.9-release", "event": "release", "project": "GitLab", "text": "GitLab 14.9 首次正式发布。日期：2022-03-21。", "version": "14.9"}
+{"date": "2022-06-22", "doc_id": "gitlab-14.9-eol", "event": "eol", "project": "GitLab", "text": "GitLab 14.9 停止维护，支持结束。日期：2022-06-22。", "version": "14.9"}
+{"date": "2022-02-21", "doc_id": "gitlab-14.8-release", "event": "release", "project": "GitLab", "text": "GitLab 14.8 首次正式发布。日期：2022-02-21。", "version": "14.8"}
+{"date": "2022-05-22", "doc_id": "gitlab-14.8-eol", "event": "eol", "project": "GitLab", "text": "GitLab 14.8 停止维护，支持结束。日期：2022-05-22。", "version": "14.8"}
+{"date": "2022-01-21", "doc_id": "gitlab-14.7-release", "event": "release", "project": "GitLab", "text": "GitLab 14.7 首次正式发布。日期：2022-01-21。", "version": "14.7"}
+{"date": "2022-04-22", "doc_id": "gitlab-14.7-eol", "event": "eol", "project": "GitLab", "text": "GitLab 14.7 停止维护，支持结束。日期：2022-04-22。", "version": "14.7"}
+{"date": "2021-12-21", "doc_id": "gitlab-14.6-release", "event": "release", "project": "GitLab", "text": "GitLab 14.6 首次正式发布。日期：2021-12-21。", "version": "14.6"}
+{"date": "2022-03-22", "doc_id": "gitlab-14.6-eol", "event": "eol", "project": "GitLab", "text": "GitLab 14.6 停止维护，支持结束。日期：2022-03-22。", "version": "14.6"}
+{"date": "2021-11-19", "doc_id": "gitlab-14.5-release", "event": "release", "project": "GitLab", "text": "GitLab 14.5 首次正式发布。日期：2021-11-19。", "version": "14.5"}
+{"date": "2022-02-22", "doc_id": "gitlab-14.5-eol", "event": "eol", "project": "GitLab", "text": "GitLab 14.5 停止维护，支持结束。日期：2022-02-22。", "version": "14.5"}
+{"date": "2021-10-21", "doc_id": "gitlab-14.4-release", "event": "release", "project": "GitLab", "text": "GitLab 14.4 首次正式发布。日期：2021-10-21。", "version": "14.4"}
+{"date": "2022-01-22", "doc_id": "gitlab-14.4-eol", "event": "eol", "project": "GitLab", "text": "GitLab 14.4 停止维护，支持结束。日期：2022-01-22。", "version": "14.4"}
+{"date": "2021-09-21", "doc_id": "gitlab-14.3-release", "event": "release", "project": "GitLab", "text": "GitLab 14.3 首次正式发布。日期：2021-09-21。", "version": "14.3"}
+{"date": "2021-12-22", "doc_id": "gitlab-14.3-eol", "event": "eol", "project": "GitLab", "text": "GitLab 14.3 停止维护，支持结束。日期：2021-12-22。", "version": "14.3"}
+{"date": "2021-08-20", "doc_id": "gitlab-14.2-release", "event": "release", "project": "GitLab", "text": "GitLab 14.2 首次正式发布。日期：2021-08-20。", "version": "14.2"}
+{"date": "2021-11-22", "doc_id": "gitlab-14.2-eol", "event": "eol", "project": "GitLab", "text": "GitLab 14.2 停止维护，支持结束。日期：2021-11-22。", "version": "14.2"}
+{"date": "2021-07-21", "doc_id": "gitlab-14.1-release", "event": "release", "project": "GitLab", "text": "GitLab 14.1 首次正式发布。日期：2021-07-21。", "version": "14.1"}
+{"date": "2021-10-22", "doc_id": "gitlab-14.1-eol", "event": "eol", "project": "GitLab", "text": "GitLab 14.1 停止维护，支持结束。日期：2021-10-22。", "version": "14.1"}
+{"date": "2021-06-21", "doc_id": "gitlab-14.0-release", "event": "release", "project": "GitLab", "text": "GitLab 14.0 首次正式发布。日期：2021-06-21。", "version": "14.0"}
+{"date": "2021-09-22", "doc_id": "gitlab-14.0-eol", "event": "eol", "project": "GitLab", "text": "GitLab 14.0 停止维护，支持结束。日期：2021-09-22。", "version": "14.0"}
+{"date": "2021-05-21", "doc_id": "gitlab-13.12-release", "event": "release", "project": "GitLab", "text": "GitLab 13.12 首次正式发布。日期：2021-05-21。", "version": "13.12"}
+{"date": "2021-08-22", "doc_id": "gitlab-13.12-eol", "event": "eol", "project": "GitLab", "text": "GitLab 13.12 停止维护，支持结束。日期：2021-08-22。", "version": "13.12"}
+{"date": "2021-04-21", "doc_id": "gitlab-13.11-release", "event": "release", "project": "GitLab", "text": "GitLab 13.11 首次正式发布。日期：2021-04-21。", "version": "13.11"}
+{"date": "2021-07-22", "doc_id": "gitlab-13.11-eol", "event": "eol", "project": "GitLab", "text": "GitLab 13.11 停止维护，支持结束。日期：2021-07-22。", "version": "13.11"}
+{"date": "2021-03-18", "doc_id": "gitlab-13.10-release", "event": "release", "project": "GitLab", "text": "GitLab 13.10 首次正式发布。日期：2021-03-18。", "version": "13.10"}
+{"date": "2021-06-22", "doc_id": "gitlab-13.10-eol", "event": "eol", "project": "GitLab", "text": "GitLab 13.10 停止维护，支持结束。日期：2021-06-22。", "version": "13.10"}
+{"date": "2025-11-19", "doc_id": "grafana-12.3-release", "event": "release", "project": "Grafana", "text": "Grafana 12.3 首次正式发布。日期：2025-11-19。", "version": "12.3"}
+{"date": "2026-08-19", "doc_id": "grafana-12.3-eol", "event": "eol", "project": "Grafana", "text": "Grafana 12.3 停止维护，支持结束。日期：2026-08-19。", "version": "12.3"}
+{"date": "2025-09-23", "doc_id": "grafana-12.2-release", "event": "release", "project": "Grafana", "text": "Grafana 12.2 首次正式发布。日期：2025-09-23。", "version": "12.2"}
+{"date": "2026-06-23", "doc_id": "grafana-12.2-eol", "event": "eol", "project": "Grafana", "text": "Grafana 12.2 停止维护，支持结束。日期：2026-06-23。", "version": "12.2"}
+{"date": "2025-07-22", "doc_id": "grafana-12.1-release", "event": "release", "project": "Grafana", "text": "Grafana 12.1 首次正式发布。日期：2025-07-22。", "version": "12.1"}
+{"date": "2026-04-22", "doc_id": "grafana-12.1-eol", "event": "eol", "project": "Grafana", "text": "Grafana 12.1 停止维护，支持结束。日期：2026-04-22。", "version": "12.1"}
+{"date": "2025-05-05", "doc_id": "grafana-12.0-release", "event": "release", "project": "Grafana", "text": "Grafana 12.0 首次正式发布。日期：2025-05-05。", "version": "12.0"}
+{"date": "2026-02-05", "doc_id": "grafana-12.0-eol", "event": "eol", "project": "Grafana", "text": "Grafana 12.0 停止维护，支持结束。日期：2026-02-05。", "version": "12.0"}
+{"date": "2025-03-25", "doc_id": "grafana-11.6-release", "event": "release", "project": "Grafana", "text": "Grafana 11.6 首次正式发布。日期：2025-03-25。", "version": "11.6"}
+{"date": "2026-06-25", "doc_id": "grafana-11.6-eol", "event": "eol", "project": "Grafana", "text": "Grafana 11.6 停止维护，支持结束。日期：2026-06-25。", "version": "11.6"}
+{"date": "2025-01-28", "doc_id": "grafana-11.5-release", "event": "release", "project": "Grafana", "text": "Grafana 11.5 首次正式发布。日期：2025-01-28。", "version": "11.5"}
+{"date": "2025-10-28", "doc_id": "grafana-11.5-eol", "event": "eol", "project": "Grafana", "text": "Grafana 11.5 停止维护，支持结束。日期：2025-10-28。", "version": "11.5"}
+{"date": "2024-12-05", "doc_id": "grafana-11.4-release", "event": "release", "project": "Grafana", "text": "Grafana 11.4 首次正式发布。日期：2024-12-05。", "version": "11.4"}
+{"date": "2025-09-05", "doc_id": "grafana-11.4-eol", "event": "eol", "project": "Grafana", "text": "Grafana 11.4 停止维护，支持结束。日期：2025-09-05。", "version": "11.4"}
+{"date": "2024-10-22", "doc_id": "grafana-11.3-release", "event": "release", "project": "Grafana", "text": "Grafana 11.3 首次正式发布。日期：2024-10-22。", "version": "11.3"}
+{"date": "2025-07-22", "doc_id": "grafana-11.3-eol", "event": "eol", "project": "Grafana", "text": "Grafana 11.3 停止维护，支持结束。日期：2025-07-22。", "version": "11.3"}
+{"date": "2024-08-27", "doc_id": "grafana-11.2-release", "event": "release", "project": "Grafana", "text": "Grafana 11.2 首次正式发布。日期：2024-08-27。", "version": "11.2"}
+{"date": "2025-05-27", "doc_id": "grafana-11.2-eol", "event": "eol", "project": "Grafana", "text": "Grafana 11.2 停止维护，支持结束。日期：2025-05-27。", "version": "11.2"}
+{"date": "2024-06-25", "doc_id": "grafana-11.1-release", "event": "release", "project": "Grafana", "text": "Grafana 11.1 首次正式发布。日期：2024-06-25。", "version": "11.1"}
+{"date": "2025-04-23", "doc_id": "grafana-11.1-eol", "event": "eol", "project": "Grafana", "text": "Grafana 11.1 停止维护，支持结束。日期：2025-04-23。", "version": "11.1"}
+{"date": "2024-05-14", "doc_id": "grafana-11.0-release", "event": "release", "project": "Grafana", "text": "Grafana 11.0 首次正式发布。日期：2024-05-14。", "version": "11.0"}
+{"date": "2025-02-14", "doc_id": "grafana-11.0-eol", "event": "eol", "project": "Grafana", "text": "Grafana 11.0 停止维护，支持结束。日期：2025-02-14。", "version": "11.0"}
+{"date": "2024-03-05", "doc_id": "grafana-10.4-release", "event": "release", "project": "Grafana", "text": "Grafana 10.4 首次正式发布。日期：2024-03-05。", "version": "10.4"}
+{"date": "2025-06-05", "doc_id": "grafana-10.4-eol", "event": "eol", "project": "Grafana", "text": "Grafana 10.4 停止维护，支持结束。日期：2025-06-05。", "version": "10.4"}
+{"date": "2024-01-23", "doc_id": "grafana-10.3-release", "event": "release", "project": "Grafana", "text": "Grafana 10.3 首次正式发布。日期：2024-01-23。", "version": "10.3"}
+{"date": "2024-10-23", "doc_id": "grafana-10.3-eol", "event": "eol", "project": "Grafana", "text": "Grafana 10.3 停止维护，支持结束。日期：2024-10-23。", "version": "10.3"}
+{"date": "2023-10-24", "doc_id": "grafana-10.2-release", "event": "release", "project": "Grafana", "text": "Grafana 10.2 首次正式发布。日期：2023-10-24。", "version": "10.2"}
+{"date": "2024-07-24", "doc_id": "grafana-10.2-eol", "event": "eol", "project": "Grafana", "text": "Grafana 10.2 停止维护，支持结束。日期：2024-07-24。", "version": "10.2"}
+{"date": "2023-08-23", "doc_id": "grafana-10.1-release", "event": "release", "project": "Grafana", "text": "Grafana 10.1 首次正式发布。日期：2023-08-23。", "version": "10.1"}
+{"date": "2024-01-23", "doc_id": "grafana-10.1-eol", "event": "eol", "project": "Grafana", "text": "Grafana 10.1 停止维护，支持结束。日期：2024-01-23。", "version": "10.1"}
+{"date": "2023-06-09", "doc_id": "grafana-10.0-release", "event": "release", "project": "Grafana", "text": "Grafana 10.0 首次正式发布。日期：2023-06-09。", "version": "10.0"}
+{"date": "2023-10-24", "doc_id": "grafana-10.0-eol", "event": "eol", "project": "Grafana", "text": "Grafana 10.0 停止维护，支持结束。日期：2023-10-24。", "version": "10.0"}
+{"date": "2023-04-06", "doc_id": "grafana-9.5-release", "event": "release", "project": "Grafana", "text": "Grafana 9.5 首次正式发布。日期：2023-04-06。", "version": "9.5"}
+{"date": "2024-05-14", "doc_id": "grafana-9.5-eol", "event": "eol", "project": "Grafana", "text": "Grafana 9.5 停止维护，支持结束。日期：2024-05-14。", "version": "9.5"}
+{"date": "2023-02-27", "doc_id": "grafana-9.4-release", "event": "release", "project": "Grafana", "text": "Grafana 9.4 首次正式发布。日期：2023-02-27。", "version": "9.4"}
+{"date": "2023-06-09", "doc_id": "grafana-9.4-eol", "event": "eol", "project": "Grafana", "text": "Grafana 9.4 停止维护，支持结束。日期：2023-06-09。", "version": "9.4"}
+{"date": "2022-11-29", "doc_id": "grafana-9.3-release", "event": "release", "project": "Grafana", "text": "Grafana 9.3 首次正式发布。日期：2022-11-29。", "version": "9.3"}
+{"date": "2023-04-06", "doc_id": "grafana-9.3-eol", "event": "eol", "project": "Grafana", "text": "Grafana 9.3 停止维护，支持结束。日期：2023-04-06。", "version": "9.3"}
+{"date": "2022-10-11", "doc_id": "grafana-9.2-release", "event": "release", "project": "Grafana", "text": "Grafana 9.2 首次正式发布。日期：2022-10-11。", "version": "9.2"}
+{"date": "2023-02-27", "doc_id": "grafana-9.2-eol", "event": "eol", "project": "Grafana", "text": "Grafana 9.2 停止维护，支持结束。日期：2023-02-27。", "version": "9.2"}
+{"date": "2022-08-16", "doc_id": "grafana-9.1-release", "event": "release", "project": "Grafana", "text": "Grafana 9.1 首次正式发布。日期：2022-08-16。", "version": "9.1"}
+{"date": "2022-11-29", "doc_id": "grafana-9.1-eol", "event": "eol", "project": "Grafana", "text": "Grafana 9.1 停止维护，支持结束。日期：2022-11-29。", "version": "9.1"}
+{"date": "2022-06-13", "doc_id": "grafana-9.0-release", "event": "release", "project": "Grafana", "text": "Grafana 9.0 首次正式发布。日期：2022-06-13。", "version": "9.0"}
+{"date": "2022-10-11", "doc_id": "grafana-9.0-eol", "event": "eol", "project": "Grafana", "text": "Grafana 9.0 停止维护，支持结束。日期：2022-10-11。", "version": "9.0"}
+{"date": "2021-06-08", "doc_id": "grafana-8-release", "event": "release", "project": "Grafana", "text": "Grafana 8 首次正式发布。日期：2021-06-08。", "version": "8"}
+{"date": "2023-06-09", "doc_id": "grafana-8-eol", "event": "eol", "project": "Grafana", "text": "Grafana 8 停止维护，支持结束。日期：2023-06-09。", "version": "8"}
+{"date": "2020-05-15", "doc_id": "grafana-7-release", "event": "release", "project": "Grafana", "text": "Grafana 7 首次正式发布。日期：2020-05-15。", "version": "7"}
+{"date": "2022-06-14", "doc_id": "grafana-7-eol", "event": "eol", "project": "Grafana", "text": "Grafana 7 停止维护，支持结束。日期：2022-06-14。", "version": "7"}
+{"date": "2019-02-25", "doc_id": "grafana-6-release", "event": "release", "project": "Grafana", "text": "Grafana 6 首次正式发布。日期：2019-02-25。", "version": "6"}
+{"date": "2021-06-08", "doc_id": "grafana-6-eol", "event": "eol", "project": "Grafana", "text": "Grafana 6 停止维护，支持结束。日期：2021-06-08。", "version": "6"}
+{"date": "2026-06-10", "doc_id": "jenkins-2.568-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.568 首次正式发布。日期：2026-06-10。", "version": "2.568"}
+{"date": "2026-09-30", "doc_id": "jenkins-2.568-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.568 停止维护，支持结束。日期：2026-09-30。", "version": "2.568"}
+{"date": "2026-03-18", "doc_id": "jenkins-2.555-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.555 首次正式发布。日期：2026-03-18。", "version": "2.555"}
+{"date": "2026-06-10", "doc_id": "jenkins-2.555-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.555 停止维护，支持结束。日期：2026-06-10。", "version": "2.555"}
+{"date": "2025-12-10", "doc_id": "jenkins-2.541-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.541 首次正式发布。日期：2025-12-10。", "version": "2.541"}
+{"date": "2026-04-15", "doc_id": "jenkins-2.541-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.541 停止维护，支持结束。日期：2026-04-15。", "version": "2.541"}
+{"date": "2025-09-17", "doc_id": "jenkins-2.528-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.528 首次正式发布。日期：2025-09-17。", "version": "2.528"}
+{"date": "2026-01-21", "doc_id": "jenkins-2.528-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.528 停止维护，支持结束。日期：2026-01-21。", "version": "2.528"}
+{"date": "2025-06-24", "doc_id": "jenkins-2.516-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.516 首次正式发布。日期：2025-06-24。", "version": "2.516"}
+{"date": "2025-10-15", "doc_id": "jenkins-2.516-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.516 停止维护，支持结束。日期：2025-10-15。", "version": "2.516"}
+{"date": "2025-03-31", "doc_id": "jenkins-2.504-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.504 首次正式发布。日期：2025-03-31。", "version": "2.504"}
+{"date": "2025-07-23", "doc_id": "jenkins-2.504-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.504 停止维护，支持结束。日期：2025-07-23。", "version": "2.504"}
+{"date": "2025-01-07", "doc_id": "jenkins-2.492-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.492 首次正式发布。日期：2025-01-07。", "version": "2.492"}
+{"date": "2025-04-30", "doc_id": "jenkins-2.492-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.492 停止维护，支持结束。日期：2025-04-30。", "version": "2.492"}
+{"date": "2024-09-27", "doc_id": "jenkins-2.479-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.479 首次正式发布。日期：2024-09-27。", "version": "2.479"}
+{"date": "2025-02-05", "doc_id": "jenkins-2.479-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.479 停止维护，支持结束。日期：2025-02-05。", "version": "2.479"}
+{"date": "2024-06-10", "doc_id": "jenkins-2.462-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.462 首次正式发布。日期：2024-06-10。", "version": "2.462"}
+{"date": "2024-10-02", "doc_id": "jenkins-2.462-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.462 停止维护，支持结束。日期：2024-10-02。", "version": "2.462"}
+{"date": "2024-04-02", "doc_id": "jenkins-2.452-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.452 首次正式发布。日期：2024-04-02。", "version": "2.452"}
+{"date": "2024-08-07", "doc_id": "jenkins-2.452-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.452 停止维护，支持结束。日期：2024-08-07。", "version": "2.452"}
+{"date": "2024-01-10", "doc_id": "jenkins-2.440-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.440 首次正式发布。日期：2024-01-10。", "version": "2.440"}
+{"date": "2024-05-15", "doc_id": "jenkins-2.440-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.440 停止维护，支持结束。日期：2024-05-15。", "version": "2.440"}
+{"date": "2023-10-03", "doc_id": "jenkins-2.426-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.426 首次正式发布。日期：2023-10-03。", "version": "2.426"}
+{"date": "2024-02-21", "doc_id": "jenkins-2.426-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.426 停止维护，支持结束。日期：2024-02-21。", "version": "2.426"}
+{"date": "2023-07-11", "doc_id": "jenkins-2.414-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.414 首次正式发布。日期：2023-07-11。", "version": "2.414"}
+{"date": "2023-11-15", "doc_id": "jenkins-2.414-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.414 停止维护，支持结束。日期：2023-11-15。", "version": "2.414"}
+{"date": "2023-04-18", "doc_id": "jenkins-2.401-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.401 首次正式发布。日期：2023-04-18。", "version": "2.401"}
+{"date": "2023-08-23", "doc_id": "jenkins-2.401-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.401 停止维护，支持结束。日期：2023-08-23。", "version": "2.401"}
+{"date": "2023-01-17", "doc_id": "jenkins-2.387-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.387 首次正式发布。日期：2023-01-17。", "version": "2.387"}
+{"date": "2023-05-31", "doc_id": "jenkins-2.387-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.387 停止维护，支持结束。日期：2023-05-31。", "version": "2.387"}
+{"date": "2022-10-25", "doc_id": "jenkins-2.375-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.375 首次正式发布。日期：2022-10-25。", "version": "2.375"}
+{"date": "2023-03-08", "doc_id": "jenkins-2.375-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.375 停止维护，支持结束。日期：2023-03-08。", "version": "2.375"}
+{"date": "2022-07-26", "doc_id": "jenkins-2.361-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.361 首次正式发布。日期：2022-07-26。", "version": "2.361"}
+{"date": "2022-11-30", "doc_id": "jenkins-2.361-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.361 停止维护，支持结束。日期：2022-11-30。", "version": "2.361"}
+{"date": "2022-05-03", "doc_id": "jenkins-2.346-release", "event": "release", "project": "Jenkins", "text": "Jenkins 2.346 首次正式发布。日期：2022-05-03。", "version": "2.346"}
+{"date": "2022-09-07", "doc_id": "jenkins-2.346-eol", "event": "eol", "project": "Jenkins", "text": "Jenkins 2.346 停止维护，支持结束。日期：2022-09-07。", "version": "2.346"}
+{"date": "2025-12-16", "doc_id": "kotlin-2.3-release", "event": "release", "project": "Kotlin", "text": "Kotlin 2.3 首次正式发布。日期：2025-12-16。", "version": "2.3"}
+{"date": "2026-06-03", "doc_id": "kotlin-2.3-eol", "event": "eol", "project": "Kotlin", "text": "Kotlin 2.3 停止维护，支持结束。日期：2026-06-03。", "version": "2.3"}
+{"date": "2025-06-23", "doc_id": "kotlin-2.2-release", "event": "release", "project": "Kotlin", "text": "Kotlin 2.2 首次正式发布。日期：2025-06-23。", "version": "2.2"}
+{"date": "2025-12-16", "doc_id": "kotlin-2.2-eol", "event": "eol", "project": "Kotlin", "text": "Kotlin 2.2 停止维护，支持结束。日期：2025-12-16。", "version": "2.2"}
+{"date": "2024-11-27", "doc_id": "kotlin-2.1-release", "event": "release", "project": "Kotlin", "text": "Kotlin 2.1 首次正式发布。日期：2024-11-27。", "version": "2.1"}
+{"date": "2025-06-23", "doc_id": "kotlin-2.1-eol", "event": "eol", "project": "Kotlin", "text": "Kotlin 2.1 停止维护，支持结束。日期：2025-06-23。", "version": "2.1"}
+{"date": "2024-05-21", "doc_id": "kotlin-2.0-release", "event": "release", "project": "Kotlin", "text": "Kotlin 2.0 首次正式发布。日期：2024-05-21。", "version": "2.0"}
+{"date": "2024-11-27", "doc_id": "kotlin-2.0-eol", "event": "eol", "project": "Kotlin", "text": "Kotlin 2.0 停止维护，支持结束。日期：2024-11-27。", "version": "2.0"}
+{"date": "2023-07-06", "doc_id": "kotlin-1.9-release", "event": "release", "project": "Kotlin", "text": "Kotlin 1.9 首次正式发布。日期：2023-07-06。", "version": "1.9"}
+{"date": "2024-05-21", "doc_id": "kotlin-1.9-eol", "event": "eol", "project": "Kotlin", "text": "Kotlin 1.9 停止维护，支持结束。日期：2024-05-21。", "version": "1.9"}
+{"date": "2022-12-28", "doc_id": "kotlin-1.8-release", "event": "release", "project": "Kotlin", "text": "Kotlin 1.8 首次正式发布。日期：2022-12-28。", "version": "1.8"}
+{"date": "2023-07-06", "doc_id": "kotlin-1.8-eol", "event": "eol", "project": "Kotlin", "text": "Kotlin 1.8 停止维护，支持结束。日期：2023-07-06。", "version": "1.8"}
+{"date": "2022-06-09", "doc_id": "kotlin-1.7-release", "event": "release", "project": "Kotlin", "text": "Kotlin 1.7 首次正式发布。日期：2022-06-09。", "version": "1.7"}
+{"date": "2022-12-28", "doc_id": "kotlin-1.7-eol", "event": "eol", "project": "Kotlin", "text": "Kotlin 1.7 停止维护，支持结束。日期：2022-12-28。", "version": "1.7"}
+{"date": "2021-11-15", "doc_id": "kotlin-1.6-release", "event": "release", "project": "Kotlin", "text": "Kotlin 1.6 首次正式发布。日期：2021-11-15。", "version": "1.6"}
+{"date": "2022-06-09", "doc_id": "kotlin-1.6-eol", "event": "eol", "project": "Kotlin", "text": "Kotlin 1.6 停止维护，支持结束。日期：2022-06-09。", "version": "1.6"}
+{"date": "2021-04-26", "doc_id": "kotlin-1.5-release", "event": "release", "project": "Kotlin", "text": "Kotlin 1.5 首次正式发布。日期：2021-04-26。", "version": "1.5"}
+{"date": "2021-11-29", "doc_id": "kotlin-1.5-eol", "event": "eol", "project": "Kotlin", "text": "Kotlin 1.5 停止维护，支持结束。日期：2021-11-29。", "version": "1.5"}
+{"date": "2020-08-14", "doc_id": "kotlin-1.4-release", "event": "release", "project": "Kotlin", "text": "Kotlin 1.4 首次正式发布。日期：2020-08-14。", "version": "1.4"}
+{"date": "2021-04-26", "doc_id": "kotlin-1.4-eol", "event": "eol", "project": "Kotlin", "text": "Kotlin 1.4 停止维护，支持结束。日期：2021-04-26。", "version": "1.4"}
+{"date": "2018-10-29", "doc_id": "kotlin-1.3-release", "event": "release", "project": "Kotlin", "text": "Kotlin 1.3 首次正式发布。日期：2018-10-29。", "version": "1.3"}
+{"date": "2020-08-14", "doc_id": "kotlin-1.3-eol", "event": "eol", "project": "Kotlin", "text": "Kotlin 1.3 停止维护，支持结束。日期：2020-08-14。", "version": "1.3"}
+{"date": "2026-02-13", "doc_id": "mariadb-12.2-release", "event": "release", "project": "MariaDB", "text": "MariaDB 12.2 首次正式发布。日期：2026-02-13。", "version": "12.2"}
+{"date": "2026-05-28", "doc_id": "mariadb-12.2-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 12.2 停止维护，支持结束。日期：2026-05-28。", "version": "12.2"}
+{"date": "2025-11-18", "doc_id": "mariadb-12.1-release", "event": "release", "project": "MariaDB", "text": "MariaDB 12.1 首次正式发布。日期：2025-11-18。", "version": "12.1"}
+{"date": "2026-02-13", "doc_id": "mariadb-12.1-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 12.1 停止维护，支持结束。日期：2026-02-13。", "version": "12.1"}
+{"date": "2025-08-07", "doc_id": "mariadb-12.0-release", "event": "release", "project": "MariaDB", "text": "MariaDB 12.0 首次正式发布。日期：2025-08-07。", "version": "12.0"}
+{"date": "2025-11-18", "doc_id": "mariadb-12.0-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 12.0 停止维护，支持结束。日期：2025-11-18。", "version": "12.0"}
+{"date": "2025-02-12", "doc_id": "mariadb-11.7-release", "event": "release", "project": "MariaDB", "text": "MariaDB 11.7 首次正式发布。日期：2025-02-12。", "version": "11.7"}
+{"date": "2025-05-12", "doc_id": "mariadb-11.7-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 11.7 停止维护，支持结束。日期：2025-05-12。", "version": "11.7"}
+{"date": "2024-11-13", "doc_id": "mariadb-11.6-release", "event": "release", "project": "MariaDB", "text": "MariaDB 11.6 首次正式发布。日期：2024-11-13。", "version": "11.6"}
+{"date": "2025-02-13", "doc_id": "mariadb-11.6-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 11.6 停止维护，支持结束。日期：2025-02-13。", "version": "11.6"}
+{"date": "2024-08-14", "doc_id": "mariadb-11.5-release", "event": "release", "project": "MariaDB", "text": "MariaDB 11.5 首次正式发布。日期：2024-08-14。", "version": "11.5"}
+{"date": "2024-11-21", "doc_id": "mariadb-11.5-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 11.5 停止维护，支持结束。日期：2024-11-21。", "version": "11.5"}
+{"date": "2024-02-16", "doc_id": "mariadb-11.3-release", "event": "release", "project": "MariaDB", "text": "MariaDB 11.3 首次正式发布。日期：2024-02-16。", "version": "11.3"}
+{"date": "2024-05-29", "doc_id": "mariadb-11.3-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 11.3 停止维护，支持结束。日期：2024-05-29。", "version": "11.3"}
+{"date": "2023-11-21", "doc_id": "mariadb-11.2-release", "event": "release", "project": "MariaDB", "text": "MariaDB 11.2 首次正式发布。日期：2023-11-21。", "version": "11.2"}
+{"date": "2024-11-21", "doc_id": "mariadb-11.2-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 11.2 停止维护，支持结束。日期：2024-11-21。", "version": "11.2"}
+{"date": "2023-08-21", "doc_id": "mariadb-11.1-release", "event": "release", "project": "MariaDB", "text": "MariaDB 11.1 首次正式发布。日期：2023-08-21。", "version": "11.1"}
+{"date": "2024-08-21", "doc_id": "mariadb-11.1-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 11.1 停止维护，支持结束。日期：2024-08-21。", "version": "11.1"}
+{"date": "2023-06-06", "doc_id": "mariadb-11.0-release", "event": "release", "project": "MariaDB", "text": "MariaDB 11.0 首次正式发布。日期：2023-06-06。", "version": "11.0"}
+{"date": "2024-06-06", "doc_id": "mariadb-11.0-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 11.0 停止维护，支持结束。日期：2024-06-06。", "version": "11.0"}
+{"date": "2022-11-07", "doc_id": "mariadb-10.10-release", "event": "release", "project": "MariaDB", "text": "MariaDB 10.10 首次正式发布。日期：2022-11-07。", "version": "10.10"}
+{"date": "2023-11-17", "doc_id": "mariadb-10.10-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 10.10 停止维护，支持结束。日期：2023-11-17。", "version": "10.10"}
+{"date": "2022-08-15", "doc_id": "mariadb-10.9-release", "event": "release", "project": "MariaDB", "text": "MariaDB 10.9 首次正式发布。日期：2022-08-15。", "version": "10.9"}
+{"date": "2023-08-22", "doc_id": "mariadb-10.9-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 10.9 停止维护，支持结束。日期：2023-08-22。", "version": "10.9"}
+{"date": "2022-05-20", "doc_id": "mariadb-10.8-release", "event": "release", "project": "MariaDB", "text": "MariaDB 10.8 首次正式发布。日期：2022-05-20。", "version": "10.8"}
+{"date": "2023-05-20", "doc_id": "mariadb-10.8-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 10.8 停止维护，支持结束。日期：2023-05-20。", "version": "10.8"}
+{"date": "2022-02-08", "doc_id": "mariadb-10.7-release", "event": "release", "project": "MariaDB", "text": "MariaDB 10.7 首次正式发布。日期：2022-02-08。", "version": "10.7"}
+{"date": "2023-02-09", "doc_id": "mariadb-10.7-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 10.7 停止维护，支持结束。日期：2023-02-09。", "version": "10.7"}
+{"date": "2021-07-06", "doc_id": "mariadb-10.6-release", "event": "release", "project": "MariaDB", "text": "MariaDB 10.6 首次正式发布。日期：2021-07-06。", "version": "10.6"}
+{"date": "2026-07-06", "doc_id": "mariadb-10.6-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 10.6 停止维护，支持结束。日期：2026-07-06。", "version": "10.6"}
+{"date": "2020-06-24", "doc_id": "mariadb-10.5-release", "event": "release", "project": "MariaDB", "text": "MariaDB 10.5 首次正式发布。日期：2020-06-24。", "version": "10.5"}
+{"date": "2025-06-24", "doc_id": "mariadb-10.5-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 10.5 停止维护，支持结束。日期：2025-06-24。", "version": "10.5"}
+{"date": "2019-06-18", "doc_id": "mariadb-10.4-release", "event": "release", "project": "MariaDB", "text": "MariaDB 10.4 首次正式发布。日期：2019-06-18。", "version": "10.4"}
+{"date": "2024-06-18", "doc_id": "mariadb-10.4-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 10.4 停止维护，支持结束。日期：2024-06-18。", "version": "10.4"}
+{"date": "2018-05-25", "doc_id": "mariadb-10.3-release", "event": "release", "project": "MariaDB", "text": "MariaDB 10.3 首次正式发布。日期：2018-05-25。", "version": "10.3"}
+{"date": "2023-05-25", "doc_id": "mariadb-10.3-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 10.3 停止维护，支持结束。日期：2023-05-25。", "version": "10.3"}
+{"date": "2017-05-23", "doc_id": "mariadb-10.2-release", "event": "release", "project": "MariaDB", "text": "MariaDB 10.2 首次正式发布。日期：2017-05-23。", "version": "10.2"}
+{"date": "2022-05-23", "doc_id": "mariadb-10.2-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 10.2 停止维护，支持结束。日期：2022-05-23。", "version": "10.2"}
+{"date": "2015-10-17", "doc_id": "mariadb-10.1-release", "event": "release", "project": "MariaDB", "text": "MariaDB 10.1 首次正式发布。日期：2015-10-17。", "version": "10.1"}
+{"date": "2020-10-17", "doc_id": "mariadb-10.1-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 10.1 停止维护，支持结束。日期：2020-10-17。", "version": "10.1"}
+{"date": "2014-03-31", "doc_id": "mariadb-10.0-release", "event": "release", "project": "MariaDB", "text": "MariaDB 10.0 首次正式发布。日期：2014-03-31。", "version": "10.0"}
+{"date": "2019-03-31", "doc_id": "mariadb-10.0-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 10.0 停止维护，支持结束。日期：2019-03-31。", "version": "10.0"}
+{"date": "2012-04-11", "doc_id": "mariadb-5.5-release", "event": "release", "project": "MariaDB", "text": "MariaDB 5.5 首次正式发布。日期：2012-04-11。", "version": "5.5"}
+{"date": "2020-04-11", "doc_id": "mariadb-5.5-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 5.5 停止维护，支持结束。日期：2020-04-11。", "version": "5.5"}
+{"date": "2012-02-29", "doc_id": "mariadb-5.3-release", "event": "release", "project": "MariaDB", "text": "MariaDB 5.3 首次正式发布。日期：2012-02-29。", "version": "5.3"}
+{"date": "2017-03-01", "doc_id": "mariadb-5.3-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 5.3 停止维护，支持结束。日期：2017-03-01。", "version": "5.3"}
+{"date": "2010-11-10", "doc_id": "mariadb-5.2-release", "event": "release", "project": "MariaDB", "text": "MariaDB 5.2 首次正式发布。日期：2010-11-10。", "version": "5.2"}
+{"date": "2015-11-10", "doc_id": "mariadb-5.2-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 5.2 停止维护，支持结束。日期：2015-11-10。", "version": "5.2"}
+{"date": "2010-02-01", "doc_id": "mariadb-5.1-release", "event": "release", "project": "MariaDB", "text": "MariaDB 5.1 首次正式发布。日期：2010-02-01。", "version": "5.1"}
+{"date": "2015-02-01", "doc_id": "mariadb-5.1-eol", "event": "eol", "project": "MariaDB", "text": "MariaDB 5.1 停止维护，支持结束。日期：2015-02-01。", "version": "5.1"}
+{"date": "2025-09-30", "doc_id": "mongodb-8.2-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 8.2 首次正式发布。日期：2025-09-30。", "version": "8.2"}
+{"date": "2026-07-31", "doc_id": "mongodb-8.2-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 8.2 停止维护，支持结束。日期：2026-07-31。", "version": "8.2"}
+{"date": "2025-06-30", "doc_id": "mongodb-8.1-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 8.1 首次正式发布。日期：2025-06-30。", "version": "8.1"}
+{"date": "2025-09-30", "doc_id": "mongodb-8.1-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 8.1 停止维护，支持结束。日期：2025-09-30。", "version": "8.1"}
+{"date": "2024-03-31", "doc_id": "mongodb-7.3-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 7.3 首次正式发布。日期：2024-03-31。", "version": "7.3"}
+{"date": "2024-10-02", "doc_id": "mongodb-7.3-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 7.3 停止维护，支持结束。日期：2024-10-02。", "version": "7.3"}
+{"date": "2024-01-31", "doc_id": "mongodb-7.2-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 7.2 首次正式发布。日期：2024-01-31。", "version": "7.2"}
+{"date": "2024-03-27", "doc_id": "mongodb-7.2-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 7.2 停止维护，支持结束。日期：2024-03-27。", "version": "7.2"}
+{"date": "2023-10-31", "doc_id": "mongodb-7.1-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 7.1 首次正式发布。日期：2023-10-31。", "version": "7.1"}
+{"date": "2024-01-23", "doc_id": "mongodb-7.1-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 7.1 停止维护，支持结束。日期：2024-01-23。", "version": "7.1"}
+{"date": "2023-04-30", "doc_id": "mongodb-6.3-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 6.3 首次正式发布。日期：2023-04-30。", "version": "6.3"}
+{"date": "2023-08-31", "doc_id": "mongodb-6.3-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 6.3 停止维护，支持结束。日期：2023-08-31。", "version": "6.3"}
+{"date": "2023-02-28", "doc_id": "mongodb-6.2-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 6.2 首次正式发布。日期：2023-02-28。", "version": "6.2"}
+{"date": "2023-04-24", "doc_id": "mongodb-6.2-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 6.2 停止维护，支持结束。日期：2023-04-24。", "version": "6.2"}
+{"date": "2022-10-31", "doc_id": "mongodb-6.1-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 6.1 首次正式发布。日期：2022-10-31。", "version": "6.1"}
+{"date": "2023-02-09", "doc_id": "mongodb-6.1-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 6.1 停止维护，支持结束。日期：2023-02-09。", "version": "6.1"}
+{"date": "2022-07-31", "doc_id": "mongodb-6.0-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 6.0 首次正式发布。日期：2022-07-31。", "version": "6.0"}
+{"date": "2025-07-31", "doc_id": "mongodb-6.0-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 6.0 停止维护，支持结束。日期：2025-07-31。", "version": "6.0"}
+{"date": "2022-03-31", "doc_id": "mongodb-5.3-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 5.3 首次正式发布。日期：2022-03-31。", "version": "5.3"}
+{"date": "2022-07-19", "doc_id": "mongodb-5.3-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 5.3 停止维护，支持结束。日期：2022-07-19。", "version": "5.3"}
+{"date": "2022-01-31", "doc_id": "mongodb-5.2-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 5.2 首次正式发布。日期：2022-01-31。", "version": "5.2"}
+{"date": "2022-03-23", "doc_id": "mongodb-5.2-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 5.2 停止维护，支持结束。日期：2022-03-23。", "version": "5.2"}
+{"date": "2021-11-30", "doc_id": "mongodb-5.1-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 5.1 首次正式发布。日期：2021-11-30。", "version": "5.1"}
+{"date": "2022-01-19", "doc_id": "mongodb-5.1-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 5.1 停止维护，支持结束。日期：2022-01-19。", "version": "5.1"}
+{"date": "2021-07-31", "doc_id": "mongodb-5.0-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 5.0 首次正式发布。日期：2021-07-31。", "version": "5.0"}
+{"date": "2024-10-31", "doc_id": "mongodb-5.0-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 5.0 停止维护，支持结束。日期：2024-10-31。", "version": "5.0"}
+{"date": "2020-07-31", "doc_id": "mongodb-4.4-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 4.4 首次正式发布。日期：2020-07-31。", "version": "4.4"}
+{"date": "2024-02-29", "doc_id": "mongodb-4.4-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 4.4 停止维护，支持结束。日期：2024-02-29。", "version": "4.4"}
+{"date": "2019-08-31", "doc_id": "mongodb-4.2-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 4.2 首次正式发布。日期：2019-08-31。", "version": "4.2"}
+{"date": "2023-04-30", "doc_id": "mongodb-4.2-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 4.2 停止维护，支持结束。日期：2023-04-30。", "version": "4.2"}
+{"date": "2018-06-30", "doc_id": "mongodb-4.0-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 4.0 首次正式发布。日期：2018-06-30。", "version": "4.0"}
+{"date": "2022-04-30", "doc_id": "mongodb-4.0-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 4.0 停止维护，支持结束。日期：2022-04-30。", "version": "4.0"}
+{"date": "2017-11-30", "doc_id": "mongodb-3.6-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 3.6 首次正式发布。日期：2017-11-30。", "version": "3.6"}
+{"date": "2021-04-30", "doc_id": "mongodb-3.6-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 3.6 停止维护，支持结束。日期：2021-04-30。", "version": "3.6"}
+{"date": "2016-11-30", "doc_id": "mongodb-3.4-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 3.4 首次正式发布。日期：2016-11-30。", "version": "3.4"}
+{"date": "2020-01-31", "doc_id": "mongodb-3.4-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 3.4 停止维护，支持结束。日期：2020-01-31。", "version": "3.4"}
+{"date": "2015-12-31", "doc_id": "mongodb-3.2-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 3.2 首次正式发布。日期：2015-12-31。", "version": "3.2"}
+{"date": "2018-09-30", "doc_id": "mongodb-3.2-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 3.2 停止维护，支持结束。日期：2018-09-30。", "version": "3.2"}
+{"date": "2015-03-31", "doc_id": "mongodb-3.0-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 3.0 首次正式发布。日期：2015-03-31。", "version": "3.0"}
+{"date": "2018-02-28", "doc_id": "mongodb-3.0-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 3.0 停止维护，支持结束。日期：2018-02-28。", "version": "3.0"}
+{"date": "2014-04-07", "doc_id": "mongodb-2.6-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 2.6 首次正式发布。日期：2014-04-07。", "version": "2.6"}
+{"date": "2016-10-31", "doc_id": "mongodb-2.6-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 2.6 停止维护，支持结束。日期：2016-10-31。", "version": "2.6"}
+{"date": "2013-03-18", "doc_id": "mongodb-2.4-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 2.4 首次正式发布。日期：2013-03-18。", "version": "2.4"}
+{"date": "2013-03-31", "doc_id": "mongodb-2.4-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 2.4 停止维护，支持结束。日期：2013-03-31。", "version": "2.4"}
+{"date": "2012-08-28", "doc_id": "mongodb-2.2-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 2.2 首次正式发布。日期：2012-08-28。", "version": "2.2"}
+{"date": "2014-02-28", "doc_id": "mongodb-2.2-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 2.2 停止维护，支持结束。日期：2014-02-28。", "version": "2.2"}
+{"date": "2011-09-11", "doc_id": "mongodb-2.0-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 2.0 首次正式发布。日期：2011-09-11。", "version": "2.0"}
+{"date": "2013-03-31", "doc_id": "mongodb-2.0-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 2.0 停止维护，支持结束。日期：2013-03-31。", "version": "2.0"}
+{"date": "2011-03-16", "doc_id": "mongodb-1.8-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 1.8 首次正式发布。日期：2011-03-16。", "version": "1.8"}
+{"date": "2012-09-30", "doc_id": "mongodb-1.8-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 1.8 停止维护，支持结束。日期：2012-09-30。", "version": "1.8"}
+{"date": "2010-08-05", "doc_id": "mongodb-1.6-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 1.6 首次正式发布。日期：2010-08-05。", "version": "1.6"}
+{"date": "2012-02-28", "doc_id": "mongodb-1.6-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 1.6 停止维护，支持结束。日期：2012-02-28。", "version": "1.6"}
+{"date": "2010-03-25", "doc_id": "mongodb-1.4-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 1.4 首次正式发布。日期：2010-03-25。", "version": "1.4"}
+{"date": "2012-09-30", "doc_id": "mongodb-1.4-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 1.4 停止维护，支持结束。日期：2012-09-30。", "version": "1.4"}
+{"date": "2009-12-10", "doc_id": "mongodb-1.2-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 1.2 首次正式发布。日期：2009-12-10。", "version": "1.2"}
+{"date": "2011-06-30", "doc_id": "mongodb-1.2-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 1.2 停止维护，支持结束。日期：2011-06-30。", "version": "1.2"}
+{"date": "2009-08-27", "doc_id": "mongodb-1.0-release", "event": "release", "project": "MongoDB Server", "text": "MongoDB Server 1.0 首次正式发布。日期：2009-08-27。", "version": "1.0"}
+{"date": "2010-08-31", "doc_id": "mongodb-1.0-eol", "event": "eol", "project": "MongoDB Server", "text": "MongoDB Server 1.0 停止维护，支持结束。日期：2010-08-31。", "version": "1.0"}
+{"date": "2026-07-28", "doc_id": "mysql-26.7-release", "event": "release", "project": "MySQL", "text": "MySQL 26.7 首次正式发布。日期：2026-07-28。", "version": "26.7"}
+{"date": "2026-10-20", "doc_id": "mysql-26.7-eol", "event": "eol", "project": "MySQL", "text": "MySQL 26.7 停止维护，支持结束。日期：2026-10-20。", "version": "26.7"}
+{"date": "2026-01-20", "doc_id": "mysql-9.6-release", "event": "release", "project": "MySQL", "text": "MySQL 9.6 首次正式发布。日期：2026-01-20。", "version": "9.6"}
+{"date": "2026-04-21", "doc_id": "mysql-9.6-eol", "event": "eol", "project": "MySQL", "text": "MySQL 9.6 停止维护，支持结束。日期：2026-04-21。", "version": "9.6"}
+{"date": "2025-10-21", "doc_id": "mysql-9.5-release", "event": "release", "project": "MySQL", "text": "MySQL 9.5 首次正式发布。日期：2025-10-21。", "version": "9.5"}
+{"date": "2026-01-20", "doc_id": "mysql-9.5-eol", "event": "eol", "project": "MySQL", "text": "MySQL 9.5 停止维护，支持结束。日期：2026-01-20。", "version": "9.5"}
+{"date": "2025-07-22", "doc_id": "mysql-9.4-release", "event": "release", "project": "MySQL", "text": "MySQL 9.4 首次正式发布。日期：2025-07-22。", "version": "9.4"}
+{"date": "2025-10-21", "doc_id": "mysql-9.4-eol", "event": "eol", "project": "MySQL", "text": "MySQL 9.4 停止维护，支持结束。日期：2025-10-21。", "version": "9.4"}
+{"date": "2025-04-15", "doc_id": "mysql-9.3-release", "event": "release", "project": "MySQL", "text": "MySQL 9.3 首次正式发布。日期：2025-04-15。", "version": "9.3"}
+{"date": "2025-07-22", "doc_id": "mysql-9.3-eol", "event": "eol", "project": "MySQL", "text": "MySQL 9.3 停止维护，支持结束。日期：2025-07-22。", "version": "9.3"}
+{"date": "2025-01-21", "doc_id": "mysql-9.2-release", "event": "release", "project": "MySQL", "text": "MySQL 9.2 首次正式发布。日期：2025-01-21。", "version": "9.2"}
+{"date": "2025-04-15", "doc_id": "mysql-9.2-eol", "event": "eol", "project": "MySQL", "text": "MySQL 9.2 停止维护，支持结束。日期：2025-04-15。", "version": "9.2"}
+{"date": "2024-10-15", "doc_id": "mysql-9.1-release", "event": "release", "project": "MySQL", "text": "MySQL 9.1 首次正式发布。日期：2024-10-15。", "version": "9.1"}
+{"date": "2025-01-21", "doc_id": "mysql-9.1-eol", "event": "eol", "project": "MySQL", "text": "MySQL 9.1 停止维护，支持结束。日期：2025-01-21。", "version": "9.1"}
+{"date": "2024-07-01", "doc_id": "mysql-9.0-release", "event": "release", "project": "MySQL", "text": "MySQL 9.0 首次正式发布。日期：2024-07-01。", "version": "9.0"}
+{"date": "2024-10-15", "doc_id": "mysql-9.0-eol", "event": "eol", "project": "MySQL", "text": "MySQL 9.0 停止维护，支持结束。日期：2024-10-15。", "version": "9.0"}
+{"date": "2024-01-16", "doc_id": "mysql-8.3-release", "event": "release", "project": "MySQL", "text": "MySQL 8.3 首次正式发布。日期：2024-01-16。", "version": "8.3"}
+{"date": "2024-04-30", "doc_id": "mysql-8.3-eol", "event": "eol", "project": "MySQL", "text": "MySQL 8.3 停止维护，支持结束。日期：2024-04-30。", "version": "8.3"}
+{"date": "2023-10-25", "doc_id": "mysql-8.2-release", "event": "release", "project": "MySQL", "text": "MySQL 8.2 首次正式发布。日期：2023-10-25。", "version": "8.2"}
+{"date": "2024-01-16", "doc_id": "mysql-8.2-eol", "event": "eol", "project": "MySQL", "text": "MySQL 8.2 停止维护，支持结束。日期：2024-01-16。", "version": "8.2"}
+{"date": "2023-07-18", "doc_id": "mysql-8.1-release", "event": "release", "project": "MySQL", "text": "MySQL 8.1 首次正式发布。日期：2023-07-18。", "version": "8.1"}
+{"date": "2023-10-25", "doc_id": "mysql-8.1-eol", "event": "eol", "project": "MySQL", "text": "MySQL 8.1 停止维护，支持结束。日期：2023-10-25。", "version": "8.1"}
+{"date": "2018-04-19", "doc_id": "mysql-8.0-release", "event": "release", "project": "MySQL", "text": "MySQL 8.0 首次正式发布。日期：2018-04-19。", "version": "8.0"}
+{"date": "2026-04-30", "doc_id": "mysql-8.0-eol", "event": "eol", "project": "MySQL", "text": "MySQL 8.0 停止维护，支持结束。日期：2026-04-30。", "version": "8.0"}
+{"date": "2015-10-09", "doc_id": "mysql-5.7-release", "event": "release", "project": "MySQL", "text": "MySQL 5.7 首次正式发布。日期：2015-10-09。", "version": "5.7"}
+{"date": "2023-10-31", "doc_id": "mysql-5.7-eol", "event": "eol", "project": "MySQL", "text": "MySQL 5.7 停止维护，支持结束。日期：2023-10-31。", "version": "5.7"}
+{"date": "2013-02-01", "doc_id": "mysql-5.6-release", "event": "release", "project": "MySQL", "text": "MySQL 5.6 首次正式发布。日期：2013-02-01。", "version": "5.6"}
+{"date": "2021-02-28", "doc_id": "mysql-5.6-eol", "event": "eol", "project": "MySQL", "text": "MySQL 5.6 停止维护，支持结束。日期：2021-02-28。", "version": "5.6"}
+{"date": "2010-12-03", "doc_id": "mysql-5.5-release", "event": "release", "project": "MySQL", "text": "MySQL 5.5 首次正式发布。日期：2010-12-03。", "version": "5.5"}
+{"date": "2018-12-31", "doc_id": "mysql-5.5-eol", "event": "eol", "project": "MySQL", "text": "MySQL 5.5 停止维护，支持结束。日期：2018-12-31。", "version": "5.5"}
+{"date": "2008-12-08", "doc_id": "mysql-5.1-release", "event": "release", "project": "MySQL", "text": "MySQL 5.1 首次正式发布。日期：2008-12-08。", "version": "5.1"}
+{"date": "2013-12-31", "doc_id": "mysql-5.1-eol", "event": "eol", "project": "MySQL", "text": "MySQL 5.1 停止维护，支持结束。日期：2013-12-31。", "version": "5.1"}
+{"date": "2005-10-24", "doc_id": "mysql-5.0-release", "event": "release", "project": "MySQL", "text": "MySQL 5.0 首次正式发布。日期：2005-10-24。", "version": "5.0"}
+{"date": "2011-12-31", "doc_id": "mysql-5.0-eol", "event": "eol", "project": "MySQL", "text": "MySQL 5.0 停止维护，支持结束。日期：2011-12-31。", "version": "5.0"}
+{"date": "2004-10-23", "doc_id": "mysql-4.1-release", "event": "release", "project": "MySQL", "text": "MySQL 4.1 首次正式发布。日期：2004-10-23。", "version": "4.1"}
+{"date": "2009-12-31", "doc_id": "mysql-4.1-eol", "event": "eol", "project": "MySQL", "text": "MySQL 4.1 停止维护，支持结束。日期：2009-12-31。", "version": "4.1"}
+{"date": "2003-03-15", "doc_id": "mysql-4.0-release", "event": "release", "project": "MySQL", "text": "MySQL 4.0 首次正式发布。日期：2003-03-15。", "version": "4.0"}
+{"date": "2008-09-30", "doc_id": "mysql-4.0-eol", "event": "eol", "project": "MySQL", "text": "MySQL 4.0 停止维护，支持结束。日期：2008-09-30。", "version": "4.0"}
+{"date": "2001-01-17", "doc_id": "mysql-3.23-release", "event": "release", "project": "MySQL", "text": "MySQL 3.23 首次正式发布。日期：2001-01-17。", "version": "3.23"}
+{"date": "2006-12-31", "doc_id": "mysql-3.23-eol", "event": "eol", "project": "MySQL", "text": "MySQL 3.23 停止维护，支持结束。日期：2006-12-31。", "version": "3.23"}
+{"date": "2023-10-26", "doc_id": "nextjs-14-release", "event": "release", "project": "Next.js", "text": "Next.js 14 首次正式发布。日期：2023-10-26。", "version": "14"}
+{"date": "2025-10-26", "doc_id": "nextjs-14-eol", "event": "eol", "project": "Next.js", "text": "Next.js 14 停止维护，支持结束。日期：2025-10-26。", "version": "14"}
+{"date": "2022-10-25", "doc_id": "nextjs-13-release", "event": "release", "project": "Next.js", "text": "Next.js 13 首次正式发布。日期：2022-10-25。", "version": "13"}
+{"date": "2024-12-21", "doc_id": "nextjs-13-eol", "event": "eol", "project": "Next.js", "text": "Next.js 13 停止维护，支持结束。日期：2024-12-21。", "version": "13"}
+{"date": "2021-10-26", "doc_id": "nextjs-12-release", "event": "release", "project": "Next.js", "text": "Next.js 12 首次正式发布。日期：2021-10-26。", "version": "12"}
+{"date": "2022-11-21", "doc_id": "nextjs-12-eol", "event": "eol", "project": "Next.js", "text": "Next.js 12 停止维护，支持结束。日期：2022-11-21。", "version": "12"}
+{"date": "2021-06-15", "doc_id": "nextjs-11-release", "event": "release", "project": "Next.js", "text": "Next.js 11 首次正式发布。日期：2021-06-15。", "version": "11"}
+{"date": "2022-01-27", "doc_id": "nextjs-11-eol", "event": "eol", "project": "Next.js", "text": "Next.js 11 停止维护，支持结束。日期：2022-01-27。", "version": "11"}
+{"date": "2020-10-27", "doc_id": "nextjs-10-release", "event": "release", "project": "Next.js", "text": "Next.js 10 首次正式发布。日期：2020-10-27。", "version": "10"}
+{"date": "2021-06-15", "doc_id": "nextjs-10-eol", "event": "eol", "project": "Next.js", "text": "Next.js 10 停止维护，支持结束。日期：2021-06-15。", "version": "10"}
+{"date": "2019-07-08", "doc_id": "nextjs-9-release", "event": "release", "project": "Next.js", "text": "Next.js 9 首次正式发布。日期：2019-07-08。", "version": "9"}
+{"date": "2020-10-27", "doc_id": "nextjs-9-eol", "event": "eol", "project": "Next.js", "text": "Next.js 9 停止维护，支持结束。日期：2020-10-27。", "version": "9"}
+{"date": "2025-06-24", "doc_id": "nginx-1.29-release", "event": "release", "project": "nginx", "text": "nginx 1.29 首次正式发布。日期：2025-06-24。", "version": "1.29"}
+{"date": "2026-05-13", "doc_id": "nginx-1.29-eol", "event": "eol", "project": "nginx", "text": "nginx 1.29 停止维护，支持结束。日期：2026-05-13。", "version": "1.29"}
+{"date": "2025-04-23", "doc_id": "nginx-1.28-release", "event": "release", "project": "nginx", "text": "nginx 1.28 首次正式发布。日期：2025-04-23。", "version": "1.28"}
+{"date": "2026-04-14", "doc_id": "nginx-1.28-eol", "event": "eol", "project": "nginx", "text": "nginx 1.28 停止维护，支持结束。日期：2026-04-14。", "version": "1.28"}
+{"date": "2024-05-28", "doc_id": "nginx-1.27-release", "event": "release", "project": "nginx", "text": "nginx 1.27 首次正式发布。日期：2024-05-28。", "version": "1.27"}
+{"date": "2025-06-24", "doc_id": "nginx-1.27-eol", "event": "eol", "project": "nginx", "text": "nginx 1.27 停止维护，支持结束。日期：2025-06-24。", "version": "1.27"}
+{"date": "2024-04-23", "doc_id": "nginx-1.26-release", "event": "release", "project": "nginx", "text": "nginx 1.26 首次正式发布。日期：2024-04-23。", "version": "1.26"}
+{"date": "2025-04-23", "doc_id": "nginx-1.26-eol", "event": "eol", "project": "nginx", "text": "nginx 1.26 停止维护，支持结束。日期：2025-04-23。", "version": "1.26"}
+{"date": "2023-05-23", "doc_id": "nginx-1.25-release", "event": "release", "project": "nginx", "text": "nginx 1.25 首次正式发布。日期：2023-05-23。", "version": "1.25"}
+{"date": "2024-05-29", "doc_id": "nginx-1.25-eol", "event": "eol", "project": "nginx", "text": "nginx 1.25 停止维护，支持结束。日期：2024-05-29。", "version": "1.25"}
+{"date": "2023-04-11", "doc_id": "nginx-1.24-release", "event": "release", "project": "nginx", "text": "nginx 1.24 首次正式发布。日期：2023-04-11。", "version": "1.24"}
+{"date": "2024-04-23", "doc_id": "nginx-1.24-eol", "event": "eol", "project": "nginx", "text": "nginx 1.24 停止维护，支持结束。日期：2024-04-23。", "version": "1.24"}
+{"date": "2022-06-21", "doc_id": "nginx-1.23-release", "event": "release", "project": "nginx", "text": "nginx 1.23 首次正式发布。日期：2022-06-21。", "version": "1.23"}
+{"date": "2023-05-23", "doc_id": "nginx-1.23-eol", "event": "eol", "project": "nginx", "text": "nginx 1.23 停止维护，支持结束。日期：2023-05-23。", "version": "1.23"}
+{"date": "2022-05-24", "doc_id": "nginx-1.22-release", "event": "release", "project": "nginx", "text": "nginx 1.22 首次正式发布。日期：2022-05-24。", "version": "1.22"}
+{"date": "2023-04-11", "doc_id": "nginx-1.22-eol", "event": "eol", "project": "nginx", "text": "nginx 1.22 停止维护，支持结束。日期：2023-04-11。", "version": "1.22"}
+{"date": "2021-05-25", "doc_id": "nginx-1.21-release", "event": "release", "project": "nginx", "text": "nginx 1.21 首次正式发布。日期：2021-05-25。", "version": "1.21"}
+{"date": "2022-06-21", "doc_id": "nginx-1.21-eol", "event": "eol", "project": "nginx", "text": "nginx 1.21 停止维护，支持结束。日期：2022-06-21。", "version": "1.21"}
+{"date": "2021-04-20", "doc_id": "nginx-1.20-release", "event": "release", "project": "nginx", "text": "nginx 1.20 首次正式发布。日期：2021-04-20。", "version": "1.20"}
+{"date": "2022-05-24", "doc_id": "nginx-1.20-eol", "event": "eol", "project": "nginx", "text": "nginx 1.20 停止维护，支持结束。日期：2022-05-24。", "version": "1.20"}
+{"date": "2020-05-26", "doc_id": "nginx-1.19-release", "event": "release", "project": "nginx", "text": "nginx 1.19 首次正式发布。日期：2020-05-26。", "version": "1.19"}
+{"date": "2021-05-25", "doc_id": "nginx-1.19-eol", "event": "eol", "project": "nginx", "text": "nginx 1.19 停止维护，支持结束。日期：2021-05-25。", "version": "1.19"}
+{"date": "2020-04-21", "doc_id": "nginx-1.18-release", "event": "release", "project": "nginx", "text": "nginx 1.18 首次正式发布。日期：2020-04-21。", "version": "1.18"}
+{"date": "2021-04-20", "doc_id": "nginx-1.18-eol", "event": "eol", "project": "nginx", "text": "nginx 1.18 停止维护，支持结束。日期：2021-04-20。", "version": "1.18"}
+{"date": "2019-05-21", "doc_id": "nginx-1.17-release", "event": "release", "project": "nginx", "text": "nginx 1.17 首次正式发布。日期：2019-05-21。", "version": "1.17"}
+{"date": "2020-05-26", "doc_id": "nginx-1.17-eol", "event": "eol", "project": "nginx", "text": "nginx 1.17 停止维护，支持结束。日期：2020-05-26。", "version": "1.17"}
+{"date": "2019-04-23", "doc_id": "nginx-1.16-release", "event": "release", "project": "nginx", "text": "nginx 1.16 首次正式发布。日期：2019-04-23。", "version": "1.16"}
+{"date": "2020-04-20", "doc_id": "nginx-1.16-eol", "event": "eol", "project": "nginx", "text": "nginx 1.16 停止维护，支持结束。日期：2020-04-20。", "version": "1.16"}
+{"date": "2018-06-05", "doc_id": "nginx-1.15-release", "event": "release", "project": "nginx", "text": "nginx 1.15 首次正式发布。日期：2018-06-05。", "version": "1.15"}
+{"date": "2019-05-21", "doc_id": "nginx-1.15-eol", "event": "eol", "project": "nginx", "text": "nginx 1.15 停止维护，支持结束。日期：2019-05-21。", "version": "1.15"}
+{"date": "2018-04-17", "doc_id": "nginx-1.14-release", "event": "release", "project": "nginx", "text": "nginx 1.14 首次正式发布。日期：2018-04-17。", "version": "1.14"}
+{"date": "2019-04-23", "doc_id": "nginx-1.14-eol", "event": "eol", "project": "nginx", "text": "nginx 1.14 停止维护，支持结束。日期：2019-04-23。", "version": "1.14"}
+{"date": "2017-04-25", "doc_id": "nginx-1.13-release", "event": "release", "project": "nginx", "text": "nginx 1.13 首次正式发布。日期：2017-04-25。", "version": "1.13"}
+{"date": "2018-06-05", "doc_id": "nginx-1.13-eol", "event": "eol", "project": "nginx", "text": "nginx 1.13 停止维护，支持结束。日期：2018-06-05。", "version": "1.13"}
+{"date": "2017-04-12", "doc_id": "nginx-1.12-release", "event": "release", "project": "nginx", "text": "nginx 1.12 首次正式发布。日期：2017-04-12。", "version": "1.12"}
+{"date": "2018-04-17", "doc_id": "nginx-1.12-eol", "event": "eol", "project": "nginx", "text": "nginx 1.12 停止维护，支持结束。日期：2018-04-17。", "version": "1.12"}
+{"date": "2016-05-24", "doc_id": "nginx-1.11-release", "event": "release", "project": "nginx", "text": "nginx 1.11 首次正式发布。日期：2016-05-24。", "version": "1.11"}
+{"date": "2017-04-25", "doc_id": "nginx-1.11-eol", "event": "eol", "project": "nginx", "text": "nginx 1.11 停止维护，支持结束。日期：2017-04-25。", "version": "1.11"}
+{"date": "2016-04-26", "doc_id": "nginx-1.10-release", "event": "release", "project": "nginx", "text": "nginx 1.10 首次正式发布。日期：2016-04-26。", "version": "1.10"}
+{"date": "2017-04-12", "doc_id": "nginx-1.10-eol", "event": "eol", "project": "nginx", "text": "nginx 1.10 停止维护，支持结束。日期：2017-04-12。", "version": "1.10"}
+{"date": "2015-04-28", "doc_id": "nginx-1.9-release", "event": "release", "project": "nginx", "text": "nginx 1.9 首次正式发布。日期：2015-04-28。", "version": "1.9"}
+{"date": "2016-05-24", "doc_id": "nginx-1.9-eol", "event": "eol", "project": "nginx", "text": "nginx 1.9 停止维护，支持结束。日期：2016-05-24。", "version": "1.9"}
+{"date": "2015-04-21", "doc_id": "nginx-1.8-release", "event": "release", "project": "nginx", "text": "nginx 1.8 首次正式发布。日期：2015-04-21。", "version": "1.8"}
+{"date": "2016-04-26", "doc_id": "nginx-1.8-eol", "event": "eol", "project": "nginx", "text": "nginx 1.8 停止维护，支持结束。日期：2016-04-26。", "version": "1.8"}
+{"date": "2014-04-24", "doc_id": "nginx-1.7-release", "event": "release", "project": "nginx", "text": "nginx 1.7 首次正式发布。日期：2014-04-24。", "version": "1.7"}
+{"date": "2015-04-28", "doc_id": "nginx-1.7-eol", "event": "eol", "project": "nginx", "text": "nginx 1.7 停止维护，支持结束。日期：2015-04-28。", "version": "1.7"}
+{"date": "2014-04-24", "doc_id": "nginx-1.6-release", "event": "release", "project": "nginx", "text": "nginx 1.6 首次正式发布。日期：2014-04-24。", "version": "1.6"}
+{"date": "2015-04-21", "doc_id": "nginx-1.6-eol", "event": "eol", "project": "nginx", "text": "nginx 1.6 停止维护，支持结束。日期：2015-04-21。", "version": "1.6"}
+{"date": "2013-05-07", "doc_id": "nginx-1.5-release", "event": "release", "project": "nginx", "text": "nginx 1.5 首次正式发布。日期：2013-05-07。", "version": "1.5"}
+{"date": "2014-04-24", "doc_id": "nginx-1.5-eol", "event": "eol", "project": "nginx", "text": "nginx 1.5 停止维护，支持结束。日期：2014-04-24。", "version": "1.5"}
+{"date": "2013-04-24", "doc_id": "nginx-1.4-release", "event": "release", "project": "nginx", "text": "nginx 1.4 首次正式发布。日期：2013-04-24。", "version": "1.4"}
+{"date": "2014-04-24", "doc_id": "nginx-1.4-eol", "event": "eol", "project": "nginx", "text": "nginx 1.4 停止维护，支持结束。日期：2014-04-24。", "version": "1.4"}
+{"date": "2012-05-15", "doc_id": "nginx-1.3-release", "event": "release", "project": "nginx", "text": "nginx 1.3 首次正式发布。日期：2012-05-15。", "version": "1.3"}
+{"date": "2013-05-07", "doc_id": "nginx-1.3-eol", "event": "eol", "project": "nginx", "text": "nginx 1.3 停止维护，支持结束。日期：2013-05-07。", "version": "1.3"}
+{"date": "2012-04-23", "doc_id": "nginx-1.2-release", "event": "release", "project": "nginx", "text": "nginx 1.2 首次正式发布。日期：2012-04-23。", "version": "1.2"}
+{"date": "2013-04-24", "doc_id": "nginx-1.2-eol", "event": "eol", "project": "nginx", "text": "nginx 1.2 停止维护，支持结束。日期：2013-04-24。", "version": "1.2"}
+{"date": "2011-08-01", "doc_id": "nginx-1.1-release", "event": "release", "project": "nginx", "text": "nginx 1.1 首次正式发布。日期：2011-08-01。", "version": "1.1"}
+{"date": "2012-05-15", "doc_id": "nginx-1.1-eol", "event": "eol", "project": "nginx", "text": "nginx 1.1 停止维护，支持结束。日期：2012-05-15。", "version": "1.1"}
+{"date": "2011-04-12", "doc_id": "nginx-1.0-release", "event": "release", "project": "nginx", "text": "nginx 1.0 首次正式发布。日期：2011-04-12。", "version": "1.0"}
+{"date": "2012-04-23", "doc_id": "nginx-1.0-eol", "event": "eol", "project": "nginx", "text": "nginx 1.0 停止维护，支持结束。日期：2012-04-23。", "version": "1.0"}
+{"date": "2024-08-18", "doc_id": "numpy-2.1-release", "event": "release", "project": "NumPy", "text": "NumPy 2.1 首次正式发布。日期：2024-08-18。", "version": "2.1"}
+{"date": "2026-08-19", "doc_id": "numpy-2.1-eol", "event": "eol", "project": "NumPy", "text": "NumPy 2.1 停止维护，支持结束。日期：2026-08-19。", "version": "2.1"}
+{"date": "2024-06-16", "doc_id": "numpy-2.0-release", "event": "release", "project": "NumPy", "text": "NumPy 2.0 首次正式发布。日期：2024-06-16。", "version": "2.0"}
+{"date": "2026-06-17", "doc_id": "numpy-2.0-eol", "event": "eol", "project": "NumPy", "text": "NumPy 2.0 停止维护，支持结束。日期：2026-06-17。", "version": "2.0"}
+{"date": "2023-09-16", "doc_id": "numpy-1.26-release", "event": "release", "project": "NumPy", "text": "NumPy 1.26 首次正式发布。日期：2023-09-16。", "version": "1.26"}
+{"date": "2025-09-17", "doc_id": "numpy-1.26-eol", "event": "eol", "project": "NumPy", "text": "NumPy 1.26 停止维护，支持结束。日期：2025-09-17。", "version": "1.26"}
+{"date": "2023-06-17", "doc_id": "numpy-1.25-release", "event": "release", "project": "NumPy", "text": "NumPy 1.25 首次正式发布。日期：2023-06-17。", "version": "1.25"}
+{"date": "2025-06-18", "doc_id": "numpy-1.25-eol", "event": "eol", "project": "NumPy", "text": "NumPy 1.25 停止维护，支持结束。日期：2025-06-18。", "version": "1.25"}
+{"date": "2022-12-18", "doc_id": "numpy-1.24-release", "event": "release", "project": "NumPy", "text": "NumPy 1.24 首次正式发布。日期：2022-12-18。", "version": "1.24"}
+{"date": "2024-12-19", "doc_id": "numpy-1.24-eol", "event": "eol", "project": "NumPy", "text": "NumPy 1.24 停止维护，支持结束。日期：2024-12-19。", "version": "1.24"}
+{"date": "2022-06-22", "doc_id": "numpy-1.23-release", "event": "release", "project": "NumPy", "text": "NumPy 1.23 首次正式发布。日期：2022-06-22。", "version": "1.23"}
+{"date": "2024-06-24", "doc_id": "numpy-1.23-eol", "event": "eol", "project": "NumPy", "text": "NumPy 1.23 停止维护，支持结束。日期：2024-06-24。", "version": "1.23"}
+{"date": "2021-12-31", "doc_id": "numpy-1.22-release", "event": "release", "project": "NumPy", "text": "NumPy 1.22 首次正式发布。日期：2021-12-31。", "version": "1.22"}
+{"date": "2024-01-01", "doc_id": "numpy-1.22-eol", "event": "eol", "project": "NumPy", "text": "NumPy 1.22 停止维护，支持结束。日期：2024-01-01。", "version": "1.22"}
+{"date": "2021-06-22", "doc_id": "numpy-1.21-release", "event": "release", "project": "NumPy", "text": "NumPy 1.21 首次正式发布。日期：2021-06-22。", "version": "1.21"}
+{"date": "2023-06-23", "doc_id": "numpy-1.21-eol", "event": "eol", "project": "NumPy", "text": "NumPy 1.21 停止维护，支持结束。日期：2023-06-23。", "version": "1.21"}
+{"date": "2021-01-30", "doc_id": "numpy-1.20-release", "event": "release", "project": "NumPy", "text": "NumPy 1.20 首次正式发布。日期：2021-01-30。", "version": "1.20"}
+{"date": "2023-01-31", "doc_id": "numpy-1.20-eol", "event": "eol", "project": "NumPy", "text": "NumPy 1.20 停止维护，支持结束。日期：2023-01-31。", "version": "1.20"}
+{"date": "2020-06-20", "doc_id": "numpy-1.19-release", "event": "release", "project": "NumPy", "text": "NumPy 1.19 首次正式发布。日期：2020-06-20。", "version": "1.19"}
+{"date": "2022-06-21", "doc_id": "numpy-1.19-eol", "event": "eol", "project": "NumPy", "text": "NumPy 1.19 停止维护，支持结束。日期：2022-06-21。", "version": "1.19"}
+{"date": "2019-12-22", "doc_id": "numpy-1.18-release", "event": "release", "project": "NumPy", "text": "NumPy 1.18 首次正式发布。日期：2019-12-22。", "version": "1.18"}
+{"date": "2021-12-22", "doc_id": "numpy-1.18-eol", "event": "eol", "project": "NumPy", "text": "NumPy 1.18 停止维护，支持结束。日期：2021-12-22。", "version": "1.18"}
+{"date": "2019-07-26", "doc_id": "numpy-1.17-release", "event": "release", "project": "NumPy", "text": "NumPy 1.17 首次正式发布。日期：2019-07-26。", "version": "1.17"}
+{"date": "2021-07-26", "doc_id": "numpy-1.17-eol", "event": "eol", "project": "NumPy", "text": "NumPy 1.17 停止维护，支持结束。日期：2021-07-26。", "version": "1.17"}
+{"date": "2019-01-14", "doc_id": "numpy-1.16-release", "event": "release", "project": "NumPy", "text": "NumPy 1.16 首次正式发布。日期：2019-01-14。", "version": "1.16"}
+{"date": "2021-01-13", "doc_id": "numpy-1.16-eol", "event": "eol", "project": "NumPy", "text": "NumPy 1.16 停止维护，支持结束。日期：2021-01-13。", "version": "1.16"}
+{"date": "2018-07-23", "doc_id": "numpy-1.15-release", "event": "release", "project": "NumPy", "text": "NumPy 1.15 首次正式发布。日期：2018-07-23。", "version": "1.15"}
+{"date": "2020-07-23", "doc_id": "numpy-1.15-eol", "event": "eol", "project": "NumPy", "text": "NumPy 1.15 停止维护，支持结束。日期：2020-07-23。", "version": "1.15"}
+{"date": "2018-01-06", "doc_id": "numpy-1.14-release", "event": "release", "project": "NumPy", "text": "NumPy 1.14 首次正式发布。日期：2018-01-06。", "version": "1.14"}
+{"date": "2020-01-07", "doc_id": "numpy-1.14-eol", "event": "eol", "project": "NumPy", "text": "NumPy 1.14 停止维护，支持结束。日期：2020-01-07。", "version": "1.14"}
+{"date": "2025-10-01", "doc_id": "openssl-3.6-release", "event": "release", "project": "OpenSSL", "text": "OpenSSL 3.6 首次正式发布。日期：2025-10-01。", "version": "3.6"}
+{"date": "2026-11-01", "doc_id": "openssl-3.6-eol", "event": "eol", "project": "OpenSSL", "text": "OpenSSL 3.6 停止维护，支持结束。日期：2026-11-01。", "version": "3.6"}
+{"date": "2024-10-22", "doc_id": "openssl-3.4-release", "event": "release", "project": "OpenSSL", "text": "OpenSSL 3.4 首次正式发布。日期：2024-10-22。", "version": "3.4"}
+{"date": "2026-10-22", "doc_id": "openssl-3.4-eol", "event": "eol", "project": "OpenSSL", "text": "OpenSSL 3.4 停止维护，支持结束。日期：2026-10-22。", "version": "3.4"}
+{"date": "2024-04-09", "doc_id": "openssl-3.3-release", "event": "release", "project": "OpenSSL", "text": "OpenSSL 3.3 首次正式发布。日期：2024-04-09。", "version": "3.3"}
+{"date": "2026-04-09", "doc_id": "openssl-3.3-eol", "event": "eol", "project": "OpenSSL", "text": "OpenSSL 3.3 停止维护，支持结束。日期：2026-04-09。", "version": "3.3"}
+{"date": "2023-11-23", "doc_id": "openssl-3.2-release", "event": "release", "project": "OpenSSL", "text": "OpenSSL 3.2 首次正式发布。日期：2023-11-23。", "version": "3.2"}
+{"date": "2025-11-23", "doc_id": "openssl-3.2-eol", "event": "eol", "project": "OpenSSL", "text": "OpenSSL 3.2 停止维护，支持结束。日期：2025-11-23。", "version": "3.2"}
+{"date": "2023-03-14", "doc_id": "openssl-3.1-release", "event": "release", "project": "OpenSSL", "text": "OpenSSL 3.1 首次正式发布。日期：2023-03-14。", "version": "3.1"}
+{"date": "2025-03-14", "doc_id": "openssl-3.1-eol", "event": "eol", "project": "OpenSSL", "text": "OpenSSL 3.1 停止维护，支持结束。日期：2025-03-14。", "version": "3.1"}
+{"date": "2021-09-07", "doc_id": "openssl-3.0-release", "event": "release", "project": "OpenSSL", "text": "OpenSSL 3.0 首次正式发布。日期：2021-09-07。", "version": "3.0"}
+{"date": "2026-09-07", "doc_id": "openssl-3.0-eol", "event": "eol", "project": "OpenSSL", "text": "OpenSSL 3.0 停止维护，支持结束。日期：2026-09-07。", "version": "3.0"}
+{"date": "2018-09-11", "doc_id": "openssl-1.1.1-release", "event": "release", "project": "OpenSSL", "text": "OpenSSL 1.1.1 首次正式发布。日期：2018-09-11。", "version": "1.1.1"}
+{"date": "2023-09-11", "doc_id": "openssl-1.1.1-eol", "event": "eol", "project": "OpenSSL", "text": "OpenSSL 1.1.1 停止维护，支持结束。日期：2023-09-11。", "version": "1.1.1"}
+{"date": "2016-08-25", "doc_id": "openssl-1.1.0-release", "event": "release", "project": "OpenSSL", "text": "OpenSSL 1.1.0 首次正式发布。日期：2016-08-25。", "version": "1.1.0"}
+{"date": "2019-09-11", "doc_id": "openssl-1.1.0-eol", "event": "eol", "project": "OpenSSL", "text": "OpenSSL 1.1.0 停止维护，支持结束。日期：2019-09-11。", "version": "1.1.0"}
+{"date": "2015-01-22", "doc_id": "openssl-1.0.2-release", "event": "release", "project": "OpenSSL", "text": "OpenSSL 1.0.2 首次正式发布。日期：2015-01-22。", "version": "1.0.2"}
+{"date": "2019-12-31", "doc_id": "openssl-1.0.2-eol", "event": "eol", "project": "OpenSSL", "text": "OpenSSL 1.0.2 停止维护，支持结束。日期：2019-12-31。", "version": "1.0.2"}
+{"date": "2012-03-14", "doc_id": "openssl-1.0.1-release", "event": "release", "project": "OpenSSL", "text": "OpenSSL 1.0.1 首次正式发布。日期：2012-03-14。", "version": "1.0.1"}
+{"date": "2016-12-31", "doc_id": "openssl-1.0.1-eol", "event": "eol", "project": "OpenSSL", "text": "OpenSSL 1.0.1 停止维护，支持结束。日期：2016-12-31。", "version": "1.0.1"}
+{"date": "2010-03-29", "doc_id": "openssl-1.0.0-release", "event": "release", "project": "OpenSSL", "text": "OpenSSL 1.0.0 首次正式发布。日期：2010-03-29。", "version": "1.0.0"}
+{"date": "2015-12-31", "doc_id": "openssl-1.0.0-eol", "event": "eol", "project": "OpenSSL", "text": "OpenSSL 1.0.0 停止维护，支持结束。日期：2015-12-31。", "version": "1.0.0"}
+{"date": "2005-07-05", "doc_id": "openssl-0.9.8-release", "event": "release", "project": "OpenSSL", "text": "OpenSSL 0.9.8 首次正式发布。日期：2005-07-05。", "version": "0.9.8"}
+{"date": "2015-12-31", "doc_id": "openssl-0.9.8-eol", "event": "eol", "project": "OpenSSL", "text": "OpenSSL 0.9.8 停止维护，支持结束。日期：2015-12-31。", "version": "0.9.8"}
+{"date": "2026-02-11", "doc_id": "redis-8.6-release", "event": "release", "project": "Redis", "text": "Redis 8.6 首次正式发布。日期：2026-02-11。", "version": "8.6"}
+{"date": "2026-11-25", "doc_id": "redis-8.6-eol", "event": "eol", "project": "Redis", "text": "Redis 8.6 停止维护，支持结束。日期：2026-11-25。", "version": "8.6"}
+{"date": "2025-11-18", "doc_id": "redis-8.4-release", "event": "release", "project": "Redis", "text": "Redis 8.4 首次正式发布。日期：2025-11-18。", "version": "8.4"}
+{"date": "2026-08-10", "doc_id": "redis-8.4-eol", "event": "eol", "project": "Redis", "text": "Redis 8.4 停止维护，支持结束。日期：2026-08-10。", "version": "8.4"}
+{"date": "2025-05-02", "doc_id": "redis-8.0-release", "event": "release", "project": "Redis", "text": "Redis 8.0 首次正式发布。日期：2025-05-02。", "version": "8.0"}
+{"date": "2026-12-01", "doc_id": "redis-8.0-eol", "event": "eol", "project": "Redis", "text": "Redis 8.0 停止维护，支持结束。日期：2026-12-01。", "version": "8.0"}
+{"date": "2022-04-27", "doc_id": "redis-7.0-release", "event": "release", "project": "Redis", "text": "Redis 7.0 首次正式发布。日期：2022-04-27。", "version": "7.0"}
+{"date": "2024-07-29", "doc_id": "redis-7.0-eol", "event": "eol", "project": "Redis", "text": "Redis 7.0 停止维护，支持结束。日期：2024-07-29。", "version": "7.0"}
+{"date": "2020-04-30", "doc_id": "redis-6.0-release", "event": "release", "project": "Redis", "text": "Redis 6.0 首次正式发布。日期：2020-04-30。", "version": "6.0"}
+{"date": "2022-05-31", "doc_id": "redis-6.0-eol", "event": "eol", "project": "Redis", "text": "Redis 6.0 停止维护，支持结束。日期：2022-05-31。", "version": "6.0"}
+{"date": "2018-10-17", "doc_id": "redis-5.0-release", "event": "release", "project": "Redis", "text": "Redis 5.0 首次正式发布。日期：2018-10-17。", "version": "5.0"}
+{"date": "2022-04-27", "doc_id": "redis-5.0-eol", "event": "eol", "project": "Redis", "text": "Redis 5.0 停止维护，支持结束。日期：2022-04-27。", "version": "5.0"}
+{"date": "2026-10-01", "doc_id": "rust-1.99-release", "event": "release", "project": "Rust", "text": "Rust 1.99 首次正式发布。日期：2026-10-01。", "version": "1.99"}
+{"date": "2026-11-12", "doc_id": "rust-1.99-eol", "event": "eol", "project": "Rust", "text": "Rust 1.99 停止维护，支持结束。日期：2026-11-12。", "version": "1.99"}
+{"date": "2026-08-20", "doc_id": "rust-1.98-release", "event": "release", "project": "Rust", "text": "Rust 1.98 首次正式发布。日期：2026-08-20。", "version": "1.98"}
+{"date": "2026-10-01", "doc_id": "rust-1.98-eol", "event": "eol", "project": "Rust", "text": "Rust 1.98 停止维护，支持结束。日期：2026-10-01。", "version": "1.98"}
+{"date": "2026-07-09", "doc_id": "rust-1.97-release", "event": "release", "project": "Rust", "text": "Rust 1.97 首次正式发布。日期：2026-07-09。", "version": "1.97"}
+{"date": "2026-08-20", "doc_id": "rust-1.97-eol", "event": "eol", "project": "Rust", "text": "Rust 1.97 停止维护，支持结束。日期：2026-08-20。", "version": "1.97"}
+{"date": "2026-05-28", "doc_id": "rust-1.96-release", "event": "release", "project": "Rust", "text": "Rust 1.96 首次正式发布。日期：2026-05-28。", "version": "1.96"}
+{"date": "2026-07-09", "doc_id": "rust-1.96-eol", "event": "eol", "project": "Rust", "text": "Rust 1.96 停止维护，支持结束。日期：2026-07-09。", "version": "1.96"}
+{"date": "2026-04-16", "doc_id": "rust-1.95-release", "event": "release", "project": "Rust", "text": "Rust 1.95 首次正式发布。日期：2026-04-16。", "version": "1.95"}
+{"date": "2026-05-28", "doc_id": "rust-1.95-eol", "event": "eol", "project": "Rust", "text": "Rust 1.95 停止维护，支持结束。日期：2026-05-28。", "version": "1.95"}
+{"date": "2026-03-06", "doc_id": "rust-1.94-release", "event": "release", "project": "Rust", "text": "Rust 1.94 首次正式发布。日期：2026-03-06。", "version": "1.94"}
+{"date": "2026-04-16", "doc_id": "rust-1.94-eol", "event": "eol", "project": "Rust", "text": "Rust 1.94 停止维护，支持结束。日期：2026-04-16。", "version": "1.94"}
+{"date": "2026-01-22", "doc_id": "rust-1.93-release", "event": "release", "project": "Rust", "text": "Rust 1.93 首次正式发布。日期：2026-01-22。", "version": "1.93"}
+{"date": "2026-03-06", "doc_id": "rust-1.93-eol", "event": "eol", "project": "Rust", "text": "Rust 1.93 停止维护，支持结束。日期：2026-03-06。", "version": "1.93"}
+{"date": "2025-12-11", "doc_id": "rust-1.92-release", "event": "release", "project": "Rust", "text": "Rust 1.92 首次正式发布。日期：2025-12-11。", "version": "1.92"}
+{"date": "2026-01-22", "doc_id": "rust-1.92-eol", "event": "eol", "project": "Rust", "text": "Rust 1.92 停止维护，支持结束。日期：2026-01-22。", "version": "1.92"}
+{"date": "2025-10-30", "doc_id": "rust-1.91-release", "event": "release", "project": "Rust", "text": "Rust 1.91 首次正式发布。日期：2025-10-30。", "version": "1.91"}
+{"date": "2025-12-11", "doc_id": "rust-1.91-eol", "event": "eol", "project": "Rust", "text": "Rust 1.91 停止维护，支持结束。日期：2025-12-11。", "version": "1.91"}
+{"date": "2025-09-18", "doc_id": "rust-1.90-release", "event": "release", "project": "Rust", "text": "Rust 1.90 首次正式发布。日期：2025-09-18。", "version": "1.90"}
+{"date": "2025-10-30", "doc_id": "rust-1.90-eol", "event": "eol", "project": "Rust", "text": "Rust 1.90 停止维护，支持结束。日期：2025-10-30。", "version": "1.90"}
+{"date": "2025-08-07", "doc_id": "rust-1.89-release", "event": "release", "project": "Rust", "text": "Rust 1.89 首次正式发布。日期：2025-08-07。", "version": "1.89"}
+{"date": "2025-09-18", "doc_id": "rust-1.89-eol", "event": "eol", "project": "Rust", "text": "Rust 1.89 停止维护，支持结束。日期：2025-09-18。", "version": "1.89"}
+{"date": "2025-06-26", "doc_id": "rust-1.88-release", "event": "release", "project": "Rust", "text": "Rust 1.88 首次正式发布。日期：2025-06-26。", "version": "1.88"}
+{"date": "2025-08-07", "doc_id": "rust-1.88-eol", "event": "eol", "project": "Rust", "text": "Rust 1.88 停止维护，支持结束。日期：2025-08-07。", "version": "1.88"}
+{"date": "2025-05-15", "doc_id": "rust-1.87-release", "event": "release", "project": "Rust", "text": "Rust 1.87 首次正式发布。日期：2025-05-15。", "version": "1.87"}
+{"date": "2025-06-26", "doc_id": "rust-1.87-eol", "event": "eol", "project": "Rust", "text": "Rust 1.87 停止维护，支持结束。日期：2025-06-26。", "version": "1.87"}
+{"date": "2025-04-03", "doc_id": "rust-1.86-release", "event": "release", "project": "Rust", "text": "Rust 1.86 首次正式发布。日期：2025-04-03。", "version": "1.86"}
+{"date": "2025-05-15", "doc_id": "rust-1.86-eol", "event": "eol", "project": "Rust", "text": "Rust 1.86 停止维护，支持结束。日期：2025-05-15。", "version": "1.86"}
+{"date": "2025-02-20", "doc_id": "rust-1.85-release", "event": "release", "project": "Rust", "text": "Rust 1.85 首次正式发布。日期：2025-02-20。", "version": "1.85"}
+{"date": "2025-04-03", "doc_id": "rust-1.85-eol", "event": "eol", "project": "Rust", "text": "Rust 1.85 停止维护，支持结束。日期：2025-04-03。", "version": "1.85"}
+{"date": "2025-01-09", "doc_id": "rust-1.84-release", "event": "release", "project": "Rust", "text": "Rust 1.84 首次正式发布。日期：2025-01-09。", "version": "1.84"}
+{"date": "2025-02-20", "doc_id": "rust-1.84-eol", "event": "eol", "project": "Rust", "text": "Rust 1.84 停止维护，支持结束。日期：2025-02-20。", "version": "1.84"}
+{"date": "2024-11-28", "doc_id": "rust-1.83-release", "event": "release", "project": "Rust", "text": "Rust 1.83 首次正式发布。日期：2024-11-28。", "version": "1.83"}
+{"date": "2025-01-09", "doc_id": "rust-1.83-eol", "event": "eol", "project": "Rust", "text": "Rust 1.83 停止维护，支持结束。日期：2025-01-09。", "version": "1.83"}
+{"date": "2024-10-17", "doc_id": "rust-1.82-release", "event": "release", "project": "Rust", "text": "Rust 1.82 首次正式发布。日期：2024-10-17。", "version": "1.82"}
+{"date": "2024-11-28", "doc_id": "rust-1.82-eol", "event": "eol", "project": "Rust", "text": "Rust 1.82 停止维护，支持结束。日期：2024-11-28。", "version": "1.82"}
+{"date": "2024-09-05", "doc_id": "rust-1.81-release", "event": "release", "project": "Rust", "text": "Rust 1.81 首次正式发布。日期：2024-09-05。", "version": "1.81"}
+{"date": "2024-10-17", "doc_id": "rust-1.81-eol", "event": "eol", "project": "Rust", "text": "Rust 1.81 停止维护，支持结束。日期：2024-10-17。", "version": "1.81"}
+{"date": "2024-07-25", "doc_id": "rust-1.80-release", "event": "release", "project": "Rust", "text": "Rust 1.80 首次正式发布。日期：2024-07-25。", "version": "1.80"}
+{"date": "2024-09-05", "doc_id": "rust-1.80-eol", "event": "eol", "project": "Rust", "text": "Rust 1.80 停止维护，支持结束。日期：2024-09-05。", "version": "1.80"}
+{"date": "2024-06-13", "doc_id": "rust-1.79-release", "event": "release", "project": "Rust", "text": "Rust 1.79 首次正式发布。日期：2024-06-13。", "version": "1.79"}
+{"date": "2024-07-25", "doc_id": "rust-1.79-eol", "event": "eol", "project": "Rust", "text": "Rust 1.79 停止维护，支持结束。日期：2024-07-25。", "version": "1.79"}
+{"date": "2024-05-02", "doc_id": "rust-1.78-release", "event": "release", "project": "Rust", "text": "Rust 1.78 首次正式发布。日期：2024-05-02。", "version": "1.78"}
+{"date": "2024-06-13", "doc_id": "rust-1.78-eol", "event": "eol", "project": "Rust", "text": "Rust 1.78 停止维护，支持结束。日期：2024-06-13。", "version": "1.78"}
+{"date": "2024-03-21", "doc_id": "rust-1.77-release", "event": "release", "project": "Rust", "text": "Rust 1.77 首次正式发布。日期：2024-03-21。", "version": "1.77"}
+{"date": "2024-05-02", "doc_id": "rust-1.77-eol", "event": "eol", "project": "Rust", "text": "Rust 1.77 停止维护，支持结束。日期：2024-05-02。", "version": "1.77"}
+{"date": "2024-02-08", "doc_id": "rust-1.76-release", "event": "release", "project": "Rust", "text": "Rust 1.76 首次正式发布。日期：2024-02-08。", "version": "1.76"}
+{"date": "2024-03-21", "doc_id": "rust-1.76-eol", "event": "eol", "project": "Rust", "text": "Rust 1.76 停止维护，支持结束。日期：2024-03-21。", "version": "1.76"}
+{"date": "2023-12-28", "doc_id": "rust-1.75-release", "event": "release", "project": "Rust", "text": "Rust 1.75 首次正式发布。日期：2023-12-28。", "version": "1.75"}
+{"date": "2024-02-08", "doc_id": "rust-1.75-eol", "event": "eol", "project": "Rust", "text": "Rust 1.75 停止维护，支持结束。日期：2024-02-08。", "version": "1.75"}
+{"date": "2023-11-16", "doc_id": "rust-1.74-release", "event": "release", "project": "Rust", "text": "Rust 1.74 首次正式发布。日期：2023-11-16。", "version": "1.74"}
+{"date": "2023-12-28", "doc_id": "rust-1.74-eol", "event": "eol", "project": "Rust", "text": "Rust 1.74 停止维护，支持结束。日期：2023-12-28。", "version": "1.74"}
+{"date": "2023-10-05", "doc_id": "rust-1.73-release", "event": "release", "project": "Rust", "text": "Rust 1.73 首次正式发布。日期：2023-10-05。", "version": "1.73"}
+{"date": "2023-11-17", "doc_id": "rust-1.73-eol", "event": "eol", "project": "Rust", "text": "Rust 1.73 停止维护，支持结束。日期：2023-11-17。", "version": "1.73"}
+{"date": "2023-08-24", "doc_id": "rust-1.72-release", "event": "release", "project": "Rust", "text": "Rust 1.72 首次正式发布。日期：2023-08-24。", "version": "1.72"}
+{"date": "2023-10-06", "doc_id": "rust-1.72-eol", "event": "eol", "project": "Rust", "text": "Rust 1.72 停止维护，支持结束。日期：2023-10-06。", "version": "1.72"}
+{"date": "2023-07-13", "doc_id": "rust-1.71-release", "event": "release", "project": "Rust", "text": "Rust 1.71 首次正式发布。日期：2023-07-13。", "version": "1.71"}
+{"date": "2023-08-25", "doc_id": "rust-1.71-eol", "event": "eol", "project": "Rust", "text": "Rust 1.71 停止维护，支持结束。日期：2023-08-25。", "version": "1.71"}
+{"date": "2023-06-01", "doc_id": "rust-1.70-release", "event": "release", "project": "Rust", "text": "Rust 1.70 首次正式发布。日期：2023-06-01。", "version": "1.70"}
+{"date": "2023-07-14", "doc_id": "rust-1.70-eol", "event": "eol", "project": "Rust", "text": "Rust 1.70 停止维护，支持结束。日期：2023-07-14。", "version": "1.70"}
+{"date": "2023-04-20", "doc_id": "rust-1.69-release", "event": "release", "project": "Rust", "text": "Rust 1.69 首次正式发布。日期：2023-04-20。", "version": "1.69"}
+{"date": "2023-06-02", "doc_id": "rust-1.69-eol", "event": "eol", "project": "Rust", "text": "Rust 1.69 停止维护，支持结束。日期：2023-06-02。", "version": "1.69"}
+{"date": "2023-03-09", "doc_id": "rust-1.68-release", "event": "release", "project": "Rust", "text": "Rust 1.68 首次正式发布。日期：2023-03-09。", "version": "1.68"}
+{"date": "2023-04-21", "doc_id": "rust-1.68-eol", "event": "eol", "project": "Rust", "text": "Rust 1.68 停止维护，支持结束。日期：2023-04-21。", "version": "1.68"}
+{"date": "2023-01-26", "doc_id": "rust-1.67-release", "event": "release", "project": "Rust", "text": "Rust 1.67 首次正式发布。日期：2023-01-26。", "version": "1.67"}
+{"date": "2023-03-10", "doc_id": "rust-1.67-eol", "event": "eol", "project": "Rust", "text": "Rust 1.67 停止维护，支持结束。日期：2023-03-10。", "version": "1.67"}
+{"date": "2022-12-15", "doc_id": "rust-1.66-release", "event": "release", "project": "Rust", "text": "Rust 1.66 首次正式发布。日期：2022-12-15。", "version": "1.66"}
+{"date": "2023-01-27", "doc_id": "rust-1.66-eol", "event": "eol", "project": "Rust", "text": "Rust 1.66 停止维护，支持结束。日期：2023-01-27。", "version": "1.66"}
+{"date": "2022-11-03", "doc_id": "rust-1.65-release", "event": "release", "project": "Rust", "text": "Rust 1.65 首次正式发布。日期：2022-11-03。", "version": "1.65"}
+{"date": "2022-12-16", "doc_id": "rust-1.65-eol", "event": "eol", "project": "Rust", "text": "Rust 1.65 停止维护，支持结束。日期：2022-12-16。", "version": "1.65"}
+{"date": "2022-09-22", "doc_id": "rust-1.64-release", "event": "release", "project": "Rust", "text": "Rust 1.64 首次正式发布。日期：2022-09-22。", "version": "1.64"}
+{"date": "2022-11-04", "doc_id": "rust-1.64-eol", "event": "eol", "project": "Rust", "text": "Rust 1.64 停止维护，支持结束。日期：2022-11-04。", "version": "1.64"}
+{"date": "2022-08-11", "doc_id": "rust-1.63-release", "event": "release", "project": "Rust", "text": "Rust 1.63 首次正式发布。日期：2022-08-11。", "version": "1.63"}
+{"date": "2022-09-23", "doc_id": "rust-1.63-eol", "event": "eol", "project": "Rust", "text": "Rust 1.63 停止维护，支持结束。日期：2022-09-23。", "version": "1.63"}
+{"date": "2022-06-30", "doc_id": "rust-1.62-release", "event": "release", "project": "Rust", "text": "Rust 1.62 首次正式发布。日期：2022-06-30。", "version": "1.62"}
+{"date": "2022-09-12", "doc_id": "rust-1.62-eol", "event": "eol", "project": "Rust", "text": "Rust 1.62 停止维护，支持结束。日期：2022-09-12。", "version": "1.62"}
+{"date": "2022-05-19", "doc_id": "rust-1.61-release", "event": "release", "project": "Rust", "text": "Rust 1.61 首次正式发布。日期：2022-05-19。", "version": "1.61"}
+{"date": "2022-07-01", "doc_id": "rust-1.61-eol", "event": "eol", "project": "Rust", "text": "Rust 1.61 停止维护，支持结束。日期：2022-07-01。", "version": "1.61"}
+{"date": "2022-04-07", "doc_id": "rust-1.60-release", "event": "release", "project": "Rust", "text": "Rust 1.60 首次正式发布。日期：2022-04-07。", "version": "1.60"}
+{"date": "2022-05-20", "doc_id": "rust-1.60-eol", "event": "eol", "project": "Rust", "text": "Rust 1.60 停止维护，支持结束。日期：2022-05-20。", "version": "1.60"}
+{"date": "2022-02-24", "doc_id": "rust-1.59-release", "event": "release", "project": "Rust", "text": "Rust 1.59 首次正式发布。日期：2022-02-24。", "version": "1.59"}
+{"date": "2022-04-08", "doc_id": "rust-1.59-eol", "event": "eol", "project": "Rust", "text": "Rust 1.59 停止维护，支持结束。日期：2022-04-08。", "version": "1.59"}
+{"date": "2022-01-13", "doc_id": "rust-1.58-release", "event": "release", "project": "Rust", "text": "Rust 1.58 首次正式发布。日期：2022-01-13。", "version": "1.58"}
+{"date": "2022-02-25", "doc_id": "rust-1.58-eol", "event": "eol", "project": "Rust", "text": "Rust 1.58 停止维护，支持结束。日期：2022-02-25。", "version": "1.58"}
+{"date": "2021-12-02", "doc_id": "rust-1.57-release", "event": "release", "project": "Rust", "text": "Rust 1.57 首次正式发布。日期：2021-12-02。", "version": "1.57"}
+{"date": "2022-01-14", "doc_id": "rust-1.57-eol", "event": "eol", "project": "Rust", "text": "Rust 1.57 停止维护，支持结束。日期：2022-01-14。", "version": "1.57"}
+{"date": "2021-10-21", "doc_id": "rust-1.56-release", "event": "release", "project": "Rust", "text": "Rust 1.56 首次正式发布。日期：2021-10-21。", "version": "1.56"}
+{"date": "2021-12-03", "doc_id": "rust-1.56-eol", "event": "eol", "project": "Rust", "text": "Rust 1.56 停止维护，支持结束。日期：2021-12-03。", "version": "1.56"}
+{"date": "2021-09-09", "doc_id": "rust-1.55-release", "event": "release", "project": "Rust", "text": "Rust 1.55 首次正式发布。日期：2021-09-09。", "version": "1.55"}
+{"date": "2021-10-22", "doc_id": "rust-1.55-eol", "event": "eol", "project": "Rust", "text": "Rust 1.55 停止维护，支持结束。日期：2021-10-22。", "version": "1.55"}
+{"date": "2021-07-29", "doc_id": "rust-1.54-release", "event": "release", "project": "Rust", "text": "Rust 1.54 首次正式发布。日期：2021-07-29。", "version": "1.54"}
+{"date": "2021-09-10", "doc_id": "rust-1.54-eol", "event": "eol", "project": "Rust", "text": "Rust 1.54 停止维护，支持结束。日期：2021-09-10。", "version": "1.54"}
+{"date": "2021-06-17", "doc_id": "rust-1.53-release", "event": "release", "project": "Rust", "text": "Rust 1.53 首次正式发布。日期：2021-06-17。", "version": "1.53"}
+{"date": "2021-07-30", "doc_id": "rust-1.53-eol", "event": "eol", "project": "Rust", "text": "Rust 1.53 停止维护，支持结束。日期：2021-07-30。", "version": "1.53"}
+{"date": "2021-05-06", "doc_id": "rust-1.52-release", "event": "release", "project": "Rust", "text": "Rust 1.52 首次正式发布。日期：2021-05-06。", "version": "1.52"}
+{"date": "2021-06-18", "doc_id": "rust-1.52-eol", "event": "eol", "project": "Rust", "text": "Rust 1.52 停止维护，支持结束。日期：2021-06-18。", "version": "1.52"}
+{"date": "2021-03-25", "doc_id": "rust-1.51-release", "event": "release", "project": "Rust", "text": "Rust 1.51 首次正式发布。日期：2021-03-25。", "version": "1.51"}
+{"date": "2021-05-07", "doc_id": "rust-1.51-eol", "event": "eol", "project": "Rust", "text": "Rust 1.51 停止维护，支持结束。日期：2021-05-07。", "version": "1.51"}
+{"date": "2021-02-11", "doc_id": "rust-1.50-release", "event": "release", "project": "Rust", "text": "Rust 1.50 首次正式发布。日期：2021-02-11。", "version": "1.50"}
+{"date": "2021-03-26", "doc_id": "rust-1.50-eol", "event": "eol", "project": "Rust", "text": "Rust 1.50 停止维护，支持结束。日期：2021-03-26。", "version": "1.50"}
+{"date": "2020-12-31", "doc_id": "rust-1.49-release", "event": "release", "project": "Rust", "text": "Rust 1.49 首次正式发布。日期：2020-12-31。", "version": "1.49"}
+{"date": "2021-02-12", "doc_id": "rust-1.49-eol", "event": "eol", "project": "Rust", "text": "Rust 1.49 停止维护，支持结束。日期：2021-02-12。", "version": "1.49"}
+{"date": "2020-11-19", "doc_id": "rust-1.48-release", "event": "release", "project": "Rust", "text": "Rust 1.48 首次正式发布。日期：2020-11-19。", "version": "1.48"}
+{"date": "2021-01-01", "doc_id": "rust-1.48-eol", "event": "eol", "project": "Rust", "text": "Rust 1.48 停止维护，支持结束。日期：2021-01-01。", "version": "1.48"}
+{"date": "2020-10-08", "doc_id": "rust-1.47-release", "event": "release", "project": "Rust", "text": "Rust 1.47 首次正式发布。日期：2020-10-08。", "version": "1.47"}
+{"date": "2020-11-20", "doc_id": "rust-1.47-eol", "event": "eol", "project": "Rust", "text": "Rust 1.47 停止维护，支持结束。日期：2020-11-20。", "version": "1.47"}
+{"date": "2020-08-27", "doc_id": "rust-1.46-release", "event": "release", "project": "Rust", "text": "Rust 1.46 首次正式发布。日期：2020-08-27。", "version": "1.46"}
+{"date": "2020-10-08", "doc_id": "rust-1.46-eol", "event": "eol", "project": "Rust", "text": "Rust 1.46 停止维护，支持结束。日期：2020-10-08。", "version": "1.46"}
+{"date": "2020-07-16", "doc_id": "rust-1.45-release", "event": "release", "project": "Rust", "text": "Rust 1.45 首次正式发布。日期：2020-07-16。", "version": "1.45"}
+{"date": "2020-08-28", "doc_id": "rust-1.45-eol", "event": "eol", "project": "Rust", "text": "Rust 1.45 停止维护，支持结束。日期：2020-08-28。", "version": "1.45"}
+{"date": "2020-06-04", "doc_id": "rust-1.44-release", "event": "release", "project": "Rust", "text": "Rust 1.44 首次正式发布。日期：2020-06-04。", "version": "1.44"}
+{"date": "2020-07-17", "doc_id": "rust-1.44-eol", "event": "eol", "project": "Rust", "text": "Rust 1.44 停止维护，支持结束。日期：2020-07-17。", "version": "1.44"}
+{"date": "2020-04-23", "doc_id": "rust-1.43-release", "event": "release", "project": "Rust", "text": "Rust 1.43 首次正式发布。日期：2020-04-23。", "version": "1.43"}
+{"date": "2020-06-05", "doc_id": "rust-1.43-eol", "event": "eol", "project": "Rust", "text": "Rust 1.43 停止维护，支持结束。日期：2020-06-05。", "version": "1.43"}
+{"date": "2020-03-12", "doc_id": "rust-1.42-release", "event": "release", "project": "Rust", "text": "Rust 1.42 首次正式发布。日期：2020-03-12。", "version": "1.42"}
+{"date": "2020-04-24", "doc_id": "rust-1.42-eol", "event": "eol", "project": "Rust", "text": "Rust 1.42 停止维护，支持结束。日期：2020-04-24。", "version": "1.42"}
+{"date": "2020-01-30", "doc_id": "rust-1.41-release", "event": "release", "project": "Rust", "text": "Rust 1.41 首次正式发布。日期：2020-01-30。", "version": "1.41"}
+{"date": "2020-03-13", "doc_id": "rust-1.41-eol", "event": "eol", "project": "Rust", "text": "Rust 1.41 停止维护，支持结束。日期：2020-03-13。", "version": "1.41"}
+{"date": "2019-12-19", "doc_id": "rust-1.40-release", "event": "release", "project": "Rust", "text": "Rust 1.40 首次正式发布。日期：2019-12-19。", "version": "1.40"}
+{"date": "2020-01-31", "doc_id": "rust-1.40-eol", "event": "eol", "project": "Rust", "text": "Rust 1.40 停止维护，支持结束。日期：2020-01-31。", "version": "1.40"}
+{"date": "2019-11-07", "doc_id": "rust-1.39-release", "event": "release", "project": "Rust", "text": "Rust 1.39 首次正式发布。日期：2019-11-07。", "version": "1.39"}
+{"date": "2019-12-20", "doc_id": "rust-1.39-eol", "event": "eol", "project": "Rust", "text": "Rust 1.39 停止维护，支持结束。日期：2019-12-20。", "version": "1.39"}
+{"date": "2019-09-26", "doc_id": "rust-1.38-release", "event": "release", "project": "Rust", "text": "Rust 1.38 首次正式发布。日期：2019-09-26。", "version": "1.38"}
+{"date": "2019-11-08", "doc_id": "rust-1.38-eol", "event": "eol", "project": "Rust", "text": "Rust 1.38 停止维护，支持结束。日期：2019-11-08。", "version": "1.38"}
+{"date": "2019-08-15", "doc_id": "rust-1.37-release", "event": "release", "project": "Rust", "text": "Rust 1.37 首次正式发布。日期：2019-08-15。", "version": "1.37"}
+{"date": "2019-09-27", "doc_id": "rust-1.37-eol", "event": "eol", "project": "Rust", "text": "Rust 1.37 停止维护，支持结束。日期：2019-09-27。", "version": "1.37"}
+{"date": "2019-07-04", "doc_id": "rust-1.36-release", "event": "release", "project": "Rust", "text": "Rust 1.36 首次正式发布。日期：2019-07-04。", "version": "1.36"}
+{"date": "2019-08-16", "doc_id": "rust-1.36-eol", "event": "eol", "project": "Rust", "text": "Rust 1.36 停止维护，支持结束。日期：2019-08-16。", "version": "1.36"}
+{"date": "2019-05-23", "doc_id": "rust-1.35-release", "event": "release", "project": "Rust", "text": "Rust 1.35 首次正式发布。日期：2019-05-23。", "version": "1.35"}
+{"date": "2019-07-04", "doc_id": "rust-1.35-eol", "event": "eol", "project": "Rust", "text": "Rust 1.35 停止维护，支持结束。日期：2019-07-04。", "version": "1.35"}
+{"date": "2019-04-11", "doc_id": "rust-1.34-release", "event": "release", "project": "Rust", "text": "Rust 1.34 首次正式发布。日期：2019-04-11。", "version": "1.34"}
+{"date": "2019-05-24", "doc_id": "rust-1.34-eol", "event": "eol", "project": "Rust", "text": "Rust 1.34 停止维护，支持结束。日期：2019-05-24。", "version": "1.34"}
+{"date": "2019-02-28", "doc_id": "rust-1.33-release", "event": "release", "project": "Rust", "text": "Rust 1.33 首次正式发布。日期：2019-02-28。", "version": "1.33"}
+{"date": "2019-04-12", "doc_id": "rust-1.33-eol", "event": "eol", "project": "Rust", "text": "Rust 1.33 停止维护，支持结束。日期：2019-04-12。", "version": "1.33"}
+{"date": "2019-01-17", "doc_id": "rust-1.32-release", "event": "release", "project": "Rust", "text": "Rust 1.32 首次正式发布。日期：2019-01-17。", "version": "1.32"}
+{"date": "2019-03-01", "doc_id": "rust-1.32-eol", "event": "eol", "project": "Rust", "text": "Rust 1.32 停止维护，支持结束。日期：2019-03-01。", "version": "1.32"}
+{"date": "2018-12-06", "doc_id": "rust-1.31-release", "event": "release", "project": "Rust", "text": "Rust 1.31 首次正式发布。日期：2018-12-06。", "version": "1.31"}
+{"date": "2019-01-18", "doc_id": "rust-1.31-eol", "event": "eol", "project": "Rust", "text": "Rust 1.31 停止维护，支持结束。日期：2019-01-18。", "version": "1.31"}
+{"date": "2018-10-25", "doc_id": "rust-1.30-release", "event": "release", "project": "Rust", "text": "Rust 1.30 首次正式发布。日期：2018-10-25。", "version": "1.30"}
+{"date": "2018-12-07", "doc_id": "rust-1.30-eol", "event": "eol", "project": "Rust", "text": "Rust 1.30 停止维护，支持结束。日期：2018-12-07。", "version": "1.30"}
+{"date": "2018-09-13", "doc_id": "rust-1.29-release", "event": "release", "project": "Rust", "text": "Rust 1.29 首次正式发布。日期：2018-09-13。", "version": "1.29"}
+{"date": "2018-10-26", "doc_id": "rust-1.29-eol", "event": "eol", "project": "Rust", "text": "Rust 1.29 停止维护，支持结束。日期：2018-10-26。", "version": "1.29"}
+{"date": "2025-05-31", "doc_id": "spring-boot-3.5-release", "event": "release", "project": "Spring Boot", "text": "Spring Boot 3.5 首次正式发布。日期：2025-05-31。", "version": "3.5"}
+{"date": "2026-06-30", "doc_id": "spring-boot-3.5-eol", "event": "eol", "project": "Spring Boot", "text": "Spring Boot 3.5 停止维护，支持结束。日期：2026-06-30。", "version": "3.5"}
+{"date": "2024-11-30", "doc_id": "spring-boot-3.4-release", "event": "release", "project": "Spring Boot", "text": "Spring Boot 3.4 首次正式发布。日期：2024-11-30。", "version": "3.4"}
+{"date": "2025-12-31", "doc_id": "spring-boot-3.4-eol", "event": "eol", "project": "Spring Boot", "text": "Spring Boot 3.4 停止维护，支持结束。日期：2025-12-31。", "version": "3.4"}
+{"date": "2024-05-31", "doc_id": "spring-boot-3.3-release", "event": "release", "project": "Spring Boot", "text": "Spring Boot 3.3 首次正式发布。日期：2024-05-31。", "version": "3.3"}
+{"date": "2025-06-30", "doc_id": "spring-boot-3.3-eol", "event": "eol", "project": "Spring Boot", "text": "Spring Boot 3.3 停止维护，支持结束。日期：2025-06-30。", "version": "3.3"}
+{"date": "2023-11-30", "doc_id": "spring-boot-3.2-release", "event": "release", "project": "Spring Boot", "text": "Spring Boot 3.2 首次正式发布。日期：2023-11-30。", "version": "3.2"}
+{"date": "2024-12-31", "doc_id": "spring-boot-3.2-eol", "event": "eol", "project": "Spring Boot", "text": "Spring Boot 3.2 停止维护，支持结束。日期：2024-12-31。", "version": "3.2"}
+{"date": "2023-05-31", "doc_id": "spring-boot-3.1-release", "event": "release", "project": "Spring Boot", "text": "Spring Boot 3.1 首次正式发布。日期：2023-05-31。", "version": "3.1"}
+{"date": "2024-06-30", "doc_id": "spring-boot-3.1-eol", "event": "eol", "project": "Spring Boot", "text": "Spring Boot 3.1 停止维护，支持结束。日期：2024-06-30。", "version": "3.1"}
+{"date": "2022-11-24", "doc_id": "spring-boot-3.0-release", "event": "release", "project": "Spring Boot", "text": "Spring Boot 3.0 首次正式发布。日期：2022-11-24。", "version": "3.0"}
+{"date": "2023-12-31", "doc_id": "spring-boot-3.0-eol", "event": "eol", "project": "Spring Boot", "text": "Spring Boot 3.0 停止维护，支持结束。日期：2023-12-31。", "version": "3.0"}
+{"date": "2022-05-31", "doc_id": "spring-boot-2.7-release", "event": "release", "project": "Spring Boot", "text": "Spring Boot 2.7 首次正式发布。日期：2022-05-31。", "version": "2.7"}
+{"date": "2023-06-30", "doc_id": "spring-boot-2.7-eol", "event": "eol", "project": "Spring Boot", "text": "Spring Boot 2.7 停止维护，支持结束。日期：2023-06-30。", "version": "2.7"}
+{"date": "2021-11-17", "doc_id": "spring-boot-2.6-release", "event": "release", "project": "Spring Boot", "text": "Spring Boot 2.6 首次正式发布。日期：2021-11-17。", "version": "2.6"}
+{"date": "2022-11-24", "doc_id": "spring-boot-2.6-eol", "event": "eol", "project": "Spring Boot", "text": "Spring Boot 2.6 停止维护，支持结束。日期：2022-11-24。", "version": "2.6"}
+{"date": "2021-05-20", "doc_id": "spring-boot-2.5-release", "event": "release", "project": "Spring Boot", "text": "Spring Boot 2.5 首次正式发布。日期：2021-05-20。", "version": "2.5"}
+{"date": "2022-05-19", "doc_id": "spring-boot-2.5-eol", "event": "eol", "project": "Spring Boot", "text": "Spring Boot 2.5 停止维护，支持结束。日期：2022-05-19。", "version": "2.5"}
+{"date": "2020-11-12", "doc_id": "spring-boot-2.4-release", "event": "release", "project": "Spring Boot", "text": "Spring Boot 2.4 首次正式发布。日期：2020-11-12。", "version": "2.4"}
+{"date": "2021-11-18", "doc_id": "spring-boot-2.4-eol", "event": "eol", "project": "Spring Boot", "text": "Spring Boot 2.4 停止维护，支持结束。日期：2021-11-18。", "version": "2.4"}
+{"date": "2020-05-15", "doc_id": "spring-boot-2.3-release", "event": "release", "project": "Spring Boot", "text": "Spring Boot 2.3 首次正式发布。日期：2020-05-15。", "version": "2.3"}
+{"date": "2021-05-20", "doc_id": "spring-boot-2.3-eol", "event": "eol", "project": "Spring Boot", "text": "Spring Boot 2.3 停止维护，支持结束。日期：2021-05-20。", "version": "2.3"}
+{"date": "2019-10-16", "doc_id": "spring-boot-2.2-release", "event": "release", "project": "Spring Boot", "text": "Spring Boot 2.2 首次正式发布。日期：2019-10-16。", "version": "2.2"}
+{"date": "2020-10-16", "doc_id": "spring-boot-2.2-eol", "event": "eol", "project": "Spring Boot", "text": "Spring Boot 2.2 停止维护，支持结束。日期：2020-10-16。", "version": "2.2"}
+{"date": "2018-10-30", "doc_id": "spring-boot-2.1-release", "event": "release", "project": "Spring Boot", "text": "Spring Boot 2.1 首次正式发布。日期：2018-10-30。", "version": "2.1"}
+{"date": "2019-10-30", "doc_id": "spring-boot-2.1-eol", "event": "eol", "project": "Spring Boot", "text": "Spring Boot 2.1 停止维护，支持结束。日期：2019-10-30。", "version": "2.1"}
+{"date": "2018-03-01", "doc_id": "spring-boot-2.0-release", "event": "release", "project": "Spring Boot", "text": "Spring Boot 2.0 首次正式发布。日期：2018-03-01。", "version": "2.0"}
+{"date": "2019-03-01", "doc_id": "spring-boot-2.0-eol", "event": "eol", "project": "Spring Boot", "text": "Spring Boot 2.0 停止维护，支持结束。日期：2019-03-01。", "version": "2.0"}
+{"date": "2017-01-30", "doc_id": "spring-boot-1.5-release", "event": "release", "project": "Spring Boot", "text": "Spring Boot 1.5 首次正式发布。日期：2017-01-30。", "version": "1.5"}
+{"date": "2019-08-06", "doc_id": "spring-boot-1.5-eol", "event": "eol", "project": "Spring Boot", "text": "Spring Boot 1.5 停止维护，支持结束。日期：2019-08-06。", "version": "1.5"}
+{"date": "2025-11-27", "doc_id": "symfony-8.0-release", "event": "release", "project": "Symfony", "text": "Symfony 8.0 首次正式发布。日期：2025-11-27。", "version": "8.0"}
+{"date": "2026-07-31", "doc_id": "symfony-8.0-eol", "event": "eol", "project": "Symfony", "text": "Symfony 8.0 停止维护，支持结束。日期：2026-07-31。", "version": "8.0"}
+{"date": "2025-05-29", "doc_id": "symfony-7.3-release", "event": "release", "project": "Symfony", "text": "Symfony 7.3 首次正式发布。日期：2025-05-29。", "version": "7.3"}
+{"date": "2026-01-31", "doc_id": "symfony-7.3-eol", "event": "eol", "project": "Symfony", "text": "Symfony 7.3 停止维护，支持结束。日期：2026-01-31。", "version": "7.3"}
+{"date": "2024-11-29", "doc_id": "symfony-7.2-release", "event": "release", "project": "Symfony", "text": "Symfony 7.2 首次正式发布。日期：2024-11-29。", "version": "7.2"}
+{"date": "2025-07-31", "doc_id": "symfony-7.2-eol", "event": "eol", "project": "Symfony", "text": "Symfony 7.2 停止维护，支持结束。日期：2025-07-31。", "version": "7.2"}
+{"date": "2024-05-31", "doc_id": "symfony-7.1-release", "event": "release", "project": "Symfony", "text": "Symfony 7.1 首次正式发布。日期：2024-05-31。", "version": "7.1"}
+{"date": "2025-01-31", "doc_id": "symfony-7.1-eol", "event": "eol", "project": "Symfony", "text": "Symfony 7.1 停止维护，支持结束。日期：2025-01-31。", "version": "7.1"}
+{"date": "2023-11-29", "doc_id": "symfony-7.0-release", "event": "release", "project": "Symfony", "text": "Symfony 7.0 首次正式发布。日期：2023-11-29。", "version": "7.0"}
+{"date": "2024-07-31", "doc_id": "symfony-7.0-eol", "event": "eol", "project": "Symfony", "text": "Symfony 7.0 停止维护，支持结束。日期：2024-07-31。", "version": "7.0"}
+{"date": "2023-05-30", "doc_id": "symfony-6.3-release", "event": "release", "project": "Symfony", "text": "Symfony 6.3 首次正式发布。日期：2023-05-30。", "version": "6.3"}
+{"date": "2024-01-31", "doc_id": "symfony-6.3-eol", "event": "eol", "project": "Symfony", "text": "Symfony 6.3 停止维护，支持结束。日期：2024-01-31。", "version": "6.3"}
+{"date": "2022-11-30", "doc_id": "symfony-6.2-release", "event": "release", "project": "Symfony", "text": "Symfony 6.2 首次正式发布。日期：2022-11-30。", "version": "6.2"}
+{"date": "2023-07-31", "doc_id": "symfony-6.2-eol", "event": "eol", "project": "Symfony", "text": "Symfony 6.2 停止维护，支持结束。日期：2023-07-31。", "version": "6.2"}
+{"date": "2022-05-27", "doc_id": "symfony-6.1-release", "event": "release", "project": "Symfony", "text": "Symfony 6.1 首次正式发布。日期：2022-05-27。", "version": "6.1"}
+{"date": "2023-01-31", "doc_id": "symfony-6.1-eol", "event": "eol", "project": "Symfony", "text": "Symfony 6.1 停止维护，支持结束。日期：2023-01-31。", "version": "6.1"}
+{"date": "2021-11-29", "doc_id": "symfony-6.0-release", "event": "release", "project": "Symfony", "text": "Symfony 6.0 首次正式发布。日期：2021-11-29。", "version": "6.0"}
+{"date": "2023-01-31", "doc_id": "symfony-6.0-eol", "event": "eol", "project": "Symfony", "text": "Symfony 6.0 停止维护，支持结束。日期：2023-01-31。", "version": "6.0"}
+{"date": "2021-05-31", "doc_id": "symfony-5.3-release", "event": "release", "project": "Symfony", "text": "Symfony 5.3 首次正式发布。日期：2021-05-31。", "version": "5.3"}
+{"date": "2022-01-01", "doc_id": "symfony-5.3-eol", "event": "eol", "project": "Symfony", "text": "Symfony 5.3 停止维护，支持结束。日期：2022-01-01。", "version": "5.3"}
+{"date": "2020-11-30", "doc_id": "symfony-5.2-release", "event": "release", "project": "Symfony", "text": "Symfony 5.2 首次正式发布。日期：2020-11-30。", "version": "5.2"}
+{"date": "2021-07-21", "doc_id": "symfony-5.2-eol", "event": "eol", "project": "Symfony", "text": "Symfony 5.2 停止维护，支持结束。日期：2021-07-21。", "version": "5.2"}
+{"date": "2020-05-31", "doc_id": "symfony-5.1-release", "event": "release", "project": "Symfony", "text": "Symfony 5.1 首次正式发布。日期：2020-05-31。", "version": "5.1"}
+{"date": "2021-01-21", "doc_id": "symfony-5.1-eol", "event": "eol", "project": "Symfony", "text": "Symfony 5.1 停止维护，支持结束。日期：2021-01-21。", "version": "5.1"}
+{"date": "2019-11-21", "doc_id": "symfony-5.0-release", "event": "release", "project": "Symfony", "text": "Symfony 5.0 首次正式发布。日期：2019-11-21。", "version": "5.0"}
+{"date": "2020-07-21", "doc_id": "symfony-5.0-eol", "event": "eol", "project": "Symfony", "text": "Symfony 5.0 停止维护，支持结束。日期：2020-07-21。", "version": "5.0"}
+{"date": "2019-11-21", "doc_id": "symfony-4.4-release", "event": "release", "project": "Symfony", "text": "Symfony 4.4 首次正式发布。日期：2019-11-21。", "version": "4.4"}
+{"date": "2023-11-21", "doc_id": "symfony-4.4-eol", "event": "eol", "project": "Symfony", "text": "Symfony 4.4 停止维护，支持结束。日期：2023-11-21。", "version": "4.4"}
+{"date": "2019-05-30", "doc_id": "symfony-4.3-release", "event": "release", "project": "Symfony", "text": "Symfony 4.3 首次正式发布。日期：2019-05-30。", "version": "4.3"}
+{"date": "2020-07-01", "doc_id": "symfony-4.3-eol", "event": "eol", "project": "Symfony", "text": "Symfony 4.3 停止维护，支持结束。日期：2020-07-01。", "version": "4.3"}
+{"date": "2018-11-30", "doc_id": "symfony-4.2-release", "event": "release", "project": "Symfony", "text": "Symfony 4.2 首次正式发布。日期：2018-11-30。", "version": "4.2"}
+{"date": "2020-01-01", "doc_id": "symfony-4.2-eol", "event": "eol", "project": "Symfony", "text": "Symfony 4.2 停止维护，支持结束。日期：2020-01-01。", "version": "4.2"}
+{"date": "2018-05-30", "doc_id": "symfony-4.1-release", "event": "release", "project": "Symfony", "text": "Symfony 4.1 首次正式发布。日期：2018-05-30。", "version": "4.1"}
+{"date": "2019-07-01", "doc_id": "symfony-4.1-eol", "event": "eol", "project": "Symfony", "text": "Symfony 4.1 停止维护，支持结束。日期：2019-07-01。", "version": "4.1"}
+{"date": "2017-11-30", "doc_id": "symfony-4.0-release", "event": "release", "project": "Symfony", "text": "Symfony 4.0 首次正式发布。日期：2017-11-30。", "version": "4.0"}
+{"date": "2019-01-01", "doc_id": "symfony-4.0-eol", "event": "eol", "project": "Symfony", "text": "Symfony 4.0 停止维护，支持结束。日期：2019-01-01。", "version": "4.0"}
+{"date": "2017-11-30", "doc_id": "symfony-3.4-release", "event": "release", "project": "Symfony", "text": "Symfony 3.4 首次正式发布。日期：2017-11-30。", "version": "3.4"}
+{"date": "2021-11-01", "doc_id": "symfony-3.4-eol", "event": "eol", "project": "Symfony", "text": "Symfony 3.4 停止维护，支持结束。日期：2021-11-01。", "version": "3.4"}
+{"date": "2017-05-29", "doc_id": "symfony-3.3-release", "event": "release", "project": "Symfony", "text": "Symfony 3.3 首次正式发布。日期：2017-05-29。", "version": "3.3"}
+{"date": "2018-07-01", "doc_id": "symfony-3.3-eol", "event": "eol", "project": "Symfony", "text": "Symfony 3.3 停止维护，支持结束。日期：2018-07-01。", "version": "3.3"}
+{"date": "2016-11-30", "doc_id": "symfony-3.2-release", "event": "release", "project": "Symfony", "text": "Symfony 3.2 首次正式发布。日期：2016-11-30。", "version": "3.2"}
+{"date": "2018-01-01", "doc_id": "symfony-3.2-eol", "event": "eol", "project": "Symfony", "text": "Symfony 3.2 停止维护，支持结束。日期：2018-01-01。", "version": "3.2"}
+{"date": "2016-05-30", "doc_id": "symfony-3.1-release", "event": "release", "project": "Symfony", "text": "Symfony 3.1 首次正式发布。日期：2016-05-30。", "version": "3.1"}
+{"date": "2017-07-01", "doc_id": "symfony-3.1-eol", "event": "eol", "project": "Symfony", "text": "Symfony 3.1 停止维护，支持结束。日期：2017-07-01。", "version": "3.1"}
+{"date": "2015-11-30", "doc_id": "symfony-3.0-release", "event": "release", "project": "Symfony", "text": "Symfony 3.0 首次正式发布。日期：2015-11-30。", "version": "3.0"}
+{"date": "2017-01-01", "doc_id": "symfony-3.0-eol", "event": "eol", "project": "Symfony", "text": "Symfony 3.0 停止维护，支持结束。日期：2017-01-01。", "version": "3.0"}
+{"date": "2015-11-30", "doc_id": "symfony-2.8-release", "event": "release", "project": "Symfony", "text": "Symfony 2.8 首次正式发布。日期：2015-11-30。", "version": "2.8"}
+{"date": "2019-11-01", "doc_id": "symfony-2.8-eol", "event": "eol", "project": "Symfony", "text": "Symfony 2.8 停止维护，支持结束。日期：2019-11-01。", "version": "2.8"}
+{"date": "2015-05-30", "doc_id": "symfony-2.7-release", "event": "release", "project": "Symfony", "text": "Symfony 2.7 首次正式发布。日期：2015-05-30。", "version": "2.7"}
+{"date": "2019-05-01", "doc_id": "symfony-2.7-eol", "event": "eol", "project": "Symfony", "text": "Symfony 2.7 停止维护，支持结束。日期：2019-05-01。", "version": "2.7"}
+{"date": "2013-06-03", "doc_id": "symfony-2.3-release", "event": "release", "project": "Symfony", "text": "Symfony 2.3 首次正式发布。日期：2013-06-03。", "version": "2.3"}
+{"date": "2017-05-01", "doc_id": "symfony-2.3-eol", "event": "eol", "project": "Symfony", "text": "Symfony 2.3 停止维护，支持结束。日期：2017-05-01。", "version": "2.3"}
+{"date": "2026-04-29", "doc_id": "terraform-1.15-release", "event": "release", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.15 首次正式发布。日期：2026-04-29。", "version": "1.15"}
+{"date": "2026-10-21", "doc_id": "terraform-1.15-eol", "event": "eol", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.15 停止维护，支持结束。日期：2026-10-21。", "version": "1.15"}
+{"date": "2025-11-19", "doc_id": "terraform-1.14-release", "event": "release", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.14 首次正式发布。日期：2025-11-19。", "version": "1.14"}
+{"date": "2026-08-26", "doc_id": "terraform-1.14-eol", "event": "eol", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.14 停止维护，支持结束。日期：2026-08-26。", "version": "1.14"}
+{"date": "2025-08-20", "doc_id": "terraform-1.13-release", "event": "release", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.13 首次正式发布。日期：2025-08-20。", "version": "1.13"}
+{"date": "2026-04-29", "doc_id": "terraform-1.13-eol", "event": "eol", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.13 停止维护，支持结束。日期：2026-04-29。", "version": "1.13"}
+{"date": "2025-05-14", "doc_id": "terraform-1.12-release", "event": "release", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.12 首次正式发布。日期：2025-05-14。", "version": "1.12"}
+{"date": "2025-11-19", "doc_id": "terraform-1.12-eol", "event": "eol", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.12 停止维护，支持结束。日期：2025-11-19。", "version": "1.12"}
+{"date": "2025-02-27", "doc_id": "terraform-1.11-release", "event": "release", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.11 首次正式发布。日期：2025-02-27。", "version": "1.11"}
+{"date": "2025-08-20", "doc_id": "terraform-1.11-eol", "event": "eol", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.11 停止维护，支持结束。日期：2025-08-20。", "version": "1.11"}
+{"date": "2024-11-26", "doc_id": "terraform-1.10-release", "event": "release", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.10 首次正式发布。日期：2024-11-26。", "version": "1.10"}
+{"date": "2025-05-14", "doc_id": "terraform-1.10-eol", "event": "eol", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.10 停止维护，支持结束。日期：2025-05-14。", "version": "1.10"}
+{"date": "2024-06-26", "doc_id": "terraform-1.9-release", "event": "release", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.9 首次正式发布。日期：2024-06-26。", "version": "1.9"}
+{"date": "2025-02-27", "doc_id": "terraform-1.9-eol", "event": "eol", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.9 停止维护，支持结束。日期：2025-02-27。", "version": "1.9"}
+{"date": "2024-04-10", "doc_id": "terraform-1.8-release", "event": "release", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.8 首次正式发布。日期：2024-04-10。", "version": "1.8"}
+{"date": "2024-11-26", "doc_id": "terraform-1.8-eol", "event": "eol", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.8 停止维护，支持结束。日期：2024-11-26。", "version": "1.8"}
+{"date": "2024-01-17", "doc_id": "terraform-1.7-release", "event": "release", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.7 首次正式发布。日期：2024-01-17。", "version": "1.7"}
+{"date": "2024-06-26", "doc_id": "terraform-1.7-eol", "event": "eol", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.7 停止维护，支持结束。日期：2024-06-26。", "version": "1.7"}
+{"date": "2023-10-04", "doc_id": "terraform-1.6-release", "event": "release", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.6 首次正式发布。日期：2023-10-04。", "version": "1.6"}
+{"date": "2024-04-10", "doc_id": "terraform-1.6-eol", "event": "eol", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.6 停止维护，支持结束。日期：2024-04-10。", "version": "1.6"}
+{"date": "2023-06-12", "doc_id": "terraform-1.5-release", "event": "release", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.5 首次正式发布。日期：2023-06-12。", "version": "1.5"}
+{"date": "2024-01-17", "doc_id": "terraform-1.5-eol", "event": "eol", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.5 停止维护，支持结束。日期：2024-01-17。", "version": "1.5"}
+{"date": "2023-03-08", "doc_id": "terraform-1.4-release", "event": "release", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.4 首次正式发布。日期：2023-03-08。", "version": "1.4"}
+{"date": "2023-10-04", "doc_id": "terraform-1.4-eol", "event": "eol", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.4 停止维护，支持结束。日期：2023-10-04。", "version": "1.4"}
+{"date": "2022-09-21", "doc_id": "terraform-1.3-release", "event": "release", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.3 首次正式发布。日期：2022-09-21。", "version": "1.3"}
+{"date": "2023-06-12", "doc_id": "terraform-1.3-eol", "event": "eol", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.3 停止维护，支持结束。日期：2023-06-12。", "version": "1.3"}
+{"date": "2022-05-18", "doc_id": "terraform-1.2-release", "event": "release", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.2 首次正式发布。日期：2022-05-18。", "version": "1.2"}
+{"date": "2023-03-08", "doc_id": "terraform-1.2-eol", "event": "eol", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.2 停止维护，支持结束。日期：2023-03-08。", "version": "1.2"}
+{"date": "2021-12-08", "doc_id": "terraform-1.1-release", "event": "release", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.1 首次正式发布。日期：2021-12-08。", "version": "1.1"}
+{"date": "2022-09-21", "doc_id": "terraform-1.1-eol", "event": "eol", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.1 停止维护，支持结束。日期：2022-09-21。", "version": "1.1"}
+{"date": "2021-06-08", "doc_id": "terraform-1.0-release", "event": "release", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.0 首次正式发布。日期：2021-06-08。", "version": "1.0"}
+{"date": "2022-05-18", "doc_id": "terraform-1.0-eol", "event": "eol", "project": "Hashicorp Terraform", "text": "Hashicorp Terraform 1.0 停止维护，支持结束。日期：2022-05-18。", "version": "1.0"}
+{"date": "2020-12-03", "doc_id": "tomcat-10.0-release", "event": "release", "project": "Apache Tomcat", "text": "Apache Tomcat 10.0 首次正式发布。日期：2020-12-03。", "version": "10.0"}
+{"date": "2022-10-31", "doc_id": "tomcat-10.0-eol", "event": "eol", "project": "Apache Tomcat", "text": "Apache Tomcat 10.0 停止维护，支持结束。日期：2022-10-31。", "version": "10.0"}
+{"date": "2016-03-17", "doc_id": "tomcat-8.5-release", "event": "release", "project": "Apache Tomcat", "text": "Apache Tomcat 8.5 首次正式发布。日期：2016-03-17。", "version": "8.5"}
+{"date": "2024-03-31", "doc_id": "tomcat-8.5-eol", "event": "eol", "project": "Apache Tomcat", "text": "Apache Tomcat 8.5 停止维护，支持结束。日期：2024-03-31。", "version": "8.5"}
+{"date": "2014-01-29", "doc_id": "tomcat-8.0-release", "event": "release", "project": "Apache Tomcat", "text": "Apache Tomcat 8.0 首次正式发布。日期：2014-01-29。", "version": "8.0"}
+{"date": "2018-06-30", "doc_id": "tomcat-8.0-eol", "event": "eol", "project": "Apache Tomcat", "text": "Apache Tomcat 8.0 停止维护，支持结束。日期：2018-06-30。", "version": "8.0"}
+{"date": "2010-06-13", "doc_id": "tomcat-7-release", "event": "release", "project": "Apache Tomcat", "text": "Apache Tomcat 7 首次正式发布。日期：2010-06-13。", "version": "7"}
+{"date": "2021-03-31", "doc_id": "tomcat-7-eol", "event": "eol", "project": "Apache Tomcat", "text": "Apache Tomcat 7 停止维护，支持结束。日期：2021-03-31。", "version": "7"}
+{"date": "2006-10-21", "doc_id": "tomcat-6-release", "event": "release", "project": "Apache Tomcat", "text": "Apache Tomcat 6 首次正式发布。日期：2006-10-21。", "version": "6"}
+{"date": "2016-12-31", "doc_id": "tomcat-6-eol", "event": "eol", "project": "Apache Tomcat", "text": "Apache Tomcat 6 停止维护，支持结束。日期：2016-12-31。", "version": "6"}
+{"date": "2003-09-06", "doc_id": "tomcat-5-release", "event": "release", "project": "Apache Tomcat", "text": "Apache Tomcat 5 首次正式发布。日期：2003-09-06。", "version": "5"}
+{"date": "2012-09-30", "doc_id": "tomcat-5-eol", "event": "eol", "project": "Apache Tomcat", "text": "Apache Tomcat 5 停止维护，支持结束。日期：2012-09-30。", "version": "5"}
+{"date": "2001-09-18", "doc_id": "tomcat-4-release", "event": "release", "project": "Apache Tomcat", "text": "Apache Tomcat 4 首次正式发布。日期：2001-09-18。", "version": "4"}
+{"date": "2009-06-25", "doc_id": "tomcat-4-eol", "event": "eol", "project": "Apache Tomcat", "text": "Apache Tomcat 4 停止维护，支持结束。日期：2009-06-25。", "version": "4"}
+{"date": "2023-12-29", "doc_id": "vue-3.4-release", "event": "release", "project": "Vue", "text": "Vue 3.4 首次正式发布。日期：2023-12-29。", "version": "3.4"}
+{"date": "2024-09-03", "doc_id": "vue-3.4-eol", "event": "eol", "project": "Vue", "text": "Vue 3.4 停止维护，支持结束。日期：2024-09-03。", "version": "3.4"}
+{"date": "2023-05-11", "doc_id": "vue-3.3-release", "event": "release", "project": "Vue", "text": "Vue 3.3 首次正式发布。日期：2023-05-11。", "version": "3.3"}
+{"date": "2023-12-29", "doc_id": "vue-3.3-eol", "event": "eol", "project": "Vue", "text": "Vue 3.3 停止维护，支持结束。日期：2023-12-29。", "version": "3.3"}
+{"date": "2022-07-01", "doc_id": "vue-2.7-release", "event": "release", "project": "Vue", "text": "Vue 2.7 首次正式发布。日期：2022-07-01。", "version": "2.7"}
+{"date": "2023-12-31", "doc_id": "vue-2.7-eol", "event": "eol", "project": "Vue", "text": "Vue 2.7 停止维护，支持结束。日期：2023-12-31。", "version": "2.7"}
+{"date": "2021-08-09", "doc_id": "vue-3.2-release", "event": "release", "project": "Vue", "text": "Vue 3.2 首次正式发布。日期：2021-08-09。", "version": "3.2"}
+{"date": "2023-05-11", "doc_id": "vue-3.2-eol", "event": "eol", "project": "Vue", "text": "Vue 3.2 停止维护，支持结束。日期：2023-05-11。", "version": "3.2"}
+{"date": "2021-06-07", "doc_id": "vue-3.1-release", "event": "release", "project": "Vue", "text": "Vue 3.1 首次正式发布。日期：2021-06-07。", "version": "3.1"}
+{"date": "2021-08-09", "doc_id": "vue-3.1-eol", "event": "eol", "project": "Vue", "text": "Vue 3.1 停止维护，支持结束。日期：2021-08-09。", "version": "3.1"}
+{"date": "2020-09-18", "doc_id": "vue-3.0-release", "event": "release", "project": "Vue", "text": "Vue 3.0 首次正式发布。日期：2020-09-18。", "version": "3.0"}
+{"date": "2021-06-07", "doc_id": "vue-3.0-eol", "event": "eol", "project": "Vue", "text": "Vue 3.0 停止维护，支持结束。日期：2021-06-07。", "version": "3.0"}
+{"date": "2019-02-04", "doc_id": "vue-2.6-release", "event": "release", "project": "Vue", "text": "Vue 2.6 首次正式发布。日期：2019-02-04。", "version": "2.6"}
+{"date": "2022-07-01", "doc_id": "vue-2.6-eol", "event": "eol", "project": "Vue", "text": "Vue 2.6 停止维护，支持结束。日期：2022-07-01。", "version": "2.6"}
+{"date": "2017-10-13", "doc_id": "vue-2.5-release", "event": "release", "project": "Vue", "text": "Vue 2.5 首次正式发布。日期：2017-10-13。", "version": "2.5"}
+{"date": "2019-02-04", "doc_id": "vue-2.5-eol", "event": "eol", "project": "Vue", "text": "Vue 2.5 停止维护，支持结束。日期：2019-02-04。", "version": "2.5"}
+{"date": "2017-07-13", "doc_id": "vue-2.4-release", "event": "release", "project": "Vue", "text": "Vue 2.4 首次正式发布。日期：2017-07-13。", "version": "2.4"}
+{"date": "2017-10-13", "doc_id": "vue-2.4-eol", "event": "eol", "project": "Vue", "text": "Vue 2.4 停止维护，支持结束。日期：2017-10-13。", "version": "2.4"}
+{"date": "2017-04-27", "doc_id": "vue-2.3-release", "event": "release", "project": "Vue", "text": "Vue 2.3 首次正式发布。日期：2017-04-27。", "version": "2.3"}
+{"date": "2017-07-13", "doc_id": "vue-2.3-eol", "event": "eol", "project": "Vue", "text": "Vue 2.3 停止维护，支持结束。日期：2017-07-13。", "version": "2.3"}
+{"date": "2017-02-26", "doc_id": "vue-2.2-release", "event": "release", "project": "Vue", "text": "Vue 2.2 首次正式发布。日期：2017-02-26。", "version": "2.2"}
+{"date": "2017-04-27", "doc_id": "vue-2.2-eol", "event": "eol", "project": "Vue", "text": "Vue 2.2 停止维护，支持结束。日期：2017-04-27。", "version": "2.2"}
+{"date": "2016-11-22", "doc_id": "vue-2.1-release", "event": "release", "project": "Vue", "text": "Vue 2.1 首次正式发布。日期：2016-11-22。", "version": "2.1"}
+{"date": "2017-02-26", "doc_id": "vue-2.1-eol", "event": "eol", "project": "Vue", "text": "Vue 2.1 停止维护，支持结束。日期：2017-02-26。", "version": "2.1"}
+{"date": "2016-09-30", "doc_id": "vue-2.0-release", "event": "release", "project": "Vue", "text": "Vue 2.0 首次正式发布。日期：2016-09-30。", "version": "2.0"}
+{"date": "2016-11-22", "doc_id": "vue-2.0-eol", "event": "eol", "project": "Vue", "text": "Vue 2.0 停止维护，支持结束。日期：2016-11-22。", "version": "2.0"}
