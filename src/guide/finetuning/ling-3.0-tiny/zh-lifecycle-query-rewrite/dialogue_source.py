@@ -50,8 +50,13 @@ if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--id', required=True)
     case = p.parse_args().id
-    row, label, saved = [next(r for r in lines(D/(name+'.jsonl')) if r['id']==case)
-                         for name in ('inputs', 'labels', 'receipts')]
+    if case.startswith('n'):
+        row,label = [next(r for r in lines(D.parent/'fresh'/(name+'.jsonl')) if r['id']==case)
+                     for name in ('inputs','labels')]
+        saved = dict(id=case,receipts=label['receipts'])
+    else:
+        row, label, saved = [next(r for r in lines(D/(name+'.jsonl')) if r['id']==case)
+                             for name in ('inputs', 'labels', 'receipts')]
     request = Request('https://api.github.com/'+route(label), headers={'User-Agent':'Ling-recipe-source-check'})
     with urlopen(request,timeout=30) as response:
         updated = audit(row,label,json.load(response))

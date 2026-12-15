@@ -43,11 +43,30 @@ def replay(case):
                 annotated=statuses(l['status']), blind_majority=majority(b['votes']))
 
 
-def live(project, turns, path):
+def fresh_replay(case, recall=False):
+    from fresh_check import F, evaluate, verify
+    verify()
+    rows = evaluate(F/'scores.jsonl',F/'head.json')
+    row = next((r for r in rows if r['id']==case),None)
+    if row is None:
+        raise ValueError('Unknown new issue ID')
+    method = 'tuned90' if recall else 'tuned'
+    bits = row['choices'][method]
+    return dict(mode='saved scores',id=case,policy=method,source=row['source'],
+                **suggest(row['repo'],row['turns'],[1 if b=='1' else -1 for b in bits]),
+                choices=row['choices'],blind_majority=row['gold'])
+
+
+def live(project, turns, path, policy='original'):
     pair(turns)
-    weights = D/'dialogue-head.json'
-    if digest(weights) != lines(D/'train-run.json')[0]['head']:
-        raise ValueError('Unexpected weights')
+    if policy=='original':
+        weights = D/'dialogue-head.json'
+        if digest(weights) != lines(D/'train-run.json')[0]['head']:
+            raise ValueError('Unexpected weights')
+    else:
+        from fresh_check import F, verify
+        verify()
+        weights = F/'head.json'
     if digest(path/'model.safetensors.index.json') != INDEX:
         raise ValueError('Unexpected model')
     with redirect_stdout(sys.stderr):
@@ -57,8 +76,9 @@ def live(project, turns, path):
         model, tokenizer = load_base(path)
         x, margins = encode(model, tokenizer, [dict(turns=turns)], torch)
         head, = lines(weights)
-        scores = infer(x, margins, head['tuned'], torch).tolist()
-    return dict(mode='live', **suggest(project,turns,scores), native=decide(margins.mean(1).tolist()))
+        cutoff = head['review']['tuned']['cutoff'] if policy=='recall' else 0.
+        scores = (infer(x, margins, head['tuned'], torch)-cutoff).tolist()
+    return dict(mode='live', policy=policy, **suggest(project,turns,scores), native=decide(margins.mean(1).tolist()))
 
 
 if __name__ == '__main__':
@@ -68,8 +88,18 @@ if __name__ == '__main__':
     g.add_argument('--turns', nargs=2, metavar=('EARLIER','LATER'))
     p.add_argument('--repo')
     p.add_argument('--model', type=Path)
+    p.add_argument('--policy', choices=('original','updated','recall'))
     args = p.parse_args()
     if not args.id and not (args.repo and args.model):
         p.error('For a new thread supply --repo and --model')
-    result = replay(args.id) if args.id else live(args.repo,args.turns,args.model)
+    if args.id and args.id.startswith('n'):
+        if args.policy=='original':
+            p.error('The new issue replay includes original-head decisions in choices.previous')
+        result=fresh_replay(args.id,args.policy=='recall')
+    elif args.id:
+        if args.policy in ('updated','recall'):
+            p.error('The updated head trained on the original test. Use a new issue ID.')
+        result=replay(args.id)
+    else:
+        result=live(args.repo,args.turns,args.model,args.policy or 'original')
     print(json.dumps(result, ensure_ascii=False, indent=2))

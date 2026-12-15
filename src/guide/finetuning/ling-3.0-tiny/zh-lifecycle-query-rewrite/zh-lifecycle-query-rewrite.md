@@ -13,15 +13,109 @@ kernelspec:
 
 # Chinese conversational search with Ling-3.0-tiny
 
-In [this issue](https://github.com/Moriafly/SaltPlayerSource/issues/1178), a user reproduced the problem on Steam version 1.4.20. A later comment asks if it persists in 1.7.0 EA. Only the first comment reports a failure. Native Ling searches both versions, while a rule and character SVM blend selects neither. Tuning the output layer gives `repo:moriafly/saltplayersource is:issue "1.4.20"`. The source thread was the first search result.
+[In this issue](https://github.com/aqiu817/magpie-atomcode/issues/6), a comment reports a timeout on 0.3.1 and a later one asks why 0.3.5 has not been merged. Native Ling, the previous head and a rule plus SVM blend all search both versions. The updated head yields just `repo:aqiu817/magpie-atomcode is:issue "0.3.1"`.
 
-This recipe covers two parts of conversational retrieval. First choose which constraints the evidence supports. A separate QLoRA exercise at the end turns a follow-up into a stand-alone query. The two experiments use different weights, data and metrics.
+The input is a chronological pair of comments from one issue, each containing one distinct dotted version, possibly the runtime environment. Tune Ling to decide which versions have an explicit failure report. A formatter writes one query per selected version. Ask for clarification if neither qualifies. A separate QLoRA exercise at the end generates an entire follow-up query.
 
-## Inspect one correction and one error
+## Where does the gain come from?
 
-[Download the review bundle](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-search-20261214/ling-issue11-search-20261214.zip) and open **工单复核.html** to compare methods and labels or inspect individual errors. The offline viewer uses saved scores and search snapshots. Only outgoing links open GitHub. Run the cells in the recipe directory with Python 3.10+ and its standard library.
+[Download the bundle including features](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-cpu-20261215/ling-issue11-cpu-20261215.zip) and open **新工单复核.html**. Compare with the previous head (上版输出层) and search for `n059`, the correction above. In [n185](https://github.com/threatexpert/ProxyLane/issues/12) the previous model correctly selected 1.5.1 and the new one skipped both versions. The recall-priority setting (优先召回) trades more extra searches for fewer missed reports.
 
-Each input has two chronological comments with one distinct dotted version per comment. The two bits select searches in that order. Search both if both report failures. Ask for clarification if neither does.
+**Primary result.** The updated head gets 156/202 exact sets, the matched native mean 67 and the rule plus character SVM blend 131. Of the 25 additional correct issues versus the blend, 24 come from correctly requesting clarification. On the 116 issues with reports, it gains just one. Review excluded versions when missing reports is costly.
+
+| Method | Exact /202 | Reports /116 | Clarify /86 | Extra | Missed |
+|---|---:|---:|---:|---:|---:|
+| Rules | 127 | 75 | 52 | 54 | 26 |
+| Character SVM | 117 | 63 | 54 | 57 | 41 |
+| Rule + SVM | 131 | 79 | 52 | 50 | 25 |
+| Native, local | 66 | 56 | 10 | 175 | 15 |
+| Native, quote in context | 78 | 56 | 22 | 132 | 21 |
+| Native, same two prompts | 67 | 55 | 12 | 154 | 15 |
+| Calibration only | 114 | 41 | 73 | 34 | 70 |
+| Prior head, 230 issues | 154 | 77 | 77 | 21 | 30 |
+| **Updated head, 451 issues** | 156 | 80 | 76 | 21 | 27 |
+| Updated, recall priority | 152 | 81 | 71 | 29 | 23 |
+| Blend, recall priority | 125 | 79 | 46 | 69 | 16 |
+
+Both decisions must be correct. The last two columns count versions across 149 reported and 255 other mentions. The tuned model alone was correct on 100 issues versus 11 for native alone, a 44.06-point gain. Against the blend the split is 44 to 19, or +12.38 percentage points with a 95% interval from +4.95 to +19.80. Against the previous head it is 12 to 10, or +0.99 points with an interval from −3.47 to +5.45. There is one issue per repository. Intervals use 5,000 paired bootstrap samples and are descriptive. **The gain over the prior tuned model is uncertain.**
+
+## Replay saved predictions
+
+Run this cell in the recipe directory with the Python 3.10+ standard library. It checks digests, retrains the conventional controls and saves decisions per issue. For a quick terminal run use `python -B -S fresh_check.py`.
+
+```{code-cell} python
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+def run(*args):
+    subprocess.run([sys.executable, "-B", "-S", "-X", "utf8", *args], check=True)
+
+run("fresh_check.py")
+run("challenge.py")
+run("fresh_view.py", "--output", "fresh-replay/issues.html")
+run("dialogue_query.py", "--id", "n059")
+run("dialogue_query.py", "--id", "n185")
+report = json.loads(Path("fresh-replay/results.json").read_bytes())
+print(report["slices"]["all"], report["paired"]["hybrid"])
+```
+
+**Independent evaluation.** We combined 230 previous training issues and 221 previously evaluated issues into 451 development examples from 389 repositories. The new model is evaluated only on another 202 repositories. The new panel includes 138 newly searched issues and 64 previously indexed but unscored candidates. On newly searched issues alone, both heads get 102/138, the blend 91/138. There are 68 adjacent pairs and 96 pairs beyond the previous length limit. Different authors and components may share a thread. We excluded development repositories and duplicates after masking versions and normalizing whitespace and case, keeping one issue per repository. This sample cannot establish production prevalence or rule out pretraining exposure.
+
+Codex helped clean, train and audit. Three isolated AI readers from the same model family saw only comments, each in a different shuffled order. Reproduction, persistence or explicit agreement with symptoms count. Suggestions, bare questions, environment details alone and resolved cases do not. The reference is the per-comment majority. Among 195 unanimous issues, tuned gets 153 and the blend 127. There are no independent human labels. The 404 public excerpts were checked against the GitHub REST API for source, date and body digest. An optional online spot check is `python -B -S dialogue_source.py --id n059`.
+
+## Train 3,075 parameters on CPU
+
+Mask version numbers. Ask about each comment alone, then show both comments and quote the target with the A/B mapping reversed. The same frozen Ling supplies two 1,536-dimensional states and logit margins. Native averages the aligned margins. Calibration learns two scales and an intercept. Tuning also learns two output projections. At prediction time the model receives no rules, repository, version ordering or previous LoRA.
+
+The bundle's `cache/` directory contains final prompt states and margins from actual GPU runs. For CPU retraining add PyTorch to a Python environment. Tested with PyTorch 2.9.1 on Windows, one CPU thread. Each cache has input, encoder and binary digests. These commands select regularization using five development folds grouped by repository, refit the head and predict without test labels. Use `python -B -S -m unittest discover` for the test suite.
+
+```bash
+python -B -S refit.py export
+python -B refit.py fit
+python -B refit.py predict
+python -B -S fresh_check.py --predictions work/scores.jsonl --weights work/head.json --output refitted
+```
+
+Training took about 7.7 seconds excluding import. The selected penalty was 0.03. By default predict positive for a margin above zero. The alternative cutoff targets 90% recall using out-of-fold development scores only. Held-out recall rose from 81.9% to 84.6%, below target. Missed versions fell from 27 to 23 while extra searches rose from 21 to 29. The native mean missed just 15 but selected 154 extra versions. Other runtimes can differ numerically.
+
+## Checks added after seeing the main result
+
+All primary decisions, labels and thresholds remain fixed. We searched 205 combinations of rule weight and SVM threshold, using only development-fold exact accuracy for selection. Weight 0.5 and threshold −0.05 scored 130/202. The prespecified blend in the main table performed slightly better. 
+
+For the 116 issues with a reported failure, we also ran all 149 required version queries. A pass requires exact selection and the original thread in the first five results of every required GitHub issue search within its repository. The new head and rules plus SVM both passed 59/116, with 14 unique wins each. The previous head passed 55 and the two-prompt base model passed 40. Even perfect selection would pass only 88. Recovering a known source does not establish the cause of a bug or verify a fix.
+
+## Regenerate features from the official model
+
+The [official model](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-tiny) is pinned to `0a9ee734a409577fa0cff0ff48b48df008e7d8d4`. Tested on Linux with Python 3.10, CUDA 11.8, one A40, double-quantized NF4 and BF16 compute. Set `RECIPE_GPU` to the UUID of one available device. Downloading uses Linux file locks. Review the model's custom code before loading it. Including model load, the two runs took 454.11 and 331.49 seconds. Peak reserved memory was 10,838 MiB.
+
+```bash
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install --index-url https://download.pytorch.org/whl/cu118 'torch==2.6.0'
+python -m pip install -r requirements.txt
+python -m pip install --no-deps 'fla-core==0.5.0'
+python download_model.py --output models/Ling-3.0-tiny
+export CUDA_VISIBLE_DEVICES="${RECIPE_GPU:?Select one available GPU by UUID}"
+MODEL=models/Ling-3.0-tiny
+```
+
+```bash
+python -B -S refit.py export
+python cache_ling.py --model "$MODEL" --inputs work/dev-inputs.jsonl --output gpu-cache/dev
+python cache_ling.py --model "$MODEL" --inputs work/test-inputs.jsonl --output gpu-cache/test
+python refit.py fit --cache gpu-cache --output gpu-refit
+python refit.py predict --cache gpu-cache --output gpu-refit
+python -B -S fresh_check.py --predictions gpu-refit/scores.jsonl --weights gpu-refit/head.json --output gpu-check
+python dialogue_query.py --model "$MODEL" --repo example/app --policy updated --turns "1.2.0 打不开" "1.2.1 还会吗？"
+```
+
+The last command uses the published updated head. Use `--policy recall` to try the other cutoff. Omitting the option retains the original weights for compatibility.
+
+## Historical replay of the original 221 issues
+
+These cells use only the archived predictions and search snapshots. The previous head trained on 230 issues and got 174/221 exact, the native mean 77 and the blend 163. On 121 issues with reports, requiring both exact selection and the original issue in the first five results for every required version gave 69, 37 and 62. These issues now contribute to training and cannot be pooled with the new test. On a separate 63-case forced-choice set native scored 61 or 62 depending on batching, the single-choice head 62 and original LoRA 60. See the [previous tutorial](https://github.com/cai-56/ling-cookbook/blob/7afd8e33e67476659ef787baa4416db8dee3acd7/src/guide/finetuning/ling-3.0-tiny/zh-lifecycle-query-rewrite/zh-lifecycle-query-rewrite.md).
 
 ```{code-cell} python
 from dialogue_query import replay
@@ -32,11 +126,6 @@ for case in ["d149", "d011", "d131", "d004"]:
     print(sample["advice"], [q["query"] for q in sample["searches"]])
     print("Ling / tuned / label", sample["native"], sample["selected"], sample["annotated"])
 ```
-
-- **d011** requests localization. The model mistakes the second request for a failure. Searching 2.9.12 still returns the thread, so rank alone misses this error.
-- **d131** calls for two searches. In **d004**, the correct version 1.3.3 fails to return the source in the top five.
-
-## Recompute from saved scores
 
 ```{code-cell} python
 import json
@@ -52,62 +141,6 @@ for metric in ["selection", "top1", "top5"]:
     print(metric, result["n"], result["exact"])
 print(report["gold"]["top5"]["all"]["paired"]["hybrid"])
 ```
-
-The shell equivalent is `python -B -S search_replay.py --output replay --html replay/issues.html`. Use `python -B -S -m unittest discover` for tests. This checks input hashes, provenance records and prediction alignment, refits the SVM and scores all methods. Use the GPU section for new model predictions.
-
-| Method | Exact set /221 | Adjacent /81 | Clarify /100 | Top 1 /121 | Top 5 /121 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Failure and negation rules | 151 | 54 | 74 | 40 | 58 |
-| Character SVM | 144 | 56 | 81 | 30 | 48 |
-| Rule and SVM blend | 163 | 58 | 82 | 41 | 62 |
-| Native Ling, local question | 63 | 27 | 10 | 19 | 39 |
-| Native Ling, quote in context | 92 | 40 | 32 | 26 | 43 |
-| Native Ling, two-view mean | 77 | 33 | 21 | 17 | 37 |
-| Two scales and bias only | 136 | 60 | 79 | 29 | 42 |
-| **Tuned Ling output layer** | **174** | **66** | **84** | **43** | **69** |
-
-**Exact set is primary.** A correct issue requires all and only versions with a reported failure. Against the matched native mean, the tuned model alone was correct 102 times and native alone 5 times. The net gain against rules was 23 issues, or 10.41 percentage points with a 95% interval from 4.17 to 16.82. Against the blend the gain was 11 issues with an interval from −0.48 to 10.80 points. Intervals use 5,000 paired repository bootstrap samples and are descriptive.
-
-**Retrieval uses only 121 positive issues.** Require exact selection and the source issue among the first one or five results for every required query. Clarification on the other 100 issues gets no retrieval credit. Perfect selection reaches at most 97 issues at five and 60 at one.
-
-- At five, tuning recovers 50/82 single-report and 19/39 double-report cases. Native two-view gets 22/39 on the latter. On the first 23 sampled single-report issues the tuned model and rules tied at 13. On the remaining 59 they achieved 37 and 30. All decisions were kept fixed.
-- The top-five gain over the native mean is 32 issues, with an interval from 17.21 to 35.83 points. The intervals against rules and the blend are 0.00 to 17.95 and −1.69 to 13.39 respectively.
-- One search per selected version gives 320 proposed searches for the native mean (172 extra versions, 12 missed), 162 for tuned (30 extra, 28 missed) and 153 for the blend (29 extra, 36 missed). Review excluded versions when missed reports are costly.
-
-## Data audit
-
-There are 230 training issues from 183 repositories and 221 test issues from 206 other repositories. One chronological pair per thread, 81 adjacent. Authors may differ. A version can name the runtime environment. Active failures, reproduction or agreement with symptoms count. Questions, suggestions, environment details alone and resolved cases do not. See `dialogue/protocol.txt` and `dialogue/labels.jsonl`. Sampling favors short version discussions. Pretraining exposure is possible.
-
-Codex helped clean, label and verify excerpts, run training and write the evaluation. Three isolated AI reviewers from the same model family saw only the two comments. Per-turn majority agreed with the initial set on 215/221 issues. With those votes the tuned model gets 174/221 exact and 71/122 at five. There are no independent human labels. We re-fetched 442 public comments and saved SHA-256 receipts. For an optional online spot check use `python -B -S dialogue_source.py --id d149`.
-
-GitHub issue searches used `repo:owner/name is:issue "version"` and the first five issues in default relevance order. Both versions were checked on 60 IDs selected by hash. We added 115 queries for versions marked positive by either annotation and then the remaining 207, covering all 442 positions in `dialogue/search*.jsonl`. This extends the same test. Indexes change. Finding the source does not establish causality or a fix.
-
-At the version level, 135/160 reported versions and 228/282 other versions returned the source at five. Counting selected, reported and retrieved versions per proposed search gives 109/162 tuned, 123/320 native mean, 106/174 rules and 103/153 blend. Native retrieves more reported versions in total. This diagnostic permits partial success on a thread and is separate from exact issue scoring.
-
-## Run new inputs and train on GPU
-
-Replace both versions with a shared placeholder. Ask a local question for each comment, then show both comments and quote the target, reversing the second A/B mapping. Average aligned margins for native. Calibration learns two scales and a bias. Tuning adds two 1,536-dimensional output corrections for 3,075 parameters total. Five folds grouped by repository selected penalty 0.03 before refitting. Select positive scores. The issue model uses no LoRA, rule, version ordering, repository or test label as input.
-
-Use the [official model](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-tiny) at revision `0a9ee734a409577fa0cff0ff48b48df008e7d8d4`. Tested on Linux, Python 3.10, CUDA 11.8 and one A40 with double-quantized NF4 and BF16 compute. Set `RECIPE_GPU` to the UUID of one available device. Downloading uses a Linux file lock. Review the model repository's custom code before loading. See `dialogue/training.json` and `fit_dialogue.py`. The first example uses the bundled `dialogue/dialogue-head.json`.
-
-```bash
-python3.10 -m venv .venv
-source .venv/bin/activate
-python -m pip install --index-url https://download.pytorch.org/whl/cu118 'torch==2.6.0'
-python -m pip install -r requirements.txt
-python -m pip install --no-deps 'fla-core==0.5.0'
-python download_model.py --output models/Ling-3.0-tiny
-export CUDA_VISIBLE_DEVICES="${RECIPE_GPU:?Select one available GPU by UUID}"
-MODEL=models/Ling-3.0-tiny
-python dialogue_query.py --model "$MODEL" --repo example/app --turns "1.2.0 打不开" "升级到 1.2.1 正常了"
-python fit_dialogue.py --model "$MODEL" --inputs dialogue/train-inputs.jsonl \
-  --labels dialogue/train-labels.jsonl --output fitted
-python fit_dialogue.py --model "$MODEL" --inputs dialogue/inputs.jsonl \
-  --weights fitted/dialogue-head.json --output predicted
-python -B -S search_replay.py --predictions predicted/external.jsonl --output fresh
-```
-
-Including loading, the training and test runs took 349.09 and 285.83 seconds. Peak reserved memory was 10,834 MiB. Batch composition can flip borderline cases. On a separate 63-issue forced-choice study native scored 61 or 62 depending on batching, the single-selection head 62 and earlier LoRA 60. Those results are excluded from the table.
 
 ## Optional exercise · Rewrite an elliptical follow-up
 
