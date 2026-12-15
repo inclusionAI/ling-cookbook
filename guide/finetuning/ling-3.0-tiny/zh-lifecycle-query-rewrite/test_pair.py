@@ -7,6 +7,35 @@ from pair_replay import compact,restore,strict_area
 
 
 class PairedTest(unittest.TestCase):
+    def test_compact_user_jsonl(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from pair_policy import read_states, digest, dump, lines, raw_digest, HERE, INDEX
+        with TemporaryDirectory() as tmp:
+            data=Path(tmp)
+            folder=data/'cache/test'
+            folder.mkdir(parents=True)
+            source=data/'test-inputs.jsonl'
+            source.write_bytes(b'{"turns":["1.0.2","1.0.3"],"id":"d1"}')
+            rows=lines(source)
+            state=folder/'states.bin'
+            state.write_bytes(bytes(2*(3072*4+16)))
+            dump(folder/'run.json',[dict(issues=1,dim=3072,index=INDEX,inputs=digest(source),
+                 states=raw_digest(state),encoder=digest(HERE/'fit_dialogue.py'),exporter=digest(HERE/'cache_ling.py'))])
+            self.assertEqual(read_states(folder,rows)[2],2)
+            with self.assertRaises(ValueError):
+                read_states(folder,[dict(id='d2',turns=rows[0]['turns'])])
+            source.write_bytes(source.read_bytes().replace(b'1.0.2',b'1.0.4'))
+            with self.assertRaises(ValueError):
+                read_states(folder,lines(source))
+
+    def test_review_short_numbers(self):
+        from version_review import eligible
+        self.assertFalse(eligible(dict(turns=['mAP=0.11','mAP 0.2'])))
+        self.assertFalse(eligible(dict(turns=['FPS 0.6','fps 2.3'])))
+        self.assertFalse(eligible(dict(turns=['v2.1','v2.1.3'])))
+        self.assertTrue(eligible(dict(turns=['v2.1.3','v2.1.4'])))
+
     def test_select(self):
         self.assertEqual(bits([-.15,-.25],-.2),'10')
         self.assertEqual(bits([-.2,0],-.2),'01')

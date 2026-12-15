@@ -28,7 +28,15 @@ def read_states(folder,inputs,plus=False):
     if not plus:
         check(meta['encoder']==digest(HERE/'fit_dialogue.py'),'Unexpected two-view encoder')
     blob=b''.join((json.dumps(x,sort_keys=True,ensure_ascii=False)+'\n').encode() for x in inputs)
-    check(digest_bytes(blob)==meta['inputs'],'Input hash mismatch')
+    if folder.name in ('test','testplus'):
+        # The GPU exporter hashes the original JSONL bytes (after CRLF normalization).
+        # Re-encoding compact user JSON with json.dumps would change those bytes.
+        source=folder.parent.parent/'test-inputs.jsonl'
+        check(source.is_file() and digest(source)==meta['inputs'],'Input hash mismatch')
+        check(lines(source)==inputs,'Input row or order mismatch')
+    else:
+        # Historical development states were exported from canonicalized training subsets.
+        check(digest_bytes(blob)==meta['inputs'],'Input hash mismatch')
     return data,offset,fields
 
 

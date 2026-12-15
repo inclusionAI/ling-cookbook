@@ -21,7 +21,7 @@ repo:vocoder712/openutaumobile is:issue "1.1.3"
 
 There is a counterexample in [p016](https://github.com/yuping1989/YPTabBarController/issues/31). The first comment reports a failure in 2.4.1 and the second a fix in 2.4.3. The new head missed both comments while the older heads and blend correctly queried the first. A workflow where misses are costly needs review of omitted versions.
 
-Use two chronological comments from one Chinese software issue. Each names one distinct dotted version. The authors may differ. Ling learns which versions have explicit failure reports. Code formats the query or requests clarification. A version can refer to the environment. Returning the original thread does not verify a cause or a fix.
+Use two chronological comments from one Chinese software issue. Each contains a distinct dotted version candidate. A simple pattern can also match metrics. The authors may differ. Ling learns which versions have explicit failure reports. Code formats the query or requests clarification. A version can refer to the environment. Returning the original thread does not verify a cause or a fix.
 
 ## Start with the standard library
 
@@ -41,7 +41,7 @@ for snapshot in ("pair_snapshot.json", "priority_snapshot.json"):
               "mean", row["avg"], "strict", row["strict"])
 ```
 
-In the [replay archive](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-paired-20261215/ling-issue11-paired-20261215.zip), open **成对检索复核.html** or **双问排序复核.html**. The offline viewers offer a budget slider, comparison methods and original comments for wins and regressions. Only explicit clicks on source links require the network.
+In the [replay archive](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-reviewed-20261215/ling-issue11-reviewed-20261215.zip), open **成对检索复核.html** or **双问排序复核.html**. The offline viewers offer a budget slider, comparison methods and original comments for wins and regressions. Only explicit clicks on source links require the network.
 
 ## Two questions
 
@@ -102,6 +102,19 @@ We also checked strict retrieval at each prefix of the same request queues. An e
 
 Paired intervals against the two identically scheduled earlier heads were [+1.53, +5.89] and [+2.30, +5.84] on the second panel, versus [−3.12, +0.29] and [−1.18, +2.42] on the first. These intervals are an additional check of recorded curves after seeing the main results. For broad coverage, keep an earlier order if preferred. For complete recovery without extras, try the second panel's two-prompt ranker.
 
+### Check whether a dotted number is a version
+
+The sampler checks syntax. In the second panel [u001](https://github.com/whai362/PSENet/issues/45) uses 0.6 and 2.3 for frame rates. [u123](https://github.com/eriklindernoren/PyTorch-YOLOv3/issues/202) refers to mAP. These numbers also match. The main tables keep the original denominators. A post-hoc check requires at least three numeric components in both comments. The table counts strict recoveries.
+
+| Subset | Native | Tuned blend | 230 head | 451 head | New decision head |
+|---|---:|---:|---:|---:|---:|
+| First, 99 issues with 58 positives | 21 | 36 | 42 | 41 | 45 |
+| Second, 68 issues with 35 positives | 13 | 13 | 21 | 20 | 22 |
+
+This discards legitimate short versions and cannot validate every longer number. We also swept all single cutoffs for the native two-prompt scores on each full test set. Even the most favorable test-informed cutoffs passed only 71 and 30 issues. These optimistic ceilings help check whether the gain could be explained by threshold selection alone. No such cutoff is deployed.
+
+Use `python -B -S version_review.py` in the new main ZIP for this analysis. For new input, `python -B -S version_review.py --inputs incoming.jsonl --out mine` separates short or malformed cases into `mine/review.jsonl` for review. Only export features for the retained `mine/test-inputs.jsonl`.
+
 ## Training
 
 The original 230 issues retain their first labels. Two previously evaluated panels of 221 and 202 now contribute majority labels. Six decisions changed in the 221 panel. These 653 issues span 591 repositories. Use five repository-grouped folds. The 423 historical issues with saved ranks are the only ones used to select on out-of-fold retrieval. Both new panels exclude previous repositories and repeated comments after masking versions and whitespace normalization. Keep one issue per repository.
@@ -114,9 +127,12 @@ Three isolated readers from the same AI family read comments in independent orde
 
 ## From replay to new issues
 
-Use the root of the extracted [main archive](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-paired-20261215/ling-issue11-paired-20261215.zip). Rebuild the compact snapshots against full recorded predictions. The second panel uses the files under `reserve-report/`. These steps use the standard library.
+Use the root of the extracted [main archive](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-reviewed-20261215/ling-issue11-reviewed-20261215.zip). Rebuild the compact snapshots against full recorded predictions. The second panel uses the files under `reserve-report/`. These steps use the standard library.
+
+The main archive includes the exact GPU states for this one example. Run the following command in the extracted folder before installing anything. The verified decision is `10`, requesting version `2.1.3` only. Keep the original JSONL bytes between feature export and projection.
 
 ```bash
+python -B -S priority_queue.py --data demo --repo owner/project --output demo-check.jsonl
 python -B -S pair_replay.py --rebuild
 python -B -S pair_replay.py --snapshot priority_snapshot.json --rebuild
 python -B -S budget_check.py --output checked-first

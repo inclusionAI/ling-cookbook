@@ -21,7 +21,7 @@ repo:vocoder712/openutaumobile is:issue "1.1.3"
 
 再看 [p016](https://github.com/yuping1989/YPTabBarController/issues/31)。第一条说 2.4.1 仍未解决，第二条说 2.4.3 修好了。新版把两条都略过，旧版与规则组合能找对第一条。对于漏报代价高的业务，需复核被略过的版本。
 
-输入是同一工单中两条按时间排列的中文评论，作者可能不同。每条含一个点分版本号，两条版本不同。模型学习是否明确报告故障，程序用所选版本和仓库名拼出搜索式。没有明确报告时先澄清。版本可能指运行环境，输出不用于判定故障根因。
+输入是同一工单中两条按时间排列的中文评论，作者可能不同。每条含一个点分版本候选，两条数字不同。简单匹配也会提取到性能指标。模型学习是否明确报告故障，程序用所选版本和仓库名拼出搜索式。没有明确报告时先澄清。版本可能指运行环境，输出不用于判定故障根因。
 
 ## 先用标准库复算
 
@@ -41,7 +41,7 @@ for snapshot in ("pair_snapshot.json", "priority_snapshot.json"):
               "mean", row["avg"], "strict", row["strict"])
 ```
 
-打开[复核包](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-paired-20261215/ling-issue11-paired-20261215.zip)内的 **成对检索复核.html** 或 **双问排序复核.html**，切换基线、查询次数和“仅对照严格通过”，查看模型犯错的原文。打开页面和计分不用联网，点击来源链接才访问 GitHub。
+打开[复核包](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-reviewed-20261215/ling-issue11-reviewed-20261215.zip)内的 **成对检索复核.html** 或 **双问排序复核.html**，切换基线、查询次数和“仅对照严格通过”，查看模型犯错的原文。打开页面和计分不用联网，点击来源链接才访问 GitHub。
 
 ## 分开回答两个问题
 
@@ -102,6 +102,19 @@ for snapshot in ("pair_snapshot.json", "priority_snapshot.json"):
 
 第二批相对两个同调度旧版的配对差值区间为 [+1.53, +5.89] 和 [+2.30, +5.84]。第一批分别为 [−3.12, +0.29] 和 [−1.18, +2.42]。这是看完主结果后对已有曲线的补充核算。只关心触达的工单数时，可保留原排序。要求版本齐全且无误查时，可优先试用第二批的双问排序器。
 
+### 先检查点分数字是不是版本
+
+采样只检查了数字形式。第二批的 [u001](https://github.com/whai362/PSENet/issues/45) 把帧率写成 0.6 和 2.3，[u123](https://github.com/eriklindernoren/PyTorch-YOLOv3/issues/202) 写的是 mAP。这些数值也能匹配表达式。主表保留原始样本与分母。事后只保留两条评论都含至少三段点分数字的工单，重新计算严格通过数。
+
+| 样本 | 原生双问 | 调参组合 | 230 单旧版 | 451 单旧版 | 新逐单模型 |
+|---|---:|---:|---:|---:|---:|
+| 第一批 99 单，有报告 58 单 | 21 | 36 | 42 | 41 | 45 |
+| 第二批 68 单，有报告 35 单 | 13 | 13 | 21 | 20 | 22 |
+
+以上检查会排除真实的两段版本，也不能保证所有长数字都是版本。另将原生双问的单一判断阈值在每批完整测试数据上遍历，取事后最有利结果也只通过 71 和 30 单。这个参照只用来检验改变阈值能否解释微调增益。没有给部署选择该阈值。
+
+在最新版主包中运行 `python -B -S version_review.py` 可复核两表及原生上限。处理自己的数据前，可执行 `python -B -S version_review.py --inputs incoming.jsonl --out mine`，把短数字和格式不合要求的记录放到 `mine/review.jsonl` 等待人工确认。只对保留的 `mine/test-inputs.jsonl` 提取特征。
+
 ## 如何训练
 
 原 230 单训练集加上历史 221 和 202 单外测，合计 591 个仓库的 653 单。前 230 单沿用初标，后两批按已有的三位盲读评审逐条多数票，其中 221 单有 6 单与初标不同。按仓库五折选参数。只有后两批共 423 单带旧搜索快照，用于比较折外检索效果。两批新评测均排除了旧仓库和遮蔽版本后重复的评论，每仓库取一单。
@@ -114,9 +127,12 @@ for snapshot in ("pair_snapshot.json", "priority_snapshot.json"):
 
 ## 从复算到处理新工单
 
-在[主包](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-paired-20261215/ling-issue11-paired-20261215.zip)解压目录运行以下命令。第一步对照逐条预测，检查它们能否重新生成 Notebook 用到的紧凑快照。第二批的完整预测放在 `reserve-report/`。不需要显卡或第三方库。
+在[主包](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-reviewed-20261215/ling-issue11-reviewed-20261215.zip)解压目录运行以下命令。第一步对照逐条预测，检查它们能否重新生成 Notebook 用到的紧凑快照。第二批的完整预测放在 `reserve-report/`。不需要显卡或第三方库。
+
+主包附带一条示例的实测 GPU 特征。解压后可先运行下面的命令，只需 Python 标准库。实测返回 `10`，只查 `2.1.3`。特征提取后请保持输入文件原样。
 
 ```bash
+python -B -S priority_queue.py --data demo --repo owner/project --output demo-check.jsonl
 python -B -S pair_replay.py --rebuild
 python -B -S pair_replay.py --snapshot priority_snapshot.json --rebuild
 python -B -S budget_check.py --output checked-first
