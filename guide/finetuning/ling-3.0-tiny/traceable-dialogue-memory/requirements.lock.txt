@@ -45,7 +45,7 @@ sympy==1.14.0
 tokenizers==0.22.2
 torch==2.7.1+cu126
 tqdm==4.70.1
-transformers==4.57.6
+transformers==5.10.1
 triton==3.3.1
 typing_extensions==4.16.0
 urllib3==2.8.0
