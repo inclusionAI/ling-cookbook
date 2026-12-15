@@ -95,7 +95,7 @@ Practical recipes for fine-tuning and evaluating Ling models on local or cloud h
 | Ling-3.0-tiny | 8× NVIDIA H20 (96GB) | AReno | LoRA (SFT) | [Recipe: Full-Duplex Voice Dialogue (Turn-Taking)](guide/finetuning/ling-3.0-tiny/full-duplex-turn-taking-lora/full-duplex-turn-taking-lora.ipynb) |
 | Ling-3.0-tiny | Google Colab L4 (22GB) / T4 (15GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [Recipe: Agent Tool-Calling Safety (Cloud QLoRA Fine-Tuning)](guide/finetuning/ling-3.0-tiny/agent-tool-safety-qlora/agent-tool-safety-qlora.ipynb) |
 | Ling-3.0-tiny | Single GPU (≥ 16GB) Training / Mac MLX Inference | AReno | LoRA (SFT + JEV Decision Head) | [Recipe: Agent Safety Gate (Allow / Ask / Deny Decision Model)](guide/finetuning/ling-3.0-tiny/agent-safety-gate/agent-safety-gate.ipynb) |
-| Ling-3.0-tiny | NVIDIA A40, CPU replay | PyTorch + Transformers + bitsandbytes | NF4 + two-view output head | [Recipe: Chinese Conversational Search Query Rewriting](guide/finetuning/ling-3.0-tiny/zh-lifecycle-query-rewrite/zh-lifecycle-query-rewrite.ipynb) |
+| Ling-3.0-tiny | NVIDIA A40, CPU replay | PyTorch + Transformers + bitsandbytes | NF4 + paired ranking head | [Recipe: Chinese Conversational Search Query Rewriting](guide/finetuning/ling-3.0-tiny/zh-lifecycle-query-rewrite/zh-lifecycle-query-rewrite.ipynb) |
 
 <a id="recommended-skills"></a>
 ### Agent Skills for Specialized Capabilities

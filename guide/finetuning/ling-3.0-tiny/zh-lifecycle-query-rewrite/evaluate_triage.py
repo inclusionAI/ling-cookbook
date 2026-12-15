@@ -8,10 +8,10 @@ from train_triage import repository
 from triage import HERE, VERSION, candidates, check, lines, order, read, write
 
 PRIMARY = "new+R"
-SHOW = ("native", "rules_svm", "calibrated", "head230", "head451", "head653",
-        "native+R", "calibrated+R", "head230+R", "head451+R", "head653+R", "new", PRIMARY)
-COMPARE = ("native", "calibrated", "calibrated+R", "head230", "head451", "head653",
-           "head230+R", "head451+R", "head653+R", "new", "new+R_raw")
+SHOW = ("native", "native3+R", "rules_svm+R", "calibrated+R", "head653+R", "head1053+R",
+        "refit+R", "report+R", "transfer+R", "new", PRIMARY)
+COMPARE = ("native3+R", "rules_svm+R", "calibrated+R", "head653+R", "head1053+R",
+           "refit+R", "report+R", "transfer+R", "new")
 
 
 def normalized(text):
@@ -102,11 +102,33 @@ def area(seq, good, weights):
     return total / count
 
 
+def events_for(seq, good, targets):
+    """Record the change in both counts at each step. Strict credit can be lost."""
+    normal, exact = curves(seq, targets, good)
+    return [(slot // 2, normal[i+1] - normal[i], exact[i+1] - exact[i])
+            for i, slot in enumerate(seq)]
+
+
+def areas(events, weights):
+    # All copies of a repository have the same two scores. At a given slot,
+    # successive copies have one fewer remaining budget each.
+    length = left = 2 * sum(weights)
+    ordinary = strict = 0
+    for j, a, b in events:
+        w = weights[j]
+        if w and (a or b):
+            span = w * left - w * (w - 1) // 2
+            ordinary += a * span
+            strict += b * span
+        left -= w
+    return ordinary / length, strict / length
+
+
 def report(snapshot, reader=None, bootstrap=False):
     items, orders = snapshot["issues"], snapshot["orders"]
     n = len(items)
     check(n and len({r["id"] for r in items}) == n, "Invalid ids")
-    check(len({r["url"].lower().split("/issues/")[0] for r in items}) == n, "Repeated repository")
+    check(len({r["url"].lower().rsplit("/issues/", 1)[0] for r in items}) == n, "Repeated repository")
     gold = [majority(r["votes"]) if reader is None else r["votes"][reader] for r in items]
     pos = [i for i, v in enumerate(gold) if v != "00"]
     good, targets = [], []
@@ -135,23 +157,30 @@ def report(snapshot, reader=None, bootstrap=False):
                            extra=sum(v == "1" and b == "0" for v, b in zip(s, "".join(gold))))
         out["methods"][key] = metrics
     for k, result in out["methods"].items():
-        gap = [a - b for a, b in zip(detail[PRIMARY]["covered"][1:], detail[k]["covered"][1:])]
-        result["win_tie_loss"] = [sum(v > 0 for v in gap), gap.count(0), sum(v < 0 for v in gap)]
+        for field, name in (("covered", "win_tie_loss"), ("strict", "strict_win_tie_loss")):
+            gap = [a - b for a, b in zip(detail[PRIMARY][field][1:], detail[k][field][1:])]
+            result[name] = [sum(v > 0 for v in gap), gap.count(0), sum(v < 0 for v in gap)]
     if bootstrap:
         rng = random.Random(20261215)
-        dist = {k: [] for k in COMPARE}
+        dist = {k: [[], []] for k in COMPARE}
+        changes = {k: events_for(orders[k], good, targets) for k in (*COMPARE, PRIMARY)}
         for _ in range(5000):
             weights = [0] * n
             for j in rng.choices(range(n), k=n):
                 weights[j] += 1
-            candidate = area(orders[PRIMARY], good, weights)
+            candidate = areas(changes[PRIMARY], weights)
             for key in COMPARE:
-                dist[key].append(candidate - area(orders[key], good, weights))
+                other = areas(changes[key], weights)
+                for j in (0, 1):
+                    dist[key][j].append(candidate[j] - other[j])
         out["paired"] = {}
-        for k, values in dist.items():
-            values.sort()
-            gap = out["methods"][PRIMARY]["mean"] - out["methods"][k]["mean"]
-            out["paired"][k] = dict(gain=gap, interval=[values[124], values[4874]])
+        for k, vectors in dist.items():
+            row = {}
+            for j, field in enumerate(("mean", "mean_strict")):
+                values = sorted(vectors[j])
+                gap = out["methods"][PRIMARY][field] - out["methods"][k][field]
+                row[field] = dict(gain=gap, interval=[values[124], values[4874]])
+            out["paired"][k] = row
     return out, detail
 
 
@@ -170,13 +199,14 @@ def main():
     summary, detail = report(bundle, bootstrap=args.bootstrap)
     check(1 <= args.budget <= 2 * summary["n"], "Invalid budget")
     print("Issues", summary["n"], "reported", summary["reported"], "budget", args.budget)
-    print("Method              mean   covered   strict@B  strict per issue   requests")
+    print("Method              mean   covered  mean strict  strict@B  strict per issue   requests")
     for k in SHOW:
         m = summary["methods"][k]
         print(f"{k:16} {m['mean']:7.3f} {detail[k]['covered'][args.budget]:9}"
-              f" {detail[k]['strict'][args.budget]:10} {m['strict']:16} {m['requests']:10}")
+              f" {m['mean_strict']:11.3f} {detail[k]['strict'][args.budget]:10} {m['strict']:16} {m['requests']:10}")
     for k, row in summary.get("paired", {}).items():
-        print("new+R minus", k, round(row["gain"], 4), [round(v, 4) for v in row["interval"]])
+        for key, stats in row.items():
+            print("new+R minus", k, key, round(stats["gain"], 4), [round(v, 4) for v in stats["interval"]])
     if args.save:
         args.save.mkdir(parents=True, exist_ok=True)
         write(args.save / "curves.json", detail)

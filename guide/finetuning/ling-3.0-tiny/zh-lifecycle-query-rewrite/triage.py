@@ -86,8 +86,35 @@ def states(rows, path):
     return unpack(rows, path.read_bytes(), read(path.with_suffix(".meta.json")))
 
 
+VIEWS = {"base": "", "evidence17": "-e", "pool10_19": "-p"}
+
+
+def join_views(rows, blocks):
+    # Each item is (binary states, metadata). Cache type is checked before decoding.
+    def decode(name, data, meta):
+        clean = dict(meta)
+        check(clean.pop("view", "base") == name, "Wrong feature view")
+        return unpack(rows, data, clean)
+    sources = [decode(k, *v) for k, v in blocks.items()]
+    for group in zip(*sources, strict=True):
+        yield [(sum((pair[i][0] for pair in group), ()),
+                sum((pair[i][1] for k, pair in zip(blocks, group) if k != "pool10_19"), ()))
+               for i in (0, 1)]
+
+
+def load_views(rows, path, names):
+    check(names and names[0] == "base" and len(set(names)) == len(names), "Invalid views")
+    files = {name: path.with_name(path.stem + VIEWS[name] + path.suffix) for name in names}
+    return join_views(rows, {name: (p.read_bytes(), read(p.with_suffix(".meta.json"))) for name, p in files.items()})
+
+
+def sample(demo):
+    blocks = {k: (zlib.decompress(base64.b64decode(v["blob"])), v["meta"]) for k, v in demo["views"].items()}
+    return join_views(demo["rows"], blocks)
+
+
 def project(pair, head):
-    check(len(head["delta"]) == WIDTH and len(head["scales"]) == 2, "Invalid head")
+    check(len(head["delta"]) == len(pair[0][0]) and len(head["scales"]) == len(pair[0][1]), "Invalid head")
     def score(i):
         x, margins = pair[i]
         other = pair[1 - i][0]
@@ -126,6 +153,16 @@ def selected(scores, cutoff=0.):
     return "".join(str(int(v > cutoff)) for v in scores)
 
 
+def priority(logits, weights):
+    """Learned paired output, before either the historical multiplier or the shared scheduler."""
+    answer = []
+    for i, z in enumerate(logits):
+        p, q = sigmoid(z), sigmoid(logits[1-i])
+        features = (z/1.6, 1, p, q, p*q, p*p, p*p*q, q*q, p*q*q)
+        answer.append(math.fsum(a*b for a, b in zip(features, weights, strict=True)))
+    return answer
+
+
 def plan(rows, pairs, model, projects, budget=None):
     check({r["id"] for r in rows} == set(projects), "Project mapping incomplete")
     check(all(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", p) and ".." not in p
@@ -135,7 +172,7 @@ def plan(rows, pairs, model, projects, budget=None):
         versions = candidates(row)
         scores = project(views, model["head"])
         flags = selected(scores, model["cutoff"])
-        p = probabilities(scores, row, model["rates"])
+        p = probabilities(priority(scores, model["priority"]), row, model["rates"])
         rank = schedule(p)
         priorities.append(rank)
         code = row["id"]
@@ -165,18 +202,19 @@ def main():
     g.add_argument("--projects", type=Path)
     parser.add_argument("--budget", type=int, help="Omit for strict per-issue decisions")
     args = parser.parse_args()
+    model = read(args.weights)
     if args.inputs is None:
         check(not args.states and not args.projects, "Supply --inputs for a custom batch")
         demo = read(HERE / "example.json")
         rows = demo["rows"]
-        pairs = unpack(rows, zlib.decompress(base64.b64decode(demo["blob"])), demo["meta"])
+        pairs = sample(demo)
         projects = {r["id"]: args.repo or "owner/project" for r in rows}
     else:
         check(args.states and (args.repo or args.projects), "Supply --states and --repo or --projects")
         rows = lines(args.inputs)
-        pairs = states(rows, args.states)
+        pairs = load_views(rows, args.states, model["views"])
         projects = read(args.projects) if args.projects else {r["id"]: args.repo for r in rows}
-    for result in plan(rows, pairs, read(args.weights), projects, args.budget):
+    for result in plan(rows, pairs, model, projects, args.budget):
         print(json.dumps(result, ensure_ascii=False))
 
 

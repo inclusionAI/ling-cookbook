@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 import time
 
-from triage import INDEX, VERSION, candidates, check, digest, lines, metadata, write
+from triage import VIEWS, INDEX, VERSION, candidates, check, digest, lines, metadata, write
 
 LOCAL = ('这是一条软件工单评论。它是否明确报告了文中版本出现故障或遇到同样问题？'
          '仅提问、建议、介绍环境或已经修好算否。只回答A或B。\n评论：{}\nA 是，B 否。答案：')
@@ -69,6 +69,48 @@ def encode(model, tok, rows, torch, batch=12):
     return h.flatten(1), h @ (weights[0]-weights[1])
 
 
+EVIDENCE = ('标注软件反馈。只根据发言本身，判断【版本】是否出了问题。'
+            '“升级后也不行”“+1，我也是”“卡住了，有办法吗”选A。'
+            '“会出错吗”“试试降级”“已解决”“我的环境如下”选B。'
+            '遇到故障选A，缺少证据选B。\n发言：{}\n选项：')
+
+
+def evidence(model, tok, rows, torch, batch=16, pool=False):
+    """Intermediate and final response states for one masked comment at a time."""
+    jobs = []
+    for row in rows:
+        for text in row["turns"]:
+            masked = VERSION.sub("【版本】", text)
+            if pool:
+                ids = tok.encode(masked, add_special_tokens=False)
+            else:
+                dialog = [dict(role="user", content=EVIDENCE.format(masked))]
+                ids = tok.apply_chat_template(dialog, tokenize=True, add_generation_prompt=True, enable_thinking=False)
+            check(0 < len(ids) <= (256 if pool else 512), "Comment too long")
+            jobs.append((ids, len(jobs)))
+    jobs.sort(key=lambda item: len(item[0]))
+    check([tok.encode(c, add_special_tokens=False) for c in 'AB'] == [[32], [33]], "Unexpected tokenizer")
+    model.eval()
+    hidden = torch.empty(len(jobs), 2, model.config.hidden_size, dtype=torch.float64)
+    with torch.inference_mode():
+        weights = model.get_output_embeddings().weight[[32, 33]].cpu().double()
+        for k in range(0, len(jobs), batch):
+            block = jobs[k:k + batch]
+            ids = [t + [tok.pad_token_id] * (len(block[-1][0]) - len(t)) for t, _ in block]
+            result = model.model(input_ids=torch.tensor(ids, device="cuda"), use_cache=False,
+                                 output_hidden_states=True, return_dict=True)
+            for col, depth in enumerate((17, -1)):
+                value = result.hidden_states[depth][range(len(block)), [len(t) - 1 for t, _ in block]]
+                if pool:
+                    value = torch.stack([result.hidden_states[(10, 19)[col]][i, :len(t)].float().mean(0)
+                                         for i, (t, _) in enumerate(block)]).to(torch.bfloat16)
+                hidden[[j for _, j in block], col] = value.cpu().double()
+            del result
+            if k % (batch * 8) == 0:
+                print("prompts", k + len(block), "/", len(jobs), flush=True)
+    return hidden.flatten(1), hidden @ (weights[0] - weights[1])
+
+
 def main():
     import torch
     p = argparse.ArgumentParser(description=__doc__)
@@ -78,8 +120,9 @@ def main():
     args = p.parse_args()
     check(sys.byteorder == "little", "Expected little-endian machine")
     check(args.output.suffix == ".bin", "Use a .bin output")
-    meta = args.output.with_suffix(".meta.json")
-    check(not (args.output.exists() or meta.exists()), "Choose a fresh output path")
+    paths = {name: args.output.with_name(args.output.stem + suffix + ".bin") for name, suffix in VIEWS.items()}
+    for path in paths.values():
+        check(not (path.exists() or path.with_suffix(".meta.json").exists()), "Choose a fresh output path")
     index = args.model / "model.safetensors.index.json"
     check(digest(index.read_bytes().replace(b"\r\n", b"\n")) == INDEX, "Wrong snapshot")
     rows = lines(args.inputs)
@@ -92,13 +135,24 @@ def main():
     torch.cuda.set_per_process_memory_fraction(11*1024**3 / torch.cuda.get_device_properties(0).total_memory, 0)
     start = time.monotonic()
     model, tokenizer = load_base(args.model)
-    x, m = encode(model, tokenizer, rows, torch)
-    check(torch.isfinite(x).all() and torch.isfinite(m).all() and torch.equal(x.float().double(), x),
-          "Invalid or inexact float conversion")
-    data = x.float().contiguous().numpy().tobytes() + m.contiguous().numpy().tobytes()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_bytes(data)
-    write(meta, metadata(rows, data))
+    for name, path in paths.items():
+        print("Encoding", name, flush=True)
+        if name == "base":
+            x, m = encode(model, tokenizer, rows, torch)
+        elif name == "evidence17":
+            x, m = evidence(model, tokenizer, rows, torch)
+        else:
+            x, m = evidence(model, tokenizer, rows, torch, batch=24, pool=True)
+        check(torch.isfinite(x).all() and torch.isfinite(m).all() and torch.equal(x.float().double(), x),
+              "Invalid or inexact float conversion")
+        data = x.float().contiguous().numpy().tobytes() + m.contiguous().numpy().tobytes()
+        record = metadata(rows, data)
+        if name != "base":
+            record["view"] = name
+        path.write_bytes(data)
+        write(path.with_suffix(".meta.json"), record)
+        torch.cuda.empty_cache()
     print("Issues", len(rows), "seconds", round(time.monotonic()-start, 2),
           "peak reserved MiB", round(torch.cuda.max_memory_reserved()/2**20))
 

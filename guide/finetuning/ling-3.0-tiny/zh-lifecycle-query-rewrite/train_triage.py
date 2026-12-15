@@ -1,13 +1,13 @@
-"""CPU-only fitting of a two-view report head and a three-bin lookup model."""
+"""Fit a masked Ling classifier and a paired ranking head on CPU."""
 import argparse
 from pathlib import Path
 
-from triage import (ALPHA, HERE, WIDTH, check, digest, lines, order, prefix, probabilities,
-                    read, schedule, selected, states, write)
+from triage import (ALPHA, HERE, WIDTH, check, digest, lines, load_views, order, prefix, probabilities,
+                    priority, read, schedule, selected, states, write)
 
 
 def repository(item):
-    return item["urls"][0].split("github.com/")[1].split("/issues/")[0].lower()
+    return item["urls"][0].split("github.com/")[1].rsplit("/issues/", 1)[0].lower()
 
 
 def recovery(rows, labels, smoothing):
@@ -73,6 +73,78 @@ def select_cutoff(scores, labels, grid):
     return max(r for r in results if r[1] >= minimum)[-1]
 
 
+def fit_projection(x, margins, y, cfg):
+    """Fit each normalization on the training side and fold it into the saved weights."""
+    import torch
+    center = x.mean(0)
+    h = (x - center).reshape(len(y), -1, WIDTH // 2)
+    if cfg["standardize"]:
+        scale = h.std(0).clamp(min=1e-4)
+    else:
+        scale = torch.ones_like(h[0])
+    scale = scale * (h / scale).square().sum(2).mean(0).sqrt()[:, None]
+    weight = x.new_tensor(cfg["view_scale"]).repeat_interleave(2)
+    scale = (scale * weight.norm() / weight[:, None]).flatten().clamp(min=1e-9)
+    mu, sd = margins.mean(0), margins.std(0).clamp(min=1e-8)
+    z = torch.cat([(x - center) / scale, (margins - mu) / sd], dim=1)
+    width = x.size(1)
+    w = torch.zeros(z.size(1), dtype=x.dtype, requires_grad=True)
+    bias = torch.zeros((), dtype=x.dtype, requires_grad=True)
+    opt = torch.optim.LBFGS([w, bias], max_iter=cfg["iterations"], line_search_fn="strong_wolfe")
+
+    def loss():
+        opt.zero_grad()
+        ce = torch.nn.functional.binary_cross_entropy_with_logits(z @ w + bias, y, reduction="sum")
+        value = ce + cfg["penalty"] * w[:width].square().sum() + 0.5 * w[width:].square().sum()
+        value.backward()
+        return value
+
+    opt.step(loss)
+    delta = w.detach()[:width] / scale
+    scales = w.detach()[width:] / sd
+    return dict(delta=delta.tolist(), scales=scales.tolist(),
+                bias=float(bias.detach() - center @ delta - mu @ scales))
+
+
+def paired_fit(logits, rates, hit, eligible, cfg):
+    """Minimize a smooth approximation of the two losses over all budget prefixes."""
+    import torch
+    import torch.nn.functional as F
+    p = logits.sigmoid()
+    q = p.flip(1)
+    design = torch.stack((logits/1.6, torch.ones_like(p), p, q, p*q, p*p, p*p*q, q*q, p*q*q), 2)
+    start = logits.new_tensor([1.] + [0.]*8)
+    weights = start.clone().requires_grad_()
+    both, any_hit = hit.all(1), hit.any(1)
+    opt = torch.optim.LBFGS([weights], max_iter=cfg["iterations"], line_search_fn="strong_wolfe")
+
+    def objective():
+        opt.zero_grad()
+        raw = (design @ weights).sigmoid() * rates
+        lower = F.one_hot(1 - raw.argmax(1), 2)
+        prob = raw * (1 - ALPHA * raw.flip(1) * lower)
+        # For each i, approximate rank_i = 1 + count(j whose score exceeds i).
+        score = torch.logit(prob.clamp(1e-12, 1-1e-12)).flatten()
+        soft = ((score[:, None] - score[None, :]) / cfg["smooth"]).sigmoid()
+        ranks = (0.5 + soft.sum(0)).reshape_as(raw)
+        # Each unit earlier at the first valid hit adds one covered budget.
+        first = F.one_hot(prob.masked_fill(~hit, -1).argmax(1), 2)
+        first_rank = (ranks * first).sum(1)
+        second_rank = (ranks * (1 - first)).sum(1)
+        ordinary = (score.numel() + 1 - first_rank) * any_hit
+        # With one required request, only the interval before a false request counts.
+        # With two, only budgets from the later request through the end count.
+        strict = torch.where(both, score.numel() + 1 - second_rank,
+                             (second_rank - first_rank).clamp(min=0)) * eligible
+        loss = -(ordinary + cfg["strict_weight"] * strict).sum() / score.numel()
+        loss = loss + cfg["shrink"] * (weights - start).square().sum()
+        loss.backward()
+        return loss
+
+    opt.step(objective)
+    return weights.detach().tolist()
+
+
 def train(data, cache, cfg):
     import torch
     torch.set_num_threads(1)
@@ -81,49 +153,35 @@ def train(data, cache, cfg):
     labels = lines(data / "development.jsonl")
     check(cfg["scheduler"] == ALPHA, "Changing the scheduler invalidates this comparison")
     check(all(r["id"] == t["id"] for r, t in zip(rows, labels, strict=True)), "Label alignment")
-    views = [v for pair in states(rows, cache) for v in pair]
+    # Keep the previous historical probabilities unchanged for every system.
+    limit = cfg["history"]
+    rates = recovery(rows[:limit], labels[:limit], cfg["smoothing"])
+    check(rates == read(data / "previous.json")["1053"]["rates"], "Historical rate mismatch")
+    views = [v for pair in load_views(rows, cache, cfg["views"]) for v in pair]
     x = torch.tensor([v[0] for v in views], dtype=torch.float64)
-    margins = torch.tensor([v[1] for v in views], dtype=x.dtype)
+    m = torch.tensor([v[1] for v in views], dtype=x.dtype)
+    del views
     y = torch.tensor([int(b) for r in labels for b in r["gold"]], dtype=x.dtype)
     groups = [int(digest(repository(r).encode()), 16) % cfg["folds"] for r in labels]
-    logged = [i for i, t in enumerate(labels) if t["ranks"] is not None]
-    inputs, refs = [rows[i] for i in logged], [labels[i] for i in logged]
-    rates = []
-    masks = []
+    held = torch.empty_like(y)
     for k in range(cfg["folds"]):
-        train_ids = [j for j, g in enumerate(groups) if g != k]
-        rates.append(recovery([rows[j] for j in train_ids], [labels[j] for j in train_ids], cfg["smoothing"]))
-        masks.append((torch.tensor(groups) == k).repeat_interleave(2))
-
-    best = None
-    grid = []
-    for contrast in cfg["contrast"]:
-        u = x - contrast * x.reshape(-1, 2, WIDTH).flip(1).reshape_as(x)
-        for penalty in cfg["l2"]:
-            held = torch.empty_like(y)
-            for mask in masks:
-                head = fit(u[~mask], margins[~mask], y[~mask], penalty, contrast, cfg["iterations"])
-                held[mask] = (u[mask] @ x.new_tensor(head["delta"]) +
-                              margins[mask] @ x.new_tensor(head["scales"]) + head["bias"])
-            for temp in cfg["temperatures"]:
-                scores = (held / temp).reshape(-1, 2).tolist()
-                queues = [schedule(probabilities(scores[j], rows[j], rates[groups[j]])) for j in logged]
-                area = coverage(inputs, refs, queues)
-                plain = coverage(inputs, refs, [schedule(probabilities(scores[j], rows[j])) for j in logged])
-                grid.append(dict(l2=penalty, contrast=contrast, temperature=temp, area=area, plain=plain))
-                if best is None or (area, plain) > best[:2]:
-                    best = area, plain, grid[-1], scores
-            print("Completed", contrast, penalty, "best out-of-fold mean", round(best[0], 4), flush=True)
-    _, _, params, scores = best
-    contrast = params["contrast"]
-    u = x - contrast * x.reshape(-1, 2, WIDTH).flip(1).reshape_as(x)
-    head = fit(u, margins, y, params["l2"], contrast, cfg["iterations"])
-    for k in ("delta", "scales"):
-        head[k] = [v / params["temperature"] for v in head[k]]
-    head["bias"] /= params["temperature"]
-    model = dict(head=head, cutoff=select_cutoff(scores, labels, cfg["cutoffs"]),
-                 rates=recovery(rows, labels, cfg["smoothing"]), selection=params)
-    return model, grid
+        mask = (torch.tensor(groups) == k).repeat_interleave(2)
+        model = fit_projection(x[~mask], m[~mask], y[~mask], cfg)
+        held[mask] = (x[mask] @ x.new_tensor(model["delta"]) +
+                      m[mask] @ m.new_tensor(model["scales"]) + model["bias"])
+    scores = held.view(-1, 2)
+    logged = [i for i, t in enumerate(labels) if t["ranks"] is not None]
+    prob = x.new_tensor([[rates[prefix(t)] for t in rows[i]["turns"]] for i in logged])
+    positive = y.view(-1, 2)[logged].bool()
+    hit = (torch.tensor([labels[i]["ranks"] for i in logged]) > 0) & positive
+    eligible = hit.any(1) & (hit == positive).all(1)
+    weights = paired_fit(scores[logged], prob, hit, eligible, cfg)
+    cutoff = select_cutoff(scores.tolist(), labels, cfg["cutoffs"])
+    head = fit_projection(x, m, y, cfg)
+    out = dict(head=head, priority=weights, cutoff=cutoff, rates=rates, views=cfg["views"])
+    audit = dict(folds=groups, logits=scores.tolist(), logged=len(logged), parameters=len(head["delta"]) +
+                 len(head["scales"]) + 1 + len(weights))
+    return out, audit
 
 
 def main():
@@ -136,7 +194,7 @@ def main():
     model, grid = train(args.data, args.states or args.data / "dev.bin", read(args.config))
     write(args.output, model)
     write(args.output.with_suffix(".grid.json"), grid)
-    print(model["selection"], model["rates"], model["cutoff"])
+    print(grid["parameters"], model["rates"], model["cutoff"])
 
 
 if __name__ == "__main__":
