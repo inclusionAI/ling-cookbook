@@ -1,0 +1,27 @@
+{
+  "before": [
+    {
+      "id": "m688",
+      "slot": "接送宠物日",
+      "value": "周三",
+      "scope": "durable",
+      "valid_from": null,
+      "valid_until": null
+    }
+  ],
+  "proposal": {
+    "operations": [],
+    "status": "noop"
+  },
+  "after": [
+    {
+      "id": "m688",
+      "slot": "接送宠物日",
+      "value": "周三",
+      "scope": "durable",
+      "valid_from": null,
+      "valid_until": null
+    }
+  ],
+  "evidence": {}
+}
