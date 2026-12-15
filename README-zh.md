@@ -131,4 +131,5 @@
 - 感谢 [@Dayuxiaoshui](https://github.com/Dayuxiaoshui) 提供 [基于 AReno LoRA 微调 Ling-3.0-tiny 全双工语音对话话轮管理指南](guide/finetuning/ling-3.0-tiny/full-duplex-turn-taking-lora/full-duplex-turn-taking-lora-zh.ipynb)。
 - 感谢 [@lostlight530](https://github.com/lostlight530) 提供 [基于 Google Colab QLoRA 微调 Ling-3.0-tiny Agent 工具调用安全指南](guide/finetuning/ling-3.0-tiny/agent-tool-safety-qlora/agent-tool-safety-qlora-zh.ipynb)。
 - 感谢 [@EricChan2028](https://github.com/EricChan2028) 提供 [基于 AReno JEV 微调 Ling-3.0-tiny Agent 安全闸门决策模型指南](guide/finetuning/ling-3.0-tiny/agent-safety-gate/agent-safety-gate-zh.ipynb)。
+- 感谢 [@loulanrevo](https://github.com/loulanrevo) 提供 [单卡原生 BF16 LoRA 微调 Ling-3.0-tiny 通用工具调用路由指南](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router-zh.ipynb)。
 
