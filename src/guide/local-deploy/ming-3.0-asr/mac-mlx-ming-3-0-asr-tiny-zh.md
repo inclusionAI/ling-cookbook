@@ -51,7 +51,10 @@ limitations under the License.
 
 <br><br>
 
-Ming-3.0-asr-tiny 是基于 Whisper 音频编码器与 7.9B-A1.3B MoE 语言主干（总参约 8.6B–9B）的开源语音识别模型，支持中英文自动语种识别、方言转写以及基于热词列表的 Context ASR。
+> [!NOTE]
+> 在 GitHub 网页端浏览 `.ipynb` 时，`<audio>` 内嵌播放器会被自动过滤；如需在网页端直接播放全部试听样本，可通过 [nbviewer 在线阅览本指南](https://nbviewer.org/github/inclusionAI/ling-cookbook/blob/main/guide/local-deploy/ming-3.0-asr/mac-mlx-ming-3-0-asr-tiny-zh.ipynb) 或在本地 JupyterLab 中打开。
+
+Ming-3.0-asr-tiny 是基于 Whisper 音频编码器与 7.9B 总参 / 1.3B 激活 MoE 语言主干（整模型总参数量约 8.6B–9B）的开源语音识别模型，支持中英文自动语种识别、方言转写以及基于词汇表的 Context ASR。
 
 本指南演示在 Apple Silicon Mac 上通过 `mlx-audio` 运行 BF16、8-bit 与 4-bit 量化版 `Ming-3.0-asr-tiny`。推理过程不依赖 PyTorch、FLA 或远程模型代码。
 
@@ -153,7 +156,7 @@ same way you did
 
 +++
 
-### 步骤 3: 验证核心能力（中英识别、Context ASR 热词纠偏与 HTTP 服务）
+### 步骤 3: 验证主要功能（中英识别、Context ASR 词汇表修正与 HTTP 服务）
 
 #### 步骤 3.1: Python SDK 中英文自动语种识别与转写
 
@@ -177,14 +180,14 @@ audio=outputs/ming_asr_samples/en_sample.wav | language=English | text=same way 
 
 示例音频试听预览（可直接对照上方识别文本核对转写准确度）：
 
-| 示例音频 | 试听播放器 | 音频文件 |
-| :--- | :--- | :--- |
-| 中文普通话示例（`zh_sample.wav`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-asr/sample-zh.mp3"></audio> | [sample-zh.mp3](../../../resources/assets/ming-3.0-asr/sample-zh.mp3) |
-| 英文示例（`en_sample.wav`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-asr/sample-en.mp3"></audio> | [sample-en.mp3](../../../resources/assets/ming-3.0-asr/sample-en.mp3) |
+| 示例音频 | 试听与音频文件 |
+| :--- | :--- |
+| 中文普通话示例（`zh_sample.wav`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-asr/sample-zh.mp3"></audio><br>[sample-zh.mp3](../../../resources/assets/ming-3.0-asr/sample-zh.mp3) |
+| 英文示例（`en_sample.wav`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-asr/sample-en.mp3"></audio><br>[sample-en.mp3](../../../resources/assets/ming-3.0-asr/sample-en.mp3) |
 
-#### 步骤 3.2: Context ASR 热词前后对照验证
+#### 步骤 3.2: Context ASR 传入词汇表前后对照验证
 
-对同一段含易混淆专有名词（`同囚` 易误识为 `铜球`）的音频，分别在不传热词与传入 `hotwords` 列表两种条件下执行转写，观察纠偏效果：
+对同一段含易混淆专有名词（`同囚` 易误识为 `铜球`）的音频，分别在不传词汇表与传入 `hotwords` 列表两种条件下执行转写，观察专有名词识别的变化：
 
 ```{code-cell}
 ctx_audio = "outputs/ming_asr_samples/context_sample.wav"
@@ -200,16 +203,16 @@ print(f"without_hotwords: {res_plain.text}")
 print(f"with_hotwords:    {res_hotwords.text}")
 ```
 
-典型测试结果（传入热词后，`铜球` 准确纠偏为 `同囚`）：
+典型测试结果（传入词汇表后，`铜球` 准确识别为 `同囚`）：
 
 ```text
 without_hotwords: 你们看了黄国权那部铜球没我昨晚看完到现在还缓不过来
 with_hotwords:    你们看了黄国权那部同囚没我昨晚看完到现在还缓不过来
 ```
 
-热词纠偏原声试听预览（`context_sample.wav`）：
+词汇表对照原声试听预览（`context_sample.wav`）：
 
-<audio controls preload="metadata" src="../../../resources/assets/ming-3.0-asr/sample-context.mp3"></audio> · [sample-context.mp3](../../../resources/assets/ming-3.0-asr/sample-context.mp3)
+<audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-asr/sample-context.mp3"></audio> · [sample-context.mp3](../../../resources/assets/ming-3.0-asr/sample-context.mp3)
 
 #### 步骤 3.3: 启动本地 OpenAI 兼容 HTTP 转录服务
 
@@ -250,7 +253,7 @@ print(resp.status_code, resp.json())
 
 ### 步骤 4: 性能测速与量化对比（RTF 与峰值内存）
 
-在独立子进程中对相同音频样本（`context_sample.wav`，6.57 s，含热词列表）分别测量加载耗时、热态转写耗时（预热 1 次后连续测量 3 次取均值）、实时率（`RTF = transcribe_time_s / audio_duration_s`）、MLX 峰值内存（GiB）以及转写文本一致性：
+在独立子进程中对相同音频样本（`context_sample.wav`，6.57 s，含词汇表）分别测量加载耗时、热态转写耗时（预热 1 次后连续测量 3 次取均值）、实时率（`RTF = transcribe_time_s / audio_duration_s`）、MLX 峰值内存（GiB）以及转写文本一致性：
 
 ```{code-cell}
 import subprocess
@@ -327,7 +330,7 @@ model=mlx-community/Ming-3.0-asr-tiny-4bit | load_s=1.19 | transcribe_s=0.26 | a
 
 #### 步骤 5.1: 本地会议与播客目录批量转写（自动重采样 + JSONL 归档）
 
-`Ming-3.0-asr-tiny` 直接接收 WAV、MP3、M4A 等常见音频文件路径并自动按 30 秒滑窗分段编码。在整理多段访谈录音、播客素材或录屏音轨时，可一次加载模型后循环处理整个目录，并将热词表从项目文本文件动态注入，输出包含语种、时长与实时率的结构化 JSONL 便于后续检索或总结：
+`Ming-3.0-asr-tiny` 直接接收 WAV、MP3、M4A 等常见音频文件路径，并自动按 30 秒一段切分编码。在整理多段访谈录音、播客素材或录屏音轨时，可一次加载模型后循环处理整个目录，并传入自定义词汇表，输出包含语种、时长与实时率的结构化 JSONL，便于后续检索或总结：
 
 ```{code-cell}
 import json
@@ -338,8 +341,8 @@ from mlx_audio.stt import load
 
 model = load("mlx-community/Ming-3.0-asr-tiny-4bit", strict=True)
 
-# 可选：从项目热词表按行读取专有名词（人名、产品代号、行业术语）
-hotwords = ["同囚", "黄国权", "蚂蚁集团", "MLX"]
+# 可选：从项目词汇表文件按行读取专有名词（人名、地名、专业术语）
+hotwords = ["同囚", "黄国权", "灵渠", "漓江"]
 
 src_dir = Path("outputs/ming_asr_samples")
 out_jsonl = src_dir / "batch_transcripts.jsonl"
@@ -369,9 +372,9 @@ for audio_file in sorted(src_dir.glob("*.wav")):
 out_jsonl.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n", encoding="utf-8")
 ```
 
-#### 步骤 5.2: 低音量轻声耳语与外录嘈杂音频的轻量预处理
+#### 步骤 5.2: 低音量轻声耳语与嘈杂环境录音的预处理
 
-实测 `Ming-3.0-asr-tiny` 对低音量轻声耳语已有较高识别率；若面对空调底噪大、手机远场录音或电平过低的会议录音，可在送入模型前用一行 `ffmpeg` 滤除 80 Hz 以下低频轰鸣并做响度归一化（16 kHz 单声道 WAV）：
+实测 `Ming-3.0-asr-tiny` 对低音量轻声耳语已有较高识别率；若面对空调底噪大、手机远场录音或音量过低的会议录音，可在送入模型前用一行 `ffmpeg` 滤除 80 Hz 以下低频轰鸣并做响度归一化（16 kHz 单声道 WAV）：
 
 ```bash
 ffmpeg -y -i raw_meeting.m4a -ac 1 -ar 16000 -af "highpass=f=80,loudnorm" clean_meeting_16k.wav
@@ -379,21 +382,21 @@ ffmpeg -y -i raw_meeting.m4a -ac 1 -ar 16000 -af "highpass=f=80,loudnorm" clean_
 
 #### 步骤 5.3: 工程选型对比：`Ming-3.0-asr-tiny` 与 `Ming-3.0-audio-tiny`
 
-两者共享同源音频编码与 9.3B MoE（2.7B 激活）主干，但面向的部署场景不同：
+两者采用同源 Whisper 音频编码器与 MoE 架构，其中 `Ming-3.0-asr-tiny` 语言主干为 7.9B（1.3B 激活），`Ming-3.0-audio-tiny` 为 9.3B（2.7B 激活），面向的部署场景不同：
 
-| 对比维度 | `Ming-3.0-asr-tiny`（专用转写） | `Ming-3.0-audio-tiny`（全能音频对话） |
+| 对比维度 | `Ming-3.0-asr-tiny`（专用转写） | `Ming-3.0-audio-tiny`（多任务音频对话） |
 | :--- | :--- | :--- |
-| 4-bit 磁盘 / 峰值内存 | 5.4 GB / 5.73 GiB | 8.2 GB / 仅 Thinker 5.91 GB，含 Talker 8.93 GB |
-| 热词接口 | 原生 `hotwords=[...]` 参数 | 无 `hotwords` 参数，需通过 `text` 拼接 `Hotwords: ...` |
-| HTTP 服务化 | 直接支持 OpenAI 兼容 `POST /v1/audio/transcriptions` | 离线多任务以 Python SDK 与 CLI 为主 |
-| 典型适用场景 | 专注本地高吞吐字幕生成、多语种/方言转写、会议逐字稿 | 除转写外，还需音频摘要、音乐/副语言感知、多轮语音问答与 44.1 kHz 语音回复 |
+| 4-bit 磁盘 / 峰值内存 | 5.4 GB / 5.73 GiB | 8.2 GB / 仅 Thinker 5.95 GB，含 Talker 8.95 GB |
+| 词汇表接口 | 原生 `hotwords=[...]` 参数 | 无 `hotwords` 参数，需通过 `text` 拼接 `Hotwords: ...` |
+| HTTP 服务支持 | 直接支持 OpenAI 兼容 `POST /v1/audio/transcriptions` | 离线多任务以 Python SDK 与 CLI 为主 |
+| 典型适用场景 | 批量整理录音文字、生成字幕，或转写中英文和方言音频 | 除转写外，还需音频摘要、音乐与副语言理解、多轮语音问答与 44.1 kHz 语音回复 |
 
 +++
 
 ### 步骤 6: 常见问题与运行调优
 
 - 长录音转写被截断：`max_tokens` 默认为 256。长音频（包括 WAV / MP3 / M4A 等格式）会自动按 30 秒分段编码，若转写文本较长，需在 `model.generate(..., max_tokens=1024)` 中调大输出上限（实测 `4-bit` 转写 47 秒英文音频仅耗时 1.87 s，RTF 0.040）。
-- HTTP 接口传热词差异：`mlx_audio.server` 的 `/v1/audio/transcriptions` 表单字段为 OpenAI 风格（含 `prompt` 与 `context`），暂未直接透传数组型 `hotwords` 参数；需要严格结构化热词列表时建议优先使用 Python SDK `model.generate(..., hotwords=[...])`。
+- HTTP 接口传入词汇表的差异：`mlx_audio.server` 的 `/v1/audio/transcriptions` 表单字段为 OpenAI 风格（含 `prompt` 与 `context`），暂未直接透传数组型 `hotwords` 参数；需要传入结构化词汇表时建议优先使用 Python SDK `model.generate(..., hotwords=[...])`。
 - 传入内存数组而非文件路径：使用 NumPy / MLX 数组输入时默认按 16 kHz 处理，若原数组采样率不是 16 kHz，需显式传入 `sample_rate=`；直接传文件路径会自动重采样。
-- 16GB Mac 选型：实测 BF16 峰值内存 16.21 GiB，在 16GB 机型上会触发大量 Swap；`4-bit` 峰值仅 5.73 GiB，在中英、粤语、川渝方言及热词纠偏实测中与 BF16 转写结果一致，适合 16GB 设备日常部署。
+- 16GB Mac 选型：实测 BF16 峰值内存 16.21 GiB，在 16GB 机型上会触发大量 Swap；`4-bit` 峰值仅 5.73 GiB，在中英、粤语、川渝方言及传入词汇表的实测中与 BF16 转写结果一致，适合 16GB 设备日常部署。
 - 启动 HTTP 服务提示缺少 `uvicorn` 或 `fastapi`：需执行 `uv pip install -U "mlx-audio[server]"` 补装 Web 服务可选依赖。

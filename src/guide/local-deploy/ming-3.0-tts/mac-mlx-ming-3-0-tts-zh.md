@@ -51,6 +51,9 @@ limitations under the License.
 
 <br><br>
 
+> [!NOTE]
+> 在 GitHub 网页端浏览 `.ipynb` 时，`<audio>` 内嵌播放器会被自动过滤；如需在网页端直接播放全部试听样本，可通过 [nbviewer 在线阅览本指南](https://nbviewer.org/github/inclusionAI/ling-cookbook/blob/main/guide/local-deploy/ming-3.0-tts/mac-mlx-ming-3-0-tts-zh.ipynb) 或在本地 JupyterLab 中打开。
+
 Ming-3.0-tts 是开源多语种语音合成系列，包含 0.5B Dense 型号（`Ming-3.0-tts-0.5b`）与 7.9B 总参 / 1.3B 激活 MoE 型号（`Ming-3.0-tts-tiny`），支持中英及多语种合成、零样本音色克隆、自然语言风格控制、方言与情绪调节，其中 `tiny` 版本支持多说话人播客对话。
 
 本指南演示在 Apple Silicon Mac 上通过 `mlx-audio` 部署与调用 `Ming-3.0-tts`（输出 44.1 kHz 单声道音频）。`Ming-3.0-tts-tiny` 的 MLX 权重内置原生 CAMPPlus 声纹编码器（`0.5B` 克隆模式直接基于参考音频与参考文本），推理过程均不依赖 PyTorch、FLA 或 ONNX Runtime。
@@ -116,7 +119,7 @@ mlx: 0.32.5 mlx-audio: 0.6.11
   --file_prefix tts_tiny_bf16
 ```
 
-#### 选项 B：Ming-3.0-tts-tiny 8-bit 量化版（推荐 16GB / 48GB Mac 平衡档）
+#### 选项 B：Ming-3.0-tts-tiny 8-bit 量化版（适合 16GB 至 48GB Mac，兼顾内存占用与音质）
 
 ```{code-cell}
 !source .venv/bin/activate && python -m mlx_audio.tts.generate \
@@ -161,13 +164,13 @@ Audio successfully generated and saving as: outputs/tts_tiny_8bit_000.wav
 
 +++
 
-### 步骤 3: 验证核心能力（Python SDK 与本地 HTTP 服务）
+### 步骤 3: 验证主要功能（Python SDK 与本地 HTTP 服务）
 
 下面以 `mlx-community/Ming-3.0-tts-tiny-8bit` 为例（可根据内存替换为 `-bf16` 或 `-4bit`），依次验证预置音色、零样本音色克隆、自然语言风格控制、多说话人播客以及 OpenAI 兼容 HTTP 接口。若改用 `Ming-3.0-tts-0.5B-bf16`，支持预置音色、副语言标签（如 `[Sigh]`、`[Laughter]`）以及基于 `ref_audio` 与 `ref_text` 的克隆，不含方言与双人播客任务。
 
 #### 步骤 3.1: 预置音色合成与内置音色分类
 
-`Ming-3.0-tts` 内置音色（`ip` 任务，空说话人槽位，不可传入参考音频）分为四类，完整目录见官方 [instructions.md](https://github.com/inclusionAI/Ming-3.0-tts/blob/main/cookbooks/instructions.md)：
+`Ming-3.0-tts` 内置音色（`ip` 任务，不绑定参考说话人声纹，不可传入参考音频）分为四类，完整目录见官方 [instructions.md](https://github.com/inclusionAI/Ming-3.0-tts/blob/main/cookbooks/instructions.md)：
 
 - 常规中文音色（33 个）：如女声 `灵小柔`、`灵小安`、`灵小萌`、`灵朵儿`、`灵小棠`、`灵小芸`，男声 `灵楷`、`灵小锋`、`灵小川`、`灵宇`、`灵朗`、`悟空`、`皮六` 等；
 - 角色 IP 音色（8 个）：如 `康熙王朝_康熙`、`西游记_唐僧`、`水浒传_武松`、`雍正王朝_雍正` 等；
@@ -215,14 +218,14 @@ file=outputs/ming_tts_verify/ip_lingximeng_happy.wav | sample_rate=44100 | durat
 file=outputs/ming_tts_verify/ip_wukong.wav | sample_rate=44100 | duration_s=6.64 | rms=0.0612
 ```
 
-本机实测内置音色试听样本（JupyterLab / VS Code 中可直接播放，或在 GitHub 点击音频链接下载试听）：
+本机实测内置音色试听样本（JupyterLab / nbviewer 中可直接播放，或在 GitHub 点击音频链接下载试听）：
 
-| 音色与类别 | 试听播放器 | 音频文件 |
-| :--- | :--- | :--- |
-| 中文常规音色（`灵小柔`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/preset-zh-lingxiaorou.mp3"></audio> | [preset-zh-lingxiaorou.mp3](../../../resources/assets/ming-3.0-tts/preset-zh-lingxiaorou.mp3) |
-| 英文常规音色（`US_James`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/preset-en-us-james.mp3"></audio> | [preset-en-us-james.mp3](../../../resources/assets/ming-3.0-tts/preset-en-us-james.mp3) |
-| 带情感后缀音色（`灵惜梦_高兴`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/preset-ip-lingximeng-happy.mp3"></audio> | [preset-ip-lingximeng-happy.mp3](../../../resources/assets/ming-3.0-tts/preset-ip-lingximeng-happy.mp3) |
-| 角色 IP 音色（`悟空`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/preset-ip-wukong.mp3"></audio> | [preset-ip-wukong.mp3](../../../resources/assets/ming-3.0-tts/preset-ip-wukong.mp3) |
+| 音色与类别 | 试听与音频文件 |
+| :--- | :--- |
+| 中文常规音色（`灵小柔`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/preset-zh-lingxiaorou.mp3"></audio><br>[preset-zh-lingxiaorou.mp3](../../../resources/assets/ming-3.0-tts/preset-zh-lingxiaorou.mp3) |
+| 英文常规音色（`US_James`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/preset-en-us-james.mp3"></audio><br>[preset-en-us-james.mp3](../../../resources/assets/ming-3.0-tts/preset-en-us-james.mp3) |
+| 带情感后缀音色（`灵惜梦_高兴`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/preset-ip-lingximeng-happy.mp3"></audio><br>[preset-ip-lingximeng-happy.mp3](../../../resources/assets/ming-3.0-tts/preset-ip-lingximeng-happy.mp3) |
+| 角色 IP 音色（`悟空`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/preset-ip-wukong.mp3"></audio><br>[preset-ip-wukong.mp3](../../../resources/assets/ming-3.0-tts/preset-ip-wukong.mp3) |
 
 #### 步骤 3.2: 参考语音合成、副语言标签与风格控制
 
@@ -358,14 +361,14 @@ file=freeform_en.wav | sample_rate=44100 | duration_s=3.04
 
 参考语音合成、副语言标签与风格控制试听样本：
 
-| 验证能力 | 试听播放器 | 音频文件 |
-| :--- | :--- | :--- |
-| 零样本音色克隆（中文） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/clone-zh.mp3"></audio> | [clone-zh.mp3](../../../resources/assets/ming-3.0-tts/clone-zh.mp3) |
-| 副语言标签（`[Sigh]` / `[Laughter]`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/paralinguistic-zh.mp3"></audio> | [paralinguistic-zh.mp3](../../../resources/assets/ming-3.0-tts/paralinguistic-zh.mp3) |
-| 14 副语言标签全集（前半：呼吸/咳嗽/叹气/笑声/犹豫/惊讶） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/paralinguistic-all14-part1.mp3"></audio> | [paralinguistic-all14-part1.mp3](../../../resources/assets/ming-3.0-tts/paralinguistic-all14-part1.mp3) |
-| 14 副语言标签全集（后半：不满/肯定/五类疑问） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/paralinguistic-all14-part2.mp3"></audio> | [paralinguistic-all14-part2.mp3](../../../resources/assets/ming-3.0-tts/paralinguistic-all14-part2.mp3) |
-| 方言控制（粤语） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/dialect-cantonese.mp3"></audio> | [dialect-cantonese.mp3](../../../resources/assets/ming-3.0-tts/dialect-cantonese.mp3) |
-| 音色设计（沉稳男性纪录片旁白） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/voice-design-narrator.mp3"></audio> | [voice-design-narrator.mp3](../../../resources/assets/ming-3.0-tts/voice-design-narrator.mp3) |
+| 验证能力 | 试听与音频文件 |
+| :--- | :--- |
+| 零样本音色克隆（中文） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/clone-zh.mp3"></audio><br>[clone-zh.mp3](../../../resources/assets/ming-3.0-tts/clone-zh.mp3) |
+| 副语言标签（`[Sigh]` / `[Laughter]`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/paralinguistic-zh.mp3"></audio><br>[paralinguistic-zh.mp3](../../../resources/assets/ming-3.0-tts/paralinguistic-zh.mp3) |
+| 14 副语言标签全集（前半：呼吸/咳嗽/叹气/笑声/犹豫/惊讶） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/paralinguistic-all14-part1.mp3"></audio><br>[paralinguistic-all14-part1.mp3](../../../resources/assets/ming-3.0-tts/paralinguistic-all14-part1.mp3) |
+| 14 副语言标签全集（后半：不满/肯定/五类疑问） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/paralinguistic-all14-part2.mp3"></audio><br>[paralinguistic-all14-part2.mp3](../../../resources/assets/ming-3.0-tts/paralinguistic-all14-part2.mp3) |
+| 方言控制（粤语） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/dialect-cantonese.mp3"></audio><br>[dialect-cantonese.mp3](../../../resources/assets/ming-3.0-tts/dialect-cantonese.mp3) |
+| 音色设计（沉稳男性纪录片旁白） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/voice-design-narrator.mp3"></audio><br>[voice-design-narrator.mp3](../../../resources/assets/ming-3.0-tts/voice-design-narrator.mp3) |
 
 ##### 多语种与宽音色真实人声克隆实测（CC0 / Public Domain 参考素材）
 
@@ -411,15 +414,15 @@ write(str(OUT_DIR / "clone_de_bass_de.wav"), res_de_de.audio, res_de_de.sample_r
 
 | 音色特征与参考基频 | 原声参考（CC0 / PD） | 克隆合成效果（同语种 / 跨语种） | 任务与目标语种 |
 | :--- | :--- | :--- | :--- |
-| 超低音德语男声（107 Hz） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-ref-de-bass.mp3"></audio> | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-clone-de-bass-de.mp3"></audio><br><audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-clone-de-bass-zh.mp3"></audio> | 上：`multilingual` 德语（107 Hz）<br>下：`seed` 跨语种中文（101 Hz） |
-| 自然温润华语男声（116 Hz） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-ref-zh-edmund.mp3"></audio> | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-clone-zh-edmund-en.mp3"></audio> | `seed` 跨语种英语（131 Hz） |
-| 浑厚低音西语旁白（121 Hz） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-ref-es-deep.mp3"></audio> | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-clone-es-deep-es.mp3"></audio> | `multilingual` 西班牙语（122 Hz） |
-| 清亮中音法语男声（136 Hz） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-ref-fr-benoit.mp3"></audio> | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-clone-fr-benoit-fr.mp3"></audio> | `multilingual` 法语（142 Hz） |
-| 高龄沙哑男声（1933 年生，加泰罗尼亚语） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-ref-ca-elder.mp3"></audio> | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-clone-ca-elder-zh.mp3"></audio> | `seed` 跨语种中文（保留老年沙哑音质） |
-| 轻柔舒缓日语女声（195 Hz） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-ref-ja-udhr-female.mp3"></audio> | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-clone-ja-udhr-ja.mp3"></audio><br><audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-clone-ja-udhr-zh.mp3"></audio> | 上：`multilingual` 日语（192 Hz）<br>下：`seed` 跨语种中文（207 Hz） |
-| 明快活泼年轻英语音色（220 Hz） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-ref-en-nicky.mp3"></audio> | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-clone-en-nicky-zh.mp3"></audio> | `seed` 跨语种中文（232 Hz） |
-| 生动绘本英语女声（220 Hz） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-ref-en-pooh.mp3"></audio> | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-clone-en-pooh-zh.mp3"></audio> | `seed` 跨语种中文（216 Hz） |
-| 清亮高音德语女声（231 Hz） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-ref-de-rebekka.mp3"></audio> | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/cc0-clone-de-rebekka-de.mp3"></audio> | `multilingual` 德语（256 Hz） |
+| 超低音德语男声（107 Hz） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-ref-de-bass.mp3"></audio><br>[cc0-ref-de-bass.mp3](../../../resources/assets/ming-3.0-tts/cc0-ref-de-bass.mp3) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-clone-de-bass-de.mp3"></audio><br>[cc0-clone-de-bass-de.mp3](../../../resources/assets/ming-3.0-tts/cc0-clone-de-bass-de.mp3)<br><audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-clone-de-bass-zh.mp3"></audio><br>[cc0-clone-de-bass-zh.mp3](../../../resources/assets/ming-3.0-tts/cc0-clone-de-bass-zh.mp3) | 上：`multilingual` 德语（107 Hz）<br>下：`seed` 跨语种中文（101 Hz） |
+| 自然温润华语男声（116 Hz） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-ref-zh-edmund.mp3"></audio><br>[cc0-ref-zh-edmund.mp3](../../../resources/assets/ming-3.0-tts/cc0-ref-zh-edmund.mp3) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-clone-zh-edmund-en.mp3"></audio><br>[cc0-clone-zh-edmund-en.mp3](../../../resources/assets/ming-3.0-tts/cc0-clone-zh-edmund-en.mp3) | `seed` 跨语种英语（131 Hz） |
+| 浑厚低音西语旁白（121 Hz） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-ref-es-deep.mp3"></audio><br>[cc0-ref-es-deep.mp3](../../../resources/assets/ming-3.0-tts/cc0-ref-es-deep.mp3) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-clone-es-deep-es.mp3"></audio><br>[cc0-clone-es-deep-es.mp3](../../../resources/assets/ming-3.0-tts/cc0-clone-es-deep-es.mp3) | `multilingual` 西班牙语（122 Hz） |
+| 清亮中音法语男声（136 Hz） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-ref-fr-benoit.mp3"></audio><br>[cc0-ref-fr-benoit.mp3](../../../resources/assets/ming-3.0-tts/cc0-ref-fr-benoit.mp3) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-clone-fr-benoit-fr.mp3"></audio><br>[cc0-clone-fr-benoit-fr.mp3](../../../resources/assets/ming-3.0-tts/cc0-clone-fr-benoit-fr.mp3) | `multilingual` 法语（142 Hz） |
+| 高龄沙哑男声（1933 年生，加泰罗尼亚语） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-ref-ca-elder.mp3"></audio><br>[cc0-ref-ca-elder.mp3](../../../resources/assets/ming-3.0-tts/cc0-ref-ca-elder.mp3) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-clone-ca-elder-zh.mp3"></audio><br>[cc0-clone-ca-elder-zh.mp3](../../../resources/assets/ming-3.0-tts/cc0-clone-ca-elder-zh.mp3) | `seed` 跨语种中文（保留老年沙哑音质） |
+| 轻柔舒缓日语女声（195 Hz） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-ref-ja-udhr-female.mp3"></audio><br>[cc0-ref-ja-udhr-female.mp3](../../../resources/assets/ming-3.0-tts/cc0-ref-ja-udhr-female.mp3) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-clone-ja-udhr-ja.mp3"></audio><br>[cc0-clone-ja-udhr-ja.mp3](../../../resources/assets/ming-3.0-tts/cc0-clone-ja-udhr-ja.mp3)<br><audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-clone-ja-udhr-zh.mp3"></audio><br>[cc0-clone-ja-udhr-zh.mp3](../../../resources/assets/ming-3.0-tts/cc0-clone-ja-udhr-zh.mp3) | 上：`multilingual` 日语（192 Hz）<br>下：`seed` 跨语种中文（207 Hz） |
+| 明快活泼年轻英语音色（220 Hz） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-ref-en-nicky.mp3"></audio><br>[cc0-ref-en-nicky.mp3](../../../resources/assets/ming-3.0-tts/cc0-ref-en-nicky.mp3) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-clone-en-nicky-zh.mp3"></audio><br>[cc0-clone-en-nicky-zh.mp3](../../../resources/assets/ming-3.0-tts/cc0-clone-en-nicky-zh.mp3) | `seed` 跨语种中文（232 Hz） |
+| 生动绘本英语女声（220 Hz） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-ref-en-pooh.mp3"></audio><br>[cc0-ref-en-pooh.mp3](../../../resources/assets/ming-3.0-tts/cc0-ref-en-pooh.mp3) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-clone-en-pooh-zh.mp3"></audio><br>[cc0-clone-en-pooh-zh.mp3](../../../resources/assets/ming-3.0-tts/cc0-clone-en-pooh-zh.mp3) | `seed` 跨语种中文（216 Hz） |
+| 清亮高音德语女声（231 Hz） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-ref-de-rebekka.mp3"></audio><br>[cc0-ref-de-rebekka.mp3](../../../resources/assets/ming-3.0-tts/cc0-ref-de-rebekka.mp3) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/cc0-clone-de-rebekka-de.mp3"></audio><br>[cc0-clone-de-rebekka-de.mp3](../../../resources/assets/ming-3.0-tts/cc0-clone-de-rebekka-de.mp3) | `multilingual` 德语（256 Hz） |
 
 上述参考音频的原始出处与开源许可清单如下，均可直接二次分发与复现：
 
@@ -476,7 +479,7 @@ file=podcast_zh.wav | sample_rate=44100 | duration_s=34.32
 
 双人播客试听样本（`灵小柔` + `灵楷`，六轮讨论「煎鸡蛋要做几分熟」）：
 
-<audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/podcast-zh-duo.mp3"></audio> · [podcast-zh-duo.mp3](../../../resources/assets/ming-3.0-tts/podcast-zh-duo.mp3)
+<audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/podcast-zh-duo.mp3"></audio> · [podcast-zh-duo.mp3](../../../resources/assets/ming-3.0-tts/podcast-zh-duo.mp3)
 
 #### 步骤 3.4: 启动本地 OpenAI 兼容 HTTP 服务并调用验证
 
@@ -527,13 +530,13 @@ status=200 | bytes=374012 | sample_rate=44100 | duration_s=4.24
 
 | 目标场景 | 推荐参数组合 | 关键做法与实测边界 |
 | :--- | :--- | :--- |
-| 日常朗读 / 稳定播报 | `cfg_scale=2.0, temperature=0.0, sigma=0.25, ddpm_steps=10` | 确定性 ODE，RTF 约 0.53，吞吐与稳定度平衡 |
-| 强情绪爆发 / 戏剧张力 | `cfg_scale=2.8~3.5, temperature=0.8~1.2, sigma=0.30~0.35, ddpm_steps=20~25` | 优先用 `freeform` + `ref_audio` 替代 7 选 1 的 `emotion` 标签（`emotion` 仅走 192 维静态声纹）；`cfg_scale >= 4.5` 会过饱和产生高频啸叫 |
-| 轻声耳语 / 气音朗读（去金属音） | `BF16` + `cfg_scale=1.6~1.8, temperature=0.0~0.3, sigma=0.20, ddpm_steps=20` | 必须压低 CFG 防止低能量气音潜变量被外推离 AudioVAE 流形；在文本停顿处加入省略号 `……` 引导慢速换气 |
+| 日常朗读 / 稳定播报 | `cfg_scale=2.0, temperature=0.0, sigma=0.25, ddpm_steps=10` | 确定性 ODE，RTF 约 0.53，兼顾生成速度与稳定度 |
+| 强情绪爆发 / 戏剧张力 | `cfg_scale=2.8~3.5, temperature=0.8~1.2, sigma=0.30~0.35, ddpm_steps=20~25` | 优先用 `freeform` + `ref_audio` 替代固定 7 种情绪的 `emotion` 模式（`emotion` 仅依赖 192 维静态声纹向量）；`cfg_scale >= 4.5` 会过饱和产生高频啸叫 |
+| 轻声耳语 / 气音朗读（去金属音） | `BF16` + `cfg_scale=1.6~1.8, temperature=0.0~0.3, sigma=0.20, ddpm_steps=20` | 必须调低 `cfg_scale`，避免音量较轻的气声偏离 AudioVAE 正常的声学分布范围；在文本停顿处加入省略号 `……` 引导慢速换气 |
 
-如果要在轻声耳语中叠加 `[Breathing]` / `[Sigh]` / `[Laughter]` 副语言标签或做跨语种轻声耳语（日/韩/法/英），可以采用两阶段策略：先用低 CFG（`cfg_scale=1.8, temperature=0.0`）的 `voice_design` 生成一段无金属尖峰的轻声耳语母带，裁掉末尾 0.35 秒停顿后，再作为 `ref_audio` + `ref_text` 传入 `task="paralinguistic"` 或跨语种模式。切忌拿高 CFG（`>= 2.7`）合成音二次自举，否则参考音中约 8 kHz 附近的窄带微峰会被声学续写正反馈放大，听出明显金属感。
+如果要在轻声耳语中叠加 `[Breathing]` / `[Sigh]` / `[Laughter]` 副语言标签，或合成其他语种（日/韩/法/英）的轻声耳语，可以分两步来做：先在较低的 `cfg_scale`（`cfg_scale=1.8, temperature=0.0`）下用 `voice_design` 生成一段没有金属杂音的轻声耳语，裁掉末尾 0.35 秒停顿，再把这段音频和对应文本作为 `ref_audio`、`ref_text` 传入 `task="paralinguistic"` 或跨语种模式。不要把较高 `cfg_scale`（`>= 2.7`）下生成的音频再次当作参考音频，否则原音频里 8 kHz 附近残留的细微尖锐杂音会在后续生成中越放越大，听出明显金属感。
 
-低能量轻声耳语偶尔会让 `stop_head` 漏检而留下尾段静音或杂音，建议配合轻量裁尾与 0.35 秒余弦淡出：
+低能量轻声耳语偶尔会让 `stop_head` 漏检而留下尾段静音或杂音，建议配合裁掉尾段静音与 0.35 秒余弦淡出：
 
 ```{code-cell}
 import numpy as np
@@ -566,7 +569,7 @@ def save_clean_whisper(path, audio, sr=44100, max_gap_s=1.8):
     sf.write(str(path), wav, sr)
     return len(wav) / sr
 
-# 1. 生成干净低 CFG 女声轻声耳语母带（图书馆场景，建议使用 BF16 权重获得更细腻的高频气音）
+# 1. 在较低 cfg_scale 下生成干净的女声轻声耳语，用作后续参考（建议使用 BF16 权重，气声更细腻）
 whisper_style = (
     "一位年轻女性在安静的图书馆里用很轻的耳语声说话，音量压低、带柔和气音、语速偏慢，"
     "避免打扰周围看书的人。"
@@ -585,7 +588,7 @@ res_master = next(model.generate(
 master_path = OUT_DIR / "whisper_master_zh.wav"
 dur_master = save_clean_whisper(master_path, res_master.audio, res_master.sample_rate)
 
-# 裁去末尾停顿作为紧致参考，送入副语言与跨语种轻声耳语
+# 裁去末尾静音，得到用于副语言与跨语种轻声耳语的参考音频
 d_m, sr_m = sf.read(master_path)
 tight_ref = OUT_DIR / "whisper_master_tight.wav"
 sf.write(str(tight_ref), d_m[:-int(0.35 * sr_m)], sr_m)
@@ -632,15 +635,15 @@ master=9.30s | breath=9.00s | ja=6.50s
 
 轻声耳语实测与去金属音对比试听样本：
 
-| 场景与参数对照 | 试听播放器 | 音频文件 |
-| :--- | :--- | :--- |
-| 去金属音前对照：日语观鸟轻声耳语（`cfg=2.8, temp=0.9, steps=10`，带明显高频金属感） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/whisper-demetal-before-v1.mp3"></audio> | [whisper-demetal-before-v1.mp3](../../../resources/assets/ming-3.0-tts/whisper-demetal-before-v1.mp3) |
-| 去金属音后：日语观鸟轻声耳语（`cfg=1.8, temp=0.25, steps=20`，高频金属感消除） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/whisper-ja-v2.mp3"></audio> | [whisper-ja-v2.mp3](../../../resources/assets/ming-3.0-tts/whisper-ja-v2.mp3) |
-| 中文女声轻声耳语母带（图书馆悄悄话，`cfg=1.8, temp=0.0, steps=20`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/whisper-zh-female-v2.mp3"></audio> | [whisper-zh-female-v2.mp3](../../../resources/assets/ming-3.0-tts/whisper-zh-female-v2.mp3) |
-| 中文林间观鸟轻声耳语（`cfg=1.8, temp=0.25, steps=20`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/whisper-zh-birdwatching-v2.mp3"></audio> | [whisper-zh-birdwatching-v2.mp3](../../../resources/assets/ming-3.0-tts/whisper-zh-birdwatching-v2.mp3) |
-| 男声博物馆看画轻声耳语（`cfg=1.6, temp=0.0, steps=20`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/whisper-zh-male-v2.mp3"></audio> | [whisper-zh-male-v2.mp3](../../../resources/assets/ming-3.0-tts/whisper-zh-male-v2.mp3) |
-| 安静旧书店轻声耳语 + 副语言（`[Breathing]` + `[Sigh]`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/whisper-para-breath-v2.mp3"></audio> | [whisper-para-breath-v2.mp3](../../../resources/assets/ming-3.0-tts/whisper-para-breath-v2.mp3) |
-| 英文林间观察松鼠轻声耳语（`cfg=1.8, temp=0.25, steps=20`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/whisper-en-nature-v2.mp3"></audio> | [whisper-en-nature-v2.mp3](../../../resources/assets/ming-3.0-tts/whisper-en-nature-v2.mp3) |
+| 场景与参数对照 | 试听与音频文件 |
+| :--- | :--- |
+| 去金属音前对照：日语观鸟轻声耳语（`cfg=2.8, temp=0.9, steps=10`，带明显高频金属感） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/whisper-demetal-before-v1.mp3"></audio><br>[whisper-demetal-before-v1.mp3](../../../resources/assets/ming-3.0-tts/whisper-demetal-before-v1.mp3) |
+| 去金属音后：日语观鸟轻声耳语（`cfg=1.8, temp=0.25, steps=20`，高频金属感消除） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/whisper-ja-v2.mp3"></audio><br>[whisper-ja-v2.mp3](../../../resources/assets/ming-3.0-tts/whisper-ja-v2.mp3) |
+| 中文女声轻声耳语（用作参考音频，图书馆悄悄话，`cfg=1.8, temp=0.0, steps=20`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/whisper-zh-female-v2.mp3"></audio><br>[whisper-zh-female-v2.mp3](../../../resources/assets/ming-3.0-tts/whisper-zh-female-v2.mp3) |
+| 中文林间观鸟轻声耳语（`cfg=1.8, temp=0.25, steps=20`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/whisper-zh-birdwatching-v2.mp3"></audio><br>[whisper-zh-birdwatching-v2.mp3](../../../resources/assets/ming-3.0-tts/whisper-zh-birdwatching-v2.mp3) |
+| 男声博物馆看画轻声耳语（`cfg=1.6, temp=0.0, steps=20`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/whisper-zh-male-v2.mp3"></audio><br>[whisper-zh-male-v2.mp3](../../../resources/assets/ming-3.0-tts/whisper-zh-male-v2.mp3) |
+| 安静旧书店轻声耳语 + 副语言（`[Breathing]` + `[Sigh]`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/whisper-para-breath-v2.mp3"></audio><br>[whisper-para-breath-v2.mp3](../../../resources/assets/ming-3.0-tts/whisper-para-breath-v2.mp3) |
+| 英文林间观察松鼠轻声耳语（`cfg=1.8, temp=0.25, steps=20`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/whisper-en-nature-v2.mp3"></audio><br>[whisper-en-nature-v2.mp3](../../../resources/assets/ming-3.0-tts/whisper-en-nature-v2.mp3) |
 
 +++
 
@@ -723,18 +726,18 @@ model=mlx-community/Ming-3.0-tts-0.5B-bf16 | load_s=1.17 | gen_s=1.94 | audio_s=
 
 ### 步骤 5: 高级使用技巧与音色创作场景
 
-完成常规部署后，结合 `Ming-3.0-tts-tiny` 内置的原生 MLX CAMPPlus 声纹编码器（192 维向量）、9.3B MoE 的自然语言风格理解能力以及 AudioVAE 的声学续写机制，可以覆盖四类音色创作场景。对于超出神经人声模型自由度的特殊质感（例如科幻机械音、复古收音机、卡通升调小精灵），还可以先捏出基础音色、叠加 `ffmpeg` DSP 后处理，再把处理后的音频作为参考做音色模仿，从而把特殊音色直接固定下来重复使用。
+完成常规部署后，结合 `Ming-3.0-tts-tiny` 内置的原生 MLX CAMPPlus 声纹编码器（192 维向量）、7.9B MoE 的自然语言风格理解能力以及 AudioVAE 的声学续写机制，可以覆盖四类音色创作场景。对于超出神经人声模型自由度的特殊质感（例如科幻机械音、复古收音机、卡通升调小精灵），还可以先生成基础音色、叠加 `ffmpeg` DSP 后处理，再把处理后的音频作为参考做音色模仿，从而把特殊音色直接固定下来重复使用。
 
 | 创作目标 | 推荐实现路径 | 声道与表现力特点 |
 | :--- | :--- | :--- |
-| 同一角色切换戏路（傲娇、冷艳御姐、猫娘、方言） | 预设锚点 `spk_emb`（不传 `ref_text`）+ `task="freeform"` 或 `emotion`/`dialect`/`basic` | 保留原声辨识度，大幅改写情绪、气声、语速与演法；物理声道年龄和性别保持稳定 |
-| 混合多种音色，零训练合成全新人类声线 | 两位预设的 192 维 `spk_emb` 做 L2 范数保持线性插值 + `task="freeform"` | 支持连续滑块平滑过渡性别与质感，或混合出全新角色声线 |
-| 创建和固定跨年龄/跨性别全新音色 | 去掉 `spk_emb`，先用 `task="voice_design"` 捏造声道，再抽 `spk_emb` 存为 `.npy` | 摆脱原声道约束（实测基频可横跨 82 Hz 至 441 Hz），固化后可像官方预设一样重复调用 |
-| 通过音色后处理扩展自由度并固定音色 | 先捏基础音色 → `ffmpeg` DSP 后处理（金属/电台/升调）→ 作为 `ref_audio` + `ref_text` 做 `task="seed"` 音色模仿 | 借助 AudioVAE 声学续写直接将后处理质感迁移到任意新台词，无需每句重复做 DSP |
+| 同一角色切换说话风格（傲娇、冷艳御姐、猫娘、方言） | 预置音色的参考声纹 `spk_emb`（不传 `ref_text`）+ `task="freeform"` 或 `emotion`/`dialect`/`basic` | 保留原声辨识度，大幅改写情绪、气声、语速与演法；物理声道年龄和性别保持稳定 |
+| 混合多种音色，无需微调即可合成新的人声声线 | 两位预置音色的 192 维 `spk_emb` 做保持 L2 范数不变的线性插值 + `task="freeform"` | 支持连续滑块平滑过渡性别与质感，或混合出全新角色声线 |
+| 创建和固定跨年龄或跨性别的全新音色 | 去掉 `spk_emb`，先用 `task="voice_design"` 用文字描述生成基础声线，再提取 `spk_emb` 存为 `.npy` | 不再受原参考人声的音高与年龄限制（实测基频可横跨 82 Hz 至 441 Hz），保存后可像官方预设一样重复调用 |
+| 通过音色后处理扩展自由度并固定音色 | 先生成基础音色 → `ffmpeg` DSP 后处理（金属/电台/升调）→ 作为 `ref_audio` + `ref_text` 做 `task="seed"` 音色模仿 | 借助 AudioVAE 声学续写直接将后处理质感迁移到任意新台词，无需每句重复做 DSP |
 
 #### 步骤 5.1: 基于预设音色调整人设与演法（`spk_emb` + `freeform`，不传 `ref_text`）
 
-当希望保留某位预置角色（如 `灵小柔`、`灵楷`、`悟空`）的声底，同时大幅改写角色语气或戏路时，应先生成一段中性基准音频并提取 192 维 `spk_emb`，随后仅传 `spk_emb`（不传 `ref_text`，避免 VAE 声学 ICL 锁死原语速和情绪）配合 `task="freeform"` 的自由描述。
+当希望保留某位预置角色（如 `灵小柔`、`灵楷`、`悟空`）的基础声线，同时大幅改写角色语气或风格时，应先生成一段中性参考音频并提取 192 维 `spk_emb`，随后仅传 `spk_emb`（不传 `ref_text`，避免 AudioVAE 延续参考音频原有的语速和情绪）配合 `task="freeform"` 的自由描述。
 
 实测验证：以 `灵小柔`（基准中位基频 235.8 Hz）为例，保持同一声纹向量不变，可稳定切换为傲娇二次元少女、慢速冷艳御姐、带 `[Sigh]` 气声的娇憨猫娘、川渝方言，或用 `task="basic"`/`"emotion"` 精确调控基频（`pitch="高"` 升至 277.4 Hz，`emotion="恐惧"` 降至 163.3 Hz）。
 
@@ -747,13 +750,13 @@ tts = load_model("mlx-community/Ming-3.0-tts-tiny-8bit")
 OUT_ADV = Path("outputs/ming_tts_advanced")
 OUT_ADV.mkdir(parents=True, exist_ok=True)
 
-# 1. 生成预置音色基准锚点音频（无需手动准备外部素材）
+# 1. 生成预置音色的中性参考音频（无需手动准备外部素材）
 anchor_text = "傍晚的风从山口吹过来，远处的云慢慢染成了金色。"
 anchor = next(tts.generate(text=anchor_text, task="ip", voice="灵小柔", cfg_scale=1.7, ddpm_steps=20, temperature=0.25, seed=42))
 anchor_wav = OUT_ADV / "base_lingxiaorou.wav"
 write(str(anchor_wav), anchor.audio, anchor.sample_rate)
 
-# 2. 同一声底 + 不同 freeform 角色调整词（只传 ref_audio 抽取 spk_emb，不传 ref_text）
+# 2. 同一参考声纹 + 不同 freeform 角色调整词（只传 ref_audio 抽取 spk_emb，不传 ref_text）
 personas = [
     (
         "va_tsundere.wav",
@@ -787,17 +790,17 @@ for fname, line, style_desc in personas:
     print(f"saved {fname} | dur={res.audio_duration}")
 ```
 
-实机试听对比（均为同一 `灵小柔` 声纹底座，由 `Ming-3.0-tts-tiny-8bit` 合成）：
+实机试听对比（均为同一 `灵小柔` 参考声纹，由 `Ming-3.0-tts-tiny-8bit` 合成）：
 
-| 角色演法调整 | 试听播放器 | 音频文件 |
-| :--- | :--- | :--- |
-| `灵小柔` 声底 + 傲娇二次元少女声优 | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/morph-va-tsundere.mp3"></audio> | [morph-va-tsundere.mp3](../../../resources/assets/ming-3.0-tts/morph-va-tsundere.mp3) |
-| `灵小柔` 声底 + 冷艳反派御姐声优 | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/morph-va-queen.mp3"></audio> | [morph-va-queen.mp3](../../../resources/assets/ming-3.0-tts/morph-va-queen.mp3) |
-| `灵小柔` 声底 + 撒娇气声猫娘（含 `[Sigh]`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/morph-catgirl.mp3"></audio> | [morph-catgirl.mp3](../../../resources/assets/ming-3.0-tts/morph-catgirl.mp3) |
+| 角色演法调整 | 试听与音频文件 |
+| :--- | :--- |
+| `灵小柔` 声纹 + 傲娇二次元少女声优 | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/morph-va-tsundere.mp3"></audio><br>[morph-va-tsundere.mp3](../../../resources/assets/ming-3.0-tts/morph-va-tsundere.mp3) |
+| `灵小柔` 声纹 + 冷艳反派御姐声优 | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/morph-va-queen.mp3"></audio><br>[morph-va-queen.mp3](../../../resources/assets/ming-3.0-tts/morph-va-queen.mp3) |
+| `灵小柔` 声纹 + 撒娇气声猫娘（含 `[Sigh]`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/morph-catgirl.mp3"></audio><br>[morph-catgirl.mp3](../../../resources/assets/ming-3.0-tts/morph-catgirl.mp3) |
 
 #### 步骤 5.2: 高级用法：混合多种音色
 
-CAMPPlus 输出的 `spk_emb` 是 192 维浮点向量。对两位不同预设音色的向量做 L2 范数保持线性插值（`alpha * v1 + (1 - alpha) * v2`），即可在不做任何模型微调的前提下，连续调节男女声倾向或混合出全新的原创角色声线。
+CAMPPlus 输出的 `spk_emb` 是 192 维浮点向量。对两位不同预置音色的向量做保持 L2 范数不变的线性插值（`alpha * v1 + (1 - alpha) * v2`），即可在不做任何模型微调的前提下，连续调节男女声倾向或混合出全新的原创角色声线。
 
 实测将 `灵小柔`（235.8 Hz）与 `灵楷`（108.1 Hz）按 `0.75 / 0.50 / 0.25` 连续混合，声音依次从清亮女声过渡到柔和中性声，再跨越性别边界变为比原 `灵楷` 更轻盈的年轻男声；将 `0.5 灵楷 + 0.5 悟空` 叠加江湖说书人调整词，则产出辨识度很高的武侠评书老生音色。
 
@@ -808,7 +811,7 @@ from mlx_audio.tts.models.lingv3_tts.speaker import SPEAKER_SUBPATH, SpeakerEnco
 # 借助模型目录内置的原生 MLX CAMPPlus 编码器提取 192 维声纹向量
 spk_enc = SpeakerEncoder(tts._speaker_path if hasattr(tts, "_speaker_path") else Path(tts.config.model_path) / SPEAKER_SUBPATH)
 
-# 先为 灵楷、悟空 各生成一段基准锚点音频（复用上一步的 base_lingxiaorou.wav）
+# 先为 灵楷、悟空 各生成一段中性参考音频（复用上一步的 base_lingxiaorou.wav）
 for vname, fname in [("灵楷", "base_lingkai.wav"), ("悟空", "base_wukong.wav")]:
     r_base = next(tts.generate(text=anchor_text, task="ip", voice=vname, cfg_scale=1.7, ddpm_steps=20, temperature=0.25, seed=42))
     write(str(OUT_ADV / fname), r_base.audio, r_base.sample_rate)
@@ -852,15 +855,15 @@ write(str(OUT_ADV / "blend_wuxia_storyteller.wav"), res_story.audio, res_story.s
 
 混合音色实机试听样本：
 
-| 插值比例与组合 | 试听播放器 | 音频文件 |
-| :--- | :--- | :--- |
-| 连续滑块 75% `灵小柔` + 25% `灵楷`（清亮偏柔女声） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/blend-slider-75.mp3"></audio> | [blend-slider-75.mp3](../../../resources/assets/ming-3.0-tts/blend-slider-75.mp3) |
-| 连续滑块 25% `灵小柔` + 75% `灵楷`（清亮年轻男声） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/blend-slider-25.mp3"></audio> | [blend-slider-25.mp3](../../../resources/assets/ming-3.0-tts/blend-slider-25.mp3) |
-| 角色混合 50% `灵楷` + 50% `悟空` + 江湖说书老人 | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/blend-wuxia-storyteller.mp3"></audio> | [blend-wuxia-storyteller.mp3](../../../resources/assets/ming-3.0-tts/blend-wuxia-storyteller.mp3) |
+| 插值比例与组合 | 试听与音频文件 |
+| :--- | :--- |
+| 连续滑块 75% `灵小柔` + 25% `灵楷`（清亮偏柔女声） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/blend-slider-75.mp3"></audio><br>[blend-slider-75.mp3](../../../resources/assets/ming-3.0-tts/blend-slider-75.mp3) |
+| 连续滑块 25% `灵小柔` + 75% `灵楷`（清亮年轻男声） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/blend-slider-25.mp3"></audio><br>[blend-slider-25.mp3](../../../resources/assets/ming-3.0-tts/blend-slider-25.mp3) |
+| 角色混合 50% `灵楷` + 50% `悟空` + 江湖说书老人 | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/blend-wuxia-storyteller.mp3"></audio><br>[blend-wuxia-storyteller.mp3](../../../resources/assets/ming-3.0-tts/blend-wuxia-storyteller.mp3) |
 
 #### 步骤 5.3: 高级用法：创建和固定音色
 
-实测对照表明，带有 `spk_emb` 锚点时，声带年龄难以发生根本变化（例如 `灵小柔` 声底演四岁幼儿仍停留在 242.3 Hz）。如果需要彻底跨年龄或跨角色重塑物理声道（如八十岁苍老老爷爷、四岁奶声幼童、元气动漫少女或反派低音炮大叔），正确流程是先去掉 `spk_emb`，用 `task="voice_design"` 生成满意的锚点音频，再反向提取 CAMPPlus `spk_emb` 存为 `.npy` 文件，此后即可作为自定义预设音色长期复用。
+实测对照表明，传入参考声纹 `spk_emb` 时，声带年龄难以发生根本变化（例如用 `灵小柔` 的基础声线演四岁幼儿仍停留在 242.3 Hz）。如果需要从头生成年龄或性别差异较大的声线（例如高龄老人、幼儿，或音高与原参考说话人明显不同的角色），正确流程是先去掉 `spk_emb`，用 `task="voice_design"` 生成满意的参考音频，再从这段音频中提取 CAMPPlus 声纹向量存为 `.npy` 文件，此后即可作为自定义预设音色长期复用。
 
 ```{code-cell}
 # 1. 无声纹束缚，用 voice_design 彻底重塑声道（建议收敛 temperature=0.2 与合理 max_tokens 防尾段拖音）
@@ -897,16 +900,16 @@ write(str(OUT_ADV / "custom_toddler_reuse.wav"), reused.audio, reused.sample_rat
 
 纯 `voice_design` 创建音色试听样本：
 
-| 创建的声道与实测基频 | 试听播放器 | 音频文件 |
-| :--- | :--- | :--- |
-| 八十岁苍老老爷爷（中位基频 F0 82.0 Hz） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/design-grandpa-82hz.mp3"></audio> | [design-grandpa-82hz.mp3](../../../resources/assets/ming-3.0-tts/design-grandpa-82hz.mp3) |
-| 四岁奶声幼童（中位基频 F0 441.0 Hz） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/design-toddler-441hz.mp3"></audio> | [design-toddler-441hz.mp3](../../../resources/assets/ming-3.0-tts/design-toddler-441hz.mp3) |
+| 创建的声道与实测基频 | 试听与音频文件 |
+| :--- | :--- |
+| 高龄老人男声（中位基频 F0 82.0 Hz） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/design-grandpa-82hz.mp3"></audio><br>[design-grandpa-82hz.mp3](../../../resources/assets/ming-3.0-tts/design-grandpa-82hz.mp3) |
+| 四岁幼儿童声（中位基频 F0 441.0 Hz） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/design-toddler-441hz.mp3"></audio><br>[design-toddler-441hz.mp3](../../../resources/assets/ming-3.0-tts/design-toddler-441hz.mp3) |
 
 #### 步骤 5.4: 高级用法：通过音色后处理，扩展自由度并固定音色
 
-对于超出神经人声模型自由度的非标准音色（例如科幻金属电子机器人、老式窄带收音机播音员、大幅升调的卡通小精灵），可以走三步流水线：先捏基础音色 → 用 `ffmpeg` DSP 加上目标声学质感（并裁去尾段静音）→ 把处理后的音频与对应文本作为 `(ref_audio, ref_text)` 传入 `task="seed"` 做音色模仿。
+对于超出神经人声模型自由度的非标准音色（例如科幻金属电子机器人、老式窄带收音机播音员、大幅升调的卡通小精灵），可以走三步流程：先生成基础音色 → 用 `ffmpeg` DSP 加上目标声学质感（并裁去尾段静音）→ 把处理后的音频与对应文本作为 `(ref_audio, ref_text)` 传入 `task="seed"` 做音色模仿。
 
-因为 `task="seed"` 会直接将参考音频编码进 AudioVAE 的声学潜变量上下文，实测不仅能把机器人金属谐振、复古收音机窄带滤波和 1.28 倍升调小精灵声线稳定迁移到全新台词上，还相当于把这段后处理后的音频「固定」成了一个可反复调用的新音色资产，后续生成新句子无需再重复执行 `ffmpeg`：
+因为 `task="seed"` 会直接将参考音频编码进 AudioVAE 的声学潜变量上下文，实测不仅能把机器人金属谐振、复古收音机窄带滤波和 1.28 倍升调小精灵声线稳定迁移到全新台词上，还相当于把这段后处理后的音频「固定」成了一个可反复调用的参考音色文件，后续生成新句子无需再重复执行 `ffmpeg`：
 
 ```{code-cell}
 import subprocess
@@ -999,11 +1002,11 @@ write(str(OUT_ADV / "dsp_elf_cloned.wav"), r_elf_cloned.audio, r_elf_cloned.samp
 
 三组「DSP 后处理参考音 → 直接音色模仿说新台词」实机对比试听（右侧合成音频均未再经过 `ffmpeg`）：
 
-| 音色类型与后处理方式 | DSP 参考锚点 | 模型直接模仿出的全新台词 |
+| 音色类型与后处理方式 | 经过后处理的参考音频 | 模型直接模仿出的全新台词 |
 | :--- | :--- | :--- |
-| 科幻机械机器人（金属 `flanger` + 带通） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/dsp-robot-ref.mp3"></audio> | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/dsp-robot-cloned.mp3"></audio> |
-| 复古收音机广播员（450–2400 Hz 窄带压缩） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/dsp-radio-ref.mp3"></audio> | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/dsp-radio-cloned.mp3"></audio> |
-| 升调森林小精灵（1.28× 升调 + 裁尾） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/dsp-elf-ref.mp3"></audio> | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-tts/dsp-elf-cloned.mp3"></audio> |
+| 科幻机械机器人（金属 `flanger` + 带通） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/dsp-robot-ref.mp3"></audio><br>[dsp-robot-ref.mp3](../../../resources/assets/ming-3.0-tts/dsp-robot-ref.mp3) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/dsp-robot-cloned.mp3"></audio><br>[dsp-robot-cloned.mp3](../../../resources/assets/ming-3.0-tts/dsp-robot-cloned.mp3) |
+| 复古收音机广播员（450–2400 Hz 窄带压缩） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/dsp-radio-ref.mp3"></audio><br>[dsp-radio-ref.mp3](../../../resources/assets/ming-3.0-tts/dsp-radio-ref.mp3) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/dsp-radio-cloned.mp3"></audio><br>[dsp-radio-cloned.mp3](../../../resources/assets/ming-3.0-tts/dsp-radio-cloned.mp3) |
+| 升调森林小精灵（1.28× 升调 + 裁尾） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/dsp-elf-ref.mp3"></audio><br>[dsp-elf-ref.mp3](../../../resources/assets/ming-3.0-tts/dsp-elf-ref.mp3) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/dsp-elf-cloned.mp3"></audio><br>[dsp-elf-cloned.mp3](../../../resources/assets/ming-3.0-tts/dsp-elf-cloned.mp3) |
 
 +++
 
@@ -1012,11 +1015,11 @@ write(str(OUT_ADV / "dsp_elf_cloned.wav"), r_elf_cloned.audio, r_elf_cloned.samp
 - 长文本输出被提前截断：`model.generate()` 默认上限为 250 个声学步（约 20 秒音频）。合成长段落或播客对话时需显式调大 `max_tokens`（或 `max_decode_steps`），整体需落在 4096 位置预算内。
 - 参考音频克隆提前在约 1 秒处停止：若 `ref_audio` 末尾保留了较长静音或呼吸停顿，声学续写可能触发 `stop_head` 在最短步数（13 步，约 1.04 秒）提前结束；用 `ffmpeg` 裁掉尾段静音（或更换 `seed`）即可恢复完整合成。
 - 参考音频包含背景音乐（BGM）：`seed` / `clone` 与 `podcast` 基于声学潜变量续写，若参考片段本身带有配乐，合成音频往往也会延续类似背景音乐；需要纯净人声时应优先选取无配乐的干声片段，或先做人声分离。
-- 数字与英文缩写读法偏差：`mlx-audio` 直通原始文本，未内置 FST 文本正则化。对日期、小数、符号或缩写有严格读法要求时，建议在输入前转为中文读音或英文完整拼写。
+- 数字与英文缩写读法偏差：`mlx-audio` 直接将原始文本送入模型，未内置 FST 文本正则化。对日期、小数、符号或缩写有严格读法要求时，建议在输入前转为中文读音或英文完整拼写。
 - 任务参数冲突报错：结构化控制参数按 `task` 严格互斥（例如 `dialect`、`emotion`、`basic` 不接受 `ref_text`）。单次请求只传递当前任务允许的字段。
 - 16GB Mac 内存紧张：实测 `tiny-bf16` 峰值占用达 17.06 GiB，在 16GB 机型上会触发大量 Swap，建议改用 `tiny-8bit`（约 10.18 GiB）、`tiny-4bit`（约 6.50 GiB）或 `0.5B-bf16`（约 2.95 GiB）。
 - 启动 HTTP 服务提示缺少 `uvicorn` 或 `fastapi`：默认安装的 `mlx-audio` 不包含 Web 服务依赖，需执行 `uv pip install -U "mlx-audio[server]"` 补装。
 - 加载 `0.5B-bf16` 时控制台出现 `transformers` 类型提示：`You are using a model of type 'dense' to instantiate a model of type ''` 为配置字段告警，不影响实际音频合成。
-- 合成音频出现金属音或高频齿音尖刺：经频谱实测与 AudioVAE `BF16` / `FP32` 对比排查，金属音主因不是 AudioVAE 本身，而是同时推高 `cfg_scale`（`>= 2.7`）与 `temperature`（`>= 0.8`）将低能量气音推离潜变量流形，或将高 CFG 合成音二次作为 `ref_audio` 导致约 8 kHz 窄带峰正反馈放大。将参数降至 `cfg_scale=1.6~1.8, temperature=0.0~0.3, ddpm_steps=20` 并使用真实干声或低 CFG 母带即可消除。
-- 零样本克隆未能完全复刻特定说话人的极端音素咬字习惯（如重送气爆破音或强地域口音）：`Ming-3.0-tts` 的 AudioVAE 帧率为 12.5 Hz（80 ms / 帧），且 CAMPPlus 192 维声纹为时间平均池化，零样本模式擅长还原音色与宏观节奏，对 15–40 ms 级亚音素辅音习惯会向标准语音先验平滑。若需深度复刻特定说话人的咬字风格，可在 CUDA 环境使用上游 `inclusionAI/Ming-3.0-tts` 仓库 `sft/` 提供的 LoRA / SFT 管线对 `Ming-3.0-tts-0.5b` 做单人微调。
+- 合成音频出现金属音或高频齿音尖刺：经频谱实测与 AudioVAE `BF16` / `FP32` 对比排查，金属音主因不是 AudioVAE 本身，而是同时调高 `cfg_scale`（`>= 2.7`）与 `temperature`（`>= 0.8`）导致音量较轻的气声偏离 AudioVAE 正常的声学分布范围，或者把在较高 `cfg_scale` 下生成的音频再次当作 `ref_audio` 输入，使原音频里 8 kHz 附近的尖锐杂音在后续生成中越放越大。将参数调低到 `cfg_scale=1.6~1.8, temperature=0.0~0.3, ddpm_steps=20`，并改用真实录制的干声或在较低 `cfg_scale` 下生成的参考音频，即可消除金属音。
+- 零样本克隆未能完全复刻特定说话人特殊的发音习惯（例如很重的送气爆破音，或带有明显地域特色的口音）：`Ming-3.0-tts` 的 AudioVAE 帧率为 12.5 Hz（80 ms / 帧），且 CAMPPlus 192 维声纹为时间平均池化，零样本模式擅长还原音色与宏观节奏，对持续仅 15 至 40 毫秒的辅音发音细节，容易被模型平滑成标准读音。若需深度复刻特定说话人的发音习惯，可在 CUDA 环境使用上游 `inclusionAI/Ming-3.0-tts` 仓库 `sft/` 提供的 LoRA / SFT 微调脚本对 `Ming-3.0-tts-0.5b` 做单人微调。
 - 端口冲突：`mlx_audio.server` 默认监听 `8000`，若本地已有服务占用该端口，可在启动命令中修改 `--port 8081` 并同步调整客户端请求地址。

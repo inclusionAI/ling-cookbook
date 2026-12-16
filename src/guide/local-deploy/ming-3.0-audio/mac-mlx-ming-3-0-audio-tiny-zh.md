@@ -51,7 +51,10 @@ limitations under the License.
 
 <br><br>
 
-Ming-3.0-audio-tiny 是 9.3B 总参 / 2.7B 激活的端到端音频语言模型，单权重覆盖语音转写、音频理解问答、长音频赏析、思考推理、纯文本对话以及 44.1 kHz 语音回复。内置的 Qwen2 Talker 语音合成模块按需懒加载，仅在请求 `spoken_dialogue` 或 `tts` 任务时载入内存。
+> [!NOTE]
+> 在 GitHub 网页端浏览 `.ipynb` 时，`<audio>` 内嵌播放器会被自动过滤；如需在网页端直接播放全部试听样本，可通过 [nbviewer 在线阅览本指南](https://nbviewer.org/github/inclusionAI/ling-cookbook/blob/main/guide/local-deploy/ming-3.0-audio/mac-mlx-ming-3-0-audio-tiny-zh.ipynb) 或在本地 JupyterLab 中打开。
+
+Ming-3.0-audio-tiny 是 9.3B 总参 / 2.7B 激活的端到端音频语言模型，单套权重同时支持语音转写、音频理解问答、长音频赏析、思考推理、纯文本对话以及 44.1 kHz 语音回复。内置的 Qwen2 Talker 语音合成模块仅在需要时加载，只有在请求 `spoken_dialogue` 或 `tts` 任务时才会载入内存。
 
 本指南以自然科学问答、生活对话与音乐赏析为示例场景，演示在 Apple Silicon Mac 上通过 `mlx-audio`（`mlx_audio.sts` 模块）部署并验证 `Ming-3.0-audio-tiny` 的 6 种任务模式与参数边界。权重内置原生 MLX CAMPPlus 声纹编码器（`talker/speaker_encoder/campplus.safetensors`），参考音频音色克隆不依赖 PyTorch、FLA 或 ONNX Runtime。
 
@@ -75,20 +78,20 @@ Ming-3.0-audio-tiny 是 9.3B 总参 / 2.7B 激活的端到端音频语言模型�
 
 ---
 
-### 任务选型与参数分层解析
+### 任务模式选择与参数生效范围
 
-`Ming-3.0-audio-tiny` 在一个模型入口下暴露 6 种 `task` 模式，但底层由 Thinker（多模态理解与文本生成）和 Talker（声学合成）两个阶段组成。理清任务路由与参数作用范围，可以避免多数调用误区。
+`Ming-3.0-audio-tiny` 通过同一个调用入口提供 6 种 `task` 模式，底层由 Thinker（多模态理解与文本生成）和 Talker（声学合成）两个阶段组成。理清任务路由与参数生效范围，可以避免多数调用误区。
 
 #### 6 种任务模式对照
 
 | `task` 取值 | 典型输入 | 输出形态 | 是否加载 Talker | 内部消息拼装与适用场景 |
 | :--- | :--- | :--- | :---: | :--- |
-| `asr` | `audio`（可选自定义 `text`） | 纯文本转写 | 否 | 构造 `[audio, text or ASR_INSTRUCTION]`，输出时自动剥离 `<语种>\t` 前缀；支持在 `text` 中拼接 `Hotwords: ...` 实现热词偏置 |
-| `audio_understanding` | `audio` + `text`，或 `messages` | 文本分析与摘要 | 否 | 构造 `[text, audio]`；适合音乐编排分析、多说话人播客总结、副语言与情绪感知、多音频对比 |
+| `asr` | `audio`（可选自定义 `text`） | 纯文本转写 | 否 | 构造 `[audio, text or ASR_INSTRUCTION]`，输出时自动剥离 `<语种>\t` 前缀；支持在 `text` 中拼接 `Hotwords: ...` 来提高专有名词的识别准确度 |
+| `audio_understanding` | `audio` + `text`，或 `messages` | 文本分析与摘要 | 否 | 构造 `[text, audio]`；适合音乐编排分析、多说话人播客总结、副语言与情绪理解、多音频对比 |
 | `speech_to_text` | 仅 `audio`（或 `messages`） | 文本回答 | 否 | 语音提问直接转文本回复，无需额外 `text` 指令，且省去约 3.0 GB 的 Talker 内存占用 |
 | `text` | 仅 `text`（或纯文本 `messages`） | 文本回答 | 否 | 纯文本对话或开启 `thinking=True` 进行分步推理，不触发音频编码器 |
-| `spoken_dialogue` | `audio`（可选 `text`）或 `messages` | 文本 + 44.1 kHz 语音 | 是（懒加载） | Thinker 生成回复文本后交由 Talker 合成语音；开启 `thinking=True` 时思考过程留在 `result.reasoning`，仅朗读 `result.text` |
-| `tts` | 仅非空 `text`（禁止传入 `audio`/`messages`） | 44.1 kHz 语音 | 是（懒加载） | 完全跳过 Thinker（`prompt_tokens=0`），将 `text` 直接送入内置 Talker 合成；适合模型已驻留内存时的直接配音 |
+| `spoken_dialogue` | `audio`（可选 `text`）或 `messages` | 文本 + 44.1 kHz 语音 | 是（按需加载） | Thinker 生成回复文本后交由 Talker 合成语音；开启 `thinking=True` 时思考过程留在 `result.reasoning`，仅朗读 `result.text` |
+| `tts` | 仅非空 `text`（禁止传入 `audio`/`messages`） | 44.1 kHz 语音 | 是（按需加载） | 完全跳过 Thinker（`prompt_tokens=0`），将 `text` 直接送入内置 Talker 合成语音；适合模型已载入内存时的直接配音 |
 
 #### 参数作用范围与实测边界
 
@@ -102,13 +105,13 @@ Ming-3.0-audio-tiny 是 9.3B 总参 / 2.7B 激活的端到端音频语言模型�
   - `system_prompt`：为单轮或 `messages` 前置系统提示词（若 `messages[0]` 已为 `system` 角色则会报错冲突）。
 - Talker 合成参数（仅在 `spoken_dialogue` 与 `tts` 阶段生效）：
   - `voice`（默认 `"US_James"`）：未提供 `ref_audio` 和 `spk_emb` 时，内部通过 `ming3_instruction(ip=voice)` 指定角色音色，实测中文可用 `灵小柔`、`灵楷`，英文可用 `US_James`。
-  - `ref_audio`、`ref_text`、`spk_emb`：传入 `ref_audio` 时自动调用内置 CAMPPlus 提取声纹向量实现零样本克隆；配合 `ref_text` 可提升跨句韵律贴合度（仅传 `ref_text` 不传 `ref_audio` 会抛出 `ValueError`）。
+  - `ref_audio`、`ref_text`、`spk_emb`：传入 `ref_audio` 时自动调用内置 CAMPPlus 提取声纹向量实现零样本克隆；配合 `ref_text` 可提升语气和停顿与参考音频的接近程度（仅传 `ref_text` 不传 `ref_audio` 会抛出 `ValueError`）。
   - `max_talker_steps`（默认 `1000`）：限制 Talker 声学生成步数上限，回复文字较长导致语音尾音截断时调大此值。
 - 不会被 `model.generate(...)` 透传的参数（源码级注意项）：
-  - `ming_v3_audio.Model.generate()` 签名包含 `**kwargs` 但内部未将其转发给 Thinker 或 Talker。通过通用 CLI `mlx_audio.sts.generate` 传入的 `--instruct`、`--audio-temperature`、`--top-k`，或在 Python 中传入 `hotwords=`、`cfg_scale=`、`ddpm_steps=`，均会被静默忽略且不报错。
+  - `ming_v3_audio.Model.generate()` 签名包含 `**kwargs` 但内部未将其转发给 Thinker 或 Talker。通过通用 CLI `mlx_audio.sts.generate` 传入的 `--instruct`、`--audio-temperature`、`--top-k`，或在 Python 中传入 `hotwords=`、`cfg_scale=`、`ddpm_steps=`，均会被直接忽略且不报错。
   - 若需要精细调节 Talker 的 `cfg_scale`、`ddpm_steps`、方言或情感指令，可直接访问 `model._get_talker()`（见步骤 5.3），或在独立配音场景改用专用的 `Ming-3.0-tts` 模型。
-- 短音频提示词路由现象：
-  - 在 2 至 3 秒的极短语音上，若 `audio_understanding` 在 `thinking=False` 下使用含「判断语种」或过于宽泛的提示词，模型可能退化为极简转写输出。对短语音做意图或语气分析时建议开启 `thinking=True`；如果只需要直接回答语音中的问题，应直接选用 `task="speech_to_text"` 或 `task="spoken_dialogue"`。
+- 短音频下的提示词注意项：
+  - 在 2 至 3 秒的极短语音上，若 `audio_understanding` 在 `thinking=False` 下使用含「判断语种」或过于宽泛的提示词，模型可能只输出简短的语音转写结果。对短语音做意图或语气分析时建议开启 `thinking=True`；如果只需要直接回答语音中的问题，应直接选用 `task="speech_to_text"` 或 `task="spoken_dialogue"`。
 
 +++
 
@@ -155,7 +158,7 @@ Python: 3.12.14 | mlx: 0.32.5 | mlx-audio: 0.6.11
 
 示例提问原声试听（`sample_rainbow.wav`：「为什么雨后的天空经常会出现彩虹？」）：
 
-<audio controls preload="metadata" src="../../../resources/assets/ming-3.0-audio/input-question-rainbow.mp3"></audio> · [input-question-rainbow.mp3](../../../resources/assets/ming-3.0-audio/input-question-rainbow.mp3)
+<audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-audio/input-question-rainbow.mp3"></audio> · [input-question-rainbow.mp3](../../../resources/assets/ming-3.0-audio/input-question-rainbow.mp3)
 
 首次运行命令会自动下载权重（BF16 19 GB，8-bit 12 GB，4-bit 8.2 GB）。如果未指定 `--output-path`，CLI 会默认在 `--audio` 所在目录写出 `<原文件名>_output.txt`（使用 `--messages` 时默认写入当前目录 `sts_output.txt`）。
 
@@ -239,11 +242,11 @@ Saved: outputs/ming_audio_samples/sample_rainbow_output.txt
 
 +++
 
-### 步骤 3: 验证核心任务（Python SDK 全任务测试）
+### 步骤 3: 验证 6 种任务模式（Python SDK 全任务测试）
 
 下面以 `mlx-community/Ming-3.0-audio-tiny-8bit` 为例（可按内存替换为 `-bf16` 或 `-4bit`，或直接填写本地目录路径），逐项验证 6 种 `task` 模式与关键参数效果。
 
-#### 步骤 3.1: 语音转写（`asr`、含热词偏置）与语音问答（`speech_to_text`）
+#### 步骤 3.1: 语音转写（`asr`，支持传入词汇表）与语音问答（`speech_to_text`）
 
 `asr` 模式不接收 `hotwords` 关键字参数，但可通过在 `ASR_INSTRUCTION` 后拼接 `Hotwords: ...` 传入科普术语或生僻词；`speech_to_text` 直接理解语音内容并以文本作答，不触发 Talker 加载。
 
@@ -266,7 +269,7 @@ res_stt = model.generate(AUDIO_PATH, task="speech_to_text", max_new_tokens=128)
 print(f"[speech_to_text] ({res_stt.processing_time:.2f}s) {res_stt.text}")
 print("talker loaded:", model._talker is not None)
 
-# 如需专有术语偏置，可在 ASR_INSTRUCTION 后拼接 Hotwords 列表
+# 如需提高专有术语的识别准确度，可在 ASR_INSTRUCTION 后拼接 Hotwords 列表
 hotword_prompt = f"{ASR_INSTRUCTION} Hotwords: 彩虹, 折射, 色散"
 res_asr_hw = model.generate(AUDIO_PATH, task="asr", text=hotword_prompt, no_repeat_ngram_size=10)
 print(f"[asr + hotwords] {res_asr_hw.text}")
@@ -362,9 +365,9 @@ print("[text]\n", res_think.text)
 结论：雷暴大约距离我们 2040 米（约 2 公里）。
 ```
 
-#### 步骤 3.4: 端到端语音回复（`spoken_dialogue`）与直出合成（`tts`）
+#### 步骤 3.4: 端到端语音回复（`spoken_dialogue`）与直接合成语音（`tts`）
 
-请求 `spoken_dialogue` 或 `tts` 时，模型按需加载内置 Qwen2 Talker 并输出 44.1 kHz 语音。下面分别演示预置音色回复、开启 `thinking=True` 静默思考后口语回复、参考音频零样本克隆以及跳过 Thinker 的直接 `tts` 合成：
+请求 `spoken_dialogue` 或 `tts` 时，模型按需加载内置 Qwen2 Talker 并输出 44.1 kHz 语音。下面分别演示预置音色回复、开启 `thinking=True` 静默思考后口语回复、参考音频零样本克隆以及跳过 Thinker 的直接 `tts` 语音合成：
 
 ```{code-cell}
 import numpy as np
@@ -428,7 +431,7 @@ res_clone = model.generate(
 )
 save_and_report("spoken_dialogue_zh_clone", res_clone, OUT_DIR / "dlg_zh_clone.wav")
 
-# 4. 跳过 Thinker 的直出 TTS（中文男声 灵楷 / 英文男声 US_James）
+# 4. 跳过 Thinker 直接合成语音（中文男声 灵楷 / 英文男声 US_James）
 res_lk = model.generate(
     text="清晨的露珠挂在叶尖上，阳光照过来就像一颗小小的水晶球。",
     task="tts",
@@ -461,13 +464,13 @@ save_and_report("tts_us_james", res_en, OUT_DIR / "tts_us_james.wav")
 
 实机合成样音试听（由本机 `Ming-3.0-audio-tiny-8bit` 生成并转码为 128 kbps MP3）：
 
-| 模式与音色 | 在线试听 | 音频文件 |
-| :--- | :--- | :--- |
-| `spoken_dialogue`（预置女声 `灵小柔`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-audio/spoken-dialogue-lingxiaorou.mp3"></audio> | [spoken-dialogue-lingxiaorou.mp3](../../../resources/assets/ming-3.0-audio/spoken-dialogue-lingxiaorou.mp3) |
-| `spoken_dialogue` + `thinking=True`（静默思考后口语科普） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-audio/spoken-dialogue-thinking-lingxiaorou.mp3"></audio> | [spoken-dialogue-thinking-lingxiaorou.mp3](../../../resources/assets/ming-3.0-audio/spoken-dialogue-thinking-lingxiaorou.mp3) |
-| `spoken_dialogue` + `ref_audio`（内置 CAMPPlus 中文男声克隆） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-audio/spoken-dialogue-zh-clone.mp3"></audio> | [spoken-dialogue-zh-clone.mp3](../../../resources/assets/ming-3.0-audio/spoken-dialogue-zh-clone.mp3) |
-| `tts` 直出（预置中文男声 `灵楷`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-audio/direct-tts-lingkai.mp3"></audio> | [direct-tts-lingkai.mp3](../../../resources/assets/ming-3.0-audio/direct-tts-lingkai.mp3) |
-| `tts` 直出（预置英文男声 `US_James`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-audio/direct-tts-us-james.mp3"></audio> | [direct-tts-us-james.mp3](../../../resources/assets/ming-3.0-audio/direct-tts-us-james.mp3) |
+| 模式与音色 | 试听与音频文件 |
+| :--- | :--- |
+| `spoken_dialogue`（预置女声 `灵小柔`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-audio/spoken-dialogue-lingxiaorou.mp3"></audio><br>[spoken-dialogue-lingxiaorou.mp3](../../../resources/assets/ming-3.0-audio/spoken-dialogue-lingxiaorou.mp3) |
+| `spoken_dialogue` + `thinking=True`（静默思考后口语科普） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-audio/spoken-dialogue-thinking-lingxiaorou.mp3"></audio><br>[spoken-dialogue-thinking-lingxiaorou.mp3](../../../resources/assets/ming-3.0-audio/spoken-dialogue-thinking-lingxiaorou.mp3) |
+| `spoken_dialogue` + `ref_audio`（内置 CAMPPlus 中文男声克隆） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-audio/spoken-dialogue-zh-clone.mp3"></audio><br>[spoken-dialogue-zh-clone.mp3](../../../resources/assets/ming-3.0-audio/spoken-dialogue-zh-clone.mp3) |
+| `tts` 直接合成（预置中文男声 `灵楷`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-audio/direct-tts-lingkai.mp3"></audio><br>[direct-tts-lingkai.mp3](../../../resources/assets/ming-3.0-audio/direct-tts-lingkai.mp3) |
+| `tts` 直接合成（预置英文男声 `US_James`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-audio/direct-tts-us-james.mp3"></audio><br>[direct-tts-us-james.mp3](../../../resources/assets/ming-3.0-audio/direct-tts-us-james.mp3) |
 
 #### 步骤 3.5: 多音频对比输入（`messages` 格式）
 
@@ -605,7 +608,7 @@ for label, repo in TEST_MODELS:
 
 实测基准汇总表（Apple M5 Pro 48GB，`mlx 0.32.5`，`mlx-audio 0.6.11`）：
 
-| 量化规格 | 磁盘体积 | 加载耗时 (s) | 仅 Thinker 问答耗时 (s) | Thinker 峰值内存 (GB) | 首次语音回复冷耗时 (s) | 热态语音回复耗时 (s) | 含 Talker 峰值内存 (GB) |
+| 量化规格 | 磁盘体积 | 加载耗时 (s) | 仅 Thinker 问答耗时 (s) | Thinker 峰值内存 (GB) | 首次语音回复耗时（含加载 Talker）(s) | 热态语音回复耗时 (s) | 含 Talker 峰值内存 (GB) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | BF16 全精度 | 19 GB | 3.94 | 5.17 | 17.29 | 7.74（输出 8.80s 音频） | 4.63（输出 8.90s 音频） | 20.30 |
 | 8-bit 量化 | 12 GB | 1.95 | 0.56 | 9.90 | 3.42（输出 8.80s 音频） | 2.99（输出 8.90s 音频） | 12.91 |
@@ -615,16 +618,16 @@ for label, repo in TEST_MODELS:
 
 +++
 
-### 步骤 5: 高级使用技巧与典型应用场景
+### 步骤 5: 高级使用技巧与扩展用法
 
-在完成常规六大任务部署后，可以结合 `Ming-3.0-audio-tiny` 的多轮 `messages` 上下文、`system_prompt` 约束以及底层 `BailingTalker2` 通道，搭建更贴近日常科普、互动学习与个性化配音的本地语音交互管线。
+在完成这 6 种常规任务部署后，可以结合 `Ming-3.0-audio-tiny` 的多轮 `messages` 上下文、`system_prompt` 约束以及底层 `BailingTalker2` 接口，实现按固定格式输出文本、多轮语音问答，以及在克隆音色的同时调整说话风格等常见需求。
 
-#### 步骤 5.1: 语音驱动结构化 JSON 输出与多轮文本追问（`speech_to_text`，省约 3.0 GB 内存）
+#### 步骤 5.1: 根据语音提问输出结构化 JSON 与多轮文本追问（`speech_to_text`，省约 3.0 GB 内存）
 
-在桌面语音卡片查询、学习笔记整理或仅需文字回复的辅助面板中，选用 `task="speech_to_text"` 可完全跳过 Talker 加载（8-bit 峰值 9.90 GB，4-bit 仅 5.95 GB）。配合 `system_prompt` 可将口语提问直接转成下游可解析的纯 JSON；配合 `messages` 交替传入 `user` 音频与 `assistant` 文本历史，即可实现跨轮指代消解。
+如果只需要根据语音提问返回文字结果，选用 `task="speech_to_text"` 可完全跳过 Talker 加载（8-bit 峰值 9.90 GB，4-bit 仅 5.95 GB）。配合 `system_prompt` 可将口语提问直接转成下游可解析的纯 JSON；配合 `messages` 交替传入 `user` 音频与 `assistant` 文本历史，即可实现多轮对话中的代词指代理解。
 
 ```{code-cell}
-# 1. system_prompt 强约束结构化 JSON 输出（不加载 Talker）
+# 1. 用 system_prompt 约束模型只输出结构化 JSON（不加载 Talker）
 res_json = model.generate(
     AUDIO_PATH,
     task="speech_to_text",
@@ -668,7 +671,7 @@ print("[multi-turn speech_to_text]", res_mt_text.text)
 
 #### 步骤 5.2: 多轮连续语音一问一答（`spoken_dialogue` + `messages`）
 
-在本地百科语音助手或亲子科普伴读场景中，只需将上一轮的 `user` 音频与模型生成的 `assistant` 文本依次写入 `messages`，把新录制的追问音频追加在末尾，并将 `task` 设为 `spoken_dialogue`，即可完成带上下文记忆的多轮语音续答（`assistant` 历史只需存文本，无需重编码历史回复音频）。
+在需要连续多轮语音追问时，只需将上一轮的 `user` 音频与模型生成的 `assistant` 文本依次写入 `messages`，把新录制的追问音频追加在末尾，并将 `task` 设为 `spoken_dialogue`，即可完成带上下文记忆的多轮语音续答（`assistant` 历史只需存文本，无需重编码历史回复音频）。
 
 ```{code-cell}
 res_mt_dlg = model.generate(
@@ -693,14 +696,14 @@ print(f"[multi-turn spoken_dialogue] ({res_mt_dlg.processing_time:.2f}s) {res_mt
 [multi-turn spoken_dialogue] (2.45s) 彩虹通常由红、橙、黄、绿、蓝、靛、紫七种颜色组成。它一般出现在背对太阳的一侧。
 ```
 
-#### 步骤 5.3: 解锁内置 Talker 隐藏能力（仿音频 + 风格描述、全套 IP / 副语言与流匹配调参）
+#### 步骤 5.3: 直接调用内置 Talker 以使用更多控制参数（参考音色克隆叠加风格描述、角色 IP、副语言与流匹配调参）
 
-审计 `mlx_audio/sts/models/ming_v3_audio/talker.py` 与基类 `bailingmm.py` 源码可以发现：内置 `BailingTalker2` 实际在提示词序列里将 CAMPPlus 声纹槽位（`spk_prompt`）与风格指令槽位（`instruction_prompt`）分开放置，且完整支持角色 IP（实测 `悟空`、`灵惜梦_高兴` 均原生生效）与副语言标签（`[Sigh]`、`[Laughter]` 会发出真实叹息与轻笑）。只是上层 `Talker.generate()` 用 `if/else` 将 `ref_audio` 与 `instruct` 写成了互斥，且 `Model.generate()` 未透传 `cfg_scale`、`ddpm_steps`、`temperature` 与 `sigma`。
+审计 `mlx_audio/sts/models/ming_v3_audio/talker.py` 与基类 `bailingmm.py` 源码可以发现：内置 `BailingTalker2` 实际在提示词序列里将 CAMPPlus 声纹输入位置（`spk_prompt`）与风格指令输入位置（`instruction_prompt`）分开放置，且完整支持角色 IP（实测 `悟空`、`灵惜梦_高兴` 均原生生效）与副语言标签（`[Sigh]`、`[Laughter]` 会发出真实叹息与轻笑）。只是上层 `Talker.generate()` 用 `if/else` 将 `ref_audio` 与 `instruct` 写成了互斥，且 `Model.generate()` 未透传 `cfg_scale`、`ddpm_steps`、`temperature` 与 `sigma`。
 
-在需要「单权重同时搞定语音理解 + 克隆声线并按情绪/方言/轻声耳语动态切语气」的场景下，可由 Thinker 生成文本后，直接调用基类 `BailingModel.generate(model._get_talker(), ...)` 解锁底层通道：
+如果需要用同一套模型同时完成语音理解和音色克隆，并按情绪、方言或轻声耳语动态切换语气，可以先由 Thinker 生成文本，再直接调用基类 `BailingModel.generate(model._get_talker(), ...)`：
 
-- 仿音频 + 情绪/语速/方言/自由风格描述的关键工程边界：只传 CAMPPlus 提取的 `spk_emb`，不要同时传 `ref_text`。实测对比表明，若同时传入低沉缓慢旁白的 `ref_audio + ref_text` 与「高兴+快速」指令，VAE 声学 ICL（`prompt_latent`）会压倒风格指令并吞掉句首词语；只传 `spk_emb` 再叠 `instruct`，声纹与风格即可解耦，同一女声声纹既能欢快讲述彩虹、也能切为轻声耳语或粤语口音。
-- 流匹配高频柔顺度调参：内置 `TalkerFlowLoss` 的引导公式为 `cond + cfg * (cond - uncond)`，默认 `cfg_scale=2.0` 实际等效引导强度为 3.0。将其降至 `cfg_scale=0.8`（等效 1.8）、`ddpm_steps=20`、`temperature=0.25` 后，高频齿音与不自然的金属感明显减弱。
+- 在克隆参考音色的同时，再调整情绪、语速、方言或说话风格时，有一个必须注意的限制：只传 CAMPPlus 提取的 `spk_emb`，不要同时传 `ref_text`。实测对比表明，若同时传入低沉缓慢旁白的 `ref_audio + ref_text` 与「高兴+快速」指令，AudioVAE 的参考音频续写特征（`prompt_latent`）会盖过风格指令，甚至导致句首漏词；只传 `spk_emb` 再叠加 `instruct`，说话人声纹与说话风格就能分开控制，同一女声声纹既能欢快讲述彩虹、也能切为轻声耳语或粤语口音。
+- 调低引导强度，减轻声音发尖、发刺的问题：内置 `TalkerFlowLoss` 的引导公式为 `cond + cfg * (cond - uncond)`，默认 `cfg_scale=2.0` 实际等效引导强度为 3.0。将其降至 `cfg_scale=0.8`（等效 1.8）、`ddpm_steps=20`、`temperature=0.25` 后，高频齿音与不自然的金属感明显减弱。
 
 ```{code-cell}
 import mlx.core as mx
@@ -711,7 +714,7 @@ tk = model._get_talker()
 spk_enc = SpeakerEncoder(tk._speaker_path)
 intro_emb = spk_enc(AUDIO_PATH, tk.sample_rate)
 
-# 1. 同一参考声纹 spk_emb（不传 ref_text）+ 三种截然不同的风格/方言描述 + 平滑低 CFG 配方
+# 1. 同一参考声纹 spk_emb（不传 ref_text），分别配合三种风格或方言指令，并调低 cfg_scale
 life_reply = "雨一停太阳出来，空气里的小水滴把阳光折射成七种颜色，抬头就能看见弯弯的彩虹挂在天边！"
 combos = [
     ("adv_clone_happy.wav", life_reply, ming3_instruction(emotion="高兴", speed="快速")),
@@ -748,14 +751,14 @@ write(str(OUT_DIR / "adv_talker_paralinguistic.wav"), res_para.audio, res_para.s
 
 高级场景实机试听样本（均由 `Ming-3.0-audio-tiny-8bit` 合成）：
 
-| 高级场景与调用组合 | 试听播放器 | 音频文件 |
-| :--- | :--- | :--- |
-| 第 2 轮追问原声（「那它通常由哪几种颜色组成？…」） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-audio/input-question-rainbow-t2.mp3"></audio> | [input-question-rainbow-t2.mp3](../../../resources/assets/ming-3.0-audio/input-question-rainbow-t2.mp3) |
-| 多轮语音一问一答（第 2 轮指代消解语音续答） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-audio/multiturn-reply-t2.mp3"></audio> | [multiturn-reply-t2.mp3](../../../resources/assets/ming-3.0-audio/multiturn-reply-t2.mp3) |
-| 仿音频 `spk_emb` + 结构化情绪/语速（高兴 + 快速） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-audio/adv-clone-plus-happy.mp3"></audio> | [adv-clone-plus-happy.mp3](../../../resources/assets/ming-3.0-audio/adv-clone-plus-happy.mp3) |
-| 同声纹 `spk_emb` + 自由自然语言描述（轻柔缓慢气声） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-audio/adv-clone-plus-whisper.mp3"></audio> | [adv-clone-plus-whisper.mp3](../../../resources/assets/ming-3.0-audio/adv-clone-plus-whisper.mp3) |
-| 普通话参考声纹 `spk_emb` + 粤语方言迁移（`dialect="cantonese"`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-audio/adv-clone-plus-cantonese.mp3"></audio> | [adv-clone-plus-cantonese.mp3](../../../resources/assets/ming-3.0-audio/adv-clone-plus-cantonese.mp3) |
-| 内置 Talker 原生副语言标签（`[Sigh]` + `[Laughter]`） | <audio controls preload="metadata" src="../../../resources/assets/ming-3.0-audio/adv-talker-paralinguistic.mp3"></audio> | [adv-talker-paralinguistic.mp3](../../../resources/assets/ming-3.0-audio/adv-talker-paralinguistic.mp3) |
+| 高级场景与调用组合 | 试听与音频文件 |
+| :--- | :--- |
+| 第 2 轮追问原声（「那它通常由哪几种颜色组成？…」） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-audio/input-question-rainbow-t2.mp3"></audio><br>[input-question-rainbow-t2.mp3](../../../resources/assets/ming-3.0-audio/input-question-rainbow-t2.mp3) |
+| 多轮语音一问一答（第 2 轮代词指代语音续答） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-audio/multiturn-reply-t2.mp3"></audio><br>[multiturn-reply-t2.mp3](../../../resources/assets/ming-3.0-audio/multiturn-reply-t2.mp3) |
+| 参考声纹 `spk_emb` + 结构化情绪与语速（高兴 + 快速） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-audio/adv-clone-plus-happy.mp3"></audio><br>[adv-clone-plus-happy.mp3](../../../resources/assets/ming-3.0-audio/adv-clone-plus-happy.mp3) |
+| 同声纹 `spk_emb` + 自由自然语言描述（轻柔缓慢气声） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-audio/adv-clone-plus-whisper.mp3"></audio><br>[adv-clone-plus-whisper.mp3](../../../resources/assets/ming-3.0-audio/adv-clone-plus-whisper.mp3) |
+| 普通话参考声纹 `spk_emb` + 粤语方言迁移（`dialect="cantonese"`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-audio/adv-clone-plus-cantonese.mp3"></audio><br>[adv-clone-plus-cantonese.mp3](../../../resources/assets/ming-3.0-audio/adv-clone-plus-cantonese.mp3) |
+| 内置 Talker 原生副语言标签（`[Sigh]` + `[Laughter]`） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-audio/adv-talker-paralinguistic.mp3"></audio><br>[adv-talker-paralinguistic.mp3](../../../resources/assets/ming-3.0-audio/adv-talker-paralinguistic.mp3) |
 
 +++
 
@@ -763,6 +766,6 @@ write(str(OUT_DIR / "adv_talker_paralinguistic.wav"), res_para.audio, res_para.s
 
 - 开启 `thinking=True` 时 `result.text` 为空且没有输出语音：思考过程耗尽了 `max_new_tokens` 预算，未及生成 `</think>` 闭合标签。将 `max_new_tokens` 调大至 `1024`，并保持默认 `temperature=0.0`，即可同时得到完整推理链、文本答案与语音回复。
 - 长音频理解或细粒度描述出现整段复读：`ming_v3_audio` 默认 `no_repeat_ngram_size=0`。在 `asr` 和长音频理解任务中显式传入 `no_repeat_ngram_size=10` 可阻断精确重复循环；若仍希望控制输出长度，可在提示词中限定分点数量或开启 `thinking=True`。
-- 传入 `--instruct`、`hotwords` 或 `cfg_scale` 没有生效：`model.generate()` 仅消费自身显式声明的参数，其余关键字参数会被静默忽略。热词偏置请通过 `task="asr"` 的 `text` 参数拼接 `Hotwords: ...` 实现；需要精细控制语速、方言、副语言标签或流匹配 `cfg_scale` 时，可参考步骤 5.3 调用底层 `BailingModel.generate`，或直接使用独立的 `Ming-3.0-tts` 权重。
+- 传入 `--instruct`、`hotwords` 或 `cfg_scale` 没有生效：`model.generate()` 只读取接口中明确声明的参数，其余关键字参数会被直接忽略。如需通过词汇表提高专有名词识别准确度，请通过 `task="asr"` 的 `text` 参数拼接 `Hotwords: ...` 实现；需要精细控制语速、方言、副语言标签或流匹配 `cfg_scale` 时，可参考步骤 5.3 调用底层 `BailingModel.generate`，或直接使用独立的 `Ming-3.0-tts` 权重。
 - 语音回复尾音被截断：通过 `max_talker_steps` 控制 Talker 声学生成步数上限，回复文本超过两三句话时同步调大该参数（默认上限为 `1000`）。
 - 离线调用与服务化说明：`mlx_audio.server` 当前主要覆盖 `/v1/audio/speech`、`/v1/audio/transcriptions` 与 `/v1/realtime` 实时会话，`Ming-3.0-audio-tiny` 的 6 种离线多任务建议直接使用 Python SDK 或 `python -m mlx_audio.sts.generate`（支持通过 `--messages` 传入 JSON 文件）。
