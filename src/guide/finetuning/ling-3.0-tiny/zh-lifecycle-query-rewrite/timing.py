@@ -59,7 +59,7 @@ def compare(snapshot, baseline, cap, name=PRIMARY):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--snapshot',default=HERE/'snapshot.json')
-    p.add_argument('--baseline',default='joint+R')
+    p.add_argument('--baseline',default='early+R')
     p.add_argument('--save')
     args = p.parse_args()
     sample = read(args.snapshot)

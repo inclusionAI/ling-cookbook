@@ -8,7 +8,7 @@ from train_triage import repository
 from triage import HERE, VERSION, candidates, check, digest, lines, order, read, write
 
 PRIMARY = "new+R"
-COMPARE = ("native3+R", "rules_svm+R", "calibrated+R", "expanded+R", "expanded_cal+R",
+COMPARE = ("early+R","native_set+R","prior_svm+R","prior_svm_cal+R","native3+R", "rules_svm+R", "calibrated+R", "expanded+R", "expanded_cal+R",
            "head1053+R", "refit+R", "joint+R", "projection+R", "transfer+R",
            "first+R", "reduced+R", "native_role+R")
 SHOW = (*COMPARE, "report+R", "new", PRIMARY)
@@ -34,6 +34,9 @@ def rebuild(data, predictions):
     texts.update(normalized(t) for f in ("adapt-inputs.jsonl","adapt-raw.jsonl") for r in lines(data / f) for t in r["turns"])
     for r in lines(data / "regression-keys.jsonl"):
         used.add(r["repository"])
+    for src in ('j','z'):
+        used.update(repository(r) for r in lines(data/(src+'-gold.jsonl')))
+        texts.update(normalized(t) for f in ('-inputs.jsonl','-raw.jsonl') for r in lines(data/(src+f)) for t in r["turns"])
     prior = {h for r in lines(data / "regression-keys.jsonl") for h in r["text_hashes"]}
     issues = []
     originals = texts.copy()

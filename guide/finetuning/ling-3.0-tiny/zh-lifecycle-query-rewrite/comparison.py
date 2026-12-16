@@ -7,12 +7,13 @@ from triage import (HERE, WIDTH, check, lines, load_views, prefix, probabilities
                     project, read, schedule, selected, states, write, output_layer)
 
 
-def predict(rows, views, model, previous, baseline, refit, joint, extended, first, roles, reduced):
+def predict(rows, views, model, previous, baseline, refit, joint, extended, first, roles, reduced, early, contexts, full):
     from triage import role_pair
     svm, blend, cut = baseline
     rates = model["rates"]
+    from joint_model import describe,route,marginal
     outputs = []
-    for row, pair in zip(rows, views, strict=True):
+    for row, pair, state in zip(rows, views, contexts, strict=True):
         decisions, scores = {}, {}
 
         def add(name, logits, flags):
@@ -49,7 +50,7 @@ def predict(rows, views, model, previous, baseline, refit, joint, extended, firs
         old_choice = selected(former, joint["cutoff"])
         add("joint", priority(former, joint["priority"]), old_choice)
         layer = output_layer(row, model)
-        add("transfer", priority(former, layer["priority"]), old_choice)
+
         scores_refit = [v/1.6 for v in project(base, refit)]
         add("refit", scores_refit, selected(scores_refit, old["cutoff"]))
         initial = output_layer(row,first)
@@ -59,22 +60,28 @@ def predict(rows, views, model, previous, baseline, refit, joint, extended, firs
         inputs = role_pair(pair,roles[row["id"]]) if marked else pair
         plain = [s[-1] for _,s in roles[row["id"]]] if marked else three
         add("native_role", plain, selected(plain))
-        matched = reduced if marked else layer
-        same = project(pair,matched["head"])
-        add("reduced",priority(same,matched["priority"]),selected(same,matched["cutoff"]))
-        new = project(inputs, layer["head"])
-        choices = selected(new, layer["cutoff"])
-        add("report", [s/1.6 for s in new], choices)
-        add("projection", priority(new, joint["priority"]), choices)
-        add("new", priority(new, layer["priority"]), choices)
-        single = project(pair, model["head"])
-        add("shared", priority(single,model["priority"]), selected(single,model["cutoff"]))
-        # Train both SVM controls with exactly the same extra marked views as the new projection.
-        extra_svm, extra_blend, threshold = extended
-        more = controls(row["turns"], extra_svm)
-        extended_tuned = combine(more, *extra_blend)
-        add("expanded", more["hybrid"], selected(more["hybrid"]))
-        add("expanded_cal", extended_tuned, selected(extended_tuned, threshold))
+        old = output_layer(row,early)
+        before = project(inputs,old["head"])
+        add("early",priority(before,old["priority"]),selected(before,old["cutoff"]))
+        small=output_layer(row,reduced)
+        short=describe(small,inputs,None)
+        add("reduced",route(short,small['priority']),selected(marginal(short),small['cutoff']))
+        untrained=marginal(state[1])
+        add("native_set",untrained,selected(untrained))
+        result=describe(layer,inputs,state)
+        new=marginal(result)
+        choices=selected(new,layer["cutoff"])
+        add("report",new,choices)
+        add("projection",priority(new,old["priority"]),choices)
+        add("new",route(result,layer["priority"]),choices)
+        add("transfer",route(result,small['priority']),choices)
+        # Prior matched training control, then the full current training set.
+        for name,trained in [('prior_svm',extended),('expanded',full)]:
+            extra_svm, extra_blend, threshold = trained
+            more = controls(row["turns"], extra_svm)
+            extended_tuned = combine(more, *extra_blend)
+            add(name,more["hybrid"],selected(more["hybrid"]))
+            add(name+"_cal",extended_tuned,selected(extended_tuned,threshold))
         # Diagnostic with no report semantics. No strict decision is defined.
         scores["R_only"] = schedule([rates[prefix(t)] for t in row["turns"]])
         outputs.append(dict(id=row["id"], scores=scores, decisions=decisions))
@@ -93,7 +100,7 @@ def refit_original(data, train, labels):
     return fit(x, m, y, 0.05, 0., 100)
 
 
-def score(data, cache, model, inputs=None, role_cache=None, reduced=None):
+def score(data, cache, model, inputs=None, role_cache=None, reduced=None, state_cache=None):
     train = lines(data / "dev-inputs.jsonl")
     labels = lines(data / "development.jsonl")
     check(all(r["id"] == l["id"] for r, l in zip(train, labels, strict=True)), "Development mismatch")
@@ -109,7 +116,16 @@ def score(data, cache, model, inputs=None, role_cache=None, reduced=None):
     extended = calibrate(train + extra + [r for r,l in marked],
                          labels + [mapping[r["id"]] for r in extra] + [l for r,l in marked],
                          read(HERE / "config.json"))
+    from train_sets import LABELS
+    from joint_state import load_pairs
+    full_inputs = lines(data/'all-inputs.jsonl')
+    refs = sum((lines(data/(name+'.jsonl')) for name in LABELS),[])
+    check([v['id'] for v in full_inputs]==[v['id'] for v in refs],'New control training rows')
+    full=calibrate(full_inputs,refs,read(HERE/'config.json'))
     rows = lines(inputs or data / "test-inputs.jsonl")
+    contexts=load_pairs(rows,state_cache or data/'test-state.bin')
+    early=read(data/'early.json')
+    check(early['rates']==model['rates'],'Earlier table mismatch')
     refit = refit_original(data, train, labels)
     joint = read(data / "joint.json")
     first = read(data / "first.json")
@@ -119,8 +135,8 @@ def score(data, cache, model, inputs=None, role_cache=None, reduced=None):
         reduced = read(data/"matched.json")
     check(joint["rates"] == model["rates"] == read(data / "previous.json")["1053"]["rates"], "R mismatch")
     results = predict(rows, load_views(rows, cache, model["views"]), model, read(data / "previous.json"),
-                      baseline, refit, joint, extended, first, roles, reduced)
-    return dict(blend=baseline[1], cutoff=baseline[2], augmented=extended[1:], results=results)
+                      baseline, refit, joint, extended, first, roles, reduced, early, contexts, full)
+    return dict(blend=baseline[1], cutoff=baseline[2], augmented=extended[1:], expanded=full[1:], results=results)
 
 
 if __name__ == "__main__":
@@ -128,8 +144,9 @@ if __name__ == "__main__":
     p.add_argument("--data", type=Path, default=HERE / "records")
     p.add_argument("--states", type=Path)
     p.add_argument("--roles", type=Path)
+    p.add_argument("--joint-states",type=Path)
     p.add_argument("--weights", type=Path, default=HERE / "weights.json")
     p.add_argument("--output", type=Path, default=Path("predictions.json"))
     a = p.parse_args()
-    write(a.output, score(a.data, a.states or a.data / "test.bin", read(a.weights),role_cache=a.roles))
+    write(a.output, score(a.data, a.states or a.data / "test.bin", read(a.weights),role_cache=a.roles,state_cache=a.joint_states))
     print("Saved all rankings and strict decisions to", a.output)

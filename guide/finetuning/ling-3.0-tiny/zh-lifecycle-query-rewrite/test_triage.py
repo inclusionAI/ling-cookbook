@@ -24,7 +24,7 @@ class Contracts(unittest.TestCase):
         return t.sample(self.demo)
 
     def test_live_example(self):
-        answer, = t.plan(self.rows, self.views(), self.model, self.projects)
+        answer, = t.plan(self.rows, self.views(), self.model, self.projects, joint_states=self.demo["context"])
         self.assertEqual(answer["selected"], "10")
         self.assertEqual(answer["requests"], ['repo:owner/project is:issue "2.1.3"'])
         self.assertFalse(answer["clarify"])
@@ -64,11 +64,11 @@ class Contracts(unittest.TestCase):
 
     def test_budget(self):
         for b in range(3):
-            q = t.plan(self.rows, self.views(), self.model, self.projects, b)
+            q = t.plan(self.rows, self.views(), self.model, self.projects, b, joint_states=self.demo["context"])
             self.assertEqual(len(q), b)
         for b in (-1, 3):
             with self.assertRaises(ValueError):
-                t.plan(self.rows, self.views(), self.model, self.projects, b)
+                t.plan(self.rows, self.views(), self.model, self.projects, b, joint_states=self.demo["context"])
 
     def test_short_number_warning(self):
         self.assertEqual(t.prefix("v2.3.4"), "v")
@@ -76,7 +76,7 @@ class Contracts(unittest.TestCase):
         self.assertEqual(t.prefix("版本1.2.3"), "other")
         self.assertEqual(t.prefix("2.0"), "other")
         r = [{"id": "a", "turns": ["0.11", "0.2"]}]
-        answer, = t.plan(r, self.views(), self.model, {"a": "sample/project"})
+        answer, = t.plan(r, self.views(), self.model, {"a": "sample/project"}, joint_states={"a":self.demo["context"]["demo1"]})
         self.assertEqual(answer["review_short_numbers"], ["0.11", "0.2"])
 
     def test_smoothed_lookup(self):
@@ -112,16 +112,18 @@ class Contracts(unittest.TestCase):
             list(self.views())
 
     def test_swap_logits(self):
-        weights = self.model["priority"]
+        weights = [1.] + [.05]*8
         self.assertEqual(t.priority([.7, -.4], weights), t.priority([-.4, .7], weights)[::-1])
         with self.assertRaises(ValueError):
             t.priority([.7, -.4], weights[:-1])
 
     def test_pair_position(self):
         row = self.rows[0]
-        z = t.project(next(self.views()), self.model["head"])
-        expected = t.schedule(t.probabilities(t.priority(z, self.model["priority"]), row, self.model["rates"]))
-        records = t.plan(self.rows, self.views(), self.model, self.projects, 2)
+        from joint_model import route,describe
+        data=self.demo['context']
+        z=describe(self.model,next(self.views()),data['demo1'])
+        expected=t.schedule(t.probabilities(route(z,self.model["priority"]),self.rows[0],self.model["rates"]))
+        records=t.plan(self.rows,self.views(),self.model,self.projects,2,joint_states=data)
         self.assertEqual([x["priority"] for x in sorted(records, key=lambda x: x["position"])], expected)
 
     def test_strict_with_repeated_repositories(self):
@@ -198,16 +200,41 @@ class Contracts(unittest.TestCase):
         self.assertEqual(len(set(saved["votes"])),1)
         for r in saved["requests"]:
             self.assertIn(" is:issue ",r["query"])
-            self.assertIn(r["current"],range(1,641))
+            self.assertIn(r["current"],range(1,801))
 
     def test_time_accounting(self):
         from timing import compare
         bundle = t.read(t.HERE / "snapshot.json")
-        for k in ("head1053+R", "joint+R", "rules_svm+R"):
+        for k in ("head1053+R","early+R", "joint+R", "rules_svm+R"):
             for budget in [1,100,2*len(bundle["issues"])]:
                 result = compare(bundle,k,budget)
                 self.assertAlmostEqual(result['single']+result['double'],result['covered'])
                 self.assertAlmostEqual(result['necessary']+result['unnecessary']+result['both_strict'],result['strict'])
+
+    def test_context_required(self):
+        with self.assertRaisesRegex(ValueError, "joint_state"):
+            t.plan(self.rows, self.views(), self.model, self.projects)
+
+    def test_swap_outcomes(self):
+        from joint_model import route,marginal,dual
+        w=self.model['priority']
+        forward=[.6,-.9,1.,-.5]
+        reverse=[-.9,.6,1.,-.5]
+        self.assertEqual(marginal(forward),marginal(reverse)[::-1])
+        self.assertEqual(route(forward,w),route(reverse,w)[::-1])
+        self.assertAlmostEqual(dual(forward),dual(reverse))
+
+    def test_joint_prompt(self):
+        from joint_state import prompt
+        x=prompt(self.rows[0])
+        self.assertFalse(t.VERSION.search(x))
+        self.assertIn(chr(0x7532),x)
+        self.assertIn(chr(0x4e59),x)
+
+    def test_both_or_none(self):
+        from joint_model import marginal
+        self.assertTrue(all(a>0 for a in marginal([1.,2.,8.,0.])))
+        self.assertTrue(all(a<0 for a in marginal([1.,2.,0.,8.])))
 
 if __name__ == "__main__":
     unittest.main()

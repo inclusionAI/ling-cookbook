@@ -172,7 +172,7 @@ def role_pair(pair, role):
     return [(x+r,m+s) for (x,m),(r,s) in zip(pair,role,strict=True)]
 
 
-def plan(rows, pairs, model, projects, budget=None, roles=None):
+def plan(rows, pairs, model, projects, budget=None, roles=None, joint_states=None):
     check({r["id"] for r in rows} == set(projects), "Project mapping incomplete")
     check(all(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", p) and ".." not in p
               for p in projects.values()), "Expected owner/repository")
@@ -183,9 +183,17 @@ def plan(rows, pairs, model, projects, budget=None, roles=None):
         if layer.get("role"):
             check(roles is not None and row["id"] in roles, "Run role.py on the same inputs first")
             views = role_pair(views, roles[row["id"]])
-        scores = project(views, layer["head"])
+        if "with_state" in model:
+            from joint_model import describe,route,marginal
+            state=joint_states.get(row["id"]) if joint_states else None
+            outcome=describe(layer,views,state)
+            scores=marginal(outcome)
+            logits=route(outcome,layer["priority"])
+        else:
+            scores = project(views, layer["head"])
+            logits=priority(scores, layer["priority"])
         flags = selected(scores, layer["cutoff"])
-        p = probabilities(priority(scores, layer["priority"]), row, model["rates"])
+        p = probabilities(logits, row, model["rates"])
         rank = schedule(p)
         priorities.append(rank)
         code = row["id"]
@@ -210,6 +218,7 @@ def main():
     parser.add_argument("--inputs", type=Path)
     parser.add_argument("--states", type=Path)
     parser.add_argument("--roles", type=Path, help="Attribution states for comparisons")
+    parser.add_argument("--joint-states", type=Path, help="One joint four-outcome representation per issue")
     parser.add_argument("--weights", type=Path, default=HERE / "weights.json")
     g = parser.add_mutually_exclusive_group()
     g.add_argument("--repo")
@@ -217,20 +226,25 @@ def main():
     parser.add_argument("--budget", type=int, help="Omit for strict per-issue decisions")
     args = parser.parse_args()
     model = read(args.weights)
+    from joint_state import load_pairs
+    context=None
     if args.inputs is None:
-        check(not args.states and not args.projects, "Supply --inputs for a custom batch")
+        check(not any([args.states,args.projects,args.roles,args.joint_states]), "Supply --inputs for a custom batch")
         demo = read(HERE / "example.json")
         rows = demo["rows"]
         pairs = sample(demo)
+        context=demo.get("context")
         projects = {r["id"]: args.repo or "owner/project" for r in rows}
     else:
         check(args.states and (args.repo or args.projects), "Supply --states and --repo or --projects")
         rows = lines(args.inputs)
         pairs = load_views(rows, args.states, model["views"])
         projects = read(args.projects) if args.projects else {r["id"]: args.repo for r in rows}
+        if args.joint_states:
+            context={r["id"]:v for r,v in zip(rows,load_pairs(rows,args.joint_states),strict=True)}
     from role import read_roles
     roles = read_roles(rows,args.roles) if args.roles else None
-    for result in plan(rows, pairs, model, projects, args.budget, roles):
+    for result in plan(rows, pairs, model, projects, args.budget, roles, context):
         print(json.dumps(result, ensure_ascii=False))
 
 

@@ -19,10 +19,12 @@ def replay():
     record = history["issues"][index]
     layer = output_layer(row,model)
     joined = role_pair(text,pair)
-    logits = project(joined,layer["head"])
-    score = priority(logits,layer["priority"])
+    from joint_model import marginal,route,describe
+    outcomes = describe(layer,joined,demo['context'])
+    logits = marginal(outcomes)
+    score = route(outcomes,layer["priority"])
     restored = probabilities(score,row,model["rates"])
-    query = plan([row],[text],model,{code:demo["repo"]},2,{code:pair})
+    query = plan([row],[text],model,{code:demo["repo"]},2,{code:pair},{code:demo['context']})
     items = []
     for request in query:
         slot = request["position"]-1
@@ -33,7 +35,7 @@ def replay():
         check(rank==record["ranks"][slot] and evidence["version"]==candidates(row)[slot],"Rank mismatch")
         items.append(dict(query=request["query"],logit=round(logits[slot],4),before_schedule=round(restored[slot],4),
                           priority=round(request["priority"],4),rank=rank,
-                          previous=history["orders"]["joint+R"].index(pos)+1,
+                          previous=history["orders"]["early+R"].index(pos)+1,
                           current=history["orders"]["new+R"].index(pos)+1))
     return dict(source=record["url"],messages=demo["original"]["turns"],votes=record["votes"],requests=items)
 

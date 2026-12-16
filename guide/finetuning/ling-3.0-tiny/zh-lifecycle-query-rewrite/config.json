@@ -1,38 +1,12 @@
 {
-  "seed": 20261216,
-  "early_fraction": 0.20,
-  "early_weight": 1.25,
-  "contrast": 0.20,
-  "marked_contrast": 2,
-  "contrast_layer": {
-    "contrast": 0.6,
-    "marked_contrast": 0.0,
-    "early_weight": 2.0,
-    "early_fraction": 0.22,
-    "shrink": 0.25,
-    "penalty": 0.25,
-    "real_weight": 3,
-    "strict_weight": 0.06,
-    "view_scale": [1, 1, 1, 1]
-  },
   "folds": 5,
-  "iterations": 100,
   "history": 1053,
   "views": [
     "base",
     "evidence17",
     "pool10_19"
   ],
-  "view_scale": [
-    1,
-    0.22,
-    0.12
-  ],
-  "standardize": false,
-  "penalty": 0.10,
-  "strict_weight": 0.11,
-  "smooth": 0.14,
-  "shrink": 0.08,
+  "scheduler": 0.75,
   "cutoffs": [
     -0.8,
     -0.6,
@@ -44,6 +18,49 @@
     0.6,
     0.8
   ],
-  "smoothing": 1,
-  "scheduler": 0.75
+  "sets": {
+    "mixed": {
+      "both": 0.2,
+      "penalty": 0.25,
+      "prefer": 0.25,
+      "rank": {
+        "cap": 0.125,
+        "completion": 0.3,
+        "early": 0.18,
+        "initial": 0.84,
+        "shrink": 0.18,
+        "smooth": 0.21,
+        "steps": 20
+      },
+      "state": 0.65,
+      "steps": 80,
+      "views": [
+        0.8,
+        0.8,
+        0.65,
+        1.15
+      ]
+    },
+    "split": {
+      "both": 0.2,
+      "penalty": 0.25,
+      "prefer": 0.25,
+      "rank": {
+        "cap": 0.125,
+        "completion": 0.3,
+        "early": 0.18,
+        "initial": 0.84,
+        "shrink": 0.18,
+        "smooth": 0.21,
+        "steps": 20
+      },
+      "state": 0.65,
+      "steps": 80,
+      "views": [
+        0.93,
+        0.45,
+        0.2
+      ]
+    }
+  }
 }
