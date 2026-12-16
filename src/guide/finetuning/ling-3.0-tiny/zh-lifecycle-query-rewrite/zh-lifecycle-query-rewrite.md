@@ -36,10 +36,31 @@ The two studies use separate public repositories and two chronological messages 
 
 |Study|Previous coverage|First ranker|Coverage difference|Strict difference|Share from later extra queries|
 |---|---:|---:|---:|---:|---:|
-|440 issues, 880 budgets|163.784|164.765|+0.981 [0.245, 1.737]|+1.692 [0.017, 3.342]|29.0%|
+|440 issues, 880 budgets|163.784|164.765|+0.981 [0.245, 1.738]|+1.692 [0.017, 3.342]|29.0%|
 |300 issues, 600 budgets|113.793|115.360|+1.567 [0.850, 2.372]|+0.923 [−0.288, 2.187]|2.1%|
 
 Means cover all positive budgets. Intervals are marginal paired 95% percentiles from 5,000 repository resamples, without multiplicity correction. The first ranker saves 863 and 940 request positions in total. Both area measures beat four hybrid SVM controls. The second strict interval crosses zero. Its first-100 strict mean drops by 1.19 relative to the previous model. Treat the 2.1% estimate cautiously.
+
+### What does the trained output layer contribute?
+
+Run `python -B -S first_board.py` in the [standalone check](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-rank-20261216/ling-issue11-timing-20261216.zip). Both studies use `first` for the first ranker, `previous` for e241f364 and `only head` for the isolated output layer. Native Ling averages decision scores over three prompts. The isolated layer uses frozen Ling representations, lexical cues and the shared priority mapping, with no blending or manual score adjustment. All methods share the prefix rule, recovery estimates, scheduler and budgets. Coverage counts issues retrieved via at least one failing version. Strict retrieval requires every failing version and no extra request. The @100 columns report counts after 100 requests. The means average counts over all positive budgets.
+
+|Issues|Queue|Covered @100|Strict @100|Mean covered|Mean strict|
+|---:|---|---:|---:|---:|---:|
+|440|Native Ling|66|33|136.082|63.917|
+|440|Matched rules + SVM|67|39|145.897|65.911|
+|440|Previous|83|60|163.784|98.041|
+|440|Isolated head|84|63|164.486|102.186|
+|440|First ranker|86|60|164.765|99.733|
+|300|Native Ling|53|27|96.743|43.760|
+|300|Matched rules + SVM|67|41|107.162|59.628|
+|300|Previous|74|55|113.793|74.452|
+|300|Isolated head|78|55|115.823|76.623|
+|300|First ranker|78|52|115.360|75.375|
+
+Relative to native Ling, the isolated layer adds 28.405 and 19.080 covered issues on average and 38.269 and 32.863 strict successes. Relative to a lexical-only refit it adds 15.075 and 10.002 covered issues. Against the previous model, the interval includes zero for coverage on 440 issues [−0.526, 1.880] and for strict retrieval on 300 [−0.188, 4.558]. These supplementary comparisons leave some differences unresolved.
+
+Run `python -B -S timing_check.py` for the paired intervals. After removing the contribution from deferring extra queries, the first ranker still gains 1.201 [0.317, 2.170] and 0.904 [0.155, 1.668] strict successes over the previous queue, mostly by completing both failures earlier. Run `python -B -S ablation.py PATH_TO_CPU_KIT` with an extracted CPU kit to verify the native and isolated queues.
 
 ### Primary numeric-only comparison
 
@@ -49,7 +70,7 @@ We train output layers on 2,173 genuine issues with frozen NF4 Ling representati
 
 ### Evidence in another issue
 
-Three independent AI readings per pair cover 628 distinct comparisons on the 440-issue study. Excerpts must predate the second message and cannot have later edits. We exclude titles. In the first 100 requests, changing the search term from version to symptom increases matching failures from two to six, with no supported remedy in either arm. At 880 requests the counts are nine and fourteen, with only two and one supported remedies. These are leads for investigation. The index is contemporary and human review is pending.
+Three independent AI readings per pair cover 628 distinct comparisons on the 440-issue study. Excerpts must predate the second message and cannot have later edits. We exclude titles. In the first 100 requests, changing the search term from version to symptom increases matching failures from two to six, with no supported remedy in either arm. At 880 requests the counts are nine and fourteen, with only two and one supported remedies. With version queries, native Ling finds four matching issues and two supported remedies in the first 100 requests. Both the first ranker and its predecessor find zero supported remedies at that budget. With symptoms, native Ling finds six matching issues and zero supported remedies. These are leads for investigation. The index is contemporary and human review is pending.
 
 In the [CPU bundle](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-rank-20261216/ling-issue11-rank-cpu-20261216.zip), run `python -B -S replay_both.py` for both studies and `python -B -S shared_search.py` for the comparison intervals. To refit the outputs, install the CPU dependencies in README and run `python -B replay_both.py --refit --bootstrap`. The README also covers new inputs and human review. See the [release](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-rank-20261216) for checksums.
 
