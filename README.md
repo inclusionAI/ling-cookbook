@@ -97,6 +97,7 @@ Practical recipes for fine-tuning and evaluating Ling models on local or cloud h
 | Ling-3.0-tiny | Single GPU (≥ 16GB) Training / Mac MLX Inference | AReno | LoRA (SFT + JEV Decision Head) | [Recipe: Agent Safety Gate (Allow / Ask / Deny Decision Model)](guide/finetuning/ling-3.0-tiny/agent-safety-gate/agent-safety-gate.ipynb) |
 | Ling-3.0-tiny | Single NVIDIA A10 (24GB) | Transformers + PEFT | Native BF16 LoRA (SFT) | [Recipe: Open-Schema Tool Router (BFCL Official Eval)](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router.ipynb) |
 | Ling-3.0-tiny | Single NVIDIA RTX 4090 (24GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [Recipe: Traceable Dialogue Memory Update Engine](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory.ipynb) |
+| Ling-3.0-tiny | Single NVIDIA H100 (80GB, peaks at 18.74GB / 24GB-ready) | Transformers + PEFT | Native BF16 Surgical MoE LoRA (SFT) | [Recipe: Scientific Claim Verifier & Evidence Grounding (AllenAI SciFact)](guide/finetuning/ling-3.0-tiny/scientific-claim-verifier/scientific-claim-verifier.ipynb) |
 
 <a id="recommended-skills"></a>
 ### Agent Skills for Specialized Capabilities
@@ -134,3 +135,4 @@ After editing files under `src/`, run `python3 scripts/compile_notebooks.py` to 
 - Thanks to [@EricChan2028](https://github.com/EricChan2028) for contributing the [Agent Safety Gate AReno JEV Decision Model Fine-Tuning Guide](guide/finetuning/ling-3.0-tiny/agent-safety-gate/agent-safety-gate.ipynb).
 - Thanks to [@loulanrevo](https://github.com/loulanrevo) for contributing the [Open-Schema Tool Router Single-GPU Native BF16 LoRA Fine-Tuning Guide](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router.ipynb).
 - Thanks to [@QuantumHW](https://github.com/QuantumHW) for contributing the [Traceable Dialogue Memory Update Engine Single-GPU QLoRA Fine-Tuning Guide](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory.ipynb).
+- Thanks to [@yaodong-shen](https://github.com/yaodong-shen) for contributing the [Scientific Claim Verifier & Evidence Grounding Native BF16 Surgical MoE LoRA Fine-Tuning Guide](guide/finetuning/ling-3.0-tiny/scientific-claim-verifier/scientific-claim-verifier.ipynb).
