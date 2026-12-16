@@ -11,145 +11,145 @@ kernelspec:
   name: python3
 ---
 
-# 查对之后，何时该把另一条查询排到后面？
+# 从两轮中文工单中找出应查的版本
 
-工单 [j212](https://github.com/vivominigame/issues/issues/213) 只有第 2 条评论明确报告故障。上版在第 71 次查询找回原帖，第 215 次又查了另一个版本。新版的两个位置是 87 和 436。一旦多查，普通覆盖还在，严格检索的得分却会消失。这个例子说明了为什么要同时训练和核查这两个目标。
+一条发言里可能同时出现系统版本和故障版本。把两个数字都送去搜索，会占掉下一张工单的机会。在这篇教程中，Ling 判断故障归属和查询优先级。程序用已知仓库及选中的版本生成 GitHub 检索式。你可以先用 CPU 重放一张真实工单，再用同样的请求数检验整个队列。
 
-## 用两条评论跑通流程
+## 先复核一次真实命中
 
-在本教程目录运行，或解压[轻量包](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-joint-20261215/ling-issue11-joint-20261215.zip)。只需 Python 3.10+ 标准库。命令行运行 `python -B -S triage.py` 看示例，`python -B -S reproduce.py` 跑离线检查。两个命令都不会联网。
+[工单 z140](https://github.com/byJoey/warp-masque-actions/issues/14) 的两条发言合计提到 4.19.0 和 4.20.0。三份独立 AI 答卷都选 4.20.0。查询 `repo:byjoey/warp-masque-actions is:issue "4.20.0"` 返回的前五条中，原帖排第 1。在同一批请求中，12 月 15 日成对版第 284 次查它，本版第 43 次查它。此例从三方一致、正确归属且能找回的样本中挑选。后面也列出延误案例。
+
+在教程目录运行下方单元，或者解压[轻量包](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-early-20261216/ling-issue11-early-20261216.zip)后执行 `python -B -S case.py`。默认离线，使用 Python 3.10+ 标准库。`case.json` 存有这条真实对话的原始发言摘录、特征和搜索快照。程序从两条发言生成候选，重新计算输出层，核对返回名次，并从整批回放取出两种查询位置。
+
+```{code-cell} python
+import subprocess
+import sys
+
+def run(*args):
+    output = subprocess.check_output([sys.executable, "-B", "-S", "-X", "utf8", *args],
+                                     stderr=subprocess.STDOUT)
+    print(output.decode("utf-8"))
+
+run("case.py")
+```
+
+`logit` 是归属分数。`before_schedule` 已乘共同的历史找回率。`priority` 再计入同一单的另一个候选。`rank` 为 0 表示前五条没有原帖。`previous` 与 `current` 表示各自在整批中的查询次序。
+
+## 用自己的输入生成检索式
+
+先看一个容易区分的例子。
 
 ```json
 {"id":"demo1","turns":["我用 2.1.3 启动仍然闪退。","更新到 2.1.4 之后恢复正常。"]}
 ```
 
 ```{code-cell} python
-from pathlib import Path
-import subprocess
-import sys
-
-def run(*args):
-    subprocess.run([sys.executable, "-B", "-S", "-X", "utf8", *args], check=True)
-
 run("triage.py")
 run("reproduce.py")
 ```
 
-输出 `10` 表示第一条报告了故障，第二条已恢复。程序据此生成 `repo:owner/project is:issue "2.1.3"`。`00` 表示先澄清。`example.json` 保存了上面这对评论的真实 Ling 特征，刚才在 CPU 上执行了输出层推理。输入自己的评论需先提取特征。
+输出 `10` 表示只查第一个版本。`00` 表示先澄清。`example.json` 中已有这对发言的 Ling 特征，所以无需在 CPU 上加载基座。换输入需要按文末步骤重新编码。
 
-## 固定搜索预算，同时看两个结果
+若两条发言中有一条同时出现两个不同的版本，`focus_pair.py` 按首次出现顺序创建两个视图，每次只保留一个候选，把另一个标为「【另版】」。编码前，当前候选也会被遮蔽。专门判断归属的问法将当前版记作「甲」，另一版记作「乙」，并额外列出含甲的短句。两轮中只出现一个版本或出现三个以上不同版本时，需要先澄清。日期和小数也可能被误识别。
 
-每次搜索只给 GitHub 仓库名和带引号的一个版本号。把同一批 520 次实查的结果按各模型的顺序回放。把下面的 `budget` 改为 1 到 520 中的任意整数再运行。
+## 只给一百次搜索，先查谁
+
+每次都按 `repo:owner/project is:issue "版本号"` 搜索。所有主对照都用一个 GitHub 前五条结果快照、相同的找回率表 R 和相同的调度。每档固定用完预算。普通覆盖在某个应查版本首次找回原帖后得一分。严格通过要求有故障、全部故障版本都找回，且没有查其他版本。当多查一次时，严格分可能下降。
 
 ```{code-cell} python
 from triage import read
 from evaluate_triage import report
 
-snapshot = read("snapshot.json")
-metrics, curves = report(snapshot)
 budget = 100
-for name in ("head1053+R", "calibrated+R", "refit+R", "report+R", "new+R"):
-    series = curves[name]
-    print(name, series["covered"][budget], series["strict"][budget],
-          round(metrics["methods"][name]["mean"], 2), round(metrics["methods"][name]["mean_strict"], 2))
+summary, curves = report(read("snapshot.json"))
+print("method            mean 1..100   covered   strict")
+for name in ("head1053+R", "joint+R", "rules_svm+R", "calibrated+R",
+             "expanded_cal+R", "first+R", "reduced+R", "new+R"):
+    counts = curves[name]
+    early = summary["methods"][name]["early"]
+    print(f"{name:18} {early:10.2f} {counts['covered'][budget]:9} {counts['strict'][budget]:8}")
 ```
 
-输出依次为方法、该预算普通覆盖单数、该预算严格通过单数、全预算平均普通覆盖和平均严格通过单数。
+第二次外测来自 **320 个此前未用过的仓库**，包括 240 单一轮提到两个候选、80 单分两轮提到。主指标是预算从 1 到 100 次时，平均每档覆盖多少张不同工单。固定第 100 次的结果单列。各档高度相关，不能当成 100 次独立试验。
 
-- 普通覆盖要求至少一个应查版本在搜索前五条中找回原帖。每单最多得 1 分。
-- 严格通过要求有故障、只查全部应查版本且每次都找回原帖。一单只要多查了一个无关版本就会失分。260 单中 136 单有报告，其中 105 单具备严格找回条件。
-- 固定每档请求数，哪怕继续查会导致严格失分也用完预算。均值对 1 到 520 次等权。查遍所有候选时，所有方法必然打平。检索次数相等，特征提取开销不同。
+|方法|普通@25|@50|@100|@200|严格@100|前百普通|前百严格|全程普通|全程严格|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|`native3+R`|19|33|50|79|28|29.87|16.94|94.17|42.39|
+|`native_role+R`|15|29|45|72|29|26.46|15.46|88.99|36.55|
+|`rules_svm+R`|14|28|53|82|27|28.06|14.58|97.50|37.47|
+|`calibrated+R`|16|28|59|84|32|29.27|15.51|98.80|35.89|
+|`expanded+R`|15|30|51|83|27|28.20|14.15|96.81|38.17|
+|`expanded_cal+R`|17|30|54|84|29|28.85|14.64|97.66|38.29|
+|`head1053+R`|19|37|67|95|41|35.26|19.28|103.87|44.16|
+|`joint+R`|20|38|70|101|43|37.32|21.75|106.98|49.78|
+|`first+R`|20|40|71|105|43|38.83|23.23|107.12|48.89|
+|`reduced+R`|23|41|68|102|41|39.29|23.77|107.17|51.18|
+|`new+R`|23|42|77|108|51|42.16|27.20|109.85|58.05|
 
-| 模型 | 普通@50 | 普通@100 | 严格@100 | 普通@200 | 普通均值 | 严格均值 |
-|---|---:|---:|---:|---:|---:|---:|
-| `native3+R` | 36 | 62 | 46 | 87 | 86.46 | 45.98 |
-| `rules_svm+R` | 43 | 77 | 59 | 101 | 93.15 | 54.95 |
-| `calibrated+R` | 44 | 73 | 54 | 98 | 92.57 | 52.61 |
-| `head653+R` | 47 | 89 | 72 | 104 | 96.72 | 64.78 |
-| `head1053+R` | 47 | 89 | 70 | 107 | 97.42 | 59.53 |
-| `refit+R` | 46 | 89 | 70 | 107 | 97.60 | 60.21 |
-| `report+R` | 46 | 90 | 72 | 107 | 97.33 | 61.31 |
-| `transfer+R` | 47 | 88 | 70 | 108 | 97.46 | 64.99 |
-| `new+R` | 46 | 90 | 73 | 107 | 97.53 | 67.58 |
+**选择预算时先看前百列。** 相对已发布的成对版 `joint+R`，本版前百普通覆盖多 4.84 单，87 档领先、12 档持平，第 11 档落后 1 单。相对四种规则加字符 SVM，多 12.89 至 14.10 单。相对原生三问 `native3+R` 多 12.29 单。`native_role` 直接采用同轮归属问法的原生输出。`expanded` 和 `expanded_cal` 加入本版使用的训练视图，后者还调了规则权重和分数尺度。`reduced` 在同一批训练数据上去掉额外问法，每个候选与上版同为四次前向。其余计算成本并不相同。
 
-上版、新版和调参规则加 SVM 分别平均覆盖 97.42、97.53、92.57 单，平均严格通过 59.53、67.58、52.61 单。
+下面是按仓库配对重采样 5,000 次的双侧 95% 区间，各项单独计算，未校正多重比较。前百普通覆盖预设七项对照中六项下界大于零。对本次首轮中间版 `first+R` 的区间跨零，尚未达到全部稳定领先的预设门槛。全程指预算 1 到 640，普通覆盖对上版的区间也跨零。
 
-表中 `+R` 都使用上版公布的三项历史找回率。只按版本号首次出现前的字符分组，v/V 为 14.71%，其他英文字母为 29.01%，其余为 94.37%。每个模型先给出分数，取 sigmoid 后乘同一份 R，再将同单低分乘以 `1 − 0.75 × 高分`，最后统一排序。没有用本轮搜索结果预估命中率。
-
-- `native3` 平均三个问法的原生 A/B 分差。`rules_svm` 把规则分数的一半加到字符 SVM 分数上。`calibrated` 按开发集五折调参。两种 SVM 都用全部 1,273 单训练。
-- `head653` 是更早的模型。`head1053` 使用[上版](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-coverage-20261215)原始权重。`refit` 用本轮 1,273 单和上版超参数重训，检查增量数据的作用。
-- `report` 只用新版分类投影，温度沿用 1.6。`transfer` 将本轮学到的成对排序层接到旧投影上。`new` 结合新版投影与排序层。后两项可分辨收益来自哪个训练环节。
-
-| 新版减对照 | 普通均差 [95% 区间] | 严格均差 [95% 区间] | 普通胜/平/负 | 严格胜/平/负 |
+|本版减对照|前百普通|前百严格|全程普通|全程严格|
 |---|---:|---:|---:|---:|
-| `head1053+R` | +0.11 [-0.61, +0.77] | +8.05 [+6.02, +10.11] | 140/287/93 | 477/23/20 |
-| `refit+R` | -0.07 [-0.80, +0.59] | +7.37 [+5.40, +9.36] | 127/273/120 | 462/27/31 |
-| `head653+R` | +0.81 [+0.06, +1.71] | +2.80 [+0.83, +4.91] | 246/226/48 | 390/76/54 |
-| `calibrated+R` | +4.96 [+2.42, +7.67] | +14.97 [+9.87, +20.02] | 450/70/0 | 517/3/0 |
-| `rules_svm+R` | +4.38 [+1.83, +7.05] | +12.63 [+7.65, +17.54] | 478/42/0 | 512/7/1 |
-| `native3+R` | +11.07 [+7.61, +14.85] | +21.60 [+16.17, +26.92] | 477/43/0 | 514/6/0 |
-| `report+R` | +0.20 [-0.22, +0.63] | +6.27 [+4.90, +7.70] | 145/301/74 | 467/32/21 |
-| `transfer+R` | +0.07 [-0.59, +0.72] | +2.59 [+1.04, +4.28] | 111/276/133 | 416/41/63 |
+|`joint+R`|+4.84 [+0.77, +8.74]|+5.45 [+1.48, +9.45]|+2.87 [-0.13, +5.94]|+8.27 [+4.06, +12.47]|
+|`head1053+R`|+6.90 [+2.22, +11.48]|+7.92 [+3.03, +12.87]|+5.98 [+2.66, +9.58]|+13.89 [+9.20, +18.77]|
+|`first+R`|+3.33 [-0.35, +7.32]|+3.97 [+0.01, +7.96]|+2.74 [+0.03, +5.49]|+9.16 [+5.20, +13.35]|
+|`rules_svm+R`|+14.10 [+8.38, +19.54]|+12.62 [+6.90, +17.99]|+12.35 [+7.62, +17.22]|+20.58 [+14.12, +27.16]|
+|`calibrated+R`|+12.89 [+7.44, +18.12]|+11.69 [+6.25, +16.88]|+11.05 [+6.61, +15.64]|+22.16 [+15.87, +28.59]|
+|`expanded+R`|+13.96 [+8.28, +19.27]|+13.05 [+7.35, +18.51]|+13.04 [+8.13, +18.16]|+19.88 [+13.34, +26.50]|
+|`expanded_cal+R`|+13.31 [+7.80, +18.53]|+12.56 [+7.18, +17.82]|+12.19 [+7.44, +17.22]|+19.76 [+13.38, +26.27]|
+|`native3+R`|+12.29 [+6.72, +17.92]|+10.26 [+4.10, +16.48]|+15.68 [+9.53, +21.73]|+15.66 [+7.89, +23.68]|
+|`native_role+R`|+15.70 [+10.86, +20.59]|+11.74 [+7.19, +16.50]|+20.86 [+15.23, +26.51]|+21.50 [+13.71, +29.53]|
+|`reduced+R`|+2.87 [+0.62, +5.64]|+3.43 [+1.10, +6.12]|+2.68 [+0.32, +5.19]|+6.87 [+3.32, +10.54]|
 
-按整个仓库成对重采样 5,000 次，每次重新计算两项均值差。区间是单项百分位区间，未校正多重比较。胜平负逐预算比较新版与对应行，邻近预算高度相关。普通覆盖对上版和两种规则加 SVM 的区间下限未全部高于零，尚不能断言稳定领先。严格检索对上版和两种规则加 SVM 的区间下限都高于零。
+## 把首次找回和推迟误查分开
 
-逐单模式可以不发请求，查询量没有固定。以阈值 -0.6 选择版本时，新版发出 168 次查询，严格通过 87 单，上版用 156 次通过 82 单。请用上面的严格均值比较同等预算。
-
-**收益主要体现在哪里？** 与上版相比，普通均值多 0.11 单，严格均值多 8.05 单。相同训练数据下，普通均值少 0.07 单，严格均值多 7.37 单。把新排序层接到旧投影上，严格均值从 59.53 升到 64.99，换成新投影后为 67.58。上版在 50 次预算下仍多覆盖一单。请按你的请求上限核对曲线。
-
-## 跟踪一次额外查询的代价
-
-下表只挑三票一致且仅需查一个版本的工单。第一行展示推迟无关请求的效果，另两行分别看正确版本提前和推迟最多的例子。运行单元会按发言顺序打印两个位置。
-
-| 工单 | 要查第几条 | 上版查对 / 误查位置 | 新版查对 / 误查位置 |
-|---|---:|---:|---:|
-| [j212](https://github.com/vivominigame/issues/issues/213) | 2 | 71 / 215 | 87 / 436 |
-| [j014](https://github.com/xiaoquantou/jd_spider/issues/3) | 1 | 229 / 495 | 156 / 481 |
-| [j246](https://github.com/mayabot/mynlp/issues/32) | 2 | 152 / 95 | 275 / 107 |
+单报障且能查到的工单，严格计分从正确查询发生时开始，到误查前结束。把两个时刻分别替换成新版位置，按两种替换次序平均，可以分清提前命中和推迟误查各占多少。双报障工单单独计分。下面的分解只解释这套计分规则。
 
 ```{code-cell} python
-for case in ['j212', 'j014', 'j246']:
-    j = next(i for i, r in enumerate(snapshot["issues"]) if r["id"] == case)
-    row = snapshot["issues"][j]
-    print(case, row["url"], row["votes"], row["ranks"])
-    for name in ("head1053+R", "new+R"):
-        order = snapshot["orders"][name]
-        print(name, [1 + order.index(2*j + i) for i in (0, 1)])
+run("timing.py", "--baseline", "joint+R")
 ```
 
-解压[轻量包](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-joint-20261215/ling-issue11-joint-20261215.zip)后打开 `coverage.html`。在“严格检索”曲线上移动滑块，筛选只有一方得分的工单，检查两条评论和各自的查询位置。
+|预算范围|普通差|严格差|改变正确查询时间|改变多余查询时间|双故障|提前单数|延后单数|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|1–100|+4.840|+5.450|+4.895|+0.555|+0.000|53|35|
+|1–640|+2.870|+8.272|+2.510|+4.757|+1.005|83|53|
 
-## 在 CPU 上重训两个输出层
+对照为 `joint+R`。前百严格增量中 89.8% 来自单故障正确查询时间的改变。全程中，推迟多余查询的贡献仍最大。前百提前和延后单数把 100 次以后的首次命中都截在 101。两版到队尾都找回 138 单。165 单有故障，129 单的全部正确版本都有机会在前五找回。
 
-[完整包](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-joint-20261215/ling-issue11-joint-cpu-20261215.zip)单独解压即可，包含三类 Ling 特征、原始评论片段、来源、旧模型、实查结果和逐条分数。建议另建 CPU 环境。轻量包只需执行 `python -B -S reproduce.py --bootstrap` 即可复算两项区间。
+反例是 [z142](https://github.com/rachpt/lanzou-gui/issues/131)。0.5.1 是程序版本，12.24 从语境看像日期。两者都被提成候选，正确查询从第 3 次推迟到第 98 次。遇到这类歧义，先澄清数字含义。
 
-```bash
-python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1
-python -B reproduce.py --refit --bootstrap
-```
+## 在 CPU 上重训并核对
 
-1. **提取特征。** 冻结 NF4 Ling，所有点分候选先替换为同一标记。前两种问法取末位表示，一种单看发言，一种加入上下文并交换答案顺序。第三种问法给出正反例，取第 17 层与末层。再对无提示的评论在第 10、19 层分别做词元均值池化。每条评论共四次前向计算，上版两次。模型不读取版本数值、项目名字段、工单号或搜索结果。
-2. **学会判断故障。** `train_triage.py` 将六组 1,536 维表示分别归一化，和四个投影分数一起训练 9,221 个参数的逻辑回归。正则化系数为 0.14。按仓库分五折，每条开发评论都用未训练过该仓库的投影打分。最后用全体开发样本重训投影。
-3. **学会排序。** 取有历史检索记录的 1,043 对折外分数。把自身分数、双方概率及交叉项输入共享的 9 参数排序层。训练时用平滑的两两分数比较近似名次。只有一个版本要查时，严格得分持续的预算数等于误查位置减去正确位置，最低为零。两个版本都需要时，从较晚命中开始得分。优化普通均值与 0.06 倍严格均值之和，并约束权重偏离初值的幅度。整个微调共 9,230 个参数。
-4. **检查结果。** `comparison.py` 只读开发数据及无标签输入。`evaluate_triage.py` 才合并投票和本轮排名。`--refit` 比较权重、预测、逐单选择、所有排序和最终队列。跨设备浮点数可能有差异。
+1. 下载[独立完整包](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-early-20261216/ling-issue11-early-cpu-20261216.zip)，解压到空目录。执行 `python -B -S reproduce.py`，核验文件摘要、24 个测试和全预算回放。`coverage.html` 可离线切换对照、拖动预算滑块、查看每个候选的命中名次与查询位置。
+2. 在单独环境安装 PyTorch 2.9.1 和 NumPy，运行 `python -B reproduce.py --refit --bootstrap`。参考环境为 Python 3.13.5。脚本重新训练两个分支和去掉归属问法的对照，检查权重、预测、逐单选择、排序和实际请求。浮点差异可能改变分数，程序另行检查队列。
+3. 运行 `python -B audit.py` 从原始投票、前五名和预测分数独立重建每条曲线与配对区间。仅需查询位置分解时，运行 `python -B -S timing.py`。
+4. 需要重新检查训练敏感性时，用同一新目录依次运行 `python robustness.py --fit --out folds` 和 `python robustness.py --out folds`。每次移除一组训练仓库，再训练本版两个分支。对照和 R 保持发布值。
+5. 如需联网核实原文，可运行 `python -B -S verify_source.py --id z140`。网页可能变化，离线复算不进行在线查询。
 
-## 换一批训练仓库再试
+## 训练中模型学什么
 
-看到外测结果后，额外做了一次训练样本敏感性检查。将开发仓库分成五组，每次去掉一组，重新训练新旧架构和调参规则加 SVM。外测仍用同样的 260 单和冻结的 R。相对等数据旧架构，严格均值五次都提升，幅度为 5.97 到 8.59 单。普通均值仅两次领先，差值在 −0.20 到 +0.25 单之间。两项相对调参规则加 SVM 均为五次领先。这些重训共享数据，不能视作五批独立外测。
+- **分轮。** 冻结 NF4 Ling-3.0-tiny，用三种问法和词元池化提取特征。原有 1,273 张工单中按摘要抽出 360 张，把同单两条发言连接成更难的训练视图，保留原标签并按原仓库分折。训练 9,221 个投影参数和 9 个排序参数。
+- **同轮。** 另用首轮外测结束后转为开发数据的 180 条真实比较和上面的 360 个训练视图。加一组判断甲乙归属的表征。两类样本权重为 3 比 1，投影与排序合计 12,304 个参数。用五折中未参加本折训练的分数学习排序，只使用这 180 条真实比较的历史搜索结果。每次推理只走一个分支。
+- **损失。** 二元交叉熵判断是否报障。只有一个版本有故障时，成对损失鼓励该版本的分数超过另一个。用平滑排名近似首次正确命中的位置，奖励完整覆盖曲线、严格通过曲线和预算前段的首次覆盖。具体权重见 `config.json`。参考标签和搜索结果只参与训练及离线核对。
+- **调度。** 每条查询的优先分先过 sigmoid，再乘由 823 对旧日志固定的 R。首个数字前为 v 或 V、其他英文字母、其余字符的三档值分别约为 0.147、0.290、0.944。同单低分再乘 `1 - 0.75 × 高分`。所有方法按分数降序排列，平分按 `SHA256(id|位置)` 打破。没有仓库名、版本数值或实查结果作为模型输入字段。
 
-完整包内另有 `python -B variance.py`，会写入 `variation-replay.json`，可与 `variation.json` 对照。输出中的 `history` 用被移出的历史工单回放，训练侧独立估计 R，`external` 用固定外测。保留本轮模型，未用这组检查重新选参。
+**定位收益。** 两边都去掉 R，前百普通覆盖差仍为 +5.14 单，区间 [+0.94, +9.09]。保留上版排序只换新投影时为 43.26 单，保留上版投影只换排序时为 37.74 单。本版的 42.16 低于前一个组合，换来的全程严格通过多 2.13 单。未看本轮结果时已固定采用完整模型。
 
-## 来源、限制与 AI 使用
+**把版本选择与检索分开。** 追加分析用 `python -B -S attribution_check.py` 在完整包复核。去掉 R 和调度后，119 个单故障工单中，本版 98 次把正确版本放前面，上版 91 次，调参 SVM 75 次。本版与上版分别独对 16 和 9 次，双侧符号检验 p=0.23。省略预算的阈值模式下，逐单选择完全一致从 178 提高到 212 单，但请求从 310 减至 177 次，漏选从 37 增至 80 个版本。漏查代价高时请使用预算队列并保留人工复核。
 
-开发集有 1,211 个仓库、1,273 单。过去 220 单现已用于开发。外测另取 260 个仓库，每仓一单，评论遮蔽版本后与开发集无重复。两条发言可来自不同作者，145 对相邻。按日期、关键词、页面可达性和短数字上下文筛选。点分数字有时只是数值。找回已知原帖不代表故障已经解决。
+## 哪些结论可以迁移
 
-我用 Codex 辅助实现、采样、训练、测试和撰写教程。最初只看首个命中，容易漏掉随后误查的代价，因此额外检查每个预算下的版本集合。三位隔离的同系列 AI 分别盲读随机顺序的评论，用逐条多数票计分，整单 256/260 三票一致，仍缺独立人工标签。全部 520 条原评论经另一个接口复核，实查结果按当时前五条保存。
+旧 260 单已经用于开发。另取首批 320 个仓库时，中间版前百普通覆盖只从 35.43 增到 36.35，全程从 107.57 降至 107.07。保留该次记录，随后只将其中 180 个同轮样本转为训练。第二批排除上述仓库和遮蔽版本后的重复文本。相对已发布版，第二批的 240 单同轮子集单独排队时前百普通多 5.12，80 单分轮子集少 0.02。分别移除五组训练仓库重训，整体前百普通多 3.75 至 5.52。五次训练互相重叠。
 
-完整包内 `blind/` 提供两份离线匿名答卷。仅向复核人提供对应的 `review-A.html` 或 `review-B.html`。按 `blind/说明.md` 汇总并裁决分歧，可用独立人工判断重新计算相同的曲线与区间。
+两次测试均使用同一工单按时间排序的两条公开中文发言，可来自不同作者，包含首帖或不相邻的评论。第二次外测 242 对相邻，68 对至少一个查询返回超过五个候选。204 对有一轮没有重复版本号。两轮样本各 320 单，第二轮模型只在第二批作独立评测。困难样本按配额选取，实际使用时的分布可能不同。已知仓库和版本号找回来源只能检验查证路径，未检验一般开放域指代改写或最终修复效果。
 
-## 在 GPU 上处理自己的输入
+**数据与 AI 使用。** 我用 Codex 辅助采集、训练、排查、测试和撰写。每轮三位隔离的同系列 AI 按不同顺序盲读两条原文，按候选取多数。第二轮 289 单三份选择完全一致，尚无人工金标。全部 640 条原文均经 REST 复核。完整包 `blind/` 备有独立人工答卷和分歧处理说明。协议、筛选和可复算记录见[发布页](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-early-20261216)。
 
-采用[官方模型](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-tiny)固定快照，先审阅其自定义代码。实测 Linux、Python 3.10、CUDA 11.8、单卡 A40、NF4 双重量化与 BF16。新测试集提取特征时峰值预留 10,838 MiB。在独立环境中把开头 JSON 示例保存成 `mine.jsonl`，一行一对。先设置环境变量 `RECIPE_GPU` 为所用显卡的 UUID，替换下方仓库名。
+## 从基座导出新特征
+
+先查看[官方模型](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-tiny)的自定义代码，再决定是否运行。实测 Linux、Python 3.10、CUDA 11.8、单卡 A40、NF4 双重量化和 BF16。第二批两个编码任务合计耗时 464.4 秒，峰值预留 10,840 MiB。设好环境变量 `RECIPE_GPU` 为所用卡的 UUID。把上面示例保存为 UTF-8 的 `mine-raw.jsonl`，一行一对，替换命令里的仓库名。
 
 ```bash
 python3.10 -m venv .venv
@@ -160,20 +160,32 @@ python -m pip install --no-deps 'fla-core==0.5.0'
 python download_model.py --output models/Ling-3.0-tiny
 export CUDA_VISIBLE_DEVICES="${RECIPE_GPU:?Select one available GPU by UUID}"
 MODEL=models/Ling-3.0-tiny
+python -B -S -X utf8 focus_pair.py mine-raw.jsonl > mine.jsonl
 python encode_ling.py --model "$MODEL" --inputs mine.jsonl --output mine.bin
-python -B -S triage.py --inputs mine.jsonl --states mine.bin --repo owner/project
+args=()
+if grep -q '【另版】' mine.jsonl; then
+  python role.py --model "$MODEL" --inputs mine.jsonl --output mine-role.bin
+  args=(--roles mine-role.bin)
+fi
+python -B -S triage.py --inputs mine.jsonl --states mine.bin "${args[@]}" --repo owner/project
 ```
 
-加 `--budget 1` 生成一条优先请求。多个仓库时用 `--projects projects.json` 替换 `--repo`，文件形如 `{"demo1":"owner/project"}`。短数字会标出待核对，未自动剔除。中途改了内容或顺序时，请重新导出到新文件。输入 JSON 的缩进和键顺序不影响摘要。
+加 `--budget 1` 只看队首请求。省略预算则按每单阈值输出，查询总量可能不同。多仓库时用 `--projects projects.json` 代替 `--repo owner/project`，映射形如 `{"demo1":"owner/project"}`。改动输入或顺序后，重新导出到新路径。命令输出检索式，不自动发出搜索。
 
-要从基座重新生成完整包的两批特征，可在上述环境另执行下列命令。最后一步检查生成的顺序和选择是否与记录完全一致。硬件、量化和分批方式都可能影响结果。
+在完整包中可以重建本版使用的四组特征。最后一步核对选择与排序。历史对照沿用存档，硬件、量化和分批方式可能影响数值。
 
 ```bash
-python encode_ling.py --model "$MODEL" --inputs records/dev-inputs.jsonl --output train-new.bin
-python encode_ling.py --model "$MODEL" --inputs records/test-inputs.jsonl --output test-new.bin
-python train_triage.py --states train-new.bin --output trained.json
-python -B comparison.py --states test-new.bin --weights trained.json --output scored.json
+for part in dev practice adapt test; do
+  python encode_ling.py --model "$MODEL" --inputs "records/$part-inputs.jsonl" --output "$part-new.bin"
+done
+for part in practice adapt test; do
+  python role.py --model "$MODEL" --inputs "records/$part-inputs.jsonl" --output "$part-new-role.bin"
+done
+python train_triage.py --states dev-new.bin --practice-states practice-new.bin \
+  --adapt-states adapt-new.bin --practice-roles practice-new-role.bin \
+  --adapt-roles adapt-new-role.bin --output trained.json
+python -B comparison.py --states test-new.bin --roles test-new-role.bin --weights trained.json --output scored.json
 python -B -S evaluate_triage.py --predictions scored.json
 ```
 
-[上版训练与评测](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-coverage-20261215) · [早期双问和三问实验](https://github.com/cai-56/ling-cookbook/blob/b377e82060dbb462e52deb461a60dd67fb881aaa/src/guide/finetuning/ling-3.0-tiny/zh-lifecycle-query-rewrite/zh-lifecycle-query-rewrite-zh.md) · [早期训练和逐条记录](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-reviewed-20261215) · [生成式 QLoRA 与独立评测](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-zh-lifecycle-v1)
+[前一版成对排序](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-joint-20261215) · [早期生成式 QLoRA](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-zh-lifecycle-v1)

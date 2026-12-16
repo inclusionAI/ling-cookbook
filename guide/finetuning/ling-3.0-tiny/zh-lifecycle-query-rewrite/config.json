@@ -1,5 +1,20 @@
 {
-  "seed": 20261215,
+  "seed": 20261216,
+  "early_fraction": 0.20,
+  "early_weight": 1.25,
+  "contrast": 0.20,
+  "marked_contrast": 2,
+  "contrast_layer": {
+    "contrast": 0.6,
+    "marked_contrast": 0.0,
+    "early_weight": 2.0,
+    "early_fraction": 0.22,
+    "shrink": 0.25,
+    "penalty": 0.25,
+    "real_weight": 3,
+    "strict_weight": 0.06,
+    "view_scale": [1, 1, 1, 1]
+  },
   "folds": 5,
   "iterations": 100,
   "history": 1053,
@@ -10,12 +25,12 @@
   ],
   "view_scale": [
     1,
-    1,
-    1
+    0.22,
+    0.12
   ],
   "standardize": false,
-  "penalty": 0.14,
-  "strict_weight": 0.06,
+  "penalty": 0.10,
+  "strict_weight": 0.11,
   "smooth": 0.14,
   "shrink": 0.08,
   "cutoffs": [

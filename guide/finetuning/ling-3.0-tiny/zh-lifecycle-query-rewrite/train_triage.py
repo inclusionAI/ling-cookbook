@@ -1,4 +1,4 @@
-"""Fit a masked Ling classifier and a paired ranking head on CPU."""
+"""Fit a version-specific Ling projection, then learn first-hit priorities on held-out folds."""
 import argparse
 from pathlib import Path
 
@@ -73,7 +73,7 @@ def select_cutoff(scores, labels, grid):
     return max(r for r in results if r[1] >= minimum)[-1]
 
 
-def fit_projection(x, margins, y, cfg):
+def fit_projection(x, margins, y, cfg, marked=None, example_weight=None):
     """Fit each normalization on the training side and fold it into the saved weights."""
     import torch
     center = x.mean(0)
@@ -94,7 +94,18 @@ def fit_projection(x, margins, y, cfg):
 
     def loss():
         opt.zero_grad()
-        ce = torch.nn.functional.binary_cross_entropy_with_logits(z @ w + bias, y, reduction="sum")
+        logits = z @ w + bias
+        terms = torch.nn.functional.binary_cross_entropy_with_logits(logits, y, reduction="none")
+        ce = terms.sum() if example_weight is None else (terms * example_weight.repeat_interleave(2)).sum()
+        if marked is not None:
+            # A single failure calls for a preference, even when the two views share most words.
+            a, b = logits.reshape(-1, 2).unbind(1)
+            first, last = y.reshape(-1, 2).unbind(1)
+            direction = first - last
+            scale = cfg["contrast"] + marked * cfg["marked_contrast"]
+            if example_weight is not None:
+                scale = scale * example_weight
+            ce = ce + (direction.abs() * scale * torch.nn.functional.softplus(direction*(b-a))).sum()
         value = ce + cfg["penalty"] * w[:width].square().sum() + 0.5 * w[width:].square().sum()
         value.backward()
         return value
@@ -106,7 +117,7 @@ def fit_projection(x, margins, y, cfg):
                 bias=float(bias.detach() - center @ delta - mu @ scales))
 
 
-def paired_fit(logits, rates, hit, eligible, cfg):
+def paired_fit(logits, rates, hit, eligible, cfg, trace=None):
     """Minimize a smooth approximation of the two losses over all budget prefixes."""
     import torch
     import torch.nn.functional as F
@@ -136,8 +147,17 @@ def paired_fit(logits, rates, hit, eligible, cfg):
         # With two, only budgets from the later request through the end count.
         strict = torch.where(both, score.numel() + 1 - second_rank,
                              (second_rank - first_rank).clamp(min=0)) * eligible
-        loss = -(ordinary + cfg["strict_weight"] * strict).sum() / score.numel()
+        # The extra term rewards *first* successful requests at small budgets.
+        # No gradient comes from the timing of an irrelevant second request here.
+        cap = cfg.get("early_fraction", 0.0) * score.numel()
+        early = torch.zeros_like(ordinary)
+        if cap:
+            early = (cap + 1 - first_rank).clamp(min=0) * any_hit
+        loss = -(ordinary + cfg["strict_weight"] * strict +
+                 cfg.get("early_weight", 0.) * early).sum() / score.numel()
         loss = loss + cfg["shrink"] * (weights - start).square().sum()
+        if trace is not None:
+            trace.append(float(loss.detach()))
         loss.backward()
         return loss
 
@@ -145,7 +165,19 @@ def paired_fit(logits, rates, hit, eligible, cfg):
     return weights.detach().tolist()
 
 
-def train(data, cache, cfg):
+def train(data, cache, cfg, practice_cache=None, omit=None, adapt_cache=None, role_cache=None, practice_roles=None):
+    base, log = train_layer(data, cache, cfg, practice_cache, omit)
+    from attribution import fit_attribution
+    part = {**cfg, **cfg["contrast_layer"]}
+    contrast, extra = fit_attribution(data, part, base["rates"], practice_cache, omit,
+                                     adapt_cache, role_cache, practice_roles)
+    base["contrast_layer"] = contrast
+    log["contrast_layer"] = extra
+    log["parameters"] += extra["parameters"]
+    return base, log
+
+
+def train_layer(data, cache, cfg, practice_cache=None, omit=None):
     import torch
     torch.set_num_threads(1)
     torch.manual_seed(cfg["seed"])
@@ -157,30 +189,49 @@ def train(data, cache, cfg):
     limit = cfg["history"]
     rates = recovery(rows[:limit], labels[:limit], cfg["smoothing"])
     check(rates == read(data / "previous.json")["1053"]["rates"], "Historical rate mismatch")
-    views = [v for pair in load_views(rows, cache, cfg["views"]) for v in pair]
+    from focus_pair import practice
+    extra = lines(data / "practice-inputs.jsonl")
+    check(extra == practice(rows), "Practice must come from training text only")
+    mapping = {r["id"]: r for r in labels}
+    original_n = len(rows)
+    labels += [mapping[s["id"]] for s in extra]
+    rows += extra
+    sources = ((rows[:original_n], cache), (extra, practice_cache or data / "practice.bin"))
+    views = [v for sample, path in sources for pair in load_views(sample, path, cfg["views"]) for v in pair]
     x = torch.tensor([v[0] for v in views], dtype=torch.float64)
     m = torch.tensor([v[1] for v in views], dtype=x.dtype)
     del views
     y = torch.tensor([int(b) for r in labels for b in r["gold"]], dtype=x.dtype)
+    marked = torch.arange(len(labels)) >= original_n
+    if omit is not None:
+        keep = [i for i, r in enumerate(labels) if int(digest(("omit/"+repository(r)).encode()), 16) % 5 != omit]
+        examples = torch.tensor(keep)
+        select = torch.stack([2*examples, 2*examples+1], 1).flatten()
+        rows, labels = [rows[i] for i in keep], [labels[i] for i in keep]
+        x, m, y, marked = x[select], m[select], y[select], marked[examples]
     groups = [int(digest(repository(r).encode()), 16) % cfg["folds"] for r in labels]
     held = torch.empty_like(y)
     for k in range(cfg["folds"]):
         mask = (torch.tensor(groups) == k).repeat_interleave(2)
-        model = fit_projection(x[~mask], m[~mask], y[~mask], cfg)
+        model = fit_projection(x[~mask], m[~mask], y[~mask], cfg, marked[~mask[::2]])
         held[mask] = (x[mask] @ x.new_tensor(model["delta"]) +
                       m[mask] @ m.new_tensor(model["scales"]) + model["bias"])
     scores = held.view(-1, 2)
-    logged = [i for i, t in enumerate(labels) if t["ranks"] is not None]
+    # Use one ranking record per original. A deterministic fraction uses the harder marked views.
+    augmented = {r["id"]: i for i, r in enumerate(rows) if marked[i]}
+    logged = [augmented.get(r["id"], i) for i, r in enumerate(labels) if not marked[i] and r["ranks"] is not None]
     prob = x.new_tensor([[rates[prefix(t)] for t in rows[i]["turns"]] for i in logged])
     positive = y.view(-1, 2)[logged].bool()
     hit = (torch.tensor([labels[i]["ranks"] for i in logged]) > 0) & positive
     eligible = hit.any(1) & (hit == positive).all(1)
-    weights = paired_fit(scores[logged], prob, hit, eligible, cfg)
+    trace = []
+    weights = paired_fit(scores[logged], prob, hit, eligible, cfg, trace)
     cutoff = select_cutoff(scores.tolist(), labels, cfg["cutoffs"])
-    head = fit_projection(x, m, y, cfg)
+    head = fit_projection(x, m, y, cfg, marked)
     out = dict(head=head, priority=weights, cutoff=cutoff, rates=rates, views=cfg["views"])
     audit = dict(folds=groups, logits=scores.tolist(), logged=len(logged), parameters=len(head["delta"]) +
                  len(head["scales"]) + 1 + len(weights))
+    audit.update(objective=trace, augmented=len(augmented))
     return out, audit
 
 
@@ -188,10 +239,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, default=HERE / "records")
     p.add_argument("--states", type=Path)
+    p.add_argument("--practice-states", type=Path)
+    p.add_argument("--adapt-states", type=Path)
+    p.add_argument("--adapt-roles", type=Path)
+    p.add_argument("--practice-roles", type=Path)
     p.add_argument("--output", type=Path, default=Path("refit.json"))
     p.add_argument("--config", type=Path, default=HERE / "config.json")
     args = p.parse_args()
-    model, grid = train(args.data, args.states or args.data / "dev.bin", read(args.config))
+    model, grid = train(args.data, args.states or args.data / "dev.bin", read(args.config), args.practice_states,
+                        adapt_cache=args.adapt_states, role_cache=args.adapt_roles, practice_roles=args.practice_roles)
     write(args.output, model)
     write(args.output.with_suffix(".grid.json"), grid)
     print(grid["parameters"], model["rates"], model["cutoff"])

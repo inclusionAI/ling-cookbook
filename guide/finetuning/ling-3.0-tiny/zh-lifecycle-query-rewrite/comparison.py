@@ -4,10 +4,11 @@ from pathlib import Path
 
 from baseline import calibrate, combine, controls
 from triage import (HERE, WIDTH, check, lines, load_views, prefix, probabilities, priority,
-                    project, read, schedule, selected, states, write)
+                    project, read, schedule, selected, states, write, output_layer)
 
 
-def predict(rows, views, model, previous, baseline, refit):
+def predict(rows, views, model, previous, baseline, refit, joint, extended, first, roles, reduced):
+    from triage import role_pair
     svm, blend, cut = baseline
     rates = model["rates"]
     outputs = []
@@ -43,14 +44,37 @@ def predict(rows, views, model, previous, baseline, refit):
         logits = project(base, old["head"])
         flags = selected(logits, old["cutoff"])
         add("head1053", logits, flags)
-        # Apply the same paired output to the old report projection before temperature scaling.
-        add("transfer", priority([s * old["selection"]["temperature"] for s in logits], model["priority"]), flags)
+        # The immediately previous system, with the original projection and paired output.
+        former = project(pair, joint["head"])
+        old_choice = selected(former, joint["cutoff"])
+        add("joint", priority(former, joint["priority"]), old_choice)
+        layer = output_layer(row, model)
+        add("transfer", priority(former, layer["priority"]), old_choice)
         scores_refit = [v/1.6 for v in project(base, refit)]
         add("refit", scores_refit, selected(scores_refit, old["cutoff"]))
-        new = project(pair, model["head"])
-        choices = selected(new, model["cutoff"])
+        initial = output_layer(row,first)
+        initial_logits = project(pair,initial["head"])
+        add("first",priority(initial_logits,initial["priority"]),selected(initial_logits,initial["cutoff"]))
+        marked = row["id"] in roles
+        inputs = role_pair(pair,roles[row["id"]]) if marked else pair
+        plain = [s[-1] for _,s in roles[row["id"]]] if marked else three
+        add("native_role", plain, selected(plain))
+        matched = reduced if marked else layer
+        same = project(pair,matched["head"])
+        add("reduced",priority(same,matched["priority"]),selected(same,matched["cutoff"]))
+        new = project(inputs, layer["head"])
+        choices = selected(new, layer["cutoff"])
         add("report", [s/1.6 for s in new], choices)
-        add("new", priority(new, model["priority"]), choices)
+        add("projection", priority(new, joint["priority"]), choices)
+        add("new", priority(new, layer["priority"]), choices)
+        single = project(pair, model["head"])
+        add("shared", priority(single,model["priority"]), selected(single,model["cutoff"]))
+        # Train both SVM controls with exactly the same extra marked views as the new projection.
+        extra_svm, extra_blend, threshold = extended
+        more = controls(row["turns"], extra_svm)
+        extended_tuned = combine(more, *extra_blend)
+        add("expanded", more["hybrid"], selected(more["hybrid"]))
+        add("expanded_cal", extended_tuned, selected(extended_tuned, threshold))
         # Diagnostic with no report semantics. No strict decision is defined.
         scores["R_only"] = schedule([rates[prefix(t)] for t in row["turns"]])
         outputs.append(dict(id=row["id"], scores=scores, decisions=decisions))
@@ -69,24 +93,43 @@ def refit_original(data, train, labels):
     return fit(x, m, y, 0.05, 0., 100)
 
 
-def score(data, cache, model):
+def score(data, cache, model, inputs=None, role_cache=None, reduced=None):
     train = lines(data / "dev-inputs.jsonl")
     labels = lines(data / "development.jsonl")
     check(all(r["id"] == l["id"] for r, l in zip(train, labels, strict=True)), "Development mismatch")
     baseline = calibrate(train, labels, read(HERE / "config.json"))
-    rows = lines(data / "test-inputs.jsonl")
+    from focus_pair import practice
+    extra = practice(train)
+    mapping = {r["id"]: r for r in labels}
+    from role import read_roles
+    adapt = lines(data/"adapt-inputs.jsonl")
+    truth = lines(data/"adapt-gold.jsonl")
+    check(all(x['id']==y['id'] for x,y in zip(adapt,truth,strict=True)), "Adaptation order")
+    marked = [(r,l) for r,l in zip(adapt,truth) if "【另版】" in r['turns'][0]]
+    extended = calibrate(train + extra + [r for r,l in marked],
+                         labels + [mapping[r["id"]] for r in extra] + [l for r,l in marked],
+                         read(HERE / "config.json"))
+    rows = lines(inputs or data / "test-inputs.jsonl")
     refit = refit_original(data, train, labels)
+    joint = read(data / "joint.json")
+    first = read(data / "first.json")
+    check(first['rates']==model['rates'],'First-pass table mismatch')
+    roles = read_roles(rows, role_cache or data/"test-role.bin")
+    if reduced is None:
+        reduced = read(data/"matched.json")
+    check(joint["rates"] == model["rates"] == read(data / "previous.json")["1053"]["rates"], "R mismatch")
     results = predict(rows, load_views(rows, cache, model["views"]), model, read(data / "previous.json"),
-                      baseline, refit)
-    return dict(blend=baseline[1], cutoff=baseline[2], results=results)
+                      baseline, refit, joint, extended, first, roles, reduced)
+    return dict(blend=baseline[1], cutoff=baseline[2], augmented=extended[1:], results=results)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, default=HERE / "records")
     p.add_argument("--states", type=Path)
+    p.add_argument("--roles", type=Path)
     p.add_argument("--weights", type=Path, default=HERE / "weights.json")
     p.add_argument("--output", type=Path, default=Path("predictions.json"))
     a = p.parse_args()
-    write(a.output, score(a.data, a.states or a.data / "test.bin", read(a.weights)))
+    write(a.output, score(a.data, a.states or a.data / "test.bin", read(a.weights),role_cache=a.roles))
     print("Saved all rankings and strict decisions to", a.output)

@@ -163,16 +163,29 @@ def priority(logits, weights):
     return answer
 
 
-def plan(rows, pairs, model, projects, budget=None):
+def output_layer(row, model):
+    """Only one projection is used. The marker denotes an explicit second version."""
+    return model["contrast_layer"] if "【另版】" in row["turns"][0] else model
+
+
+def role_pair(pair, role):
+    return [(x+r,m+s) for (x,m),(r,s) in zip(pair,role,strict=True)]
+
+
+def plan(rows, pairs, model, projects, budget=None, roles=None):
     check({r["id"] for r in rows} == set(projects), "Project mapping incomplete")
     check(all(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", p) and ".." not in p
               for p in projects.values()), "Expected owner/repository")
     decisions, requests, priorities = [], [], []
     for row, views in zip(rows, pairs, strict=True):
         versions = candidates(row)
-        scores = project(views, model["head"])
-        flags = selected(scores, model["cutoff"])
-        p = probabilities(priority(scores, model["priority"]), row, model["rates"])
+        layer = output_layer(row, model)
+        if layer.get("role"):
+            check(roles is not None and row["id"] in roles, "Run role.py on the same inputs first")
+            views = role_pair(views, roles[row["id"]])
+        scores = project(views, layer["head"])
+        flags = selected(scores, layer["cutoff"])
+        p = probabilities(priority(scores, layer["priority"]), row, model["rates"])
         rank = schedule(p)
         priorities.append(rank)
         code = row["id"]
@@ -196,6 +209,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inputs", type=Path)
     parser.add_argument("--states", type=Path)
+    parser.add_argument("--roles", type=Path, help="Attribution states for comparisons")
     parser.add_argument("--weights", type=Path, default=HERE / "weights.json")
     g = parser.add_mutually_exclusive_group()
     g.add_argument("--repo")
@@ -214,7 +228,9 @@ def main():
         rows = lines(args.inputs)
         pairs = load_views(rows, args.states, model["views"])
         projects = read(args.projects) if args.projects else {r["id"]: args.repo for r in rows}
-    for result in plan(rows, pairs, model, projects, args.budget):
+    from role import read_roles
+    roles = read_roles(rows,args.roles) if args.roles else None
+    for result in plan(rows, pairs, model, projects, args.budget, roles):
         print(json.dumps(result, ensure_ascii=False))
 
 

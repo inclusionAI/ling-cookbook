@@ -150,13 +150,64 @@ class Contracts(unittest.TestCase):
         bundle = t.read(t.HERE / "snapshot.json")
         summary, detail = report(bundle)
         self.assertEqual(len(detail["new+R"]["covered"]), 2*summary["n"] + 1)
-        self.assertEqual(summary["n"], 260)
+        self.assertEqual(summary["n"], len(bundle["issues"]))
         sample = subset(bundle, [1, 3, 7])
         self.assertEqual(report(sample)[0]["n"], 3)
         bundle["orders"]["new+R"][0] = bundle["orders"]["new+R"][1]
         with self.assertRaises(ValueError):
             report(bundle)
 
+
+    def test_boundary_copies(self):
+        for seq in permutations(range(4)):
+            changes = events_for(seq, [True,False,True,True], [2, 3])
+            w = [3, 2]
+            expanded = [2*(k if i//2==0 else k+3)+i%2 for i in seq for k in range(w[i//2])]
+            a, b = curves(expanded,[2]*3+[3]*2,[True,False]*3+[True,True]*2)
+            for cap in range(1,11):
+                self.assertEqual(areas(changes,w,cap),(sum(a[1:cap+1])/cap,sum(b[1:cap+1])/cap))
+
+    def test_two_versions_and_omission(self):
+        from focus_pair import focal
+        r = {"id":"f","turns":["2.0 失败，换到 2.1 正常。","我也是。"]}
+        x = focal(r)
+        self.assertEqual(t.candidates(x), ["2.0","2.1"])
+        self.assertTrue(all("我也是" in q and "【另版】" in q for q in x["turns"]))
+        self.assertEqual(focal(self.rows[0]),self.rows[0])
+        with self.assertRaises(ValueError):
+            focal({"id":"f","turns":["1.0 2.0","3.0"]})
+
+    def test_focus_prompt_has_no_digits(self):
+        from role import prompt
+        a = prompt("2.1.3 打不开，但【另版】正常")
+        self.assertIn("【甲】",a)
+        self.assertIn("【乙】",a)
+        self.assertNotIn("2.1.3",a)
+
+    def test_missing_attribution(self):
+        from focus_pair import focal
+        row = focal({"id":"a","turns":["试过1.0和2.0","后者能用"]})
+        with self.assertRaisesRegex(ValueError, "role.py"):
+            t.plan([row],self.views(),self.model,{"a":"owner/project"})
+
+    def test_real_case(self):
+        from case import replay
+        saved = replay()
+        self.assertEqual(len(saved["messages"]),2)
+        self.assertEqual(len(saved["requests"]),2)
+        self.assertEqual(len(set(saved["votes"])),1)
+        for r in saved["requests"]:
+            self.assertIn(" is:issue ",r["query"])
+            self.assertIn(r["current"],range(1,641))
+
+    def test_time_accounting(self):
+        from timing import compare
+        bundle = t.read(t.HERE / "snapshot.json")
+        for k in ("head1053+R", "joint+R", "rules_svm+R"):
+            for budget in [1,100,2*len(bundle["issues"])]:
+                result = compare(bundle,k,budget)
+                self.assertAlmostEqual(result['single']+result['double'],result['covered'])
+                self.assertAlmostEqual(result['necessary']+result['unnecessary']+result['both_strict'],result['strict'])
 
 if __name__ == "__main__":
     unittest.main()

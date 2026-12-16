@@ -5,13 +5,13 @@ import random
 import re
 
 from train_triage import repository
-from triage import HERE, VERSION, candidates, check, lines, order, read, write
+from triage import HERE, VERSION, candidates, check, digest, lines, order, read, write
 
 PRIMARY = "new+R"
-SHOW = ("native", "native3+R", "rules_svm+R", "calibrated+R", "head653+R", "head1053+R",
-        "refit+R", "report+R", "transfer+R", "new", PRIMARY)
-COMPARE = ("native3+R", "rules_svm+R", "calibrated+R", "head653+R", "head1053+R",
-           "refit+R", "report+R", "transfer+R", "new")
+COMPARE = ("native3+R", "rules_svm+R", "calibrated+R", "expanded+R", "expanded_cal+R",
+           "head1053+R", "refit+R", "joint+R", "projection+R", "transfer+R",
+           "first+R", "reduced+R", "native_role+R")
+SHOW = (*COMPARE, "report+R", "new", PRIMARY)
 
 
 def normalized(text):
@@ -21,13 +21,22 @@ def normalized(text):
 def rebuild(data, predictions):
     """Join independent scores, review votes and retained search responses by id."""
     rows = lines(data / "test-inputs.jsonl")
+    from focus_pair import focal
+    raw = lines(data / "raw.jsonl")
+    check([focal(r) for r in raw] == rows, "Different source text or candidate order")
     labels = lines(data / "labels.jsonl")
     searches = lines(data / "search.jsonl")
     forecasts = read(predictions)["results"]
     check(len(searches) == 2 * len(rows), "Missing or duplicated search")
     used = {repository(r) for r in lines(data / "development.jsonl")}
     texts = {normalized(t) for r in lines(data / "dev-inputs.jsonl") for t in r["turns"]}
+    used.update(repository(r) for r in lines(data / "adapt-gold.jsonl"))
+    texts.update(normalized(t) for f in ("adapt-inputs.jsonl","adapt-raw.jsonl") for r in lines(data / f) for t in r["turns"])
+    for r in lines(data / "regression-keys.jsonl"):
+        used.add(r["repository"])
+    prior = {h for r in lines(data / "regression-keys.jsonl") for h in r["text_hashes"]}
     issues = []
+    originals = texts.copy()
     for i, (row, ref, pred) in enumerate(zip(rows, labels, forecasts, strict=True)):
         check(row["id"] == ref["id"] == pred["id"], "Mismatched records")
         repo = repository(ref)
@@ -41,8 +50,11 @@ def rebuild(data, predictions):
         ranks = []
         versions = candidates(row)
         for k, text in enumerate(row["turns"]):
+            mark = normalized(raw[i]["turns"][k])
+            check(mark not in originals and digest(mark.encode()) not in prior, "Repeated original text")
+            originals.add(mark)
             clean = normalized(text)
-            check(clean not in texts, "Repeated masked input")
+            check(clean not in texts and digest(clean.encode()) not in prior, "Repeated masked input")
             texts.add(clean)
             log = searches[2 * i + k]
             check((log["id"], log["i"], log["version"]) == (row["id"], k, versions[k]), "Wrong query")
@@ -50,6 +62,7 @@ def rebuild(data, predictions):
             check(len(top) == min(5, log["total"]) == len(set(top)), "Invalid first page")
             ranks.append(top.index(issue) + 1 if issue in top else 0)
         issues.append(dict(id=row["id"], url=source, votes=ref["votes"], ranks=ranks,
+                           contrast=raw[i] != row, crowded=any(l["total"] > 5 for l in searches[2*i:2*i+2]),
                            adjacent=ref["offset"][1] - ref["offset"][0] == 1,
                            longer=all(v.count(".") >= 2 for v in versions)))
     orders = {k: order(rows, [p["scores"][k] for p in forecasts]) for k in forecasts[0]["scores"]}
@@ -109,18 +122,20 @@ def events_for(seq, good, targets):
             for i, slot in enumerate(seq)]
 
 
-def areas(events, weights):
+def areas(events, weights, cap=None):
     # All copies of a repository have the same two scores. At a given slot,
     # successive copies have one fewer remaining budget each.
-    length = left = 2 * sum(weights)
+    length = left = min(2 * sum(weights), cap) if cap is not None else 2 * sum(weights)
     ordinary = strict = 0
     for j, a, b in events:
-        w = weights[j]
+        w = min(weights[j], left)
         if w and (a or b):
             span = w * left - w * (w - 1) // 2
             ordinary += a * span
             strict += b * span
         left -= w
+        if left == 0:
+            break
     return ordinary / length, strict / length
 
 
@@ -145,7 +160,9 @@ def report(snapshot, reader=None, bootstrap=False):
         check(sorted(seq) == list(range(2*n)), "Queue must contain each position exactly once")
         counts, strict = curves(seq, targets, good)
         detail[key] = dict(covered=counts, strict=strict)
+        cap = min(100, 2*n)
         metrics = dict(mean=sum(counts)/(2*n), mean_strict=sum(strict)/(2*n),
+                       early=sum(counts[1:cap+1])/cap, early_strict=sum(strict[1:cap+1])/cap,
                        at={str(k): counts[k] for k in (50, 100, 200, 300, 2*n) if k <= 2*n})
         if key != "R_only":
             s = snapshot["choices"][key]
@@ -161,22 +178,22 @@ def report(snapshot, reader=None, bootstrap=False):
             gap = [a - b for a, b in zip(detail[PRIMARY][field][1:], detail[k][field][1:])]
             result[name] = [sum(v > 0 for v in gap), gap.count(0), sum(v < 0 for v in gap)]
     if bootstrap:
-        rng = random.Random(20261215)
-        dist = {k: [[], []] for k in COMPARE}
+        rng = random.Random(20261216)
+        dist = {k: [[], [], [], []] for k in COMPARE}
         changes = {k: events_for(orders[k], good, targets) for k in (*COMPARE, PRIMARY)}
         for _ in range(5000):
             weights = [0] * n
             for j in rng.choices(range(n), k=n):
                 weights[j] += 1
-            candidate = areas(changes[PRIMARY], weights)
+            candidate = areas(changes[PRIMARY], weights) + areas(changes[PRIMARY], weights, 100)
             for key in COMPARE:
-                other = areas(changes[key], weights)
-                for j in (0, 1):
+                other = areas(changes[key], weights) + areas(changes[key], weights, 100)
+                for j in range(4):
                     dist[key][j].append(candidate[j] - other[j])
         out["paired"] = {}
         for k, vectors in dist.items():
             row = {}
-            for j, field in enumerate(("mean", "mean_strict")):
+            for j, field in enumerate(("mean", "mean_strict", "early", "early_strict")):
                 values = sorted(vectors[j])
                 gap = out["methods"][PRIMARY][field] - out["methods"][k][field]
                 row[field] = dict(gain=gap, interval=[values[124], values[4874]])
@@ -199,10 +216,10 @@ def main():
     summary, detail = report(bundle, bootstrap=args.bootstrap)
     check(1 <= args.budget <= 2 * summary["n"], "Invalid budget")
     print("Issues", summary["n"], "reported", summary["reported"], "budget", args.budget)
-    print("Method              mean   covered  mean strict  strict@B  strict per issue   requests")
+    print("Method            early 1..100   mean   covered  mean strict  strict@B  strict per issue   requests")
     for k in SHOW:
         m = summary["methods"][k]
-        print(f"{k:16} {m['mean']:7.3f} {detail[k]['covered'][args.budget]:9}"
+        print(f"{k:16} {m['early']:10.3f} {m['mean']:7.3f} {detail[k]['covered'][args.budget]:9}"
               f" {m['mean_strict']:11.3f} {detail[k]['strict'][args.budget]:10} {m['strict']:16} {m['requests']:10}")
     for k, row in summary.get("paired", {}).items():
         for key, stats in row.items():

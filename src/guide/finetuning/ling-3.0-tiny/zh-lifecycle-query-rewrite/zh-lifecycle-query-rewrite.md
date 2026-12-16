@@ -11,145 +11,145 @@ kernelspec:
   name: python3
 ---
 
-# After a hit, when should the other search wait?
+# Which version should we search for in a two-message Chinese issue?
 
-Only comment 2 of [j212](https://github.com/vivominigame/issues/issues/213) reports a failure. The previous model found the thread at request 71 and queried the extra version at 215. The new positions are 87 and 436. An extra request leaves ordinary coverage intact but loses strict credit. This example motivates the paired objective.
+A version number might identify the environment, the broken release or a working alternative. Searching both numbers uses a request that could help another user. Here we train Ling's output layers to attribute the failure and prioritize searches. We then build GitHub queries with the selected version and a known repository. Start with one CPU replay, then compare the entire queue at equal search budgets.
 
-## Start with one pair
+## Replay a real search
 
-Use Python 3.10+ in the tutorial folder or extract the [quick archive](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-joint-20261215/ling-issue11-joint-20261215.zip). Only the standard library is required. From a shell, run `python -B -S triage.py` for the example and `python -B -S reproduce.py` to verify the results offline.
+[Issue z140](https://github.com/byJoey/warp-masque-actions/issues/14) mentions 4.19.0 and 4.20.0. All three AI readers attributed the failure to 4.20.0. The historical query `repo:byjoey/warp-masque-actions is:issue "4.20.0"` returned the source at rank 1 among the first five. The 15 December paired model scheduled that query at position 284. The current model scheduled it at 43. This illustration was selected from unanimous, correctly attributed, retrievable cases. A delayed result appears below.
+
+Run the cells in the recipe directory or unpack the [quick archive](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-early-20261216/ling-issue11-early-20261216.zip) and run `python -B -S case.py`. This uses the Python 3.10+ standard library offline. `case.json` includes the excerpts, features and search responses. The script constructs the two candidate views, computes the output layer again, checks the rank and looks up both positions in the batch replay.
+
+```{code-cell} python
+import subprocess
+import sys
+
+def run(*args):
+    output = subprocess.check_output([sys.executable, "-B", "-S", "-X", "utf8", *args],
+                                     stderr=subprocess.STDOUT)
+    print(output.decode("utf-8"))
+
+run("case.py")
+```
+
+`logit` measures attribution. `before_schedule` includes the historical retrieval factor. `priority` also accounts for the other candidate. A `rank` of zero indicates a miss in the first five. `previous` and `current` are request positions in the two queues.
+
+## Turn two messages into a query
+
+Try a simple failure followed by a successful upgrade.
 
 ```json
 {"id":"demo1","turns":["我用 2.1.3 启动仍然闪退。","更新到 2.1.4 之后恢复正常。"]}
 ```
 
 ```{code-cell} python
-from pathlib import Path
-import subprocess
-import sys
-
-def run(*args):
-    subprocess.run([sys.executable, "-B", "-S", "-X", "utf8", *args], check=True)
-
 run("triage.py")
 run("reproduce.py")
 ```
 
-The first comment reports a crash on 2.1.3. The second reports recovery after upgrading to 2.1.4. Decision `10` produces `repo:owner/project is:issue "2.1.3"`. A decision of `00` asks for clarification. The CPU just ran the learned projection on real Ling states in `example.json`. New comments require feature extraction.
+`10` means to search for the first version only. `00` means to ask for clarification. `example.json` includes the Ling features for these messages. To change the input, regenerate features using the GPU instructions below.
 
-## Measure both outcomes with a fixed budget
+If either message mentions both versions, `focus_pair.py` builds one view for each in first-mention order. It replaces the other version with 【另版】. We mask the target before encoding too. An extra attribution prompt labels the target 甲 and the other version 乙, and repeats the clauses that mention 甲. Ask for clarification if the input has fewer or more than two distinct candidates. Dates and decimal values can be mistaken for versions.
 
-Each GitHub search uses the repository, the issue filter and a quoted version string. Replay the same 520 responses in each model's order. Change `budget` below to any integer from 1 through 520.
+## Which searches are worth the first 100 requests?
+
+Each request uses `repo:owner/project is:issue "version"`. All main comparisons use the same top-five GitHub responses, historical rates R and scheduler. Every method spends the entire specified budget. Coverage counts each issue once, at its first successful search for an affected version. Strict credit requires a nonempty set of affected versions, all of them retrieved, and no other version queried. An extra request can undo strict credit.
 
 ```{code-cell} python
 from triage import read
 from evaluate_triage import report
 
-snapshot = read("snapshot.json")
-metrics, curves = report(snapshot)
 budget = 100
-for name in ("head1053+R", "calibrated+R", "refit+R", "report+R", "new+R"):
-    series = curves[name]
-    print(name, series["covered"][budget], series["strict"][budget],
-          round(metrics["methods"][name]["mean"], 2), round(metrics["methods"][name]["mean_strict"], 2))
+summary, curves = report(read("snapshot.json"))
+print("method            mean 1..100   covered   strict")
+for name in ("head1053+R", "joint+R", "rules_svm+R", "calibrated+R",
+             "expanded_cal+R", "first+R", "reduced+R", "new+R"):
+    counts = curves[name]
+    early = summary["methods"][name]["early"]
+    print(f"{name:18} {early:10.2f} {counts['covered'][budget]:9} {counts['strict'][budget]:8}")
 ```
 
-Each row gives the method, ordinary and strict counts at that budget, then the two means over all budgets.
+The second evaluation has **320 previously unused repositories**. In 240 issues a message mentions both candidates. The other 80 put them in separate messages. The primary endpoint averages the number of distinct issues recovered across budgets 1 through 100. The exact count at 100 is a separate result. Neighboring budgets are highly correlated.
 
-- Ordinary coverage counts a thread once at least one required version returns the original issue in the top five.
-- Strict retrieval requires a nonempty set of reported versions. Search all of them and only them, finding the source every time. An extra search can lose credit. Of 260 issues, 136 have a report and 105 can be fully retrieved.
-- Every system uses every allocated request, including unsuccessful ones. Each prefix gets the same weight. All systems must tie at the final budget. The comparison matches search counts. Feature extraction costs differ.
+|Method|Hit@25|@50|@100|@200|Strict@100|Early hits|Early strict|All hits|All strict|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|`native3+R`|19|33|50|79|28|29.87|16.94|94.17|42.39|
+|`native_role+R`|15|29|45|72|29|26.46|15.46|88.99|36.55|
+|`rules_svm+R`|14|28|53|82|27|28.06|14.58|97.50|37.47|
+|`calibrated+R`|16|28|59|84|32|29.27|15.51|98.80|35.89|
+|`expanded+R`|15|30|51|83|27|28.20|14.15|96.81|38.17|
+|`expanded_cal+R`|17|30|54|84|29|28.85|14.64|97.66|38.29|
+|`head1053+R`|19|37|67|95|41|35.26|19.28|103.87|44.16|
+|`joint+R`|20|38|70|101|43|37.32|21.75|106.98|49.78|
+|`first+R`|20|40|71|105|43|38.83|23.23|107.12|48.89|
+|`reduced+R`|23|41|68|102|41|39.29|23.77|107.17|51.18|
+|`new+R`|23|42|77|108|51|42.16|27.20|109.85|58.05|
 
-| Model | Any@50 | Any@100 | Strict@100 | Any@200 | Mean any | Mean strict |
-|---|---:|---:|---:|---:|---:|---:|
-| `native3+R` | 36 | 62 | 46 | 87 | 86.46 | 45.98 |
-| `rules_svm+R` | 43 | 77 | 59 | 101 | 93.15 | 54.95 |
-| `calibrated+R` | 44 | 73 | 54 | 98 | 92.57 | 52.61 |
-| `head653+R` | 47 | 89 | 72 | 104 | 96.72 | 64.78 |
-| `head1053+R` | 47 | 89 | 70 | 107 | 97.42 | 59.53 |
-| `refit+R` | 46 | 89 | 70 | 107 | 97.60 | 60.21 |
-| `report+R` | 46 | 90 | 72 | 107 | 97.33 | 61.31 |
-| `transfer+R` | 47 | 88 | 70 | 108 | 97.46 | 64.99 |
-| `new+R` | 46 | 90 | 73 | 107 | 97.53 | 67.58 |
+**Start with the early columns.** The early coverage gain over the released paired model `joint+R` is 4.84 issues. The new model leads at 87 budgets, ties at 12 and trails by one at budget 11. It gains 12.89 to 14.10 over four rule and character SVM variants, and 12.29 over native three-prompt scoring `native3+R`. `native_role` uses the native attribution answer on comparison cases. `expanded` and `expanded_cal` use the additional training views. The latter tunes the rule weight and scale. `reduced` refits on the same data without the extra prompt, matching the previous four forward passes per candidate. Inference costs otherwise vary.
 
-Mean ordinary counts for the published model, the new model and tuned rules with SVM are 97.42, 97.53 and 92.57. Mean strict counts are 59.53, 67.58 and 52.61.
+The table gives individual two-sided 95% intervals from 5,000 paired repository bootstrap draws without multiplicity correction. Six of the seven prespecified early coverage comparisons have positive lower bounds. The interval against the intermediate `first+R` model crosses zero, so the seven-way criterion remains unmet. The full range spans budgets 1 through 640. Its coverage interval against the released model also crosses zero.
 
-Every `+R` row uses the previously published recovery estimates. The character before the first version occurrence selects one of three rates. They are 14.71% for v/V, 29.01% for other ASCII letters and 94.37% otherwise. Apply sigmoid to the model scores, multiply by the same R, discount the lower score within a thread by `1 − 0.75 × higher score` and sort globally. Test lookups never inform these estimates.
-
-- `native3` averages three original signed A/B margins. `rules_svm` adds half the rule score to a character SVM. `calibrated` tunes the blend across five development folds. Both SVMs use all 1,273 pairs.
-- `head653` is an earlier checkpoint. `head1053` uses the original [published weights](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-coverage-20261215). `refit` retrains that architecture with fixed hyperparameters on the same 1,273 pairs as the new model.
-- `report` uses the new classification projection alone at the old temperature of 1.6. `transfer` attaches the new paired output to the published projection. `new` combines both new components. These controls separate the two training effects.
-
-| New minus control | Any Δ [95% CI] | Strict Δ [95% CI] | Any W/T/L | Strict W/T/L |
+|New minus control|Early hits|Early strict|All hits|All strict|
 |---|---:|---:|---:|---:|
-| `head1053+R` | +0.11 [-0.61, +0.77] | +8.05 [+6.02, +10.11] | 140/287/93 | 477/23/20 |
-| `refit+R` | -0.07 [-0.80, +0.59] | +7.37 [+5.40, +9.36] | 127/273/120 | 462/27/31 |
-| `head653+R` | +0.81 [+0.06, +1.71] | +2.80 [+0.83, +4.91] | 246/226/48 | 390/76/54 |
-| `calibrated+R` | +4.96 [+2.42, +7.67] | +14.97 [+9.87, +20.02] | 450/70/0 | 517/3/0 |
-| `rules_svm+R` | +4.38 [+1.83, +7.05] | +12.63 [+7.65, +17.54] | 478/42/0 | 512/7/1 |
-| `native3+R` | +11.07 [+7.61, +14.85] | +21.60 [+16.17, +26.92] | 477/43/0 | 514/6/0 |
-| `report+R` | +0.20 [-0.22, +0.63] | +6.27 [+4.90, +7.70] | 145/301/74 | 467/32/21 |
-| `transfer+R` | +0.07 [-0.59, +0.72] | +2.59 [+1.04, +4.28] | 111/276/133 | 416/41/63 |
+|`joint+R`|+4.84 [+0.77, +8.74]|+5.45 [+1.48, +9.45]|+2.87 [-0.13, +5.94]|+8.27 [+4.06, +12.47]|
+|`head1053+R`|+6.90 [+2.22, +11.48]|+7.92 [+3.03, +12.87]|+5.98 [+2.66, +9.58]|+13.89 [+9.20, +18.77]|
+|`first+R`|+3.33 [-0.35, +7.32]|+3.97 [+0.01, +7.96]|+2.74 [+0.03, +5.49]|+9.16 [+5.20, +13.35]|
+|`rules_svm+R`|+14.10 [+8.38, +19.54]|+12.62 [+6.90, +17.99]|+12.35 [+7.62, +17.22]|+20.58 [+14.12, +27.16]|
+|`calibrated+R`|+12.89 [+7.44, +18.12]|+11.69 [+6.25, +16.88]|+11.05 [+6.61, +15.64]|+22.16 [+15.87, +28.59]|
+|`expanded+R`|+13.96 [+8.28, +19.27]|+13.05 [+7.35, +18.51]|+13.04 [+8.13, +18.16]|+19.88 [+13.34, +26.50]|
+|`expanded_cal+R`|+13.31 [+7.80, +18.53]|+12.56 [+7.18, +17.82]|+12.19 [+7.44, +17.22]|+19.76 [+13.38, +26.27]|
+|`native3+R`|+12.29 [+6.72, +17.92]|+10.26 [+4.10, +16.48]|+15.68 [+9.53, +21.73]|+15.66 [+7.89, +23.68]|
+|`native_role+R`|+15.70 [+10.86, +20.59]|+11.74 [+7.19, +16.50]|+20.86 [+15.23, +26.51]|+21.50 [+13.71, +29.53]|
+|`reduced+R`|+2.87 [+0.62, +5.64]|+3.43 [+1.10, +6.12]|+2.68 [+0.32, +5.19]|+6.87 [+3.32, +10.54]|
 
-Use 5,000 paired resamples of entire repositories, rebuilding both differences for every sample. The percentile intervals are marginal, with no multiple-testing adjustment. Win/tie/loss counts compare the new model with each control across highly correlated budgets. For ordinary coverage, at least one lower bound is nonpositive. Stable superiority to all three controls remains unproven. For strict retrieval, all three lower bounds exceed zero.
+## Did we recover the right issue earlier?
 
-Per-thread decisions can abstain. With threshold -0.6 the new model makes 168 requests and passes 87 issues strictly. The previous model makes 156 requests and passes 82. Use the mean strict count above for a matched-budget comparison.
-
-**Where is the gain?** Against the published release, mean ordinary coverage gains 0.11 and mean strict retrieval gains 8.05. With matched training examples the differences are −0.07 and +7.37. Attaching the paired output to the old projection moves mean strict retrieval from 59.53 to 64.99. The new projection raises it to 67.58. At 50 requests the old system still covers one more thread.
-
-## Inspect the cost of an extra request
-
-For illustration select unanimous cases with a single required and retrievable version. The first row shows a delayed extra search. The others show the largest advance and delay of the correct request. The cell prints positions in comment order.
-
-| Issue | Required comment | Old correct / extra position | New correct / extra position |
-|---|---:|---:|---:|
-| [j212](https://github.com/vivominigame/issues/issues/213) | 2 | 71 / 215 | 87 / 436 |
-| [j014](https://github.com/xiaoquantou/jd_spider/issues/3) | 1 | 229 / 495 | 156 / 481 |
-| [j246](https://github.com/mayabot/mynlp/issues/32) | 2 | 152 / 95 | 275 / 107 |
+For a retrievable issue with one affected version, strict credit starts at the correct query and ends just before the irrelevant query. Replace these positions with the new positions in both possible orders, then average each contribution. Count dual failures separately. This decomposes the scoring rule.
 
 ```{code-cell} python
-for case in ['j212', 'j014', 'j246']:
-    j = next(i for i, r in enumerate(snapshot["issues"]) if r["id"] == case)
-    row = snapshot["issues"][j]
-    print(case, row["url"], row["votes"], row["ranks"])
-    for name in ("head1053+R", "new+R"):
-        order = snapshot["orders"][name]
-        print(name, [1 + order.index(2*j + i) for i in (0, 1)])
+run("timing.py", "--baseline", "joint+R")
 ```
 
-Open `coverage.html` in the [quick archive](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-joint-20261215/ling-issue11-joint-20261215.zip). Switch to the strict curve and filter for threads where only one side scores. Inspect both comments and their request positions.
+|Budgets|Coverage Δ|Strict Δ|Required timing|Extra timing|Dual|Earlier|Later|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|1–100|+4.840|+5.450|+4.895|+0.555|+0.000|53|35|
+|1–640|+2.870|+8.272|+2.510|+4.757|+1.005|83|53|
 
-## Refit both heads on CPU
+The comparator is `joint+R`. Changing the timing of the correct single-failure query accounts for 89.8% of the early strict gain. Over all budgets, postponing extra queries remains the largest contribution. Earlier and later counts in the first row cap first hits at position 101. Both methods eventually find 138 issues. Of the 165 with reported failures, 129 have all required versions retrievable in the first five.
 
-Extract the [full archive](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-joint-20261215/ling-issue11-joint-cpu-20261215.zip) into an empty directory. It includes all three Ling caches, excerpts, sources, old weights, search results and individual scores. Use a separate CPU environment. For intervals alone, run `python -B -S reproduce.py --bootstrap` in either archive.
+In [z142](https://github.com/rachpt/lanzou-gui/issues/131), 0.5.1 is the software version and 12.24 looks like a date in context. Both became candidates. The correct search moved back from position 3 to 98. Ask what the numbers refer to in ambiguous cases.
 
-```bash
-python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1
-python -B reproduce.py --refit --bootstrap
-```
+## Refit and verify on CPU
 
-1. **Represent each comment.** Freeze NF4 Ling and mask dotted candidates. Collect the last-position representations from a standalone prompt and a contextual prompt with reversed labels. A third prompt with short examples supplies states at layer 17 and the final layer. Mean-pool masked comment tokens without prompts at layers 10 and 19. This requires four passes per comment compared with two previously. The model has no version value, repository field, issue number or live search feature.
-2. **Detect reports.** `train_triage.py` normalizes the six 1,536-dimensional blocks separately. Fit a 9,221-parameter logistic projection on them and four margins with regularization 0.14. In five repository folds, score each pair using a model trained without that repository. Refit the projection on all development examples.
-3. **Learn paired priorities.** Use the 1,043 out-of-fold pairs with historical searches. A shared nine-weight output takes a comment score, the two report probabilities and interaction terms. Smooth pairwise comparisons approximate ranks. When only one version is required, strict credit lasts from a valid hit until the extra request, with a minimum duration of zero. When both are required, credit starts at the later hit. Optimize mean ordinary coverage plus 0.06 times mean strict count, penalizing departure from the initial weights. The two heads have 9,230 trainable parameters together.
-4. **Verify.** `comparison.py` reads development data and unlabeled inputs. `evaluate_triage.py` joins votes and test lookups. The refit checks weights, predictions, decisions, every ranking and the final request queue. Floating-point behavior may vary across environments.
+1. Extract the [standalone full archive](https://github.com/cai-56/ling-cookbook/releases/download/ling-issue11-early-20261216/ling-issue11-early-cpu-20261216.zip) into an empty directory. Run `python -B -S reproduce.py` to verify the hashes, 24 tests and all budgets. Open `coverage.html` offline to switch methods, drag the budget slider and inspect ranks and positions.
+2. In a separate environment with PyTorch 2.9.1 and NumPy, run `python -B reproduce.py --refit --bootstrap`. The reference run used Python 3.13.5. It refits both branches and a control without the attribution prompt and checks weights, scores, decisions, rankings and requests. It checks the queue separately because floating-point scores may vary.
+3. Run `python -B audit.py` to independently reconstruct the curves and paired intervals from the votes, top five and scores. For the timing breakdown alone, run `python -B -S timing.py`.
+4. To check training sensitivity, run `python robustness.py --fit --out folds` then `python robustness.py --out folds` on a fresh directory. Each fit drops one group of training repositories. Comparator weights and R stay fixed.
+5. Optionally run `python -B -S verify_source.py --id z140` online. The public text may change. The offline replay does not contact GitHub.
 
-## Vary the training repositories
+## Train the model
 
-After the external evaluation we ran a sensitivity check. Drop one of five development repository groups at a time, refit both architectures and tuned rules with SVM, and reuse the same 260 external issues and fixed R. The strict gain over the matched old architecture is positive in all five fits, ranging from 5.97 to 8.59. The ordinary difference ranges from −0.20 to +0.25 and is positive in two fits. Both gains over tuned rules with SVM are positive in all five fits. These fits share data.
+- **Separate messages.** Freeze NF4 Ling-3.0-tiny and use three questions and token pooling. Select 360 of the original 1,273 training pairs by hash. Join each pair to create a harder training view. Keep its labels and repository fold. Fit a projection with 9,221 parameters and nine ranking parameters.
+- **Two versions in one message.** After closing the first evaluation, use its 180 real comparison cases for development along with the 360 merged training views. Add the 甲/乙 attribution representation. Weight a real case three times as much as a merged one. Fit 12,304 parameters including the ranker. Train this ranker on out-of-fold scores from five groups and only the 180 real cases' logged searches. Each input uses one branch.
+- **Loss.** Binary cross entropy teaches which candidates have reported failures. On a single failure, a paired loss favors the affected version over the other. A smooth approximation to rank rewards full coverage, strict credit and early first hits. See `config.json` for weights. The current case's votes and search results are reserved for offline checks at test time.
+- **Scheduling.** Apply a sigmoid and multiply by R, fixed from 823 earlier logged pairs. When the first digit follows v or V, another English letter, or anything else, the rates are about 0.147, 0.290 and 0.944 respectively. Multiply the lower score by `1 - 0.75 × higher score`. Sort descending and break ties with `SHA256(id|slot)`. The model has no input field for the repository, raw version number or actual search result.
 
-Run `python -B variance.py` in the full archive to compare `variation-replay.json` to `variation.json`. The history section tests omitted logged cases with training-only R. The external section retains the same published R. No model selection used this check.
+**Locate the gain.** Removing R on both sides leaves +5.14 early recoveries with interval [+0.94, +9.09]. The new projection with the previous ranker covers 43.26 early. The previous projection with the new ranker covers 37.74. The complete model fixed before this test covers 42.16, below the first swap, and gains 2.13 full-range strict credits over that swap.
 
-## Sources, limitations and use of AI
+**Separate version choice from search.** Run the additional diagnostic `python -B -S attribution_check.py` in the full archive. Without R or scheduling the current model puts the affected version first on 98 of 119 single-failure issues. The previous model gets 91 and calibrated SVM 75. The two models are uniquely right on 16 and 9 respectively, two-sided sign test p=0.23. In threshold mode without a budget, exact choices rise from 178 to 212, requests fall from 310 to 177 and missed versions rise from 37 to 80. Use the budget queue with human review where omissions are costly.
 
-The 1,273 development pairs from 1,211 repositories include the previous 220 test cases. The current 260 test pairs each come from a new repository and have no duplicated masked comment with development. Authors may differ and 145 pairs are adjacent. Dates, keywords, public availability and short-number filters affect the sample. Some dotted numbers may be measurements. Finding a known source does not establish resolution.
+## What should transfer?
 
-I used Codex for collection, implementation, training, tests and writing. Tracking only the first hit missed the cost of subsequent false searches, so I also checked the exact set at every budget. Three isolated AI readers from one model family reviewed independently shuffled pairs. A majority per comment sets the reference. All three agreed on 256/260 whole pairs. Independent human labels are still missing. All 520 original comments were verified through another endpoint. The snapshot retains up to five results per search.
+The earlier 260 issues informed development. On the first 320 additional repositories, the intermediate model raised early coverage only from 35.43 to 36.35. Full coverage fell from 107.57 to 107.07. We kept that result and moved only its 180 same-message cases into training. The second sample excludes earlier repositories and repeated version-masked texts. Replaying subsets separately against the released model, early coverage gains 5.12 on 240 same-message cases and loses 0.02 on 80 separate-message cases. Dropping each of five training groups and refitting gives overall early gains from 3.75 to 5.52. These fits overlap.
 
-The full archive includes two offline ballots under `blind/`. Send only the individual HTML ballot to each rater for independent review. The Chinese instructions in that folder explain adjudication and recomputing both curves and intervals with human labels.
+Each issue supplies two chronological public Chinese messages. The authors may differ. Messages may include the opening post or nonconsecutive comments. In the second evaluation 242 pairs were adjacent, 68 had a search returning more than five candidates and 204 had one message containing no version. Each evaluation has 320 issues. Only the second sample independently tests the final model. The stress-test quotas may differ from real traffic. Finding the source in a known repository measures verification of a version-specific query. Open-domain rewriting and successful repairs remain untested.
 
-## Export new features on a GPU
+**Data and AI assistance.** I used Codex for collection, training, debugging, tests and writing. In each round three isolated AI readers from the same model family read the two original excerpts in different orders. The reference is the majority per candidate. They agreed on the entire decision for 289 of the second sample. Human labels are still needed. All 640 source messages in that sample were checked via REST. The full archive includes independent human ballots and adjudication instructions under `blind/`. See the [release](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-early-20261216) for the protocol, sampling details and replay files.
 
-Use the pinned [official checkpoint](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-tiny) after reviewing its custom code. The test export used Linux, Python 3.10, CUDA 11.8, a single A40, double-quantized NF4, BF16 and 10,838 MiB peak reserved memory. Save the example as `mine.jsonl` with one object per line. Set `RECIPE_GPU` to the selected GPU UUID and replace the repository name. Use a separate environment.
+## Export features from the base model
+
+Review the custom code in the [official model](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-tiny) before running it. The reference environment used Linux, Python 3.10, CUDA 11.8, one A40, double-quantized NF4 and BF16. Both encoding jobs for the second test together took 464.4 seconds with 10,840 MiB peak reserved. Set `RECIPE_GPU` to the selected card's UUID. Save the example above in UTF-8 as `mine-raw.jsonl`, one pair per line. Replace the repository name in the command.
 
 ```bash
 python3.10 -m venv .venv
@@ -160,20 +160,32 @@ python -m pip install --no-deps 'fla-core==0.5.0'
 python download_model.py --output models/Ling-3.0-tiny
 export CUDA_VISIBLE_DEVICES="${RECIPE_GPU:?Select one available GPU by UUID}"
 MODEL=models/Ling-3.0-tiny
+python -B -S -X utf8 focus_pair.py mine-raw.jsonl > mine.jsonl
 python encode_ling.py --model "$MODEL" --inputs mine.jsonl --output mine.bin
-python -B -S triage.py --inputs mine.jsonl --states mine.bin --repo owner/project
+args=()
+if grep -q '【另版】' mine.jsonl; then
+  python role.py --model "$MODEL" --inputs mine.jsonl --output mine-role.bin
+  args=(--roles mine-role.bin)
+fi
+python -B -S triage.py --inputs mine.jsonl --states mine.bin "${args[@]}" --repo owner/project
 ```
 
-Add `--budget 1` for a single prioritized request. For multiple repositories replace `--repo` with `--projects projects.json` using a mapping like `{"demo1":"owner/project"}`. Short numbers are flagged for review. Re-export to a fresh path if contents or row order change. Whitespace outside strings and JSON key order are ignored by the input digest.
+Add `--budget 1` for the first request. Omit the budget for per-issue decisions with varying request counts. For multiple projects replace `--repo owner/project` with `--projects projects.json` using a mapping like `{"demo1":"owner/project"}`. Re-export to fresh paths if input or row order changes. The commands print queries without submitting them.
 
-To regenerate both feature sets in the full archive from the base model, run these extra steps. The last command checks predictions against the saved rankings and decisions. Hardware, quantization and batch composition can affect the result.
+In the full archive you can rebuild the four groups of features used by this model. The last step verifies decisions and rankings. Historical controls use archived data. Hardware, quantization and batch composition can change numerical results.
 
 ```bash
-python encode_ling.py --model "$MODEL" --inputs records/dev-inputs.jsonl --output train-new.bin
-python encode_ling.py --model "$MODEL" --inputs records/test-inputs.jsonl --output test-new.bin
-python train_triage.py --states train-new.bin --output trained.json
-python -B comparison.py --states test-new.bin --weights trained.json --output scored.json
+for part in dev practice adapt test; do
+  python encode_ling.py --model "$MODEL" --inputs "records/$part-inputs.jsonl" --output "$part-new.bin"
+done
+for part in practice adapt test; do
+  python role.py --model "$MODEL" --inputs "records/$part-inputs.jsonl" --output "$part-new-role.bin"
+done
+python train_triage.py --states dev-new.bin --practice-states practice-new.bin \
+  --adapt-states adapt-new.bin --practice-roles practice-new-role.bin \
+  --adapt-roles adapt-new-role.bin --output trained.json
+python -B comparison.py --states test-new.bin --roles test-new-role.bin --weights trained.json --output scored.json
 python -B -S evaluate_triage.py --predictions scored.json
 ```
 
-[Previous release](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-coverage-20261215) · [Earlier two- and three-prompt tutorial](https://github.com/cai-56/ling-cookbook/blob/b377e82060dbb462e52deb461a60dd67fb881aaa/src/guide/finetuning/ling-3.0-tiny/zh-lifecycle-query-rewrite/zh-lifecycle-query-rewrite.md) · [Earlier training and individual results](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-reviewed-20261215) · [Generative QLoRA exercise](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-zh-lifecycle-v1)
+[Previous paired ranker](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-joint-20261215) · [Earlier generative QLoRA](https://github.com/cai-56/ling-cookbook/releases/tag/ling-issue11-zh-lifecycle-v1)
