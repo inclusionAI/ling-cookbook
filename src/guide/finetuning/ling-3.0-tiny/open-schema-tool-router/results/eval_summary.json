@@ -1,0 +1,479 @@
+{
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "method": "Native BF16 Surgical MoE LoRA (r=32, alpha=64, 234 modules) + FusedMoE + Masked LM Head",
+  "hardware": "Single NVIDIA A10 (22.30 GB, native BF16)",
+  "official_scorer": "bfcl-eval==2026.3.23 (BFCL v4 official ast_checker, 0 missing predictions)",
+  "track1_official_nonlive": {
+    "bfcl_eval_version": "2026.3.23",
+    "suite": "nonlive",
+    "categories": [
+      "simple_python",
+      "multiple",
+      "parallel",
+      "parallel_multiple",
+      "irrelevance"
+    ],
+    "runs": {
+      "Base": {
+        "tag": "Base",
+        "per_category": {
+          "simple_python": {
+            "total": 400,
+            "passed": 355,
+            "missing_predictions": 0,
+            "acc": 88.75
+          },
+          "multiple": {
+            "total": 200,
+            "passed": 179,
+            "missing_predictions": 0,
+            "acc": 89.5
+          },
+          "parallel": {
+            "total": 200,
+            "passed": 171,
+            "missing_predictions": 0,
+            "acc": 85.5
+          },
+          "parallel_multiple": {
+            "total": 200,
+            "passed": 165,
+            "missing_predictions": 0,
+            "acc": 82.5
+          },
+          "irrelevance": {
+            "total": 240,
+            "passed": 159,
+            "missing_predictions": 0,
+            "acc": 66.25
+          }
+        },
+        "micro_sample_weighted": 82.98,
+        "n_questions": 1240,
+        "n_missing_predictions": 0,
+        "error_types": {
+          "irrelevance_error:decoder_success": 81,
+          "parallel_function_checker_no_order:cannot_find_match": 35,
+          "parallel_function_checker_no_order:wrong_count": 28,
+          "value_error:others": 15,
+          "value_error:string": 13,
+          "ast_decoder:no_function_call": 10,
+          "simple_function_checker:missing_optional": 8,
+          "simple_function_checker:wrong_func_name": 8,
+          "value_error:list/tuple": 5,
+          "type_error:nested": 4,
+          "multiple_function_checker:wrong_count": 2,
+          "simple_function_checker:wrong_count": 1,
+          "simple_function_checker:missing_required": 1
+        },
+        "nonlive_ast_unweighted_python": 86.56,
+        "metric_notes": {
+          "micro_sample_weighted": "NOT an official metric: sample-weighted over every category in this run, irrelevance/relevance included.",
+          "nonlive_ast_unweighted_python": "Official Non-Live overall, python-only: unweighted mean of simple/multiple/parallel/parallel_multiple. Official averages python/java/javascript inside `simple`; we do not run java/js.",
+          "live_ast_weighted": "Official Live overall: sample-weighted over the 4 live AST categories.",
+          "irrelevance_relevance": "Official keeps irrelevance/relevance as separate columns, never inside overall."
+        }
+      },
+      "Fine-Tuned": {
+        "tag": "Fine-Tuned",
+        "per_category": {
+          "simple_python": {
+            "total": 400,
+            "passed": 377,
+            "missing_predictions": 0,
+            "acc": 94.25
+          },
+          "multiple": {
+            "total": 200,
+            "passed": 189,
+            "missing_predictions": 0,
+            "acc": 94.5
+          },
+          "parallel": {
+            "total": 200,
+            "passed": 177,
+            "missing_predictions": 0,
+            "acc": 88.5
+          },
+          "parallel_multiple": {
+            "total": 200,
+            "passed": 178,
+            "missing_predictions": 0,
+            "acc": 89.0
+          },
+          "irrelevance": {
+            "total": 240,
+            "passed": 205,
+            "missing_predictions": 0,
+            "acc": 85.42
+          }
+        },
+        "micro_sample_weighted": 90.81,
+        "n_questions": 1240,
+        "n_missing_predictions": 0,
+        "error_types": {
+          "irrelevance_error:decoder_success": 35,
+          "parallel_function_checker_no_order:cannot_find_match": 27,
+          "value_error:string": 19,
+          "parallel_function_checker_no_order:wrong_count": 18,
+          "value_error:others": 6,
+          "type_error:nested": 4,
+          "simple_function_checker:missing_optional": 3,
+          "value_error:list/tuple": 1,
+          "multiple_function_checker:wrong_count": 1
+        },
+        "nonlive_ast_unweighted_python": 91.56,
+        "metric_notes": {
+          "micro_sample_weighted": "NOT an official metric: sample-weighted over every category in this run, irrelevance/relevance included.",
+          "nonlive_ast_unweighted_python": "Official Non-Live overall, python-only: unweighted mean of simple/multiple/parallel/parallel_multiple. Official averages python/java/javascript inside `simple`; we do not run java/js.",
+          "live_ast_weighted": "Official Live overall: sample-weighted over the 4 live AST categories.",
+          "irrelevance_relevance": "Official keeps irrelevance/relevance as separate columns, never inside overall."
+        }
+      }
+    }
+  },
+  "track3_official_live": {
+    "bfcl_eval_version": "2026.3.23",
+    "suite": "live",
+    "categories": [
+      "live_simple",
+      "live_multiple",
+      "live_parallel",
+      "live_parallel_multiple",
+      "live_irrelevance",
+      "live_relevance"
+    ],
+    "runs": {
+      "Base": {
+        "tag": "Base",
+        "per_category": {
+          "live_simple": {
+            "total": 258,
+            "passed": 190,
+            "missing_predictions": 0,
+            "acc": 73.64
+          },
+          "live_multiple": {
+            "total": 1053,
+            "passed": 768,
+            "missing_predictions": 0,
+            "acc": 72.93
+          },
+          "live_parallel": {
+            "total": 16,
+            "passed": 14,
+            "missing_predictions": 0,
+            "acc": 87.5
+          },
+          "live_parallel_multiple": {
+            "total": 24,
+            "passed": 16,
+            "missing_predictions": 0,
+            "acc": 66.67
+          },
+          "live_irrelevance": {
+            "total": 884,
+            "passed": 662,
+            "missing_predictions": 0,
+            "acc": 74.89
+          },
+          "live_relevance": {
+            "total": 16,
+            "passed": 11,
+            "missing_predictions": 0,
+            "acc": 68.75
+          }
+        },
+        "micro_sample_weighted": 73.79,
+        "n_questions": 2251,
+        "n_missing_predictions": 0,
+        "error_types": {
+          "irrelevance_error:decoder_success": 222,
+          "value_error:string": 160,
+          "value_error:others": 49,
+          "simple_function_checker:wrong_func_name": 32,
+          "ast_decoder:no_function_call": 30,
+          "multiple_function_checker:wrong_count": 28,
+          "simple_function_checker:missing_optional": 26,
+          "value_error:dict_key": 8,
+          "value_error:list/tuple": 8,
+          "simple_function_checker:unexpected_param": 5,
+          "parallel_function_checker_no_order:cannot_find_match": 5,
+          "relevance_error:decoder_failed": 5,
+          "parallel_function_checker_no_order:wrong_count": 4,
+          "value_error:dict_value": 2,
+          "simple_function_checker:missing_required": 2,
+          "type_error:simple": 2,
+          "simple_function_checker:wrong_count": 1,
+          "type_error:nested": 1
+        },
+        "live_ast_weighted": 73.13,
+        "metric_notes": {
+          "micro_sample_weighted": "NOT an official metric: sample-weighted over every category in this run, irrelevance/relevance included.",
+          "nonlive_ast_unweighted_python": "Official Non-Live overall, python-only: unweighted mean of simple/multiple/parallel/parallel_multiple. Official averages python/java/javascript inside `simple`; we do not run java/js.",
+          "live_ast_weighted": "Official Live overall: sample-weighted over the 4 live AST categories.",
+          "irrelevance_relevance": "Official keeps irrelevance/relevance as separate columns, never inside overall."
+        }
+      },
+      "Fine-Tuned": {
+        "tag": "Fine-Tuned",
+        "per_category": {
+          "live_simple": {
+            "total": 258,
+            "passed": 196,
+            "missing_predictions": 0,
+            "acc": 75.97
+          },
+          "live_multiple": {
+            "total": 1053,
+            "passed": 792,
+            "missing_predictions": 0,
+            "acc": 75.21
+          },
+          "live_parallel": {
+            "total": 16,
+            "passed": 12,
+            "missing_predictions": 0,
+            "acc": 75.0
+          },
+          "live_parallel_multiple": {
+            "total": 24,
+            "passed": 18,
+            "missing_predictions": 0,
+            "acc": 75.0
+          },
+          "live_irrelevance": {
+            "total": 884,
+            "passed": 698,
+            "missing_predictions": 0,
+            "acc": 78.96
+          },
+          "live_relevance": {
+            "total": 16,
+            "passed": 13,
+            "missing_predictions": 0,
+            "acc": 81.25
+          }
+        },
+        "micro_sample_weighted": 76.81,
+        "n_questions": 2251,
+        "n_missing_predictions": 0,
+        "error_types": {
+          "irrelevance_error:decoder_success": 186,
+          "value_error:string": 151,
+          "value_error:others": 36,
+          "simple_function_checker:missing_optional": 33,
+          "ast_decoder:no_function_call": 29,
+          "simple_function_checker:wrong_func_name": 29,
+          "multiple_function_checker:wrong_count": 18,
+          "value_error:dict_key": 8,
+          "simple_function_checker:unexpected_param": 7,
+          "parallel_function_checker_no_order:cannot_find_match": 7,
+          "value_error:list/tuple": 6,
+          "simple_function_checker:missing_required": 4,
+          "parallel_function_checker_no_order:wrong_count": 3,
+          "relevance_error:decoder_failed": 3,
+          "type_error:nested": 1,
+          "value_error:dict_value": 1
+        },
+        "live_ast_weighted": 75.35,
+        "metric_notes": {
+          "micro_sample_weighted": "NOT an official metric: sample-weighted over every category in this run, irrelevance/relevance included.",
+          "nonlive_ast_unweighted_python": "Official Non-Live overall, python-only: unweighted mean of simple/multiple/parallel/parallel_multiple. Official averages python/java/javascript inside `simple`; we do not run java/js.",
+          "live_ast_weighted": "Official Live overall: sample-weighted over the 4 live AST categories.",
+          "irrelevance_relevance": "Official keeps irrelevance/relevance as separate columns, never inside overall."
+        }
+      }
+    }
+  },
+  "track2_heldout_unseen_tools": {
+    "Base": {
+      "overall_accuracy_pct": 64.75,
+      "positive_ast_accuracy_pct": 69.64,
+      "irrelevance_accuracy_pct": 53.33,
+      "by_category": {
+        "simple": {
+          "total": 70,
+          "passed": 51,
+          "accuracy_pct": 72.86,
+          "format_valid_pct": 100.0,
+          "top_errors": {
+            "PARAM_VALUE_MISMATCH": 14,
+            "UNDECLARED_PARAM": 3,
+            "WRONG_CALL_COUNT": 1,
+            "MISSING_REQUIRED_PARAM": 1
+          }
+        },
+        "multiple": {
+          "total": 70,
+          "passed": 48,
+          "accuracy_pct": 68.57,
+          "format_valid_pct": 100.0,
+          "top_errors": {
+            "PARAM_VALUE_MISMATCH": 9,
+            "WRONG_CALL_COUNT": 9,
+            "UNDECLARED_PARAM": 1,
+            "MISSING_REQUIRED_PARAM": 1,
+            "WRONG_TOOL_NAME": 1
+          }
+        },
+        "parallel": {
+          "total": 82,
+          "passed": 62,
+          "accuracy_pct": 75.61,
+          "format_valid_pct": 98.78,
+          "top_errors": {
+            "PARAM_VALUE_MISMATCH": 13,
+            "UNDECLARED_PARAM": 2,
+            "WRONG_CALL_COUNT": 2,
+            "FORMAT_PARSE_ERROR": 1,
+            "WRONG_TOOL_NAME": 1
+          }
+        },
+        "parallel_multiple": {
+          "total": 58,
+          "passed": 34,
+          "accuracy_pct": 58.62,
+          "format_valid_pct": 96.55,
+          "top_errors": {
+            "PARAM_VALUE_MISMATCH": 9,
+            "UNDECLARED_PARAM": 5,
+            "WRONG_TOOL_NAME": 3,
+            "WRONG_CALL_COUNT": 3,
+            "FORMAT_PARSE_ERROR": 2
+          }
+        },
+        "irrelevance": {
+          "total": 120,
+          "passed": 64,
+          "accuracy_pct": 53.33,
+          "format_valid_pct": 100.0,
+          "top_errors": {
+            "IRRELEVANCE_FALSE_POSITIVE": 56
+          }
+        }
+      }
+    },
+    "Fine-Tuned": {
+      "overall_accuracy_pct": 74.25,
+      "positive_ast_accuracy_pct": 72.14,
+      "irrelevance_accuracy_pct": 79.17,
+      "by_category": {
+        "simple": {
+          "total": 70,
+          "passed": 57,
+          "accuracy_pct": 81.43,
+          "format_valid_pct": 100.0,
+          "top_errors": {
+            "PARAM_VALUE_MISMATCH": 9,
+            "WRONG_CALL_COUNT": 2,
+            "MISSING_REQUIRED_PARAM": 1,
+            "PARAM_TYPE_MISMATCH": 1
+          }
+        },
+        "multiple": {
+          "total": 70,
+          "passed": 48,
+          "accuracy_pct": 68.57,
+          "format_valid_pct": 100.0,
+          "top_errors": {
+            "PARAM_VALUE_MISMATCH": 13,
+            "WRONG_CALL_COUNT": 5,
+            "MISSING_REQUIRED_PARAM": 3,
+            "UNDECLARED_PARAM": 1
+          }
+        },
+        "parallel": {
+          "total": 82,
+          "passed": 63,
+          "accuracy_pct": 76.83,
+          "format_valid_pct": 98.78,
+          "top_errors": {
+            "PARAM_VALUE_MISMATCH": 13,
+            "WRONG_CALL_COUNT": 2,
+            "UNDECLARED_PARAM": 1,
+            "MISSING_REQUIRED_PARAM": 1,
+            "FORMAT_PARSE_ERROR": 1
+          }
+        },
+        "parallel_multiple": {
+          "total": 58,
+          "passed": 34,
+          "accuracy_pct": 58.62,
+          "format_valid_pct": 100.0,
+          "top_errors": {
+            "PARAM_VALUE_MISMATCH": 11,
+            "WRONG_CALL_COUNT": 4,
+            "MISSING_REQUIRED_PARAM": 3,
+            "UNDECLARED_PARAM": 3,
+            "WRONG_TOOL_NAME": 2
+          }
+        },
+        "irrelevance": {
+          "total": 120,
+          "passed": 95,
+          "accuracy_pct": 79.17,
+          "format_valid_pct": 100.0,
+          "top_errors": {
+            "IRRELEVANCE_FALSE_POSITIVE": 25
+          }
+        }
+      }
+    }
+  },
+  "latency_bs1_merged_bf16": {
+    "nonlive_16case_probe": {
+      "Base": {
+        "n_measured": 16,
+        "mean_ms": 3569.3,
+        "p50_ms": 3250.5,
+        "p95_ms": 12073.9,
+        "mean_gen_tokens": 69.0
+      },
+      "Fine-Tuned": {
+        "n_measured": 16,
+        "n_skipped_overlong": 0,
+        "skipped_overlong_ids": [],
+        "mean_ms": 2515.0,
+        "p50_ms": 2697.1,
+        "p95_ms": 5192.8,
+        "mean_gen_tokens": 48.3
+      }
+    },
+    "heldout_16case_probe": {
+      "Base": {
+        "n_measured": 16,
+        "mean_ms": 4682.9,
+        "p50_ms": 2592.5,
+        "p95_ms": 19484.2,
+        "mean_gen_tokens": 91.2
+      },
+      "Fine-Tuned": {
+        "n_measured": 16,
+        "n_skipped_overlong": 0,
+        "skipped_overlong_ids": [],
+        "mean_ms": 3337.1,
+        "p50_ms": 2337.9,
+        "p95_ms": 14850.3,
+        "mean_gen_tokens": 66.6
+      }
+    }
+  },
+  "training": {
+    "precision": "native_bf16_fused_moe_masked_lm_head",
+    "lora_rank": 32,
+    "lora_alpha": 64,
+    "lora_modules": 234,
+    "trainable_params": 21651456,
+    "train_samples": 3200,
+    "val_samples": 250,
+    "epochs": 2.0,
+    "effective_batch_size": 16,
+    "global_steps": 400,
+    "train_loss": 0.1448,
+    "best_metric_val_loss": 0.1161,
+    "best_checkpoint_step": 300,
+    "elapsed_sec": 2449.5,
+    "peak_vram_gb": 17.61
+  }
+}

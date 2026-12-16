@@ -1,0 +1,14 @@
+{
+  "data": "data/test.jsonl",
+  "replay_data": "data/replay.jsonl",
+  "data_manifest_sha256": "5c12ffed34fa95026342103b3fee982a26553869eef09de39e8fe3256c1288d7",
+  "adapter": "runs/codex-train/checkpoint-0400/adapter",
+  "adapter_sha256": "13619ca7d6cd232c00c4f878257b032a537b3449cfc6711341082f3d833516eb",
+  "precision": "nf4",
+  "decode_batch_size": 1,
+  "grouping": "unpadded equal-token-length prompts",
+  "do_sample": false,
+  "max_new_tokens": 256,
+  "use_cache": false,
+  "stop": "first complete leading JSON object"
+}

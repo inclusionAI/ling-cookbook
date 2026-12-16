@@ -95,6 +95,8 @@ Practical recipes for fine-tuning and evaluating Ling models on local or cloud h
 | Ling-3.0-tiny | 8× NVIDIA H20 (96GB) | AReno | LoRA (SFT) | [Recipe: Full-Duplex Voice Dialogue (Turn-Taking)](guide/finetuning/ling-3.0-tiny/full-duplex-turn-taking-lora/full-duplex-turn-taking-lora.ipynb) |
 | Ling-3.0-tiny | Google Colab L4 (22GB) / T4 (15GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [Recipe: Agent Tool-Calling Safety (Cloud QLoRA Fine-Tuning)](guide/finetuning/ling-3.0-tiny/agent-tool-safety-qlora/agent-tool-safety-qlora.ipynb) |
 | Ling-3.0-tiny | Single GPU (≥ 16GB) Training / Mac MLX Inference | AReno | LoRA (SFT + JEV Decision Head) | [Recipe: Agent Safety Gate (Allow / Ask / Deny Decision Model)](guide/finetuning/ling-3.0-tiny/agent-safety-gate/agent-safety-gate.ipynb) |
+| Ling-3.0-tiny | Single NVIDIA A10 (24GB) | Transformers + PEFT | Native BF16 LoRA (SFT) | [Recipe: Open-Schema Tool Router (BFCL Official Eval)](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router.ipynb) |
+| Ling-3.0-tiny | Single NVIDIA RTX 4090 (24GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [Recipe: Traceable Dialogue Memory Update Engine](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory.ipynb) |
 | Ling-3.0-tiny | NVIDIA A40, CPU replay | PyTorch + Transformers + bitsandbytes | NF4 + paired ranking head | [Recipe: Chinese Conversational Search Query Rewriting](guide/finetuning/ling-3.0-tiny/zh-lifecycle-query-rewrite/zh-lifecycle-query-rewrite.ipynb) |
 
 <a id="recommended-skills"></a>
@@ -131,3 +133,5 @@ After editing files under `src/`, run `python3 scripts/compile_notebooks.py` to 
 - Thanks to [@Dayuxiaoshui](https://github.com/Dayuxiaoshui) for contributing the [Full-Duplex Voice Dialogue Turn-Taking LoRA Fine-Tuning Guide](guide/finetuning/ling-3.0-tiny/full-duplex-turn-taking-lora/full-duplex-turn-taking-lora.ipynb).
 - Thanks to [@lostlight530](https://github.com/lostlight530) for contributing the [Agent Tool-Calling Safety Cloud QLoRA Fine-Tuning Guide](guide/finetuning/ling-3.0-tiny/agent-tool-safety-qlora/agent-tool-safety-qlora.ipynb).
 - Thanks to [@EricChan2028](https://github.com/EricChan2028) for contributing the [Agent Safety Gate AReno JEV Decision Model Fine-Tuning Guide](guide/finetuning/ling-3.0-tiny/agent-safety-gate/agent-safety-gate.ipynb).
+- Thanks to [@loulanrevo](https://github.com/loulanrevo) for contributing the [Open-Schema Tool Router Single-GPU Native BF16 LoRA Fine-Tuning Guide](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router.ipynb).
+- Thanks to [@QuantumHW](https://github.com/QuantumHW) for contributing the [Traceable Dialogue Memory Update Engine Single-GPU QLoRA Fine-Tuning Guide](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory.ipynb).
