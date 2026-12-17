@@ -52,7 +52,7 @@ limitations under the License.
 <br><br>
 
 > [!NOTE]
-> 在 GitHub 网页端浏览 `.ipynb` 文件时，内嵌的 `<audio>` 播放器会被自动过滤。如果希望在网页端直接播放全部试听音频，可以通过 [nbviewer 在线查看本指南](https://nbviewer.org/github/inclusionAI/ling-cookbook/blob/main/guide/model-usage/ming-3.0-tts/ming-3-0-tts-0-5b-zh.ipynb)，或者在本地 JupyterLab 中打开。
+> 在 GitHub 网页端浏览 `.ipynb` 文件时，内嵌的 `<audio>` 播放器会被自动过滤。如果希望在网页端直接播放全部试听音频，可以通过 [nbviewer 在线查看本指南](https://nbviewer.org/github/inclusionAI/ling-cookbook/blob/main/guide/model-usage/ming-3.0-tts-0.5b/ming-3-0-tts-0-5b-zh.ipynb)，或者在本地 JupyterLab 中打开。
 
 > [!TIP]
 > 本指南记录的是一些常见的使用技巧与经验，并非适用于所有场景的唯一最佳实践。如果计划在正式工作中使用，可以在 [ant-ling.com](https://www.ant-ling.com/) 或 [maas.antdigital.com/models](https://maas.antdigital.com/models/) 获取 API，并结合实际工作任务做评测，验证不同方案的效果。
@@ -326,4 +326,4 @@ sf.write("05b_longform_auto.wav", np.array(res.audio, dtype=np.float32), res.sam
 
 - `cc0-ref-zh-edmund.mp3`：CC0 1.0，来源 [File:Edmund Yeo - voice - ch 150127 1828.wav](https://commons.wikimedia.org/wiki/File:Edmund_Yeo_-_voice_-_ch_150127_1828.wav)
 - 本地部署指南：[Ming-3.0-tts-tiny (7.9B) 与 Ming-3.0-tts-0.5B 在 Apple Silicon Mac 上的部署指南](../../local-deploy/ming-3.0-tts/mac-mlx-ming-3-0-tts-zh.ipynb)
-- 同系列其他模型指南：[Ming-3.0-tts-tiny (7.9B) 使用与提示词指南](ming-3-0-tts-tiny-zh.ipynb) · [Ming-3.0-audio-tiny (9.3B) 使用与提示词指南](../ming-3.0-audio/ming-3-0-audio-tiny-zh.ipynb)
+- 同系列其他模型指南：[Ming-3.0-tts-tiny (7.9B) 使用与提示词指南](../ming-3.0-tts-tiny/ming-3-0-tts-tiny-zh.ipynb) · [Ming-3.0-audio-tiny (9.3B) 使用与提示词指南](../ming-3.0-audio/ming-3-0-audio-tiny-zh.ipynb)

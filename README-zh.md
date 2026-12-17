@@ -104,8 +104,8 @@
 
 | 模型 / 系列 | 主题 | 适用任务 | 说明 |
 | :--- | :--- | :--- | :--- |
-| Ming-3.0-tts-tiny (7.9B) | 使用与提示词指南 | 音色与语气控制、副语言标签、跨语种克隆、长文本合成 | [文档: Ming-3.0-tts-tiny (7.9B) 使用与提示词指南](guide/model-usage/ming-3.0-tts/ming-3-0-tts-tiny-zh.ipynb) |
-| Ming-3.0-tts-0.5B | 使用与提示词指南 | 情绪控制、副语言标签、自动切分长文本克隆 | [文档: Ming-3.0-tts-0.5B 使用与提示词指南](guide/model-usage/ming-3.0-tts/ming-3-0-tts-0-5b-zh.ipynb) |
+| Ming-3.0-tts-tiny (7.9B) | 使用与提示词指南 | 音色与语气控制、副语言标签、跨语种克隆、长文本合成 | [文档: Ming-3.0-tts-tiny (7.9B) 使用与提示词指南](guide/model-usage/ming-3.0-tts-tiny/ming-3-0-tts-tiny-zh.ipynb) |
+| Ming-3.0-tts-0.5B | 使用与提示词指南 | 情绪控制、副语言标签、自动切分长文本克隆 | [文档: Ming-3.0-tts-0.5B 使用与提示词指南](guide/model-usage/ming-3.0-tts-0.5b/ming-3-0-tts-0-5b-zh.ipynb) |
 | Ming-3.0-audio-tiny (9.3B) | 使用与提示词指南 | 语音对话、内置 Talker 合成、长文本朗读、词汇表识别 | [文档: Ming-3.0-audio-tiny (9.3B) 使用与提示词指南](guide/model-usage/ming-3.0-audio/ming-3-0-audio-tiny-zh.ipynb) |
 
 <a id="finetuning"></a>

@@ -104,8 +104,8 @@ Hardware-agnostic prompting patterns, parameter and channel selection, long-form
 
 | Model / Family | Topic | Applicable Tasks | Info |
 | :--- | :--- | :--- | :--- |
-| Ming-3.0-tts-tiny (7.9B) | Usage & Prompting Guide | Voice & prosody control, paralinguistic tags, cross-lingual cloning, long-form synthesis | [Guide (ZH): Ming-3.0-tts-tiny (7.9B) Usage & Prompting Guide](guide/model-usage/ming-3.0-tts/ming-3-0-tts-tiny-zh.ipynb) |
-| Ming-3.0-tts-0.5B | Usage & Prompting Guide | Emotion control, paralinguistic tags, auto-chunked long-form cloning | [Guide (ZH): Ming-3.0-tts-0.5B Usage & Prompting Guide](guide/model-usage/ming-3.0-tts/ming-3-0-tts-0-5b-zh.ipynb) |
+| Ming-3.0-tts-tiny (7.9B) | Usage & Prompting Guide | Voice & prosody control, paralinguistic tags, cross-lingual cloning, long-form synthesis | [Guide (ZH): Ming-3.0-tts-tiny (7.9B) Usage & Prompting Guide](guide/model-usage/ming-3.0-tts-tiny/ming-3-0-tts-tiny-zh.ipynb) |
+| Ming-3.0-tts-0.5B | Usage & Prompting Guide | Emotion control, paralinguistic tags, auto-chunked long-form cloning | [Guide (ZH): Ming-3.0-tts-0.5B Usage & Prompting Guide](guide/model-usage/ming-3.0-tts-0.5b/ming-3-0-tts-0-5b-zh.ipynb) |
 | Ming-3.0-audio-tiny (9.3B) | Usage & Prompting Guide | Spoken dialogue, built-in Talker TTS, long-form synthesis, custom-vocabulary ASR | [Guide (ZH): Ming-3.0-audio-tiny (9.3B) Usage & Prompting Guide](guide/model-usage/ming-3.0-audio/ming-3-0-audio-tiny-zh.ipynb) |
 
 <a id="finetuning"></a>

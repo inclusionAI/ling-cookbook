@@ -146,7 +146,7 @@ print("回复文本:", res.text)
 
 如果在 `Ming-3.0-audio-tiny (9.3B)` 上绑定了固定声纹（例如 `灵小柔`、`皮六` 或能量很高、语速很快的录音），再直接调用 Talker 施加强烈或相反方向的情绪指令，往往很难起作用。
 
-如果你需要「保留固定声纹的同时做细腻的情绪调节」，建议改用 [Ming-3.0-tts-tiny (7.9B) 使用与提示词指南](../ming-3.0-tts/ming-3-0-tts-tiny-zh.ipynb)。
+如果你需要「保留固定声纹的同时做细腻的情绪调节」，建议改用 [Ming-3.0-tts-tiny (7.9B) 使用与提示词指南](../ming-3.0-tts-tiny/ming-3-0-tts-tiny-zh.ipynb)。
 
 +++
 
@@ -317,4 +317,4 @@ print("回复文本:", res.text)
 ## 相关文档
 
 - 本地部署指南：[Ming-3.0-audio-tiny (9.3B) 在 Apple Silicon Mac 上的部署指南](../../local-deploy/ming-3.0-audio/mac-mlx-ming-3-0-audio-tiny-zh.ipynb)
-- 同系列其他模型指南：[Ming-3.0-tts-tiny (7.9B) 使用与提示词指南](../ming-3.0-tts/ming-3-0-tts-tiny-zh.ipynb) · [Ming-3.0-tts-0.5B 使用与提示词指南](../ming-3.0-tts/ming-3-0-tts-0-5b-zh.ipynb)
+- 同系列其他模型指南：[Ming-3.0-tts-tiny (7.9B) 使用与提示词指南](../ming-3.0-tts-tiny/ming-3-0-tts-tiny-zh.ipynb) · [Ming-3.0-tts-0.5B 使用与提示词指南](../ming-3.0-tts-0.5b/ming-3-0-tts-0-5b-zh.ipynb)
