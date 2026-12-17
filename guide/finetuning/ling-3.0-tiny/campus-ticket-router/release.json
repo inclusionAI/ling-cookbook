@@ -1,0 +1,22 @@
+{
+  "filename": "campus-ticket-router-assets-v1.0.0.zip",
+  "sha256": "9d569c744a860353208e03795c06334fcc0aeeb5f2217ad379a183dfd2d0673f",
+  "model": "Xylolabs/Ling-3.0-tiny-MLX-4bit",
+  "revision": "f145e70205256225406a82993f3f0081334fbd46",
+  "files": {
+    "adapters/adapter_config.json": "1f72d4bfcdce5c8a73a7a5ecfb04e4cb663ff84ecdbdb7c92860a9418bd89056",
+    "adapters/adapters.safetensors": "086063ea3e49a874bcd2d77db82d11f2a2ec3bdd55329cc78f1d87493ff08974",
+    "config.json": "416f3696d7903dbc3bf9ef2c3c9cd9fc26e51775c4631ac612341588355c4b3a",
+    "data/contrast.jsonl": "c38584c387227b1caa2c01ff6166f3e2037dc35de2a0605a7f52eed1f3b1423a",
+    "data/test.jsonl": "123a67bd607bebdfb919dc635465a6e94a260ff458c6ae1c335c05151126bbda",
+    "data/train.jsonl": "3235c6a12e58270a4f1696cd686fc3e3db8f072a12a23edcf58224e3be4b78fb",
+    "data/valid.jsonl": "ccb31717ae76450c2ac8f8cd08f3181764b80955b4f8da6545540ee5199cda4d",
+    "model_sha256.json": "ceb388b47ca89b0db897d7d2e15463acdbd96a03ff23e9838c2ba716f3c52be6",
+    "results/predictions.jsonl": "ecdc7184f8f664d536d41143a195b229612c0199508a288177107564fe2f6c23",
+    "results/training.json": "3c3326dc3a20c214270842d279d87215d7f0c58863c10180f57acbeff0600056",
+    "results/contrast_predictions.jsonl": "9d02f7a3ddf2d36f6910a0a5d6d41bad5a1f4da899f51fa8319d409ac32b23d4"
+  },
+  "url": "https://github.com/Markel0ffZzz1337/ling-cookbook/releases/download/campus-ticket-router-v1.0.0/campus-ticket-router-assets-v1.0.0.zip",
+  "checksum_url": "https://github.com/Markel0ffZzz1337/ling-cookbook/releases/download/campus-ticket-router-v1.0.0/campus-ticket-router-assets-v1.0.0.zip.sha256",
+  "release": "https://github.com/Markel0ffZzz1337/ling-cookbook/releases/tag/campus-ticket-router-v1.0.0"
+}

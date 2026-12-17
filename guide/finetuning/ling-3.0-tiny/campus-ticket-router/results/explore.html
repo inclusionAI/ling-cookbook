@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>校园 IT 工单分派 · Ling-3.0-tiny</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fafaf7,#141b1d);--ink:light-dark(#1d2d37,#edf2f4);--faint:light-dark(#576773,#abb9c3);--rule:light-dark(#d8deda,#364448);--old:light-dark(#737994,#a8b0d7);--new:light-dark(#00685b,#61d4b7);--bad:light-dark(#a63e17,#ffab82)}
+*{box-sizing:border-box}
+body{font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink);margin:0}
+main{max-width:1040px;margin:auto;padding:42px 5%}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:10px;color:var(--new);font-weight:600}
+header span{font:12px ui-monospace,monospace;letter-spacing:.08em}
+h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.03em;margin:32px 0 5px}
+small,p,footer{font-size:14px;color:var(--faint);margin:0}
+#bars{display:grid;grid-template-columns:auto minmax(40px,1fr) auto auto;gap:12px 16px;align-items:center;margin:26px 0 16px}
+.track{height:15px;background:color-mix(in srgb,var(--rule) 60%,transparent);border-radius:2px;overflow:hidden}
+.track i{display:block;background:var(--old);height:100%}
+.track i.tuned{background:var(--new)}
+#bars b{text-align:right;font-size:19px}
+section{border-top:1px solid var(--rule);margin-top:30px;padding-top:24px}
+h2{font-size:20px;margin:0 0 14px}
+nav{display:flex;flex-wrap:wrap;gap:7px}
+button,select{font:inherit;color:var(--ink);background:var(--paper);padding:7px 13px;border:1px solid var(--rule);border-radius:6px;cursor:pointer}
+button[aria-pressed="true"]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+button:hover,select:hover{border-color:var(--new)}
+#count{display:block;margin:15px 0 5px}
+article{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr));gap:15px;align-items:start;border-top:1px solid var(--rule);padding:17px 0;overflow-wrap:anywhere}
+article small{display:block;font-size:12px;margin-bottom:5px}
+.ok{color:var(--new)}.miss{color:var(--bad)}
+footer{border-top:1px solid var(--ink);padding-top:15px}
+@media(max-width:740px){main{padding:24px 5%}article{grid-template-columns:repeat(3,1fr);gap:12px;font-size:14px}article div:first-child{grid-column:1/-1;font-size:16px}#bars{grid-template-columns:auto 1fr auto;gap:10px}#bars small{display:none}#bars b{font-size:16px}button,select{font-size:14px;min-height:44px}}
+</style>
+<main>
+<header><strong>Ling-3.0-tiny　/　MLX LoRA</strong><span>COOKBOOK　#11</span></header>
+<h1>校园 IT 工单分派</h1>
+<p id="sample"></p>
+<div id="bars"></div>
+<p id="delta"></p>
+<section>
+<h2>逐条对照</h2>
+<nav aria-label="按预测结果筛选"></nav>
+<small id="count" aria-live="polite"></small>
+<div id="cases"></div>
+</section>
+<footer>数据为模拟工单，未包含真实师生信息。两次推理均从 A 到 F 中选择下一词元得分最高的队列。区间按队列分层，以问题族为单位配对重抽 10,000 次。结果仅适用于本次测试集。</footer>
+</main>
+<script>
+const data = {"labels": {"A": "统一身份/一卡通/通行", "B": "联网/网费/VPN", "C": "教务/教学/普通教室预约", "D": "校园邮箱/通知", "E": "公共设备硬件", "F": "图书馆/阅览空间"}, "interval": [0.22916666666666666, 0.46875], "base": 0.31033243486073675, "tuned": 0.6680874245210981, "rows": [{"id": "test-001", "kind": "context", "text": "自助终端运转正常，补办校园卡的订单一直停在审核中，想请协助", "label": "A", "base": "A", "tuned": "A"}, {"id": "test-002", "kind": "direct", "text": "老师好，统一登录里绑定的第三方服务能不能全部解绑", "label": "A", "base": "A", "tuned": "A"}, {"id": "test-003", "kind": "context", "text": "阅览区培训室的电动讲桌按升高键只响不动，想请协助", "label": "E", "base": "F", "tuned": "E"}, {"id": "test-004", "kind": "direct", "text": "问题描述：公共电脑的空格键掉下来了", "label": "E", "base": "F", "tuned": "E"}, {"id": "test-005", "kind": "direct", "text": "会议室桌面的高清线接头被掰断了，想请协助", "label": "E", "base": "F", "tuned": "B"}, {"id": "test-006", "kind": "context", "text": "老师好，收邮件正常，回信时发现公用机上几个字母键按不下去", "label": "E", "base": "F", "tuned": "B"}, {"id": "test-007", "kind": "context", "text": "课程指定的书都在外借，能同时排队等两种版本吗，想请协助", "label": "F", "base": "A", "tuned": "F"}, {"id": "test-008", "kind": "context", "text": "研讨间预约成功了，但现场连接大屏的线缆外皮破了，怎么办", "label": "E", "base": "F", "tuned": "B"}, {"id": "test-009", "kind": "context", "text": "登录密码没错，换到隔壁座位才发现原键盘数字键失灵，怎么办", "label": "E", "base": "F", "tuned": "A"}, {"id": "test-010", "kind": "context", "text": "通知已经收到，想延长预约书到馆后的保留期限，怎么办", "label": "F", "base": "D", "tuned": "F"}, {"id": "test-011", "kind": "direct", "text": "老师好，教室墙上的音频插孔松了，插头会自己掉出来", "label": "E", "base": "F", "tuned": "B"}, {"id": "test-012", "kind": "direct", "text": "上网用的无线安全证书到期了，新的去哪里装，想请协助", "label": "B", "base": "B", "tuned": "B"}, {"id": "test-013", "kind": "direct", "text": "老师好，想读的书全被借走了，如何登记到馆后优先借", "label": "F", "base": "A", "tuned": "F"}, {"id": "test-014", "kind": "direct", "text": "老师好，刚寄出去一封校内信，想在对方阅读前撤回", "label": "D", "base": "A", "tuned": "D"}, {"id": "test-015", "kind": "direct", "text": "问题描述：寒假不在学校，网费可以按月停扣吗", "label": "B", "base": "B", "tuned": "B"}, {"id": "test-016", "kind": "context", "text": "老师好，收到调宿通知，想把有线接入服务从原床位挪走", "label": "B", "base": "A", "tuned": "B"}, {"id": "test-017", "kind": "context", "text": "已经确认过选课结果，掌上校园却每隔一会重复弹同一条提醒，怎么办", "label": "D", "base": "A", "tuned": "B"}, {"id": "test-018", "kind": "direct", "text": "提交了闭架书的调阅申请，取书时间能延后吗，想请协助", "label": "F", "base": "A", "tuned": "F"}, {"id": "test-019", "kind": "context", "text": "老师好，图书早就归还且记录正确，校内消息列表还在重复同一条旧通知", "label": "D", "base": "D", "tuned": "D"}, {"id": "test-020", "kind": "direct", "text": "问题描述：下载的英文在读证明把入学年份写错了", "label": "C", "base": "D", "tuned": "A"}, {"id": "test-021", "kind": "direct", "text": "上课用的课本多订了一份，怎么退订，怎么办", "label": "C", "base": "C", "tuned": "A"}, {"id": "test-022", "kind": "direct", "text": "多媒体讲台收纳槽的滑轨断了，怎么办", "label": "E", "base": "F", "tuned": "E"}, {"id": "test-023", "kind": "direct", "text": "阅览楼的研修室约错人数了，在哪改，想请协助", "label": "F", "base": "C", "tuned": "C"}, {"id": "test-024", "kind": "context", "text": "住宿资料已经在门户改了，网费套餐还挂在旧楼栋，怎么办", "label": "B", "base": "B", "tuned": "B"}, {"id": "test-025", "kind": "direct", "text": "从本部搬去分校区，上网业务能跟着转吗，想请协助", "label": "B", "base": "A", "tuned": "B"}, {"id": "test-026", "kind": "context", "text": "用工号和学号收信都没问题，进校园门户只给选一个身份，想请协助", "label": "A", "base": "A", "tuned": "A"}, {"id": "test-027", "kind": "context", "text": "给馆员回信附错资料，对方还没看，校邮能撤回附件吗，怎么办", "label": "D", "base": "A", "tuned": "D"}, {"id": "test-028", "kind": "direct", "text": "问题描述：学生卡折成两半，线上怎样申请重做", "label": "A", "base": "A", "tuned": "A"}, {"id": "test-029", "kind": "direct", "text": "问题描述：校邮收到的会议邀请没写进信箱自带的日程表", "label": "D", "base": "D", "tuned": "D"}, {"id": "test-030", "kind": "direct", "text": "问题描述：教材征订页面同一门课的版本和老师要求不符", "label": "C", "base": "C", "tuned": "F"}, {"id": "test-031", "kind": "context", "text": "在线课可以进入，现场摄像头的支架掉下来了，想请协助", "label": "E", "base": "F", "tuned": "E"}, {"id": "test-032", "kind": "direct", "text": "问题描述：预约借书的排队名次好几天没变，可以取消候补吗", "label": "F", "base": "C", "tuned": "C"}, {"id": "test-033", "kind": "context", "text": "老师好，图书馆没空位了，能在网上预订教学楼的普通教室吗", "label": "C", "base": "C", "tuned": "C"}, {"id": "test-034", "kind": "direct", "text": "我在学校有两个身份，门户能指定默认用哪个吗，怎么办", "label": "A", "base": "A", "tuned": "A"}, {"id": "test-035", "kind": "direct", "text": "学校邮箱怎么在每封信底部自动加一段落款，怎么办", "label": "D", "base": "D", "tuned": "D"}, {"id": "test-036", "kind": "context", "text": "学校账号能登录，手机加入校内无线却报证书名称不匹配，怎么办", "label": "B", "base": "A", "tuned": "A"}, {"id": "test-037", "kind": "direct", "text": "公共机位的视频镜头碎了，画面只有一条缝，怎么办", "label": "E", "base": "F", "tuned": "B"}, {"id": "test-038", "kind": "direct", "text": "延期毕业后学校给的登录账号要怎样延长有效期，想请协助", "label": "A", "base": "A", "tuned": "A"}, {"id": "test-039", "kind": "direct", "text": "想撤销周末空教室的占用申请，系统没有撤回按钮，想请协助", "label": "C", "base": "A", "tuned": "C"}, {"id": "test-040", "kind": "context", "text": "问题描述：收到书库调取成功的邮件，能换一个阅览点看原件吗", "label": "F", "base": "A", "tuned": "F"}, {"id": "test-041", "kind": "direct", "text": "校图书馆的小组讨论间能约多长时间，怎么办", "label": "F", "base": "C", "tuned": "C"}, {"id": "test-042", "kind": "direct", "text": "老师好，网页邮箱里共享的日历为什么比本地慢八小时", "label": "D", "base": "D", "tuned": "D"}, {"id": "test-043", "kind": "context", "text": "问题描述：统一身份能正常验证，系统却不允许我填报辅修专业", "label": "C", "base": "A", "tuned": "A"}, {"id": "test-044", "kind": "direct", "text": "想读第二专业，跨学院辅修报名窗口在哪，怎么办", "label": "C", "base": "C", "tuned": "C"}, {"id": "test-045", "kind": "context", "text": "查课表的小程序不再用了，想撤掉它对校园身份的访问权，想请协助", "label": "A", "base": "A", "tuned": "A"}, {"id": "test-046", "kind": "direct", "text": "老师好，讲桌高度降不下来，下面电机一直空转", "label": "E", "base": "F", "tuned": "A"}, {"id": "test-047", "kind": "direct", "text": "离校手续还没办完，能不能晚点注销我的校园身份，怎么办", "label": "A", "base": "A", "tuned": "A"}, {"id": "test-048", "kind": "direct", "text": "老师好，连校内无线能用 IPv4，走 IPv6 就全部不通", "label": "B", "base": "F", "tuned": "B"}, {"id": "test-049", "kind": "direct", "text": "名下没有待还的书，离校系统的图书馆一项还是红的，怎么办", "label": "F", "base": "F", "tuned": "F"}, {"id": "test-050", "kind": "direct", "text": "双学位申请提交后，志愿排序还能调整吗，想请协助", "label": "C", "base": "A", "tuned": "C"}, {"id": "test-051", "kind": "direct", "text": "老师好，上网包月服务办了暂停，提前返校怎么恢复", "label": "B", "base": "A", "tuned": "B"}, {"id": "test-052", "kind": "context", "text": "邮箱和网页都能开，只有纯 IPv6 的站点走学校网络不通，想请协助", "label": "B", "base": "F", "tuned": "B"}, {"id": "test-053", "kind": "context", "text": "问题描述：借书证已经续期，毕业生的校园通行证账号还会按时停吗", "label": "A", "base": "A", "tuned": "A"}, {"id": "test-054", "kind": "context", "text": "老师好，图书馆那本是旧版，学校统一订教材时怎么选新版", "label": "C", "base": "F", "tuned": "F"}, {"id": "test-055", "kind": "context", "text": "问题描述：屏幕能正常操作，馆内讨论室预订却总说团队人数不足", "label": "F", "base": "C", "tuned": "F"}, {"id": "test-056", "kind": "direct", "text": "问题描述：会议室的摄像头云台卡住转不了了", "label": "E", "base": "F", "tuned": "E"}, {"id": "test-057", "kind": "context", "text": "门户里的名字没错，开出来的学生身份证明却少了一个字，想请协助", "label": "C", "base": "A", "tuned": "A"}, {"id": "test-058", "kind": "context", "text": "老师好，学院邮件说通过了，辅修报名结果页面仍显示审核中", "label": "C", "base": "D", "tuned": "C"}, {"id": "test-059", "kind": "context", "text": "问题描述：已经借到教室了，开讲前发现升降讲台在漏油", "label": "E", "base": "F", "tuned": "E"}, {"id": "test-060", "kind": "direct", "text": "问题描述：社团活动要借一间普通教室，从哪里提交申请", "label": "C", "base": "C", "tuned": "C"}, {"id": "test-061", "kind": "context", "text": "老师好，用图书馆电脑写邮件才发现落款乱码，手机发信也是一样", "label": "D", "base": "F", "tuned": "B"}, {"id": "test-062", "kind": "context", "text": "课程报告发错老师了，学校信箱支不支持收回已发邮件，想请协助", "label": "D", "base": "E", "tuned": "D"}, {"id": "test-063", "kind": "context", "text": "老师好，邮箱可以保留，进校内各站点用的统一账号也能延期吗", "label": "A", "base": "D", "tuned": "A"}, {"id": "test-064", "kind": "context", "text": "身份平台的学院名称更新了，发信末尾的自动署名怎么改，想请协助", "label": "D", "base": "A", "tuned": "C"}, {"id": "test-065", "kind": "context", "text": "新书领用通知收到了，教材系统却没生成我的领书单，想请协助", "label": "C", "base": "A", "tuned": "F"}, {"id": "test-066", "kind": "direct", "text": "老师好，连接校内加密无线时一直要求信任证书", "label": "B", "base": "F", "tuned": "B"}, {"id": "test-067", "kind": "context", "text": "机房新电脑本地测试正常，校网没有下发六版协议的地址，怎么办", "label": "B", "base": "A", "tuned": "B"}, {"id": "test-068", "kind": "direct", "text": "问题描述：已发送里面点了撤销，怎样确认收件人看不到原文", "label": "D", "base": "A", "tuned": "D"}, {"id": "test-069", "kind": "context", "text": "问题描述：上网都正常，公用转接器的 HDMI 口歪了没法插", "label": "E", "base": "F", "tuned": "E"}, {"id": "test-070", "kind": "direct", "text": "问题描述：网页写信时设置的个性签名总是保存不下来", "label": "D", "base": "E", "tuned": "D"}, {"id": "test-071", "kind": "direct", "text": "问题描述：学校的宿舍网支持分配 IPv6 地址吗", "label": "B", "base": "F", "tuned": "B"}, {"id": "test-072", "kind": "context", "text": "老师好，图书馆要刷实体卡，我想把损坏的一卡通换成新的", "label": "A", "base": "A", "tuned": "A"}, {"id": "test-073", "kind": "context", "text": "老师好，教学楼借不到教室，想申请图书馆里的多人研讨室", "label": "F", "base": "C", "tuned": "F"}, {"id": "test-074", "kind": "direct", "text": "校园消息中心的一条公告反复推送了五次，想请协助", "label": "D", "base": "D", "tuned": "B"}, {"id": "test-075", "kind": "context", "text": "课表时间是对的，学校邮箱发来的会议邀请却错了一天，想请协助", "label": "D", "base": "D", "tuned": "D"}, {"id": "test-076", "kind": "context", "text": "老师好，教务那边的助教资格已确认，统一登录却不能切换角色", "label": "A", "base": "C", "tuned": "C"}, {"id": "test-077", "kind": "context", "text": "老师好，登录认证通过，但特藏室善本在线调阅不让我提交用途", "label": "F", "base": "F", "tuned": "F"}, {"id": "test-078", "kind": "direct", "text": "问题描述：留校任教后，办事大厅怎么从学生身份切成教师", "label": "A", "base": "A", "tuned": "A"}, {"id": "test-079", "kind": "context", "text": "投影和音响都试过了，借用这间教室的审批还没通过，怎么办", "label": "C", "base": "C", "tuned": "A"}, {"id": "test-080", "kind": "direct", "text": "怎么申请把密集书库的老报纸调出来看，怎么办", "label": "F", "base": "A", "tuned": "F"}, {"id": "test-081", "kind": "direct", "text": "机房有个键盘进水了，一按就连出几个字，想请协助", "label": "E", "base": "F", "tuned": "B"}, {"id": "test-082", "kind": "direct", "text": "问题描述：换寝室后原来的宽带怎样迁到新楼", "label": "B", "base": "B", "tuned": "B"}, {"id": "test-083", "kind": "direct", "text": "哪里能开带电子章的在校证明，怎么办", "label": "C", "base": "F", "tuned": "A"}, {"id": "test-084", "kind": "context", "text": "教务休学已批准，想把校园网剩下的包月时间先冻结，想请协助", "label": "B", "base": "A", "tuned": "B"}, {"id": "test-085", "kind": "context", "text": "老师好，图书馆讨论间里视频会议用的镜头盖打不开了", "label": "E", "base": "F", "tuned": "B"}, {"id": "test-086", "kind": "direct", "text": "老师好，毕业离校前，在哪里办图书馆清账证明", "label": "F", "base": "D", "tuned": "F"}, {"id": "test-087", "kind": "context", "text": "问题描述：教务手续都办好了，最后的图书借阅结清审核怎么催办", "label": "F", "base": "D", "tuned": "F"}, {"id": "test-088", "kind": "direct", "text": "问题描述：曾经允许一个应用读取学校账户资料，如何收回授权", "label": "A", "base": "D", "tuned": "A"}, {"id": "test-089", "kind": "context", "text": "问题描述：图书馆新装的无线网连不上，提示无法校验接入点证书", "label": "B", "base": "F", "tuned": "B"}, {"id": "test-090", "kind": "direct", "text": "饭卡磨花了，换一张卡能保留原来的余额吗，怎么办", "label": "A", "base": "A", "tuned": "A"}, {"id": "test-091", "kind": "context", "text": "一卡通还要继续用，只想让寝室宽带停机两个月，怎么办", "label": "B", "base": "A", "tuned": "B"}, {"id": "test-092", "kind": "direct", "text": "问题描述：手机看完通知，学校消息盒子里的未读数不减", "label": "D", "base": "D", "tuned": "A"}, {"id": "test-093", "kind": "context", "text": "校园卡已经退费，还能线上完成读者离校核验吗，想请协助", "label": "F", "base": "A", "tuned": "A"}, {"id": "test-094", "kind": "context", "text": "消息通知提醒有应用获准读取学号，在哪里取消这个许可，怎么办", "label": "A", "base": "A", "tuned": "A"}, {"id": "test-095", "kind": "context", "text": "网络没掉线，但在收件箱点接受会议邀请始终保存失败，怎么办", "label": "D", "base": "B", "tuned": "B"}, {"id": "test-096", "kind": "context", "text": "老师好，自助机可以打其他文件，学籍证明在网页上就生成不了", "label": "C", "base": "A", "tuned": "A"}]};
+const el = s => document.querySelector(s);
+const add = (parent, tag, text='', cls='') => {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  item.className = cls;
+  parent.append(item);
+  return item;
+};
+const statusOf = r => r.base===r.label ? (r.tuned===r.label?'均正确':'新增错误') : (r.tuned===r.label?'已纠正':'均分错');
+const matches = (r, name) => name==='全部' || statusOf(r)===name;
+const rows = data.rows;
+const n = rows.length;
+const pct = x => (100*x).toFixed(2)+'%';
+const pp = x => (x>0?'+':'')+(100*x).toFixed(2);
+const names = {base:'原模型',tuned:'微调后'};
+el('#sample').textContent = n+' 条留出工单，6 个队列，'+rows.filter(r=>r.kind==='context').length+' 条含干扰信息。';
+for(const key of Object.keys(names)){
+  const hits = rows.filter(r=>r[key]===r.label).length;
+  const b = el('#bars');
+  add(b,'span',names[key]);
+  const track = add(b,'div','','track');
+  add(track,'i','',key).style.width = pct(hits/n);
+  add(b,'b',pct(hits/n));
+  add(b,'small',hits+' / '+n);
+}
+const wins = rows.filter(r=>matches(r,'已纠正')).length;
+const losses = rows.filter(r=>matches(r,'新增错误')).length;
+el('#delta').textContent = '准确率变化 '+pp((wins-losses)/n)+' 个百分点，95% 区间为 ['+data.interval.map(pp).join(', ')+']。宏 F1 从 '+data.base.toFixed(4)+' 变为 '+data.tuned.toFixed(4)+'。';
+const nav = el('nav');
+const buttons = new Map();
+let category = wins ? '已纠正' : losses ? '新增错误' : '全部';
+for(const cat of ['全部','已纠正','新增错误','均分错','均正确']){
+  const total = rows.filter(r=>matches(r,cat)).length;
+  const button = add(nav,'button',cat+' '+total);
+  buttons.set(cat,button);
+  button.onclick = () => {category=cat; render()};
+}
+const filter = add(nav,'select');
+filter.setAttribute('aria-label','按工单类型筛选');
+for(const [v,label] of [['','全部类型'],['direct','直接描述'],['context','含干扰信息']]) add(filter,'option',label).value=v;
+filter.onchange = render;
+function render(){
+  for(const [key,btn] of buttons) btn.setAttribute('aria-pressed',String(key===category));
+  const subset = rows.filter(r=>matches(r,category)&&(!filter.value||r.kind===filter.value));
+  el('#count').textContent = subset.length ? '当前显示 '+subset.length+' 条工单' : '此组合下没有工单';
+  const panel = el('#cases');
+  panel.replaceChildren();
+  for(const r of subset){
+    const row=add(panel,'article');
+    const msg=add(row,'div');
+    add(msg,'small',r.id+'　'+(r.kind==='direct'?'直接描述':'含干扰信息')+'　·　'+statusOf(r));
+    add(msg,'span',r.text);
+    for(const key of ['label','base','tuned']){
+      const item=add(row,'div'), good=r[key]===r.label;
+      add(item,'small',key==='label'?'应分队列':names[key]+' · '+(good?'正确':'错误'));
+      add(item,'span',r[key]+' '+data.labels[r[key]],key==='label'?'':good?'ok':'miss');
+    }
+  }
+}
+render();
+</script>
+</html>

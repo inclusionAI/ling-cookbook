@@ -1,0 +1,25 @@
+{
+  "repo": "Xylolabs/Ling-3.0-tiny-MLX-4bit",
+  "revision": "f145e70205256225406a82993f3f0081334fbd46",
+  "seed": 20261217,
+  "max_length": 144,
+  "encode_batch": 4,
+  "batch_size": 12,
+  "epochs": 6,
+  "weight_decay": 0.01,
+  "clip_norm": 1.0,
+  "rank": 8,
+  "scale": 8.0,
+  "candidates": [
+    {
+      "name": "attention",
+      "learning_rate": 0.0004,
+      "keys": ["attention.q_b_proj", "attention.kv_a_proj_with_mqa", "attention.dense"]
+    },
+    {
+      "name": "attention_head",
+      "learning_rate": 0.00025,
+      "keys": ["attention.q_b_proj", "attention.kv_a_proj_with_mqa", "attention.dense", "lm_head"]
+    }
+  ]
+}

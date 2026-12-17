@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>校园 IT 工单分派 · Ling-3.0-tiny</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fafaf7,#141b1d);--ink:light-dark(#1d2d37,#edf2f4);--faint:light-dark(#576773,#abb9c3);--rule:light-dark(#d8deda,#364448);--old:light-dark(#737994,#a8b0d7);--new:light-dark(#00685b,#61d4b7);--bad:light-dark(#a63e17,#ffab82)}
+*{box-sizing:border-box}
+body{font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink);margin:0}
+main{max-width:1040px;margin:auto;padding:42px 5%}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:10px;color:var(--new);font-weight:600}
+header span{font:12px ui-monospace,monospace;letter-spacing:.08em}
+h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.03em;margin:32px 0 5px}
+small,p,footer{font-size:14px;color:var(--faint);margin:0}
+#bars{display:grid;grid-template-columns:auto minmax(40px,1fr) auto auto;gap:12px 16px;align-items:center;margin:26px 0 16px}
+.track{height:15px;background:color-mix(in srgb,var(--rule) 60%,transparent);border-radius:2px;overflow:hidden}
+.track i{display:block;background:var(--old);height:100%}
+.track i.tuned{background:var(--new)}
+#bars b{text-align:right;font-size:19px}
+section{border-top:1px solid var(--rule);margin-top:30px;padding-top:24px}
+h2{font-size:20px;margin:0 0 14px}
+nav{display:flex;flex-wrap:wrap;gap:7px}
+button,select{font:inherit;color:var(--ink);background:var(--paper);padding:7px 13px;border:1px solid var(--rule);border-radius:6px;cursor:pointer}
+button[aria-pressed="true"]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+button:hover,select:hover{border-color:var(--new)}
+#count{display:block;margin:15px 0 5px}
+article{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr));gap:15px;align-items:start;border-top:1px solid var(--rule);padding:17px 0;overflow-wrap:anywhere}
+article small{display:block;font-size:12px;margin-bottom:5px}
+.ok{color:var(--new)}.miss{color:var(--bad)}
+footer{border-top:1px solid var(--ink);padding-top:15px}
+@media(max-width:740px){main{padding:24px 5%}article{grid-template-columns:repeat(3,1fr);gap:12px;font-size:14px}article div:first-child{grid-column:1/-1;font-size:16px}#bars{grid-template-columns:auto 1fr auto;gap:10px}#bars small{display:none}#bars b{font-size:16px}button,select{font-size:14px;min-height:44px}}
+</style>
+<main>
+<header><strong>Ling-3.0-tiny　/　MLX LoRA</strong><span>COOKBOOK　#11</span></header>
+<h1>校园 IT 工单分派</h1>
+<p id="sample"></p>
+<div id="bars"></div>
+<p id="delta"></p>
+<section>
+<h2>逐条对照</h2>
+<nav aria-label="按预测结果筛选"></nav>
+<small id="count" aria-live="polite"></small>
+<div id="cases"></div>
+</section>
+<footer>数据为模拟工单，未包含真实师生信息。两次推理均从 A 到 F 中选择下一词元得分最高的队列。区间按队列分层，以问题族为单位配对重抽 10,000 次。结果仅适用于本次测试集。</footer>
+</main>
+<script>
+const data = /*DATA*/;
+const el = s => document.querySelector(s);
+const add = (parent, tag, text='', cls='') => {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  item.className = cls;
+  parent.append(item);
+  return item;
+};
+const statusOf = r => r.base===r.label ? (r.tuned===r.label?'均正确':'新增错误') : (r.tuned===r.label?'已纠正':'均分错');
+const matches = (r, name) => name==='全部' || statusOf(r)===name;
+const rows = data.rows;
+const n = rows.length;
+const pct = x => (100*x).toFixed(2)+'%';
+const pp = x => (x>0?'+':'')+(100*x).toFixed(2);
+const names = {base:'原模型',tuned:'微调后'};
+el('#sample').textContent = n+' 条留出工单，6 个队列，'+rows.filter(r=>r.kind==='context').length+' 条含干扰信息。';
+for(const key of Object.keys(names)){
+  const hits = rows.filter(r=>r[key]===r.label).length;
+  const b = el('#bars');
+  add(b,'span',names[key]);
+  const track = add(b,'div','','track');
+  add(track,'i','',key).style.width = pct(hits/n);
+  add(b,'b',pct(hits/n));
+  add(b,'small',hits+' / '+n);
+}
+const wins = rows.filter(r=>matches(r,'已纠正')).length;
+const losses = rows.filter(r=>matches(r,'新增错误')).length;
+el('#delta').textContent = '准确率变化 '+pp((wins-losses)/n)+' 个百分点，95% 区间为 ['+data.interval.map(pp).join(', ')+']。宏 F1 从 '+data.base.toFixed(4)+' 变为 '+data.tuned.toFixed(4)+'。';
+const nav = el('nav');
+const buttons = new Map();
+let category = wins ? '已纠正' : losses ? '新增错误' : '全部';
+for(const cat of ['全部','已纠正','新增错误','均分错','均正确']){
+  const total = rows.filter(r=>matches(r,cat)).length;
+  const button = add(nav,'button',cat+' '+total);
+  buttons.set(cat,button);
+  button.onclick = () => {category=cat; render()};
+}
+const filter = add(nav,'select');
+filter.setAttribute('aria-label','按工单类型筛选');
+for(const [v,label] of [['','全部类型'],['direct','直接描述'],['context','含干扰信息']]) add(filter,'option',label).value=v;
+filter.onchange = render;
+function render(){
+  for(const [key,btn] of buttons) btn.setAttribute('aria-pressed',String(key===category));
+  const subset = rows.filter(r=>matches(r,category)&&(!filter.value||r.kind===filter.value));
+  el('#count').textContent = subset.length ? '当前显示 '+subset.length+' 条工单' : '此组合下没有工单';
+  const panel = el('#cases');
+  panel.replaceChildren();
+  for(const r of subset){
+    const row=add(panel,'article');
+    const msg=add(row,'div');
+    add(msg,'small',r.id+'　'+(r.kind==='direct'?'直接描述':'含干扰信息')+'　·　'+statusOf(r));
+    add(msg,'span',r.text);
+    for(const key of ['label','base','tuned']){
+      const item=add(row,'div'), good=r[key]===r.label;
+      add(item,'small',key==='label'?'应分队列':names[key]+' · '+(good?'正确':'错误'));
+      add(item,'span',r[key]+' '+data.labels[r[key]],key==='label'?'':good?'ok':'miss');
+    }
+  }
+}
+render();
+</script>
+</html>
