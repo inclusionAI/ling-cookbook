@@ -80,6 +80,34 @@ Recipes for deploying Ling models for local inference across consumer and workst
 | Ling-3.0-tiny | Apple Silicon Mac | llama.cpp | BF16 / Q8_0 / Q4_K_M (GGUF) | [Recipe: llama.cpp Metal On-Device Deployment Guide](guide/local-deploy/ling-3.0-tiny/mac-llamacpp-ling-3-tiny.ipynb) |
 | Ling-3.0-tiny | Apple Silicon Mac | MLX | BF16 / MXFP8 / 4-bit | [Recipe: MLX-LM On-Device Deployment Guide](guide/local-deploy/ling-3.0-tiny/mac-mlx-ling-3-tiny.ipynb) |
 
+<a id="ming-30-speech"></a>
+#### Ming-3.0 Speech
+
+<p align="right">
+  <b>English</b> | <a href="README-zh.md#ming-30-speech">简体中文</a>
+</p>
+
+| Model | Device | Framework | Quant | Info |
+| :--- | :--- | :--- | :--- | :--- |
+| Ming-3.0-tts (tiny / 0.5B) | Apple Silicon Mac | MLX-Audio | BF16 / 8-bit / 4-bit | [Recipe: MLX-Audio On-Device Deployment Guide](guide/local-deploy/ming-3.0-tts/mac-mlx-ming-3-0-tts.ipynb) |
+| Ming-3.0-audio-tiny | Apple Silicon Mac | MLX-Audio | BF16 / 8-bit / 4-bit | [Recipe: MLX-Audio On-Device Deployment Guide](guide/local-deploy/ming-3.0-audio/mac-mlx-ming-3-0-audio-tiny.ipynb) |
+| Ming-3.0-asr-tiny | Apple Silicon Mac | MLX-Audio | BF16 / 8-bit / 4-bit | [Recipe: MLX-Audio On-Device Deployment Guide](guide/local-deploy/ming-3.0-asr/mac-mlx-ming-3-0-asr-tiny.ipynb) |
+
+<a id="model-usage"></a>
+### Model Usage & Prompting Guides (`guide/model-usage/`)
+
+Hardware-agnostic prompting patterns, parameter and channel selection, long-form workflows, and empirically verified do's and don'ts.
+
+<p align="right">
+  <b>English</b> | <a href="README-zh.md#model-usage">简体中文</a>
+</p>
+
+| Model / Family | Topic | Applicable Tasks | Info |
+| :--- | :--- | :--- | :--- |
+| Ming-3.0-tts-tiny (7.9B) | Usage & Prompting Guide | Voice & prosody control, paralinguistic tags, cross-lingual cloning, long-form synthesis | [Guide (ZH): Ming-3.0-tts-tiny (7.9B) Usage & Prompting Guide](guide/model-usage/ming-3.0-tts/ming-3-0-tts-tiny-zh.ipynb) |
+| Ming-3.0-tts-0.5B | Usage & Prompting Guide | Emotion control, paralinguistic tags, auto-chunked long-form cloning | [Guide (ZH): Ming-3.0-tts-0.5B Usage & Prompting Guide](guide/model-usage/ming-3.0-tts/ming-3-0-tts-0-5b-zh.ipynb) |
+| Ming-3.0-audio-tiny (9.3B) | Usage & Prompting Guide | Spoken dialogue, built-in Talker TTS, long-form synthesis, custom-vocabulary ASR | [Guide (ZH): Ming-3.0-audio-tiny (9.3B) Usage & Prompting Guide](guide/model-usage/ming-3.0-audio/ming-3-0-audio-tiny-zh.ipynb) |
+
 <a id="finetuning"></a>
 ### Post-Training & Fine-Tuning (`guide/finetuning/`)
 

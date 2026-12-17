@@ -726,6 +726,9 @@ model=mlx-community/Ming-3.0-tts-0.5B-bf16 | load_s=1.17 | gen_s=1.94 | audio_s=
 
 ### 步骤 5: 高级使用技巧与音色创作场景
 
+> [!TIP]
+> 关于跨硬件的语气控制、提示词写法、副语言标签、长文本稳定合成以及 Do's / Don'ts，请参阅对应模型的使用与提示词指南：[Ming-3.0-tts-tiny (7.9B) 使用与提示词指南](../../model-usage/ming-3.0-tts/ming-3-0-tts-tiny-zh.ipynb) 与 [Ming-3.0-tts-0.5B 使用与提示词指南](../../model-usage/ming-3.0-tts/ming-3-0-tts-0-5b-zh.ipynb)。
+
 完成常规部署后，结合 `Ming-3.0-tts-tiny` 内置的原生 MLX CAMPPlus 声纹编码器（192 维向量）、7.9B MoE 的自然语言风格理解能力以及 AudioVAE 的声学续写机制，可以覆盖四类音色创作场景。对于超出神经人声模型自由度的特殊质感（例如科幻机械音、复古收音机、卡通升调小精灵），还可以先生成基础音色、叠加 `ffmpeg` DSP 后处理，再把处理后的音频作为参考做音色模仿，从而把特殊音色直接固定下来重复使用。
 
 | 创作目标 | 推荐实现路径 | 声道与表现力特点 |

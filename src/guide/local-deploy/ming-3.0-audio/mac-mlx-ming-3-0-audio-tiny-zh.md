@@ -54,6 +54,9 @@ limitations under the License.
 > [!NOTE]
 > 在 GitHub 网页端浏览 `.ipynb` 时，`<audio>` 内嵌播放器会被自动过滤；如需在网页端直接播放全部试听样本，可通过 [nbviewer 在线阅览本指南](https://nbviewer.org/github/inclusionAI/ling-cookbook/blob/main/guide/local-deploy/ming-3.0-audio/mac-mlx-ming-3-0-audio-tiny-zh.ipynb) 或在本地 JupyterLab 中打开。
 
+> [!TIP]
+> 如果你已经完成部署，想查看跨硬件的语音对话、语音合成、长文本朗读与 Do's / Don'ts，请参阅 [Ming-3.0-audio-tiny (9.3B) 使用与提示词指南](../../model-usage/ming-3.0-audio/ming-3-0-audio-tiny-zh.ipynb)。
+
 Ming-3.0-audio-tiny 是 9.3B 总参 / 2.7B 激活的端到端音频语言模型，单套权重同时支持语音转写、音频理解问答、长音频赏析、思考推理、纯文本对话以及 44.1 kHz 语音回复。内置的 Qwen2 Talker 语音合成模块仅在需要时加载，只有在请求 `spoken_dialogue` 或 `tts` 任务时才会载入内存。
 
 本指南以自然科学问答、生活对话与音乐赏析为示例场景，演示在 Apple Silicon Mac 上通过 `mlx-audio`（`mlx_audio.sts` 模块）部署并验证 `Ming-3.0-audio-tiny` 的 6 种任务模式与参数边界。权重内置原生 MLX CAMPPlus 声纹编码器（`talker/speaker_encoder/campplus.safetensors`），参考音频音色克隆不依赖 PyTorch、FLA 或 ONNX Runtime。

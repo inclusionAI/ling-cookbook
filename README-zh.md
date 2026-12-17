@@ -80,6 +80,34 @@
 | Ling-3.0-tiny | Apple Silicon Mac | llama.cpp | BF16 / Q8_0 / Q4_K_M (GGUF) | [文档: llama.cpp Metal 端侧部署指南](guide/local-deploy/ling-3.0-tiny/mac-llamacpp-ling-3-tiny-zh.ipynb) |
 | Ling-3.0-tiny | Apple Silicon Mac | MLX | BF16 / MXFP8 / 4-bit | [文档: MLX-LM 原生端侧部署指南](guide/local-deploy/ling-3.0-tiny/mac-mlx-ling-3-tiny-zh.ipynb) |
 
+<a id="ming-30-speech"></a>
+#### Ming-3.0 语音系列
+
+<p align="right">
+  <a href="README.md#ming-30-speech">English</a> | <b>简体中文</b>
+</p>
+
+| 模型 | 设备 | 框架 | 量化 | 说明 |
+| :--- | :--- | :--- | :--- | :--- |
+| Ming-3.0-tts (tiny / 0.5B) | Apple Silicon Mac | MLX-Audio | BF16 / 8-bit / 4-bit | [文档: MLX-Audio 端侧部署指南](guide/local-deploy/ming-3.0-tts/mac-mlx-ming-3-0-tts-zh.ipynb) |
+| Ming-3.0-audio-tiny | Apple Silicon Mac | MLX-Audio | BF16 / 8-bit / 4-bit | [文档: MLX-Audio 端侧部署指南](guide/local-deploy/ming-3.0-audio/mac-mlx-ming-3-0-audio-tiny-zh.ipynb) |
+| Ming-3.0-asr-tiny | Apple Silicon Mac | MLX-Audio | BF16 / 8-bit / 4-bit | [文档: MLX-Audio 端侧部署指南](guide/local-deploy/ming-3.0-asr/mac-mlx-ming-3-0-asr-tiny-zh.ipynb) |
+
+<a id="model-usage"></a>
+### 模型使用与提示词指南 (`guide/model-usage/`)
+
+基于实际测试与人工复核整理的跨硬件提示词写法、参数与通道选型、长文本合成实践以及 Do's / Don'ts。
+
+<p align="right">
+  <a href="README.md#model-usage">English</a> | <b>简体中文</b>
+</p>
+
+| 模型 / 系列 | 主题 | 适用任务 | 说明 |
+| :--- | :--- | :--- | :--- |
+| Ming-3.0-tts-tiny (7.9B) | 使用与提示词指南 | 音色与语气控制、副语言标签、跨语种克隆、长文本合成 | [文档: Ming-3.0-tts-tiny (7.9B) 使用与提示词指南](guide/model-usage/ming-3.0-tts/ming-3-0-tts-tiny-zh.ipynb) |
+| Ming-3.0-tts-0.5B | 使用与提示词指南 | 情绪控制、副语言标签、自动切分长文本克隆 | [文档: Ming-3.0-tts-0.5B 使用与提示词指南](guide/model-usage/ming-3.0-tts/ming-3-0-tts-0-5b-zh.ipynb) |
+| Ming-3.0-audio-tiny (9.3B) | 使用与提示词指南 | 语音对话、内置 Talker 合成、长文本朗读、词汇表识别 | [文档: Ming-3.0-audio-tiny (9.3B) 使用与提示词指南](guide/model-usage/ming-3.0-audio/ming-3-0-audio-tiny-zh.ipynb) |
+
 <a id="finetuning"></a>
 ### 后训练与微调 (`guide/finetuning/`)
 
