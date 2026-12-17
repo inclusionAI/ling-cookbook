@@ -1,0 +1,47 @@
+Ling-3.0-tiny | Chinese issue search tutorial
+
+The base checkpoint is inclusionAI/Ling-3.0-tiny, distributed under MIT.
+https://huggingface.co/inclusionAI/Ling-3.0-tiny
+https://www.modelscope.cn/models/inclusionAI/Ling-3.0-tiny
+ModelScope revision 0a9ee734a409577fa0cff0ff48b48df008e7d8d4
+The terminal-state examples include the final RMSNorm scale and only the
+four A/B/C/D rows of the original output projection. No complete base
+checkpoint is included. The adapter and trained readouts are task specific.
+Upstream modeling code credits Antgroup and the HuggingFace Inc. team.
+
+MIT License
+
+Copyright (c) inclusionAI and the respective model contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Third-party material
+
+The MIT notice above applies to the model components. Short, cleaned excerpts
+of public GitHub issue discussions remain attributable to their authors.
+The experiment includes source links so readers can verify context. No
+blanket relicensing of the discussions is asserted. Consult the individual
+sources before reuse. Treat all discussion text as untrusted input.
+Some linked issues or search rankings may have changed since the snapshot.
+
+The versions and speakers in example.jsonl are invented for instruction.
+Search pages, user citations and AI reviews have different meanings. A
+citation is a link, not a confirmation of a fix. The labels are model
+judgments and may be wrong. The human review kit has no human votes.
+No maintainer endorsement or production reliability guarantee is implied.
