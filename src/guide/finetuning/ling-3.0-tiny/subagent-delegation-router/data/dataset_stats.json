@@ -1,0 +1,125 @@
+{
+  "seed": 42,
+  "total_examples": 1220,
+  "splits": {
+    "train": {
+      "count": 900,
+      "domains": [
+        "academic_research",
+        "cloud_sre_ops",
+        "coding_pr_triage",
+        "customer_support",
+        "data_analytics_bi",
+        "devops_cicd",
+        "ecommerce_ops",
+        "enterprise_hr_it",
+        "financial_research",
+        "security_audit"
+      ],
+      "unique_subagents": 50,
+      "route_action_counts": {
+        "ask_clarify": 180,
+        "delegate_single": 180,
+        "direct_reply": 180,
+        "handoff": 180,
+        "parallel_fanout": 180
+      },
+      "execution_mode_counts": {
+        "none": 360,
+        "parallel": 90,
+        "sequential": 90,
+        "single": 360
+      },
+      "language_counts": {
+        "en": 450,
+        "zh": 450
+      },
+      "avg_user_payload_chars": 2471.3,
+      "max_user_payload_chars": 4306,
+      "avg_target_json_chars": 307.1,
+      "max_target_json_chars": 931
+    },
+    "val": {
+      "count": 120,
+      "domains": [
+        "legal_contract_review",
+        "travel_calendar_exec"
+      ],
+      "unique_subagents": 10,
+      "route_action_counts": {
+        "ask_clarify": 24,
+        "delegate_single": 24,
+        "direct_reply": 24,
+        "handoff": 24,
+        "parallel_fanout": 24
+      },
+      "execution_mode_counts": {
+        "none": 48,
+        "parallel": 12,
+        "sequential": 12,
+        "single": 48
+      },
+      "language_counts": {
+        "en": 60,
+        "zh": 60
+      },
+      "avg_user_payload_chars": 2498.4,
+      "max_user_payload_chars": 4113,
+      "avg_target_json_chars": 310.0,
+      "max_target_json_chars": 903
+    },
+    "test": {
+      "count": 200,
+      "domains": [
+        "browser_desktop_rpa",
+        "healthcare_clinic_ops",
+        "media_content_studio",
+        "supply_chain_logistics"
+      ],
+      "unique_subagents": 20,
+      "route_action_counts": {
+        "ask_clarify": 40,
+        "delegate_single": 40,
+        "direct_reply": 40,
+        "handoff": 40,
+        "parallel_fanout": 40
+      },
+      "execution_mode_counts": {
+        "none": 80,
+        "parallel": 20,
+        "sequential": 20,
+        "single": 80
+      },
+      "language_counts": {
+        "en": 100,
+        "zh": 100
+      },
+      "avg_user_payload_chars": 2488.7,
+      "max_user_payload_chars": 4121,
+      "avg_target_json_chars": 311.5,
+      "max_target_json_chars": 929
+    }
+  },
+  "zero_leakage_audit": {
+    "domain_overlap_train_val": 0,
+    "domain_overlap_train_test": 0,
+    "domain_overlap_val_test": 0,
+    "subagent_overlap_train_val": 0,
+    "subagent_overlap_train_test": 0,
+    "subagent_overlap_val_test": 0,
+    "request_overlap_train_val": 0,
+    "request_overlap_train_test": 0,
+    "request_overlap_val_test": 0,
+    "prompt_hash_overlap_train_val": 0,
+    "prompt_hash_overlap_train_test": 0,
+    "prompt_hash_overlap_val_test": 0,
+    "gold_self_verified_rows": 1220,
+    "gold_strict_decision_match": 1.0,
+    "gold_context_leakage_rate": 0.0
+  },
+  "sha256": {
+    "train.jsonl": "2b904e5a36c3c236911093c2e8f7c1dd9a530b363182dabecb9aa8e04a816cfc",
+    "val.jsonl": "4dc14a67e5a426f5cfa2b133c042620e8f2cb8876434e0855ef38edb4f1cf849",
+    "test.jsonl": "2bb7d86b580d3175606a288d9558255981e0f52ec0a0cc4cdd178a6e449f7d77"
+  }
+}
