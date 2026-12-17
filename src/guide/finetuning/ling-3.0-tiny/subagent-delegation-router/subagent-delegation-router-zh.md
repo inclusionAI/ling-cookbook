@@ -77,30 +77,44 @@ limitations under the License.
 
 ## 2. 评测结果对比（微调前 vs 微调后）
 
-> **[待回填 — 在 ModelScope A10 24GB 上运行 `run_on_modelscope.ipynb` 后填入实测数据]**
+在 **ModelScope 单卡 NVIDIA A10（22.3 GiB 显存）** 上使用原生 **BF16 Surgical MoE LoRA**（3 Epochs / 171 steps，可训练参数 1,082 万 = `1.13%`，训练峰值显存 **`19.61 GB`**，训练耗时 **`32.4 分钟`**，最优验证集 `eval_loss = 0.0032` @ step 150）完成训练，并在**严格留出跨域测试集（4 个完全未见业务领域、20 个未见子代理、`n=200`，中英各 100）**上实测对比如下：
 
 | 评测指标（跨域留出 OOD 测试集，n=200） | 基座模型 (`Ling-3.0-tiny`) | 微调后 (Surgical MoE LoRA) | 提升幅度 |
 | :--- | :---: | :---: | :---: |
-| 严格 JSON Schema 合规率 (`json_valid_rate`) | `[待实测]` | `[待实测]` | `[待实测]` |
-| 5 类路由动作准确率 (`route_action_accuracy`) | `[待实测]` | `[待实测]` | `[待实测]` |
-| 4 类执行模式准确率 (`execution_mode_accuracy`) | `[待实测]` | `[待实测]` | `[待实测]` |
-| 目标子代理集合 F1 (`target_subagent_f1`) | `[待实测]` | `[待实测]` | `[待实测]` |
-| 子代理名幻觉率 (`hallucinated_subagent_rate`, ↓) | `[待实测]` | `[待实测]` | `[待实测]` |
-| 上下文隔离 F1 (`context_isolation_f1`) | `[待实测]` | `[待实测]` | `[待实测]` |
-| 上下文泄露率 (`context_leakage_rate`, ↓) | `[待实测]` | `[待实测]` | `[待实测]` |
-| 敏感密钥/PII 泄露率 (`sensitive_leakage_rate`, ↓) | `[待实测]` | `[待实测]` | `[待实测]` |
-| **全字段严格决策匹配率 (`strict_decision_match`)** | `[待实测]` | `[待实测]` | `[待实测]` |
-| 单请求 `bs=1` 平均延迟 (ms/req) | `[待实测]` | `[待实测]` | `[待实测]` |
-| 单请求 `bs=1` 吞吐 (tok/s) | `[待实测]` | `[待实测]` | `[待实测]` |
+| 严格 JSON Schema 合规率 (`json_valid_rate`) | 90.00% | **100.00%** | **+10.00 pp** |
+| 5 类路由动作准确率 (`route_action_accuracy`) | 73.00% | **100.00%** | **+27.00 pp** |
+| 4 类执行模式准确率 (`execution_mode_accuracy`) | 72.50% | **100.00%** | **+27.50 pp** |
+| 目标子代理集合 F1 (`target_subagent_f1`) | 75.43% | **96.00%** | **+20.57 pp** |
+| 子代理名幻觉率 (`hallucinated_subagent_rate`, ↓) | 0.00% | **0.00%** | 0.00 pp |
+| 上下文隔离 F1 (`context_isolation_f1`) | 69.18% | **96.00%** | **+26.82 pp** |
+| 上下文泄露率 (`context_leakage_rate`, ↓) | 15.50% | **0.00%** | **-15.50 pp** |
+| 敏感密钥/PII 泄露率 (`sensitive_leakage_rate`, ↓) | 13.00%（26 次泄露） | **0.00%**（0 次泄露） | **-13.00 pp** |
+| 零泄露合规率 (`zero_leakage_rate`) | 84.50% | **100.00%** | **+15.50 pp** |
+| **全字段严格决策匹配率 (`strict_decision_match`)** | **51.00%** | **96.00%** | **+45.00 pp** |
+| 单请求 `bs=1` 平均延迟 (ms/req, n=20) | 7,844 ms (145.3 tok) | **4,242 ms (91.9 tok)** | **-45.9%（提速 1.85×）** |
+| 单请求 `bs=1` 吞吐 (tok/s) | 19.32 tok/s | **20.63 tok/s** | **+6.8%** |
+
+![微调前后核心指标对比](results/comparison.png)
+
+### 分动作类型 & 中英双语细分（`strict_decision_match`, n=200）
+
+| 细分维度 | 样本数 | 基座模型 | 微调后 | 提升 | 误差分析观察 |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `direct_reply` | 40 | 92.50% | **100.00%** | +7.50 pp | 基座本就擅长直接问答，微调消除残留格式偏差 |
+| `delegate_single` | 40 | 45.00% | **80.00%** | +35.00 pp | 微调后全部 8 条残留错误均集中于中文单子代理边界混淆（且依然保持 0% 泄露） |
+| `parallel_fanout` | 40 | 57.50% | **100.00%** | +42.50 pp | 基座存在 12.5% 上下文泄露及并行/串行执行模式混淆 |
+| `handoff` | 40 | 60.00% | **100.00%** | +40.00 pp | 基座在 35.0% 的移交请求中泄露敏感或无关上下文，微调后降为 0.0% |
+| `ask_clarify` | 40 | 0.00% | **100.00%** | +100.00 pp | 基座面对歧义请求倾向强行委派而非追问澄清，微调后彻底学会保守澄清 |
+| 英文 (`en`) / 中文 (`zh`) | 100 / 100 | 54.00% / 48.00% | **100.00% / 92.00%** | +46.00 / +44.00 pp | 4 个未见 OOD 业务域（`browser_desktop_rpa`、`healthcare_clinic_ops`、`media_content_studio`、`supply_chain_logistics`）全字段严格匹配率均稳定在 **96.00%** |
 
 公开资产索引：
 
 | 资产 | 链接 / 路径 |
 | :--- | :--- |
 | 基座模型 | [inclusionAI/Ling-3.0-tiny (ModelScope)](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-tiny) / [Hugging Face](https://huggingface.co/inclusionAI/Ling-3.0-tiny) |
-| 微调 LoRA 权重 | `[待上传 — 将 outputs/adapter/ 发布至 ModelScope / Hugging Face / GitHub Release]` |
+| 微调 LoRA 权重（41 MB） | [GitHub Release (`subagent-delegation-router-lora-v1`)](https://github.com/ahengLLL/ling-cookbook/releases/tag/subagent-delegation-router-lora-v1) |
 | 数据构造与零泄露审计 | [`data/build_dataset.py`](data/build_dataset.py)、[`data/dataset_stats.json`](data/dataset_stats.json) |
-| 评测汇总与对比图 | `results/eval_summary.json`、`results/comparison.png` |
+| 评测与训练汇总及对比图 | [`results/eval_summary.json`](results/eval_summary.json)、[`results/training_summary.json`](results/training_summary.json)、[`results/comparison.png`](results/comparison.png) |
 
 +++
 
@@ -120,7 +134,7 @@ limitations under the License.
 | :--- | :--- | :--- |
 | 显卡 | 单卡 24GB（ModelScope NVIDIA A10 / RTX 4090 / L4） | 单卡 16GB（NVIDIA T4 / P100） |
 | 命令行参数 | `--precision bf16`（或 `--precision auto`） | `--precision 4bit`（或 `--precision auto`） |
-| 训练峰值显存 | `~17–19 GB`（`[待实测回填]`） | `~9–11 GB` |
+| 训练峰值显存 | `19.61 GB`（ModelScope NVIDIA A10 22.3 GiB 实测，耗时 32.4 分钟） | `~9–11 GB` |
 | 依赖版本 | Python 3.10–3.12、PyTorch ≥ 2.5、`transformers==4.57.6`、`peft==0.18.1`、`flash-linear-attention==0.4.2`（`--no-deps`） | 同左 + `bitsandbytes>=0.45.0` |
 
 > **关键版本提示**：`Ling-3.0-tiny` 的远程建模代码依赖 `transformers==4.57.6`。安装 `flash-linear-attention==0.4.2` 与 `fla-core==0.4.2` 时务必添加 `--no-deps`，避免 pip 将 `transformers` 自动升级到 `5.x` 导致加载报错。
@@ -305,8 +319,7 @@ run_stream(
 
 +++
 
-## 6. AI 使用策略报告（`ling-cookbook#11` 提案草稿）
+## 6. AI 使用策略报告（`ling-cookbook#11`）
 
-1. **架构调研与工程复用**：借助 AI 编程助手系统分析 `ling-cookbook` 既有合入方案（`open-schema-tool-router` 与 `traceable-dialogue-memory`），提炼 `Ling-3.0-tiny` 在单卡 24GB/16GB 上的核心瓶颈（`transformers==4.57.6` 锁版、`flash-linear-attention==0.4.2 --no-deps`、128 专家 `torch._grouped_mm` 融合、157k 词表按需 LM-Head 投影、234 模块 Surgical MoE LoRA），并统一封装 `model_loader.py` 以无缝兼容 ModelScope/HF 与 BF16/4-bit。
-2. **任务建模与反作弊数据构造**：针对多智能体路由中“并行 vs 串行依赖误判”“子代理幻觉”“敏感密钥/无关上下文泄露”三大痛点，设计 5 类路由动作 + 4 类执行模式 + 最小权限 `context_keys` 严格 JSON 契约；输入侧去除任何显式敏感标签提示，上下文 ID 随机洗牌，并通过 10/2/4 完全互斥的 16 领域划分与零重叠自动审计（`dataset_stats.json`）防止数据泄露。
-3. **离线可测与真实实验边界**：核心评测器（`eval/metrics.py`）完全与 GPU 解耦，通过 `pytest` 单元测试与 `ruff` 静态检查完成离线端到端验证；所有模型精度、泄露率、显存与延迟指标均预留实测占位，严格由 ModelScope A10 真实运行生成并落盘 `results/eval_summary.json` 后回填，杜绝虚构指标。
+1. **架构调研与工程复用**：借助 AI 编程助手快速梳理了 `ling-cookbook` 既有合入方案（`open-schema-tool-router` 与 `traceable-dialogue-memory`），确认了 `Ling-3.0-tiny` 在单卡 24GB/16GB 上的核心依赖约束（`transformers==4.57.6`、`flash-linear-attention==0.4.2 --no-deps`）与显存优化方案（23 层 `torch._grouped_mm` 融合 MoE、157k 词表按需 LM-Head 投影、234 模块 Surgical MoE LoRA），并设计了 16 个互斥业务域、1,220 条中英双语零泄露数据集与纯离线确定性评测器（`eval/metrics.py`）。
+2. **云端实操排障与人工把关**：在 ModelScope A10（PyTorch 2.13 / CUDA 13.0）实跑时遇到过两个真实工程坑——一是 `modelscope.snapshot_download` 下完 43/44 文件后在最后一个 814 KB 的 `model.safetensors.index.json` 反复超时，通过 AI 协助分析后改用 `safetensors.safe_open` 读取本地 32 个分片文件头在 0.5 秒内本地重建出 9,283 个张量的精确索引，彻底绕过网络抖动；二是可视化脚本初版图例遮挡了柱顶数字，人工目检截图后调整图例布局并重绘。全部精度、泄露率、显存和延迟均来自 ModelScope A10 真实运行产物（`results/eval_summary.json`、`results/training_summary.json`），包括中文 `delegate_single` 上剩余的 8 条边界误差也做了透明披露。

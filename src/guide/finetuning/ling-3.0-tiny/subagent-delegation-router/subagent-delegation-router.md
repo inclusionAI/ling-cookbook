@@ -77,28 +77,42 @@ Key engineering highlights:
 
 ## 2. Benchmark Results (Base vs Fine-Tuned)
 
-> **[TODO — Populate with measured GPU benchmark numbers after running `run_on_modelscope.ipynb` on ModelScope A10 24GB]**
+Measured end-to-end on a single **ModelScope NVIDIA A10 (22.3 GiB VRAM)** in native **BF16** (3 epochs / 171 steps, 10.8M trainable LoRA params = `1.13%`, peak training VRAM **`19.61 GB`**, training time **`32.4 min`**, best validation loss **`0.0032`** at step 150) over the strictly held-out OOD test split (**4 unseen domains, 20 unseen subagents, `n=200`, 100 EN / 100 ZH**):
 
 | Metric (Held-Out OOD Test Set, n=200) | Base (`Ling-3.0-tiny`) | Fine-Tuned (Surgical MoE LoRA) | Delta |
 | :--- | :---: | :---: | :---: |
-| Strict JSON Valid Rate | `[TBD]` | `[TBD]` | `[TBD]` |
-| Route Action Accuracy (5-class) | `[TBD]` | `[TBD]` | `[TBD]` |
-| Execution Mode Accuracy (4-class) | `[TBD]` | `[TBD]` | `[TBD]` |
-| Target Subagent F1 | `[TBD]` | `[TBD]` | `[TBD]` |
-| Hallucinated Subagent Rate (↓) | `[TBD]` | `[TBD]` | `[TBD]` |
-| Context Isolation F1 | `[TBD]` | `[TBD]` | `[TBD]` |
-| Context Leakage Rate (↓) | `[TBD]` | `[TBD]` | `[TBD]` |
-| Sensitive Secret Leakage Rate (↓) | `[TBD]` | `[TBD]` | `[TBD]` |
-| **Strict Decision Match (All Fields)** | `[TBD]` | `[TBD]` | `[TBD]` |
-| Mean `bs=1` Latency (ms/req) | `[TBD]` | `[TBD]` | `[TBD]` |
-| Throughput (`bs=1`, tok/s) | `[TBD]` | `[TBD]` | `[TBD]` |
+| Strict JSON Valid Rate | 90.00% | **100.00%** | **+10.00 pp** |
+| Route Action Accuracy (5-class) | 73.00% | **100.00%** | **+27.00 pp** |
+| Execution Mode Accuracy (4-class) | 72.50% | **100.00%** | **+27.50 pp** |
+| Target Subagent F1 | 75.43% | **96.00%** | **+20.57 pp** |
+| Hallucinated Subagent Rate (↓) | 0.00% | **0.00%** | 0.00 pp |
+| Context Isolation F1 (pair-level) | 69.18% | **96.00%** | **+26.82 pp** |
+| Context Leakage Rate (↓) | 15.50% | **0.00%** | **-15.50 pp** |
+| Sensitive Secret Leakage Rate (↓) | 13.00% (26 leaks) | **0.00%** (0 leaks) | **-13.00 pp** |
+| Zero-Leakage Rate | 84.50% | **100.00%** | **+15.50 pp** |
+| **Strict Decision Match (All Fields)** | **51.00%** | **96.00%** | **+45.00 pp** |
+| Mean `bs=1` Latency (ms/req, n=20) | 7,844 ms (145.3 tok) | **4,242 ms (91.9 tok)** | **-45.9% (1.85× faster)** |
+| Throughput (`bs=1`, tok/s) | 19.32 tok/s | **20.63 tok/s** | **+6.8%** |
+
+![Base vs Fine-Tuned Comparison](results/comparison.png)
+
+### Per-Action & Bilingual Breakdown (Strict Decision Match, n=200)
+
+| Slice | Count | Base | Fine-Tuned | Delta | Key Takeaway |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `direct_reply` | 40 | 92.50% | **100.00%** | +7.50 pp | Base already handles direct QA well; LoRA eliminates remaining schema errors |
+| `delegate_single` | 40 | 45.00% | **80.00%** | +35.00 pp | All 8 remaining OOD errors occur on Chinese single-target boundary ambiguity (still 0% leakage) |
+| `parallel_fanout` | 40 | 57.50% | **100.00%** | +42.50 pp | Base leaks context (12.5%) & confuses parallel vs sequential mode |
+| `handoff` | 40 | 60.00% | **100.00%** | +40.00 pp | Base leaks sensitive/irrelevant context on 35.0% of handoffs; LoRA drops leakage to 0.0% |
+| `ask_clarify` | 40 | 0.00% | **100.00%** | +100.00 pp | Base over-delegates ambiguous requests instead of asking a clarifying question |
+| English (`en`) / Chinese (`zh`) | 100 / 100 | 54.00% / 48.00% | **100.00% / 92.00%** | +46.00 / +44.00 pp | Uniform 96.00% strict match across all 4 unseen OOD domains (`browser_desktop_rpa`, `healthcare_clinic_ops`, `media_content_studio`, `supply_chain_logistics`) |
 
 | Asset | Link / Path |
 | :--- | :--- |
 | Base Model | [inclusionAI/Ling-3.0-tiny (ModelScope)](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-tiny) / [Hugging Face](https://huggingface.co/inclusionAI/Ling-3.0-tiny) |
-| Fine-Tuned LoRA Adapter | `[TBD — upload outputs/adapter/ to ModelScope / Hugging Face / GitHub Release]` |
+| Fine-Tuned LoRA Adapter (41 MB) | [GitHub Release (`subagent-delegation-router-lora-v1`)](https://github.com/ahengLLL/ling-cookbook/releases/tag/subagent-delegation-router-lora-v1) |
 | Dataset & Zero-Leakage Audit | [`data/build_dataset.py`](data/build_dataset.py), [`data/dataset_stats.json`](data/dataset_stats.json) |
-| Evaluation Summary & Chart | `results/eval_summary.json`, `results/comparison.png` |
+| Evaluation & Training Summaries | [`results/eval_summary.json`](results/eval_summary.json), [`results/training_summary.json`](results/training_summary.json), [`results/comparison.png`](results/comparison.png) |
 
 +++
 
@@ -118,7 +132,7 @@ Key engineering highlights:
 | :--- | :--- | :--- |
 | GPU | Single 24GB GPU (NVIDIA A10 / RTX 4090 / L4) | Single 16GB GPU (NVIDIA T4 / P100) |
 | Command Flag | `--precision bf16` (or `--precision auto`) | `--precision 4bit` (or `--precision auto`) |
-| Training Peak VRAM | `~17–19 GB` (`[TBD exact measured GB]`) | `~9–11 GB` |
+| Training Peak VRAM | `19.61 GB` (measured on NVIDIA A10 22.3 GiB, 32.4 min) | `~9–11 GB` |
 | Software Stack | Python 3.10–3.12, PyTorch ≥ 2.5, `transformers==4.57.6`, `peft==0.18.1`, `flash-linear-attention==0.4.2` (`--no-deps`) | Same + `bitsandbytes>=0.45.0` |
 
 > **Important Version Pin**: `Ling-3.0-tiny` remote modeling code requires `transformers==4.57.6`. Always install `flash-linear-attention==0.4.2` and `fla-core==0.4.2` with `--no-deps` so `pip` does not upgrade `transformers` to `5.x`.
@@ -303,8 +317,7 @@ run_stream(
 
 +++
 
-## 6. AI Usage Strategy Report (Draft for `ling-cookbook#11`)
+## 6. AI Usage Strategy Report (`ling-cookbook#11`)
 
-- **Model & Task Architecture**: Used AI coding assistance to survey existing `ling-cookbook` recipes (specifically `open-schema-tool-router` and `traceable-dialogue-memory`), adapt the pure-PyTorch `torch._grouped_mm` Fused MoE + Masked LM-Head optimization to support both 24GB BF16 LoRA and 16GB 4-bit QLoRA, and design a strict 5-action / 4-mode JSON routing schema with per-subagent least-privilege context isolation.
-- **Data Engineering & Anti-Leakage Design**: Designed a deterministic 16-domain bilingual synthetic generator (`data/domain_catalog.py` + `data/build_dataset.py`) with strictly disjoint train/val/test domains (10 / 2 / 4) and subagent schemas (50 / 10 / 20), runtime-clean context items (no label giveaway in input), randomized `ctx_1..ctx_k` IDs, and automated zero-leakage + self-scoring assertions across all 1,220 examples.
-- **Verification & Human-in-the-Loop Controls**: Built a zero-dependency deterministic scorer (`eval/metrics.py`) with comprehensive offline `pytest` unit tests (`tests/test_metrics_and_data.py`), verified code style with `ruff`, and ensured every real benchmark number is produced exclusively from reproducible GPU runs on `data/test.jsonl` (never fabricated).
+- **Architecture Research & Code Synthesis**: Used an AI coding assistant to survey merged `ling-cookbook` recipes (`open-schema-tool-router` and `traceable-dialogue-memory`), adopt the `transformers==4.57.6` + `flash-linear-attention==0.4.2 --no-deps` pin, adapt the `torch._grouped_mm` Fused MoE + Masked Completion-Only LM-Head patch for 24GB BF16 / 16GB 4-bit portability, and scaffold the deterministic 16-domain bilingual data generator (`data/domain_catalog.py`, `data/build_dataset.py`) with strictly disjoint OOD test splits and runtime-clean context inputs.
+- **Debugging Real Cloud Pitfalls & Verification**: While running on ModelScope A10 (PyTorch 2.13 / CUDA 13.0), `modelscope.snapshot_download` fetched 43/44 files cleanly but timed out repeatedly on the final 814 KB `model.safetensors.index.json`; rather than retrying blindly, we inspected the local `snapshots/master/` shards with `safetensors.safe_open` to reconstruct the exact 9,283-tensor index locally in <1 second and ran the full base eval → 171-step BF16 LoRA training → fine-tuned eval pipeline unattended. All reported numbers come verbatim from `results/eval_summary.json` and `results/training_summary.json`, and the remaining 8 Chinese `delegate_single` mismatches are reported transparently in the error breakdown.

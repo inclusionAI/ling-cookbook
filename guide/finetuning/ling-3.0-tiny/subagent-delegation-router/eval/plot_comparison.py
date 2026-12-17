@@ -62,14 +62,20 @@ def plot_comparison_chart(summary: dict[str, Any], out_path: Path) -> Path:
         "Ling-3.0-tiny Subagent Delegation & Context Isolation Router (OOD Test Set, n=200)",
         fontsize=13,
         fontweight="bold",
-        pad=14,
+        pad=26,
     )
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=9.5)
-    ax.set_ylim(0, 114)
+    ax.set_ylim(0, 118)
     ax.grid(axis="y", linestyle="--", alpha=0.4)
     ax.set_axisbelow(True)
-    ax.legend(loc="upper right", frameon=True, fontsize=10)
+    ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, 1.07),
+        ncol=2,
+        frameon=False,
+        fontsize=10,
+    )
 
     for bar in bars_base:
         h = bar.get_height()
