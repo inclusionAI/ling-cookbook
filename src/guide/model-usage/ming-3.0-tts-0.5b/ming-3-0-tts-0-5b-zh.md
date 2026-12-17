@@ -80,8 +80,10 @@ limitations under the License.
 
 | 场景 | 推荐做法（Do's） | 应该避免的做法（Don'ts） | 影响 |
 | :--- | :--- | :--- | :--- |
+| 准备克隆用的参考音频 | 准备 5 到 10 秒、44.1 kHz 及以上的干净单人干声，语义完整、无截幅，峰值在 -6 至 -3 dBFS，保留原录音前后约 300 毫秒自然底噪留白（若原片已紧裁则保持紧裁） | 使用削波截幅、带背景音的参考，或在参考音频末尾人为拼接纯数字零静音 | `Ming-3.0-tts-0.5B` 会直接沿着参考音频末尾的声学状态继续生成。如果参考音频发生截幅，输出容易发炸失真；如果在末尾人为补上纯数字零静音，容易带出高频杂音并拉低质量，改用原录音自然底噪留白或紧裁会明显更稳 |
 | 克隆音色并朗读长文章 | 保持默认的 `raw_text=False`，直接传入整篇中文长文与原始 `ref_audio`、`ref_text` | 把上一段生成的音频拼回 `ref_audio` 里再次输入，或者手工切成 100 字以上的长段 | 默认模式会自动按约 24 字短句切分并固定使用原始参考。如果把上一段音频拼回参考，容易中途变声或陷入复读；如果手工切成长段，每段末尾容易出现电音或金属音 |
 | 没有参考音频，用文字描述朗读长文章 | 改用 `Ming-3.0-tts-tiny (7.9B)` 先生成第一句固定参考的做法 | 直接把风格指令和整篇长文一起传给 `Ming-3.0-tts-0.5B` | 风格指令会跳过底层的自动切分，容易触及长度上限。如果直接把长文和风格指令一起传入，音频通常会在约 10 秒处被直接截断 |
+| 带气声角色、杂音敏感或从零捏音色 | 优先改用 `Ming-3.0-tts-tiny (7.9B)`；若希望在 `Ming-3.0-tts-0.5B` 上用定制音色跑长文，只迁移干净、气声不重的旁白参考 | 在 `Ming-3.0-tts-0.5B` 上直接用文字捏重气声角色，或把重气声参考喂给它克隆 | 在轻柔气声和细腻尾音上，`Ming-3.0-tts-0.5B` 容易放大高频杂音。改用 `Ming-3.0-tts-tiny (7.9B)` 可以明显减少这类杂音，而把干净无重气声的旁白参考迁移给 `Ming-3.0-tts-0.5B` 跑长文则比较稳定 |
 | 情绪与风格控制 | 用于轮廓分明的大情绪（如说书、愤怒、高能量）时，开启 `use_zero_spk_emb=True` | 用来做细腻的悬疑气声、深夜温柔电台或讽刺语气 | 受限于约 0.5B 的参数规模，模型更擅长幅度大的情绪变化。如果强行要求细腻过渡或复杂反讽，听起来往往不够自然 |
 | 停顿与局部发声 | 直接在正文中使用标准标点和 14 个官方半角方括号标签（无需参考音频） | 自己编写 `[Pause]`、`(laughter)` 或要求只重读某一个指定汉字 | 词表里没有未登记的标签，且模型不支持单字级规则。如果自行编写括号说明，会被直接念出；如果要求只重读某个汉字，通常不会按预期生效 |
 | 跨语种复刻音色 | 用于中文参考音转英文或日语，或者内置英伦音色 `UK_George` 转日语 | 用于英文或日语参考音转中文并期待标准中文发音 | 跨语种效果在不同方向上并不对称。如果用英文或日语参考音读中文，通常会带有比较明显的外国口音 |
@@ -90,8 +92,9 @@ limitations under the License.
 
 | 你的任务 | 建议的方案 |
 | :--- | :--- |
-| 克隆参考音频，稳定朗读一篇中文长文章，同时希望调用简单、内存占用低。 | 参考音频：提供最初的 `ref_audio` 与 `ref_text`<br>参数设置：保持默认 `raw_text=False`，直接传入全文，无需手动切分 |
-| 克隆参考音频，同时希望带入细腻的悬疑、温柔等情绪变化。 | 模型选择：优先换用 `Ming-3.0-tts-tiny (7.9B)`（`Ming-3.0-tts-0.5B` 在细腻情绪过渡上表现有限） |
+| 克隆参考音频，稳定朗读一篇中文长文章，同时希望调用简单、内存占用低。 | 参考准备：整理为 5 到 10 秒、44.1 kHz 干声，无截幅、峰值 -6 至 -3 dBFS，前后保留原录音自然底噪（不要在末尾补纯数字零）<br>参数设置：保持默认 `raw_text=False`，直接传入全文，无需手动切分 |
+| 想用低内存的 `Ming-3.0-tts-0.5B` 稳定朗读定制旁白长文。 | 先捏音：用 `Ming-3.0-tts-tiny (7.9B)` 批量捏出干净、气声不重的 5 到 10 秒旁白干声并规范保存<br>跨模型克隆：把这条参考音频传给 `Ming-3.0-tts-0.5B`，保持默认 `raw_text=False` 直接传入全文 |
+| 克隆参考音频，同时希望带入细腻的悬疑、温柔或带气声的定制角色。 | 模型选择：优先换用 `Ming-3.0-tts-tiny (7.9B)`（可明显减少气声题材下的高频杂音，细腻过渡也更自然） |
 | 不提供参考音频，快速生成大情绪、高能量的朗读或原型。 | 参数设置：开启 `use_zero_spk_emb=True`<br>提示词：写简短明确的情绪描述 |
 | 精确描述用户的发音习惯（例如让英语中的 `/t/` 爆破音更清晰），或做日常英语合成。 | 提示词：用简洁具体的英文描述目标发音习惯和咬字方式 |
 
@@ -165,7 +168,41 @@ sf.write("05b_longform_auto.wav", np.array(res.audio, dtype=np.float32), res.sam
 
 +++
 
-### 3.4 跨语种复刻音色与模型边界
+### 3.4 参考音频准备与跨模型捏音
+
+给 `Ming-3.0-tts-0.5B` 准备克隆参考音频时，整体沿用 5 到 10 秒、44.1 kHz 及以上、无背景音、无截幅、语义完整且峰值电平在 -6 至 -3 dBFS 的标准，但要特别注意一条细节：
+
+- 不要在参考音频末尾人为拼接纯数字零静音：`Ming-3.0-tts-0.5B` 会直接以参考音频末尾作为续写历史。如果用 `np.zeros()` 在末尾补 300 毫秒全零静音，长文输出容易出现高频杂音偏重、质量下降；应直接保留原录音自带的约 300 毫秒自然底噪留白，或者用与原录音匹配的极低底噪补齐（若原片本身已紧裁，保持紧裁也比补纯数字零更稳）。
+- 跨模型捏音的适用边界：如果需要从零设计一个新音色，建议先用 `Ming-3.0-tts-tiny (7.9B)` 批量捏音挑选。如果挑出的是一条干净、吐字清晰、气声不重的旁白干声，把它规范整理后交给 `Ming-3.0-tts-0.5B` 跑长文，可以兼顾自定义音色与低内存占用；但如果挑出的是带明显气声或轻柔尾音的声线，建议留在 `Ming-3.0-tts-tiny (7.9B)` 内续写，不要迁移给 `Ming-3.0-tts-0.5B`，否则容易放大高频杂音。
+
+```{code-cell}
+# 用途：演示给参考音频补齐前后 300 毫秒匹配自然底噪（而不是纯数字零），并演示将 Ming-3.0-tts-tiny (7.9B) 捏出的干净男旁白喂给 Ming-3.0-tts-0.5B 读长文。
+# 关注点：对比下方示例 2A（末尾补纯数字零）与示例 2B（补匹配自然底噪）的杂音差异；示例 3 展示干净无重气声参考跨模型迁移到 Ming-3.0-tts-0.5B 的长文效果。
+def pad_with_roomtone(x: np.ndarray, sr: int = 44100, pad_ms: int = 300, peak_dbfs: float = -4.5) -> np.ndarray:
+    peak = float(np.max(np.abs(x))) if len(x) else 0.0
+    if peak > 1e-9:
+        x = np.clip(x * ((10.0 ** (peak_dbfs / 20.0)) / peak), -0.99, 0.99).astype(np.float32)
+    pad_n = int(sr * pad_ms / 1000.0)
+    rng = np.random.default_rng(42)
+    quiet = float(np.clip(np.percentile(np.abs(x), 8) * 0.25, 1e-5, 10.0 ** (-52.0 / 20.0)))
+    lead = rng.standard_normal(pad_n).astype(np.float32) * quiet
+    tail = rng.standard_normal(pad_n).astype(np.float32) * quiet
+    return np.concatenate([lead, x, tail]).astype(np.float32)
+
+# 对应下方对比表【示例 2B / 推荐】：44.1 kHz 规范参考配自然底噪留白（试听：ref-04-do-05b-roomtone-pad.mp3）
+# 对应下方对比表【示例 3 / 推荐】：将 Ming-3.0-tts-tiny (7.9B) 捏出的沉稳男旁白喂给 Ming-3.0-tts-0.5B 跑长文（试听：craft-02-do-tiny-narrator-to-05b.mp3）
+# res_transfer = next(tts_05b.generate(article, ref_audio="tiny_narrator_clean.wav", ref_text=narrator_txt, lang_code="zh", cfg_scale=1.8, ddpm_steps=20, temperature=0.25, seed=42))
+```
+
+| 编号 | 方案 | 对比定位 | 试听与文件 | 说明 |
+| :--- | :--- | :--- | :--- | :--- |
+| 示例 2A | 参考前后人为拼接 300 毫秒纯数字零（250 字长文） | 基线（不推荐） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/ref-04-dont-05b-zero-pad.mp3"></audio><br>[ref-04-dont-05b-zero-pad.mp3](../../../resources/assets/model-usage/ming-3.0-speech/ref-04-dont-05b-zero-pad.mp3) | 尾部纯零输入续写历史，杂音相对偏多 |
+| 示例 2B | 参考前后保留 300 毫秒匹配自然底噪（250 字长文） | 推荐（效果更好） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/ref-04-do-05b-roomtone-pad.mp3"></audio><br>[ref-04-do-05b-roomtone-pad.mp3](../../../resources/assets/model-usage/ming-3.0-speech/ref-04-do-05b-roomtone-pad.mp3) | 声音更干净，音色稳定 |
+| 示例 3 | 用 `Ming-3.0-tts-tiny (7.9B)` 捏出干净沉稳男旁白后喂给 `Ming-3.0-tts-0.5B` 读 250 字长文 | 推荐（跨模型方案） | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/craft-02-do-tiny-narrator-to-05b.mp3"></audio><br>[craft-02-do-tiny-narrator-to-05b.mp3](../../../resources/assets/model-usage/ming-3.0-speech/craft-02-do-tiny-narrator-to-05b.mp3) | 干净无重气声的参考跨模型迁移表现稳定 |
+
++++
+
+### 3.5 跨语种复刻音色与模型边界
 
 - 中文参考音转英文或日语，以及内置英伦音色 `UK_George` 指定 `lang_code="ja"` 说日语，整体表现稳定。
 - 英文或日语参考音转中文在 `Ming-3.0-tts-0.5B` 上口音较重。如果确实需要外语参考音读中文，建议改用 `Ming-3.0-tts-tiny (7.9B)`。
@@ -173,7 +210,7 @@ sf.write("05b_longform_auto.wav", np.array(res.audio, dtype=np.float32), res.sam
 
 +++
 
-### 3.5 内置预置音色一览
+### 3.6 内置预置音色一览
 
 `Ming-3.0-tts-0.5B` 内置了中英文预置音色（使用方式：传入 `voice="<名称>"`，不传参考音频，调用名称需原样传入，不要翻译或修改）。官方推荐优先从 `灵小柔`、`灵楷`、`US_Emma`、`UK_George` 这 4 个音色开始尝试；完整说明可参阅上游 [instructions.md](https://github.com/inclusionAI/Ming-3.0-tts/blob/main/cookbooks/instructions.md)。
 
@@ -316,6 +353,7 @@ sf.write("05b_longform_auto.wav", np.array(res.audio, dtype=np.float32), res.sam
 | 用纯文本风格描述读长文章时，在 10 秒左右突然截断 | 风格指令跳过了底层的自动按短句切分，触及 512 位置缓存上限 | 先在外部拆成短句，或者改用 `Ming-3.0-tts-tiny (7.9B)` 先生成第一句固定参考的做法 |
 | 长文章中途突然变声，或者越说越快并不断复读 | 把上一段生成的音频拼回了 `ref_audio` 里再次输入 | 不要把上一段拼回参考音频，直接使用默认 `raw_text=False` 传入全文并只提供最初的原始参考音频 |
 | 手工按段落切分后，每段末尾听起来有点电音或金属音 | 单段长度过长（约 100 字以上） | 不要手工切长段，改用默认 `raw_text=False` 触发内置的约 24 字自动切分 |
+| 克隆出来的声音偶发杂音，或带气声角色听起来发毛 | 参考音频削波截幅、末尾人为补了纯数字零静音，或气声题材超出轻量模型干净还原范围 | 清理削波并去掉末尾纯数字零静音（保留原录音自然底噪或紧裁）；带气声或对音质要求高时改用 `Ming-3.0-tts-tiny (7.9B)` |
 | 细腻的悬疑或温柔语气听起来不够自然 | 受限于约 0.5B 的参数规模本身的表达上限 | 换用 `Ming-3.0-tts-tiny (7.9B)` |
 | 英文参考音读中文时外国口音太重 | 跨语种方向不对称，且轻量模型更容易带入原参考音频的口音 | 换用中文干声参考，或改用 `Ming-3.0-tts-tiny (7.9B)` |
 | 括号里的说明被直接念出来 | 使用了未登记的标签（如 `[Pause]`、`(laughter)`） | 严格使用第 3.2 节列出的 14 个官方半角方括号标签 |
