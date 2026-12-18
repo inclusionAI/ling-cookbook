@@ -83,15 +83,15 @@ The table below pairs common tasks side by side for quick troubleshooting.
 | Scenario | Do | Don't | Impact |
 | :--- | :--- | :--- | :--- |
 | Preparing reference audio for voice cloning | Use a 5–10 s dry single-speaker clip at 44.1 kHz or higher, with complete sentences, no clipping, no internal pauses longer than 1 s, peak level between -6 and -3 dBFS, and ~300 ms of natural room tone at both ends (do not pad pure digital zeros) | Use low-sample-rate clips with background music, mid-sentence cuts, clipped or very quiet recordings, or trailing silence longer than 1 s | Noise, clipping, incomplete phrasing, and silence padding directly affect continuation quality. Trailing silence over 1 s can cut generation off around ~1 s; background music or low sample rates increase harshness; 0 ms tight crops occasionally leak onset artifacts, whereas ~300 ms of natural room tone is safer |
-| Producing strong prosodic contrast without locking onto one specific person's voice | Omit `ref_audio` and `spk_emb`, and describe the style directly in natural language | Bind a relatively flat preset speaker (such as `US_Emma` or `灵小柔`) first and then try to force dramatic `freeform` shifts on top | Speaker embeddings constrain the prosodic range. Binding a flat preset pulls dramatic instructions back toward even reading; omitting speaker vectors yields much wider pitch, pause, and stress contrast |
+| Producing strong prosodic contrast without locking onto one specific person's voice | Omit `ref_audio` and `spk_emb`, and describe the style directly in natural language | Bind a neutral preset speaker (such as `US_Emma`) first and then try to force dramatic `freeform` shifts on top | Speaker embeddings constrain the prosodic range. Binding a neutral preset pulls dramatic instructions back toward even reading; omitting speaker vectors yields much wider pitch, pause, and stress contrast |
 | Preserving a specific voice while adjusting sentence-level emotion and tone | Pass only `spk_emb` (or `ref_audio`) without `ref_text`, and test which control channel works best for that speaker | Keep passing `ref_text` in `emotion`, `basic`, or `freeform` modes, or assume every speaker reacts identically to one control mode | `ref_text` locks the model onto the reference clip's original pacing and emotion, and speakers differ in how strongly they respond to `freeform` vs structured controls. Keeping `ref_text` often cancels out new emotion prompts, and picking the wrong control mode weakens the shift |
 | Cloning a recording while keeping its original emotion and pace | Prepare a clean 5–10 s clip that already carries the target emotion and pace, then continue with `task="seed"` | Feed a fast, high-energy clip and try to push it into a slow, gentle bedtime tone with text instructions alone | The model follows strong acoustic traits in reference audio closely. Pushing a high-energy reference in the opposite direction via text usually snaps back toward the source delivery and sounds strained |
-| Writing style prompts | Test plain synthesis without a style prompt first; when tuning, write short concrete descriptions, and try English prompts even for Chinese target text | Stuff long multi-sentence paragraphs into a prompt, or write meta-rules like "keep the same voice and do not change speakers" | Short, concrete phrasing is followed more reliably, and English style prompts are often more stable even when speaking Chinese. Long rules and meta-instructions tend to interfere with generation |
-| Controlling pauses and local vocalizations | Use standard commas, periods, and ellipses (`...` / `……`) for pauses, and use only the 14 official case-sensitive ASCII bracket tags | Invent custom tags like `[Pause]`, `(lowering voice)`, `(laughter)`, or SSML markup | Unregistered tags are not in the model vocabulary. Custom bracket notes are frequently read aloud verbatim or silently ignored |
+| Writing style prompts | Test plain synthesis without a style prompt first; when tuning, write short concrete English descriptions | Stuff long multi-sentence paragraphs into a prompt, or write meta-rules like "keep the same voice and do not change speakers" | Short, concrete English phrasing is followed most reliably (including when generating non-English speech). Long rules and meta-instructions tend to interfere with generation |
+| Controlling pauses and local vocalizations | Use standard commas, periods, and ellipses (`...`) for pauses, and use only the 14 official case-sensitive ASCII bracket tags | Invent custom tags like `[Pause]`, `(lowering voice)`, `(laughter)`, or SSML markup | Unregistered tags are not in the model vocabulary. Custom bracket notes are frequently read aloud verbatim or silently ignored |
 | Handling line breaks and paragraphs in input text | Strip all newline characters (`\n`) and replace them with periods or commas before synthesis | Leave newline characters inside the input text | Newlines interfere with the stop detector in `Ming-3.0-tts-tiny (7.9B)` and can cut audio off around ~1.2 s |
-| Cloning a voice to read a long article | Split on periods and commas into short clauses (~7–16 English words, or ~16–38 Chinese characters) and pass only the original reference clip to every chunk | Pass a full multi-paragraph article to `task="seed"` in one call, or feed the previous generated chunk back into `ref_audio` | Single calls hit a default ~20 s length ceiling, and cascading generated audio amplifies tiny acoustic errors at every step. One-shot input truncates around ~20 s or drags trailing silence; cascading generated tails causes speedup, voice drift, or repetition loops |
+| Cloning a voice to read a long article | Split on periods and commas into short clauses (~7–16 words) and pass only the original reference clip to every chunk | Pass a full multi-paragraph article to `task="seed"` in one call, or feed the previous generated chunk back into `ref_audio` | Single calls hit a default ~20 s length ceiling, and cascading generated audio amplifies tiny acoustic errors at every step. One-shot input truncates around ~20 s or drags trailing silence; cascading generated tails causes speedup, voice drift, or repetition loops |
 | Reading a long article from a text description without reference audio | Generate the first sentence with `voice_design`, verify its quality, and anchor every remaining short chunk to that first clip via `task="seed"` | Pass only a text style description for every chunk without fixing an audio reference | Without an audio anchor, the model samples a different speaker voice on each call, making a long passage sound like speakers are changing every sentence |
-| Cross-lingual voice cloning | Prefer Chinese references speaking English or Japanese; when reading multi-sentence Chinese from a foreign reference, generate one clean Chinese anchor sentence first and clone from it | Feed a Japanese or English reference directly into dozens of Chinese chunks without an intermediate anchor | Cross-lingual quality is asymmetric, and the language transition at the reference tail repeats on every chunk. Direct chunking from a foreign reference introduces odd onset artifacts on Chinese segments |
+| Cross-lingual voice cloning | Use `task="seed"` when targeting English (or Chinese), and `task="multilingual"` when targeting Japanese, French, German, Spanish, or Korean | Pass `lang_code="ja"` or `"fr"` into `task="seed"`, or expect identical accent neutrality in every language direction | In `mlx-audio 0.6.11`, `task="seed"` accepts only English and Chinese and raises `ValueError` on other languages; cross-lingual accent neutrality also varies across language pairs |
 | Reducing sharp metallic high-frequency artifacts | Use `cfg_scale=1.6–1.8`, or apply runtime cosine CFG decay from 2.4 down to 1.2 | Push both `cfg_scale` (≥ 2.7) and `temperature` (≥ 0.8) high at once, or repeatedly reuse high-CFG outputs as new references | High guidance and temperature distort soft breathy sounds, and feeding high-CFG audio back as reference compounds harsh 6–10 kHz metallic spikes |
 
 ### Choosing an Approach by Task
@@ -100,12 +100,12 @@ The table below pairs common tasks side by side for quick troubleshooting.
 | :--- | :--- |
 | Design a brand-new voice from scratch and add emotional variation | Reference audio: omit `ref_audio` and `spk_emb`<br>Task: `task="freeform"` or `task="voice_design"`<br>Prompt: state gender, vocal texture, and pacing clearly |
 | Read everyday text with a preset voice and insert sighs, laughter, or pauses | Reference audio: none required<br>Task: `task="ip"`<br>Text: use standard punctuation and the 14 official bracket tags |
-| Preserve a preset voice while producing noticeable emotional or prosodic shifts | Voice choice: pick an expressive voice (for example, `UK_George`, `US_James`, `悟空`, or `皮六`)<br>Reference: pass `spk_emb` without `ref_text`<br>Task: test one sentence with both `freeform` and low-level multi-attribute JSON, then use whichever responds better |
+| Preserve a preset voice while producing noticeable emotional or prosodic shifts | Voice choice: pick a responsive voice (for example, `UK_George` or `US_James`)<br>Reference: pass `spk_emb` without `ref_text`<br>Task: test one sentence with both `freeform` and low-level multi-attribute JSON, then use whichever responds better |
 | Craft a brand-new character voice without an existing recording, then deliver multiple consistent lines | Batch crafting: omit reference audio and run `task="voice_design"` across 6–8 `seed` values<br>Anchor prep: pick the best 5–10 s complete-sentence candidate and normalize it per Section 3.3<br>Consistent delivery: switch to `task="seed"` anchored to that single clip for all subsequent lines |
-| Clone a recording to read a multi-hundred-word article cleanly | Reference prep: 5–10 s clean 44.1 kHz dry audio, peak -6 to -3 dBFS, ~300 ms natural room tone at edges<br>Text prep: remove `\n`, split at periods and commas into short clauses (~7–16 English words / 16–38 Chinese chars)<br>Reference audio: pass only the original reference clip to every chunk<br>Task: `task="seed"` with dynamic `max_tokens`<br>Post-processing: gentle edge trimming and a continuous spectral-matched room-tone bed |
+| Clone a recording to read a multi-hundred-word article cleanly | Reference prep: 5–10 s clean 44.1 kHz dry audio, peak -6 to -3 dBFS, ~300 ms natural room tone at edges<br>Text prep: remove `\n`, split at periods and commas into short clauses (~7–16 words)<br>Reference audio: pass only the original reference clip to every chunk<br>Task: `task="seed"` with dynamic `max_tokens`<br>Post-processing: gentle edge trimming and a continuous spectral-matched room-tone bed |
 | Clone a recording while shifting the emotion of a single line | Primary option: record or select a clean 5–10 s clip already carrying the target emotion and run `task="seed"`<br>Fallback option: pass only `spk_emb` (omit `ref_text`) and test `freeform` vs low-level multi-attribute JSON |
-| Read multi-sentence or long-form Chinese using a Japanese or English reference clip | Step 1: synthesize one clean Chinese sentence from the foreign reference<br>Audio prep: trim any soft onset transition noise from that Chinese clip<br>Task: run `task="seed"` on all remaining Chinese chunks anchored to that first Chinese clip |
-| Guide specific pronunciation habits (such as crisper English `/t/` releases or particular stress patterns) | Prompt: describe the articulation concisely (prefer English prompts for English text)<br>Audio post-processing: if voiceless consonants still sound soft, add mild 5.5–8.5 kHz transient enhancement |
+| Clone a voice across languages (for example, French or Japanese speaker speaking English, or English speaker speaking Japanese or French) | Task choice: use `task="seed"` for target English (or Chinese), and `task="multilingual"` for target Japanese, French, German, Spanish, or Korean<br>Long-form cross-lingual: if chunk openings show transition noise, generate one clean target-language anchor sentence first and clone remaining chunks from it |
+| Guide specific pronunciation habits (such as crisper English `/t/` releases or particular stress patterns) | Prompt: describe the articulation concisely in English<br>Audio post-processing: if voiceless consonants still sound soft, add mild 5.5–8.5 kHz transient enhancement |
 
 ---
 
@@ -114,8 +114,8 @@ The table below pairs common tasks side by side for quick troubleshooting.
 All code examples below run on 8-bit quantized `Ming-3.0-tts-tiny (7.9B)`. Load the model once and prepare neutral speaker anchors for reuse across Sections 3.1 and 3.2:
 
 ```{code-cell}
-# Purpose: Load 8-bit quantized Ming-3.0-tts-tiny (7.9B) and prepare reusable speaker embeddings for preset voices.
-# Focus: Load the model and speaker encoder once, then store US_Emma, US_James, and 悟空 embeddings in anchors for Sections 3.1 and 3.2.
+# Purpose: Load 8-bit quantized Ming-3.0-tts-tiny (7.9B) and prepare reusable speaker embeddings for English preset voices.
+# Focus: Load the model and speaker encoder once, then store US_Emma, UK_George, and US_James embeddings in anchors for Sections 3.1 and 3.2.
 from pathlib import Path
 import json
 import math
@@ -136,15 +136,10 @@ spk_enc = SpeakerEncoder(Path(tts.config.model_path) / SPEAKER_SUBPATH)
 
 # Generate short neutral clips for preset voices and extract reusable speaker embeddings
 neutral_en = "The evening breeze drifted across the ridge, slowly turning the distant clouds gold."
-neutral_zh = "傍晚的风从山口吹过来，远处的云慢慢染成了金色。"
 anchors = {}
-for key, voice_name, sample_txt in [
-    ("emma", "US_Emma", neutral_en),
-    ("james", "US_James", neutral_en),
-    ("wk", "悟空", neutral_zh),
-]:
+for key, voice_name in [("emma", "US_Emma"), ("george", "UK_George"), ("james", "US_James")]:
     res = next(tts.generate(
-        sample_txt, task="ip", voice=voice_name,
+        neutral_en, task="ip", voice=voice_name,
         cfg_scale=2.0, ddpm_steps=15, temperature=0.0, seed=42,
     ))
     wav_path = OUT_DIR / f"anchor_{key}.wav"
@@ -164,7 +159,7 @@ Splitting "who is speaking" from "how this line is delivered" makes prompts easi
 When you do not need to lock onto one fixed person's voice, simply omit `ref_audio` and `spk_emb`. Removing speaker constraints allows much larger pitch, pause, and emphasis variation.
 
 ```{code-cell}
-# Purpose: Compare binding a flat preset speaker embedding (US_Emma) vs omitting speaker embeddings under the same style prompt.
+# Purpose: Compare binding a neutral preset speaker embedding (US_Emma) vs omitting speaker embeddings under the same style prompt.
 # Focus: Only spk_emb differs between the two calls; listen for the wider pacing, pause, and pitch contrast in Example 1B.
 text = "Pushing open the heavy wooden door, the room stood dead silent, with only the old wall clock ticking slowly in the corner."
 inst_story = "An expressive classic storyteller voice with dramatic pitch rises and falls, slowing down and dropping low for suspense before emphasizing the turn."
@@ -191,35 +186,27 @@ sf.write(OUT_DIR / "en_vc_01_do_unconstrained.wav", np.array(res_do.audio, dtype
 
 +++
 
-### 3.2 Choosing Control Modes and Prompt Language per Speaker
+### 3.2 Choosing Control Modes per Speaker
 
 When you must keep a specific speaker's voice while changing sentence-level emotion, follow three rules:
 
 - Omit `ref_text`: pass only `spk_emb` (or `ref_audio`) without `ref_text`, or the model will continue the source clip's original pacing and emotion.
-- Match the control mode to the speaker: the high-level `generate()` API in `mlx-audio 0.6.11` treats `emotion`, `basic`, `dialect`, `freeform`, and `voice_design` as mutually exclusive tasks. Different speakers react differently: for example, `悟空` and the CC0 Mandarin speaker `Edmund` respond well to `freeform`, whereas voices such as `US_James` or `皮六` respond more weakly to `freeform` suspense prompts and show a clearer shift when using low-level multi-attribute JSON (specifying emotion, speed, pitch, and volume together). Test one line on both channels whenever onboarding a new voice.
-- Try English style prompts even for Chinese text: when reading Chinese sentences, writing `freeform` style descriptions in English is often more stable and produces clearer prosodic swings than equivalent Chinese prompts.
+- Match the control mode to the speaker: the high-level `generate()` API in `mlx-audio 0.6.11` treats `emotion`, `basic`, `dialect`, `freeform`, and `voice_design` as mutually exclusive tasks. Different speakers react differently: for instance, `UK_George` responds noticeably to `freeform` storytelling prompts, whereas `US_James` stays brisk and mild under a `freeform` suspense prompt and shows a clearer slowdown and lowered volume when using low-level multi-attribute JSON (specifying emotion, speed, pitch, and volume together). Test one line on both channels whenever onboarding a new voice.
+- Write concise English style prompts: short, concrete English descriptions work consistently across both English and non-English target text.
 
 ```{code-cell}
-# Purpose: Demonstrate two controlled comparisons while preserving speaker identity (no ref_text):
-#          1) Same Chinese voice (悟空) on Chinese text with a Chinese prompt vs an English prompt;
-#          2) Same English voice (US_James) with freeform vs low-level multi-attribute JSON (mlx-audio specific).
+# Purpose: Demonstrate speaker-dependent control response while preserving speaker identity (no ref_text):
+#          1) UK_George with a freeform storytelling prompt;
+#          2) US_James with freeform suspense vs low-level multi-attribute JSON (mlx-audio specific).
 # Focus: Omit ref_text in every call so original pacing is not locked; notice how multi-attribute JSON slows and lowers US_James more clearly.
-zh_door_text = "推开那扇老旧的木门，屋里静得出奇，只有墙角那座挂钟还在慢悠悠地滴答作响。"
-inst_story_zh = "传统评书说书人口吻，抑扬顿挫明显，先放慢压低制造悬念，在转折处加重语气。"
-inst_story_en = "An expressive Chinese storyteller voice with dramatic pitch rises and falls, pausing for suspense before emphasizing the reveal."
 
-# Matches [Example 2A / Baseline] below: 悟空 with Chinese freeform prompt (vc-02-compare-wukong-zh-prompt.mp3)
-res_wk_zh = next(tts.generate(
-    zh_door_text, task="freeform", spk_emb=anchors["wk"], instruct=inst_story_zh,
-    cfg_scale=2.1, ddpm_steps=20, temperature=0.3, seed=42,
+# Matches [Example 2 / Comparison] below: UK_George responds cleanly to freeform storytelling (en-vc-02-do-george-freeform.mp3)
+res_george_ff = next(tts.generate(
+    text, task="freeform", spk_emb=anchors["george"],
+    instruct="An expressive classic storyteller voice with dramatic pitch rises and falls, pausing for suspense before emphasizing the reveal.",
+    lang_code="en", cfg_scale=2.1, ddpm_steps=20, temperature=0.3, seed=42,
 ))
-# Matches [Example 2B / Recommended] below: 悟空 with English freeform prompt (vc-02-do-wukong-en-prompt.mp3)
-res_wk_en = next(tts.generate(
-    zh_door_text, task="freeform", spk_emb=anchors["wk"], instruct=inst_story_en,
-    cfg_scale=2.1, ddpm_steps=20, temperature=0.3, seed=42,
-))
-sf.write(OUT_DIR / "vc_02_wk_zh.wav", np.array(res_wk_zh.audio, dtype=np.float32), SR)
-sf.write(OUT_DIR / "vc_02_wk_en.wav", np.array(res_wk_en.audio, dtype=np.float32), SR)
+sf.write(OUT_DIR / "en_vc_02_george_freeform.wav", np.array(res_george_ff.audio, dtype=np.float32), SR)
 
 # Matches [Example 3A / Baseline] below: US_James with freeform suspense prompt (en-vc-03-dont-james-freeform.mp3)
 inst_susp_en = "Lowered voice, restrained articulation, slow pace, building tense suspense."
@@ -276,7 +263,7 @@ def generate_multi_attr_json(model, text, spk_emb, assistant_json, lang="English
 
 
 # Matches [Example 3B / Recommended] below: US_James with low-level multi-attribute JSON (en-vc-03-do-james-json.mp3)
-# Note: The trained structured schema uses Chinese attribute keys and enum values even when generating English speech.
+# Note: The trained structured schema uses literal Chinese attribute keys and enum values even when generating English speech.
 js_suspense = {
     "audio_sequence": [{
         "序号": 1, "说话人": "speaker_1", "方言": None,
@@ -291,8 +278,7 @@ sf.write(OUT_DIR / "en_vc_03_james_json.wav", generate_multi_attr_json(tts, text
 
 | ID | Setup | Role | Preview & File | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Example 2A | `悟空` + Chinese `freeform` prompt (Chinese text) | Baseline (ZH prompt) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/vc-02-compare-wukong-zh-prompt.mp3"></audio><br>[vc-02-compare-wukong-zh-prompt.mp3](../../../resources/assets/model-usage/ming-3.0-speech/vc-02-compare-wukong-zh-prompt.mp3) | Chinese storytelling prompt driving a Chinese sentence |
-| Example 2B | `悟空` + English `freeform` prompt (Chinese text) | Recommended (better) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/vc-02-do-wukong-en-prompt.mp3"></audio><br>[vc-02-do-wukong-en-prompt.mp3](../../../resources/assets/model-usage/ming-3.0-speech/vc-02-do-wukong-en-prompt.mp3) | Equivalent English prompt driving the same Chinese sentence with steadier prosodic contrast |
+| Example 2 | `UK_George` + `freeform` storytelling prompt | Comparison (responsive speaker) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-vc-02-do-george-freeform.mp3"></audio><br>[en-vc-02-do-george-freeform.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-vc-02-do-george-freeform.mp3) | Picks up slower storytelling cadence directly under `freeform` (6.3 s) |
 | Example 3A | `US_James` + `freeform` suspense prompt | Baseline (weaker) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-vc-03-dont-james-freeform.mp3"></audio><br>[en-vc-03-dont-james-freeform.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-vc-03-dont-james-freeform.mp3) | Faster pace (5.0 s) and normal volume; tension stays mild |
 | Example 3B | `US_James` + low-level multi-attribute JSON | Recommended (better) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-vc-03-do-james-json.mp3"></audio><br>[en-vc-03-do-james-json.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-vc-03-do-james-json.mp3) | Combining emotion, slow speed, low pitch, and low volume slows delivery (6.0 s) and lowers level while keeping the same speaker |
 
@@ -439,14 +425,14 @@ for idx, line in enumerate(lines):
 
 `Ming-3.0-tts-tiny (7.9B)` has no dedicated pause tokens, emphasis tags, or SSML markup. To control pauses and non-speech vocalizations inside a sentence, rely strictly on two verified mechanisms:
 
-- Standard punctuation: commas, periods, and ellipses (`...` / `……`) are the most reliable pause controls without side effects. Em-dashes and lone exclamation marks produce weaker contrast. Never leave newline characters (`\n`) in the text.
+- Standard punctuation: commas, periods, and ellipses (`...`) are the most reliable pause controls without side effects. Em-dashes and lone exclamation marks produce weaker contrast. Never leave newline characters (`\n`) in the text.
 - The 14 official case-sensitive ASCII bracket tags (triggered directly in `paralinguistic`, `ip`, or `freeform` modes without extra reference audio):
   - `[Breathing]`, `[Cough]`, `[Sigh]`, `[Laughter]`, `[Uhm]`
   - `[Surprise-ah]`, `[Surprise-oh]`
   - `[Dissatisfaction-hnn]`, `[Confirmation-en]`
   - `[Question-ei]`, `[Question-ah]`, `[Question-en]`, `[Question-oh]`, `[Question-huh]`
 
-To describe specific pronunciation habits (such as crisper English `/t/` releases or particular linking), write a short, concrete description in the prompt (prefer English prompts for English text). If voiceless consonants still sound slightly soft, apply mild 5.5–8.5 kHz transient enhancement during post-processing.
+To describe specific pronunciation habits (such as crisper English `/t/` releases or particular linking), write a short, concrete description in the prompt. If voiceless consonants still sound slightly soft, apply mild 5.5–8.5 kHz transient enhancement during post-processing.
 
 One boundary to note: `Ming-3.0-tts-tiny (7.9B)` cannot enforce single-word or delimiter-scoped rules in a single pass—asking it to "stress only the word *I*" or "whisper only inside quotation marks" usually spreads across the whole sentence or has no effect. When exact timing is required, split at 2–3 natural pause points and stitch the clips (avoid splitting into 6+ tiny fragments, which makes seams audible).
 
@@ -475,58 +461,81 @@ sf.write(OUT_DIR / "en_vc_04_do_tags.wav", np.array(res_ok.audio, dtype=np.float
 
 ### 3.6 Cross-Lingual Voice Cloning
 
-When cloning a 5–10 s monolingual reference clip into a different target language, quality is asymmetric across directions:
+In `mlx-audio 0.6.11`, pay attention to the `task` split when cloning a 5–10 s reference clip into a different target language:
 
-- Chinese reference speaking English or Japanese: reliable, natural pronunciation while preserving the speaker's timbre well.
-- English or Japanese reference speaking Chinese: preserves timbre and remains intelligible, but carries a noticeable foreign accent (suitable when a stylized or accented character voice is acceptable). For multi-sentence or long-form Chinese from a foreign reference, direct chunk-by-chunk continuation also introduces odd transition noises at each chunk start; use the two-step Chinese anchor workflow in Section 3.7 instead.
+- Target English (or Chinese): use `task="seed"` with `lang_code="en"` (or `"zh"`). French, Japanese, and Chinese references transfer smoothly into fluent English while preserving speaker identity.
+- Target Japanese, French, German, Spanish, or Korean: switch to `task="multilingual"` with `lang_code="ja"`, `"fr"`, `"de"`, `"es"`, or `"ko"` (passing those codes to `task="seed"` raises `ValueError: seed requires a supported target language`).
+- Cross-lingual long-form note: when synthesizing multi-sentence passages across distant language pairs, if individual chunk openings pick up transition artifacts from the source language tail, synthesize one clean target-language sentence first (trimming any soft onset noise) and anchor all remaining chunks to that clip.
 
 ```{code-cell}
-# Purpose: Compare both cross-lingual cloning directions (Chinese reference -> English vs Japanese reference -> Chinese).
-# Focus: Pass lang_code for the target output language and lower cfg_scale to 1.8; compare accent naturalness across directions.
-ref_zh = "../../../resources/assets/ming-3.0-tts/cc0-ref-zh-edmund.mp3"
-ref_zh_txt = "大家好，我是杨一恒，Edmund Yeo，我是马来西亚的导演。"
+# Purpose: Demonstrate English-centered cross-lingual voice cloning in both directions:
+#          1) Non-English references (French, Japanese) speaking English via task="seed";
+#          2) English reference speaking Japanese and French via task="multilingual".
+# Focus: Lower cfg_scale to 1.8, and remember that non-EN/ZH target languages require task="multilingual" in mlx-audio 0.6.11.
+ref_fr = "../../../resources/assets/ming-3.0-tts/cc0-ref-fr-benoit.mp3"
+ref_fr_txt = "Salut, je suis Benoît Prieur, j'habite à Saint-Maurice-de-Beynost en France, et j'édite Wikipédia depuis 2010."
 
 ref_ja = "../../../resources/assets/ming-3.0-tts/cc0-ref-ja-udhr-female.mp3"
 ref_ja_txt = "すべての人間は、生まれながらにして自由であり、かつ、尊厳と権利とについて平等である。"
 
-# Matches [Example 9A / Recommended] below: Chinese reference (CC0) speaking English (vc-05-do-cross-zh2en-edmund.mp3)
-res_zh2en = next(tts.generate(
-    "The morning ferry leaves right at seven, so grab a warm coat before heading to the pier.",
-    task="seed", ref_audio=ref_zh, ref_text=ref_zh_txt, lang_code="en",
-    cfg_scale=1.8, ddpm_steps=20, temperature=0.25, sigma=0.20, seed=42,
-))
-sf.write(OUT_DIR / "vc_05_zh2en.wav", np.array(res_zh2en.audio, dtype=np.float32), SR)
+ref_en = "../../../resources/assets/ming-3.0-tts/cc0-ref-en-nicky.mp3"
+ref_en_txt = "Hello, my name is Nicky Case. I was born in 1994 in Singapore, and I'm now a Canadian citizen."
 
-# Matches [Example 9B / Comparison] below: Japanese reference (Public Domain) speaking Chinese (vc-05-warn-cross-ja2zh-udhr.mp3)
-res_ja2zh = next(tts.generate(
-    "清晨的渡轮七点准时出发，去码头之前记得多拿一件厚外套。",
-    task="seed", ref_audio=ref_ja, ref_text=ref_ja_txt, lang_code="zh",
+# Matches [Example 9A] below: French CC0 reference speaking English (en-vc-05-cross-fr2en.mp3)
+res_fr2en = next(tts.generate(
+    "The morning ferry leaves right at seven, so grab a warm coat before heading to the pier.",
+    task="seed", ref_audio=ref_fr, ref_text=ref_fr_txt, lang_code="en",
     cfg_scale=1.8, ddpm_steps=20, temperature=0.25, sigma=0.20, seed=42,
 ))
-sf.write(OUT_DIR / "vc_05_ja2zh.wav", np.array(res_ja2zh.audio, dtype=np.float32), SR)
+sf.write(OUT_DIR / "en_vc_05_fr2en.wav", np.array(res_fr2en.audio, dtype=np.float32), SR)
+
+# Matches [Example 9B] below: Japanese Public Domain reference speaking English (en-vc-05-cross-ja2en.mp3)
+res_ja2en = next(tts.generate(
+    "The morning ferry leaves right at seven, so grab a warm coat before heading to the pier.",
+    task="seed", ref_audio=ref_ja, ref_text=ref_ja_txt, lang_code="en",
+    cfg_scale=1.8, ddpm_steps=20, temperature=0.25, sigma=0.20, seed=42,
+))
+sf.write(OUT_DIR / "en_vc_05_ja2en.wav", np.array(res_ja2en.audio, dtype=np.float32), SR)
+
+# Matches [Example 9C] below: English CC0 reference speaking Japanese via task="multilingual" (en-vc-05-cross-en2ja.mp3)
+res_en2ja = next(tts.generate(
+    "朝のフェリーは七時ちょうどに出発するので、桟橋へ向かう前に暖かいコートを持って行ってください。",
+    task="multilingual", ref_audio=ref_en, ref_text=ref_en_txt, lang_code="ja",
+    cfg_scale=1.8, ddpm_steps=20, temperature=0.25, sigma=0.20, seed=42,
+))
+sf.write(OUT_DIR / "en_vc_05_en2ja.wav", np.array(res_en2ja.audio, dtype=np.float32), SR)
+
+# Matches [Example 9D] below: English CC0 reference speaking French via task="multilingual" (en-vc-05-cross-en2fr.mp3)
+res_en2fr = next(tts.generate(
+    "Le ferry du matin part à sept heures précises, alors prenez un manteau chaud avant d'aller au quai.",
+    task="multilingual", ref_audio=ref_en, ref_text=ref_en_txt, lang_code="fr",
+    cfg_scale=1.8, ddpm_steps=20, temperature=0.25, sigma=0.20, seed=42,
+))
+sf.write(OUT_DIR / "en_vc_05_en2fr.wav", np.array(res_en2fr.audio, dtype=np.float32), SR)
 ```
 
 | ID | Setup | Role | Preview & File | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Example 9A | Chinese reference (CC0) → English | Recommended (better) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/vc-05-do-cross-zh2en-edmund.mp3"></audio><br>[vc-05-do-cross-zh2en-edmund.mp3](../../../resources/assets/model-usage/ming-3.0-speech/vc-05-do-cross-zh2en-edmund.mp3) | Natural speaker identity retention and fluent English pronunciation |
-| Example 9B | Japanese reference (PD) → Chinese | Comparison (accented; use case dependent) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/vc-05-warn-cross-ja2zh-udhr.mp3"></audio><br>[vc-05-warn-cross-ja2zh-udhr.mp3](../../../resources/assets/model-usage/ming-3.0-speech/vc-05-warn-cross-ja2zh-udhr.mp3) | Preserves soft female timbre, with a noticeable Japanese accent in Mandarin |
+| Example 9A | French reference (CC0) → English (`task="seed"`) | Cross-lingual into English | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-vc-05-cross-fr2en.mp3"></audio><br>[en-vc-05-cross-fr2en.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-vc-05-cross-fr2en.mp3) | Preserves male speaker timbre with fluent English delivery (5.3 s) |
+| Example 9B | Japanese reference (PD) → English (`task="seed"`) | Cross-lingual into English | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-vc-05-cross-ja2en.mp3"></audio><br>[en-vc-05-cross-ja2en.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-vc-05-cross-ja2en.mp3) | Preserves soft female timbre with clear English pronunciation (5.8 s) |
+| Example 9C | English reference (CC0) → Japanese (`task="multilingual"`) | Cross-lingual from English | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-vc-05-cross-en2ja.mp3"></audio><br>[en-vc-05-cross-en2ja.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-vc-05-cross-en2ja.mp3) | Keeps the bright young English voice speaking Japanese (6.7 s) |
+| Example 9D | English reference (CC0) → French (`task="multilingual"`) | Cross-lingual from English | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-vc-05-cross-en2fr.mp3"></audio><br>[en-vc-05-cross-en2fr.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-vc-05-cross-en2fr.mp3) | Keeps the same English speaker speaking French (4.8 s) |
 
 +++
 
 ### 3.7 Long-Form Speech Synthesis
 
-In `mlx-audio 0.6.11`, `Ming-3.0-tts-tiny (7.9B)` does not include automatic long-form chunking, and its default `max_tokens` yields roughly 20 seconds of speech (~60–75 English words, or ~100–120 Chinese characters). Passing an entire multi-paragraph article to `task="seed"` either truncates right at ~20 s or, if `max_tokens` is simply raised, drags long trailing silence or loops.
+In `mlx-audio 0.6.11`, `Ming-3.0-tts-tiny (7.9B)` does not include automatic long-form chunking, and its default `max_tokens` yields roughly 20 seconds of speech (~60–75 English words). Passing an entire multi-paragraph article to `task="seed"` either truncates right at ~20 s or, if `max_tokens` is simply raised, drags long trailing silence or loops.
 
 Also **never feed previously generated audio back into `ref_audio`** (neither the full clip nor its trailing few seconds). Even minor speedups or metallic artifacts compound across chunks, causing voice drift or repetition loops.
 
-The reliable recipe is to **split the passage into short clauses and pass only the original reference clip to every chunk**, combined with six refinements:
+The reliable recipe is to **split the passage into short clauses and pass only the original reference clip to every chunk**, combined with five refinements:
 
-- Split on periods and commas into short clauses (~7–16 English words, or 16–38 Chinese characters): splitting only on periods leaves long sentences that speed up or turn metallic near the end. Insert punctuation-aware pauses between chunks (~80 ms after commas, ~200 ms after periods, ~250 ms after question or exclamation marks).
-- Compute `max_tokens` dynamically per chunk: budget conservatively for slow narration (down to ~1.3 English words/s, or ~2.2 Chinese chars/s, plus 40–50 tokens of headroom) so deliberate, slow narrators never clip the last few words.
+- Split on periods and commas into short clauses (~7–16 English words): splitting only on periods leaves long sentences that speed up or turn metallic near the end. Insert punctuation-aware pauses between chunks (~80 ms after commas, ~200 ms after periods, ~250 ms after question or exclamation marks).
+- Compute `max_tokens` dynamically per chunk: budget conservatively for slow narration (down to ~1.3 words/s plus 50 tokens of headroom) so deliberate, slow narrators never clip the last few words.
 - Quality-check the first sentence when starting without a reference clip: if the initial `voice_design` take truncates before finishing `ref_text` or has abnormal pacing/silence, every subsequent chunk anchored to it either stops prematurely (~1 s) or repeats the missing tail of `ref_text` on every chunk. Try up to 3 seeds and reject takes outside normal speaking rate, quieter than `-34 dBFS`, or with trailing silence over 3.5 s.
 - Trim edges gently and lay a continuous spectral-matched room-tone bed: aggressive trimming (`-45 dBFS` with only 40 ms pad) clips soft leading consonants (`/s/`, `/h/`) and natural breaths, while fixed `-65 dBFS` white noise gaps sound like the room drops out between sentences. Trim with `-55 dBFS` and 100 ms lead padding, synthesize a continuous background bed from the quietest 8% frames of the reference clip, and gently align chunk loudness toward the median (clamped to `±4 dB`).
 - Apply runtime cosine CFG decay from `2.4` down to `1.2` (no edits to `mlx-audio` source): higher CFG early preserves prosodic expressiveness, while decaying to 1.2 reduces 6–10 kHz metallic harshness.
-- Use a Chinese intermediate anchor for cross-lingual long-form Chinese: when reading long Chinese from a Japanese or English reference, synthesize one clean Chinese sentence first, trim any soft onset noise, and anchor all subsequent Chinese chunks to that clip. This eliminates repetitive cross-lingual onset artifacts and improves pronunciation at the cost of a slight dip in similarity to the original foreign reference.
 
 > [!NOTE]
 > For very soft female voices, if cosine CFG starting at 2.4 feels slightly forceful, lower `cfg_start` from 2.4 to 2.0.
@@ -666,13 +675,12 @@ Long-form synthesis comparison previews (all using original passages and CC0 / P
 | Unanchored text design per chunk vs two-step first-sentence anchor | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-lf-05-dont-tiny-textdesign-unanchored.mp3"></audio><br>[en-lf-05-dont-tiny-textdesign-unanchored.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-lf-05-dont-tiny-textdesign-unanchored.mp3) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-lf-05-do-tiny-textdesign-twostep.mp3"></audio><br>[en-lf-05-do-tiny-textdesign-twostep.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-lf-05-do-tiny-textdesign-twostep.mp3) | Unanchored chunks change speaker voices repeatedly; anchoring to a verified first clip keeps one calm male documentary narrator throughout (~94.1 s) |
 | Unchecked truncated first sentence vs QC-checked first sentence | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-hc-lf-base-suspense-fail.mp3"></audio><br>[en-hc-lf-base-suspense-fail.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-hc-lf-base-suspense-fail.mp3) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-hc-lf-v4-suspense.mp3"></audio><br>[en-hc-lf-v4-suspense.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-hc-lf-v4-suspense.mp3) | A truncated first sentence leaves trailing words in `ref_text` unspoken, causing every later chunk to repeat that missing tail (85.9 s corrupted); a QC-checked anchor delivers all 11 chunks cleanly (58.0 s) |
 | Fixed `-65 dBFS` white noise & tight trim vs continuous room tone & cosine CFG | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-hc-lf-v1-science.mp3"></audio><br>[en-hc-lf-v1-science.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-hc-lf-v1-science.mp3) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-hc-lf-v4-science.mp3"></audio><br>[en-hc-lf-v4-science.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-hc-lf-v4-science.mp3) | Removes abrupt edge cuts and background dropouts between chunks while smoothing high-frequency harshness (~71.6 s) |
-| Cross-lingual long Chinese: direct Japanese ref vs intermediate Chinese anchor | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/hc-lf-v1-cross-ja.mp3"></audio><br>[hc-lf-v1-cross-ja.mp3](../../../resources/assets/model-usage/ming-3.0-speech/hc-lf-v1-cross-ja.mp3) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/hc-lf-v4-cross-ja.mp3"></audio><br>[hc-lf-v4-cross-ja.mp3](../../../resources/assets/model-usage/ming-3.0-speech/hc-lf-v4-cross-ja.mp3) | Eliminates odd language-transition onset noise on every Chinese chunk and improves Mandarin clarity, with slightly lower similarity to the original Japanese clip |
 
 +++
 
 ### 3.8 Built-In Preset Voice Catalog
 
-`Ming-3.0-tts-tiny (7.9B)` includes built-in English and Chinese preset voices (pass `task="ip"` and `voice="<name>"` without reference audio; pass call names verbatim without translating or modifying them). Official documentation recommends starting with `US_Emma`, `UK_George`, `灵小柔`, or `灵楷`. For full upstream details, see [instructions.md](https://github.com/inclusionAI/Ming-3.0-tts/blob/main/cookbooks/instructions.md).
+`Ming-3.0-tts-tiny (7.9B)` includes built-in English and Chinese preset voices (pass `task="ip"` and `voice="<name>"` without reference audio; pass call names verbatim without translating or modifying them). For full upstream details, see [instructions.md](https://github.com/inclusionAI/Ming-3.0-tts/blob/main/cookbooks/instructions.md).
 
 #### English Voices
 
@@ -685,7 +693,8 @@ Long-form synthesis comparison previews (all using original passages and CC0 / P
 
 Note: the first three appear in the official catalog; `US_James` is available in `mlx-audio` examples and runtime calls.
 
-#### Standard Chinese Voices (33)
+<details>
+<summary>Expand standard Chinese preset voices (33 voices, grouped by gender and style)</summary>
 
 Pass these call names verbatim in Chinese.
 
@@ -731,6 +740,8 @@ Pass these call names verbatim in Chinese.
 | Character Voice | `灵朗` | Deep timbre, steady pace | Character voice acting, voice messages, audio drama |
 | Character Voice | `悟空` | Wide prosodic range, varied rhythm | Storytelling, animation narration, audio fiction |
 | Character Voice | `皮六` | Bright crisp timbre, strong rhythmic punch | Commercial voiceover, plot-twist commentary, trailers |
+
+</details>
 
 <details>
 <summary>Expand all 49 Chinese voice groups with emotion suffixes (197 call names total, grouped by gender and style)</summary>
@@ -815,24 +826,24 @@ These names are taken from the upstream catalog without gender or style annotati
 
 | Observed Symptom | Likely Cause | Recommended Fix |
 | :--- | :--- | :--- |
-| Detailed style prompt produces almost no prosodic variation | Bound to a flat speaker embedding or mismatched control channel (such as `US_Emma` / `US_James` / `灵小柔` / `皮六` on `freeform`), or `ref_text` was also passed | Omit `spk_emb` if no fixed voice is needed; otherwise drop `ref_text`, try an expressive voice, or use low-level multi-attribute JSON (Section 3.2) |
+| Detailed style prompt produces almost no prosodic variation | Bound to a neutral speaker embedding or mismatched control channel (such as `US_Emma` or `US_James` on `freeform`), or `ref_text` was also passed | Omit `spk_emb` if no fixed voice is needed; otherwise drop `ref_text`, try a responsive speaker like `UK_George`, or use low-level multi-attribute JSON (Section 3.2) |
 | Bracketed stage directions are read aloud verbatim | Unregistered tags were used (such as `[Pause]`, `(lowering voice)`, `(laughter)`) | Stick strictly to the 14 official case-sensitive ASCII bracket tags in Section 3.5 |
 | Audio cuts off abruptly around ~1 second | Input text contains newline characters `\n`, or reference audio has trailing silence longer than 1 s | Replace `\n` with commas or periods; trim trailing silence on reference audio to ~300 ms of natural room tone (Section 3.3) |
 | Cloned audio starts with a slight noise burst, drops opening words, or sounds rough | Reference was 0 ms tight-cropped, too quiet, clipped, low sample rate, or mixed with background music | Normalize reference audio to 44.1 kHz dry speech at -6 to -3 dBFS peak with ~300 ms natural room tone at both ends (Section 3.3) |
 | Output trails 10+ seconds of silence at the end | Low-volume, slow-pace multi-attribute JSON delays the stop detector | Run `trim_edges()` in post-processing with a 20–25 ms fade-out |
-| Noticeable metallic or electronic harshness near the end of long chunks | Single chunks are too long, or `cfg_scale` and `temperature` are set too high | Split into ~7–16 English words (or 16–38 Chinese chars), lower `cfg_scale` to 1.6–1.8, or apply `install_cosine_cfg(tts, 2.4, 1.2)` (Section 3.7) |
+| Noticeable metallic or electronic harshness near the end of long chunks | Single chunks are too long, or `cfg_scale` and `temperature` are set too high | Split into ~7–16 English words, lower `cfg_scale` to 1.6–1.8, or apply `install_cosine_cfg(tts, 2.4, 1.2)` (Section 3.7) |
 | Chunk boundaries sound abruptly clipped, soft openings are cut off, or background noise drops out between sentences | Leading trim threshold is too tight (`-45 dBFS` / 40 ms), or fixed `-65 dBFS` white noise sits below real room tone | Switch to `-55 dBFS` with 100 ms lead padding and add a continuous `synthesize_matched_roomtone()` bed |
 | Long articles speed up, drift off-voice, or loop halfway through | Previously generated audio was fed back into `ref_audio` | Never feed generated audio back into `ref_audio`; anchor every chunk strictly to the original reference clip |
 | Long text-designed passages sound like a different speaker on every chunk | Each chunk ran `voice_design` with text alone and no audio anchor | Generate and quality-check the first sentence with `voice_design`, then anchor all remaining chunks to it with `task="seed"` |
 | Subsequent chunks after a first-sentence anchor stop around ~1 s or repeat the end of the first sentence | The initial `voice_design` clip truncated before finishing `ref_text` or failed quality checks | Quality-check the first sentence across up to 3 seeds and size `max_tokens` with `dynamic_max_tokens()` |
-| Cross-lingual long Chinese from a Japanese or English reference has odd onset noise on every chunk | The foreign-tail to Chinese-onset transition repeats on every chunk | Synthesize one clean Chinese sentence first (trimming any soft onset noise), then anchor all remaining Chinese chunks to that clip |
+| Passing `lang_code="ja"`, `"fr"`, `"de"`, `"es"`, or `"ko"` into `task="seed"` raises `ValueError` | `task="seed"` accepts only English and Chinese in `mlx-audio 0.6.11` | Switch to `task="multilingual"` for Japanese, French, German, Spanish, and Korean (Section 3.6) |
 
 ---
 
 ## Reference Audio Licenses & Related Guides
 
 - `cc0-ref-en-nicky.mp3`: CC0 1.0, trimmed from [File:Nicky Case Words.wav](https://commons.wikimedia.org/wiki/File:Nicky_Case_Words.wav)
-- `cc0-ref-zh-edmund.mp3`: CC0 1.0, source [File:Edmund Yeo - voice - ch 150127 1828.wav](https://commons.wikimedia.org/wiki/File:Edmund_Yeo_-_voice_-_ch_150127_1828.wav)
+- `cc0-ref-fr-benoit.mp3`: CC0 1.0, source [File:Voix de Benoît Prieur.ogg](https://commons.wikimedia.org/wiki/File:Voix_de_Beno%C3%AEt_Prieur.ogg)
 - `cc0-ref-ja-udhr-female.mp3`: Public Domain, source [File:Universal Declaration of Human Rights-jpn-Art1.ogg](https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights-jpn-Art1.ogg)
 - Local deployment guide: [Ming-3.0-tts on Apple Silicon Mac (MLX-Audio) Deployment Guide](../../local-deploy/ming-3.0-tts/mac-mlx-ming-3-0-tts.ipynb)
 - Related guides in this series: [Ming-3.0-tts-0.5B Usage & Prompting Guide](../ming-3.0-tts-0.5b/ming-3-0-tts-0-5b.ipynb) · [Ming-3.0-audio-tiny (9.3B) Usage & Prompting Guide](../ming-3.0-audio/ming-3-0-audio-tiny.ipynb)

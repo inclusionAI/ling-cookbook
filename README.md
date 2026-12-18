@@ -107,7 +107,7 @@ Hardware-agnostic prompting patterns, parameter and channel selection, long-form
 | Ming-3.0-tts-tiny (7.9B) | Usage & Prompting Guide | Voice & prosody control, reference audio spec, batch voice crafting, paralinguistic tags, cross-lingual cloning, long-form synthesis | [Guide: Ming-3.0-tts-tiny (7.9B) Usage & Prompting Guide](guide/model-usage/ming-3.0-tts-tiny/ming-3-0-tts-tiny.ipynb) |
 | Ming-3.0-tts-0.5B | Usage & Prompting Guide | Emotion control, reference audio & cross-model voice transfer, paralinguistic tags, auto-chunked long-form cloning | [Guide: Ming-3.0-tts-0.5B Usage & Prompting Guide](guide/model-usage/ming-3.0-tts-0.5b/ming-3-0-tts-0-5b.ipynb) |
 | Ming-3.0-audio-tiny (9.3B) | Usage & Prompting Guide | Short/long audio understanding, thinking-mode QA, multi-audio comparison, spoken dialogue tags & Talker control | [Guide: Ming-3.0-audio-tiny (9.3B) Usage & Prompting Guide](guide/model-usage/ming-3.0-audio/ming-3-0-audio-tiny.ipynb) |
-| Ming-3.0-asr-tiny (~8.6B–9B) | Usage & Prompting Guide | Context ASR hotwords & language hints, long-audio silence chunking, dialect auto-detection & array sample rate | [Guide: Ming-3.0-asr-tiny (~8.6B–9B) Usage & Prompting Guide](guide/model-usage/ming-3.0-asr-tiny/ming-3-0-asr-tiny.ipynb) |
+| Ming-3.0-asr-tiny (~8.6B–9B) | Usage & Prompting Guide | Context ASR hotwords & language hints, long-audio silence chunking, regional English accents & array sample rate | [Guide: Ming-3.0-asr-tiny (~8.6B–9B) Usage & Prompting Guide](guide/model-usage/ming-3.0-asr-tiny/ming-3-0-asr-tiny.ipynb) |
 
 <a id="finetuning"></a>
 ### Post-Training & Fine-Tuning (`guide/finetuning/`)

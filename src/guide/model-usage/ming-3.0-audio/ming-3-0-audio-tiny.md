@@ -81,24 +81,24 @@ This guide is based on the following model and framework:
 | Scenario | Do | Don't | Impact |
 | :--- | :--- | :--- | :--- |
 | You only need a text response, not spoken audio | Use `task="audio_understanding"`, `task="speech_to_text"`, or `task="asr"` | Use `task="spoken_dialogue"` when you only need text | The built-in speech synthesizer (Talker) loads on demand only for `spoken_dialogue` and `tts`, adding ~3.0 GB of memory and synthesis time. Calling `spoken_dialogue` for text-only tasks wastes memory and latency |
-| Analyzing language, tone, emotion, or intent on 2–4 s short clips | Pass explicit `messages` with `audio` before `text`, keep `thinking=False`, `no_repeat_ngram_size=10`, and omit extra Chinese `system_prompt`; enable `thinking=True` with `max_new_tokens=1024` only when deeper reasoning is needed | Keep the default shortcut `model.generate(audio, text=...)` (text before audio) with `thinking=False`, or rely solely on adding a Chinese `system_prompt` to stop transcription fallback | The `mlx-audio` shortcut places text before audio, so generation starts right after the audio end token and often falls back to `<language>\t<transcript>`. Moving audio ahead of text resolves short-clip fallback cleanly with `thinking=False` at roughly 4× lower latency than `thinking=True`; adding an extra Chinese `system_prompt` can cause the model to omit language identification on foreign clips |
-| Summarizing a long foreign-language recording (such as a 5-minute English meeting) into another language | Pass explicit `messages` with `audio` before `text`, `thinking=False`, and `no_repeat_ngram_size=10`; if you enable `thinking=True`, allocate `max_new_tokens >= 1024` and check for empty `result.text` | Keep the default text-before-audio shortcut under `thinking=False`, or use a small `max_new_tokens` (512–1024) under `thinking=True` without checking for empty output | A 5-minute recording takes nearly 2,000 context positions, leaving the instruction far behind under the default layout so the model falls back to verbatim transcription. Putting audio before text keeps the instruction right next to generation and avoids exhausting the thinking budget |
-| Answering a spoken reasoning or math question | Raise `max_new_tokens` to at least `1024`; for `spoken_dialogue`, instruct concise plain spoken output (no Markdown, numbering, or math symbols) in `system_prompt` and check whether `result.text` is empty | Keep default `max_new_tokens=512` (or lower) for complex reasoning, or let Talker read unformatted Markdown formulas aloud | If thinking exhausts `max_new_tokens` before closing `</think>`, `result.text` becomes empty and spoken synthesis is skipped; meanwhile, Markdown formatting and equations cause Talker to read symbols step by step, stretching a short answer past 80 seconds |
+| Analyzing language, tone, emotion, or intent on 2–4 s short clips | Pass explicit `messages` with `audio` before `text`, keep `thinking=False`, `no_repeat_ngram_size=10`, and omit extra `system_prompt`; enable `thinking=True` with `max_new_tokens=1024` only when deeper reasoning is needed | Keep the default shortcut `model.generate(audio, text=...)` (text before audio) with `thinking=False`, or rely solely on adding a generic `system_prompt` to stop transcription fallback | The `mlx-audio` shortcut places text before audio, so generation starts right after the audio end token and often falls back to `<language>\t<transcript>`. Moving audio ahead of text resolves short-clip fallback cleanly with `thinking=False` at roughly 4× lower latency than `thinking=True`; adding an extra `system_prompt` can interfere with language identification on short multilingual clips |
+| Summarizing a long recording (such as a 5-minute English meeting or multi-minute foreign-language talk) | Pass explicit `messages` with `audio` before `text`, `thinking=False`, and `no_repeat_ngram_size=10`; if you enable `thinking=True`, allocate `max_new_tokens >= 1024` and check for empty `result.text` | Keep the default text-before-audio shortcut under `thinking=False`, or use a small `max_new_tokens` (512–1024) under `thinking=True` without checking for empty output | A 5-minute recording takes nearly 2,000 context positions, leaving the instruction far behind under the default layout so the model falls back to verbatim transcription. Putting audio before text keeps the instruction right next to generation and avoids exhausting the thinking budget |
+| Answering a spoken reasoning or math question | Raise `max_new_tokens` to at least `1024`; for `spoken_dialogue`, instruct concise plain spoken output (no Markdown, numbering, or math symbols) in `system_prompt` and check whether `result.text` is empty | Keep default `max_new_tokens=512` (or lower) for complex reasoning, or let Talker read unformatted Markdown formulas aloud | If thinking exhausts `max_new_tokens` before closing `</think>`, `result.text` becomes empty and spoken synthesis is skipped; meanwhile, Markdown formatting and equations cause Talker to read symbols step by step, stretching a short answer into an overly long clip |
 | Preventing repetitive loops on long summaries or transcripts | Pass `no_repeat_ngram_size=10` explicitly | Leave the default `no_repeat_ngram_size=0` on long audio or multi-step reasoning | Unlike dedicated ASR (`Ming-3.0-asr-tiny`), `Ming-3.0-audio-tiny (9.3B)` disables n-gram repetition blocking by default in `mlx-audio`. Leaving it at `0` allows long summaries or looping reasoning to repeat until hitting `max_new_tokens` |
 | Supplying a vocabulary list during ASR, or tuning built-in Talker style and sampling parameters | Append vocabulary terms inside `text` under `task="asr"`; pass custom Talker style or sampling parameters via `BailingModel.generate(model._get_talker(), ...)` | Pass `hotwords=[...]`, `cfg_scale=`, `ddpm_steps=`, or `instruct=` directly into `model.generate()` | `model.generate()` accepts `**kwargs` in `mlx-audio` but ignores extra arguments silently without raising an error, so those settings have zero effect |
-| Guiding expressive tone in `spoken_dialogue` | Include an explicit 14-tag whitelist in `system_prompt` (verified reliably with a Chinese `system_prompt`), forbidding invented brackets and emojis and requesting concise spoken replies | Use an open-ended English `system_prompt` without a tag whitelist, or invite stage directions and emojis | Without a strict whitelist, Thinker—especially under open-ended English prompts—invents stage directions like `[chuckles warmly]` or `[pauses dramatically]`, which Talker reads aloud literally |
-| Bypassing Thinker to synthesize speech directly from a text style description | Set `use_zero_spk_emb=True` when no fixed speaker identity is required, and prefer English style descriptions or English JSON templates | Bind a flat speaker embedding (`灵小柔`, `皮六`, or similar) before asking for dramatic swings, or use Chinese JSON templates with pitch set high | Binding a speaker embedding limits the built-in Talker's prosodic range, and high-pitch Chinese JSON templates can push the voice overly sharp |
+| Guiding expressive tone in `spoken_dialogue` | Include an explicit 14-tag whitelist in `system_prompt`, forbidding invented brackets and emojis and requesting concise spoken replies | Use an open-ended `system_prompt` without a tag whitelist, or invite stage directions and emojis | Without a strict whitelist, Thinker readily invents stage directions like `[chuckles warmly]` or `[pauses dramatically]`, which Talker reads aloud literally |
+| Bypassing Thinker to synthesize speech directly from a text style description | Set `use_zero_spk_emb=True` when no fixed speaker identity is required, and prefer English style descriptions or English JSON templates | Bind a neutral preset speaker embedding before asking for dramatic swings, or set pitch controls too high in multi-attribute JSON templates | Binding a speaker embedding limits the built-in Talker's prosodic range, and overly high pitch settings in structured templates can push the voice too sharp |
 | Cloning a reference voice to read a long article | Prepare a clean 5–10 s 44.1 kHz reference clip (keep original natural room tone or tight crop; do not pad trailing digital zeros) and keep default `raw_text=False` with the full article and original reference | Feed previously generated audio back into `ref_audio`, or combine a text style prompt with a long article | Default mode auto-splits into ~24-unit fragments anchored to the original reference. Cascading generated audio causes speedup and voice drift; combining a style prompt with long text skips auto-chunking and leads to garbled or looping endings |
 
 ### Choosing an Approach by Task
 
 | Your Task | Recommended Approach |
 | :--- | :--- |
-| Analyze language, tone, emotion, dialect, or vocal style (soft whisper, sighs, laughter) on a 2–4 s short clip | Task: `task="audio_understanding"`<br>Message order: use `messages` with `audio` first and `text` second; omit extra `system_prompt`<br>Parameters: start with `thinking=False` and `no_repeat_ngram_size=10` for low latency; append a brief bullet-point request at the end of the user prompt for more detail, or enable `thinking=True` with `max_new_tokens=1024` |
-| Summarize a multi-minute podcast, translate and summarize a long foreign-language meeting, or analyze a song's instrumentation and style | Task: `task="audio_understanding"`<br>Message order: use `messages` with `audio` first and `text` second so the summary instruction sits right before generation<br>Parameters: `thinking=False`, `max_new_tokens=512`, `no_repeat_ngram_size=10` (low latency without risking empty output from long thinking) |
+| Analyze language, tone, emotion, regional accent, or vocal style (soft whisper, sighs, laughter) on a 2–4 s short clip | Task: `task="audio_understanding"`<br>Message order: use `messages` with `audio` first and `text` second; omit extra `system_prompt`<br>Parameters: start with `thinking=False` and `no_repeat_ngram_size=10` for low latency; append a brief bullet-point request at the end of the user prompt for more detail, or enable `thinking=True` with `max_new_tokens=1024` |
+| Summarize a multi-minute English meeting or podcast, translate and summarize a foreign-language talk, or analyze a song's instrumentation and style | Task: `task="audio_understanding"`<br>Message order: use `messages` with `audio` first and `text` second so the summary instruction sits right before generation<br>Parameters: `thinking=False`, `max_new_tokens=512`, `no_repeat_ngram_size=10` (low latency without risking empty output from long thinking) |
 | Compare two audio clips side by side, or check whether Clip 2 answers Clip 1 | Task: `task="audio_understanding"`<br>Input: place `text` and multiple `audio` entries in a single `user` message via `messages`, with `thinking=True` |
 | Ask spoken questions and get text-only answers (single- or multi-turn, lower memory) | Task: `task="speech_to_text"` (never loads Talker)<br>Multi-turn: pass `user` audio, `assistant` text, and follow-up `user` audio in `messages`<br>Complex math or logic: enable `thinking=True`, `temperature=0.0`, `max_new_tokens=1024` |
-| Run spoken Q&A dialogue, optionally thinking before speaking | Task: `task="spoken_dialogue"`<br>Prompt: use `system_prompt` to enforce concise plain speech (no Markdown or formulas) and list the 14 official tags as a strict whitelist<br>Parameters: when reasoning is needed, set `thinking=True`, `max_new_tokens=1024`, and choose an expressive preset such as `US_Emma`, `UK_George`, or `悟空` |
+| Run spoken Q&A dialogue, optionally thinking before speaking | Task: `task="spoken_dialogue"`<br>Prompt: use `system_prompt` to enforce concise plain speech (no Markdown or formulas) and list the 14 official tags as a strict whitelist<br>Parameters: when reasoning is needed, set `thinking=True`, `max_new_tokens=1024`, and choose a preset such as `US_Emma` or `UK_George` |
 | Transcribe short clips occasionally with a vocabulary list for proper nouns | Task: `task="asr"` with `no_repeat_ngram_size=10`<br>Vocabulary list: append `Hotwords: term1, term2.` to `text`, or pass a custom transcription prompt with reference terms<br>Dedicated batch transcription: prefer the [Ming-3.0-asr-tiny (~8.6B–9B) Usage & Prompting Guide](../ming-3.0-asr-tiny/ming-3-0-asr-tiny.ipynb) |
 | Bypass dialogue and synthesize directly from a text style prompt on the built-in Talker | Entry point: `BailingModel.generate(model._get_talker(), ...)` to pass style and sampling settings<br>Parameters: set `use_zero_spk_emb=True` and prefer English style prompts |
 | Clone a reference voice to read a long article | Reference audio: 5–10 s clean 44.1 kHz dry recording, peak -6 to -3 dBFS, natural room tone or tight crop<br>Parameters: keep default `raw_text=False` and pass the full text; spot-check breathing sounds before delivery |
@@ -147,34 +147,34 @@ Keep two interface caveats in mind:
 
 +++
 
-### 3.2 Short-Clip and Long Foreign-Audio Understanding: Put Audio Before Text
+### 3.2 Short-Clip and Long-Audio Understanding: Put Audio Before Text
 
 Under `task="audio_understanding"`, calling the default `mlx-audio` shortcut `model.generate(audio, text=..., thinking=False)` frequently falls back from analysis to verbatim transcription in two cases:
 
-- 2–4 s short clips (Mandarin, Cantonese, soft whispers, or English, Japanese, German, French): prompts asking to identify the language often trigger `<language>\t<transcript>` (for example, outputting `粤语\t今日天气几好……` on a short Cantonese clip) or stop after stating only the language while skipping tone and intent analysis.
-- Summarizing a long foreign-language recording into another language (for example, summarizing a 5-minute English conference call into Chinese): even when told not to transcribe verbatim, the model may transcribe the English word for word until hitting `max_new_tokens`.
+- 2–4 s short clips (such as a soft English whisper, a regional English clip, or short French, Japanese, German, or Spanish speech): prompts asking to identify the language and vocal delivery often trigger `<language>\t<transcript>` verbatim transcription or stop after stating only the language while skipping tone and intent analysis.
+- Summarizing a long recording (such as a 5-minute English meeting recording): even when told not to transcribe verbatim, the model may transcribe the speech word for word until hitting `max_new_tokens`.
 
 The cause is input ordering: the `mlx-audio` shortcut builds `[text, audio]` internally. By the time generation begins, the token immediately preceding the output is the end of the audio block (for a 5-minute clip, the text instruction is nearly 2,000 positions back), nudging the model into transcription mode.
 
 The fastest and cleanest fix is to pass explicit `messages` with audio first and text second:
 
-- Place `{"type": "audio", ...}` before `{"type": "text", ...}` and keep `thinking=False` and `no_repeat_ngram_size=10`. Without rewriting your prompt, the instruction now sits right next to the generation start, reliably eliminating transcription fallback on both short clips and 5-minute meetings across 8-bit and 4-bit checkpoints. Compared with `thinking=True`, average latency drops from ~6.6 s to ~1.5 s (about 4× faster) while avoiding empty outputs when long-meeting reasoning exhausts `max_new_tokens=1024`.
+- Place `{"type": "audio", ...}` before `{"type": "text", ...}` and keep `thinking=False` and `no_repeat_ngram_size=10`. Without rewriting your prompt, the instruction now sits right next to the generation start, reliably eliminating transcription fallback on both short clips and 5-minute meetings across 8-bit and 4-bit checkpoints. Compared with `thinking=True`, average latency drops roughly 4× while avoiding empty outputs when long-meeting reasoning exhausts `max_new_tokens=1024`.
 - Do not rely on adding a `system_prompt` alone while keeping the default `[text, audio]` order: more than half of short-clip language analyses still fall back to transcription.
-- Once audio is placed before text, omit extra Chinese `system_prompt` by default: adding one makes the model more likely to omit language identification on English, French, or Spanish short clips.
+- Once audio is placed before text, omit an extra `system_prompt` by default: adding a generic system prompt can interfere with language identification on short multilingual clips.
 - Control output length on demand: audio-first non-thinking replies are concise by default. If you want itemized detail, append a brief instruction at the end of the user prompt (such as `"Cover each requested aspect in concise bullet points without omitting items"`), which roughly doubles output length and latency. Reserve `thinking=True` (with `max_new_tokens >= 1024`) for tasks that genuinely require multi-step reasoning.
 
 ```{code-cell}
-# Purpose: Compare three call patterns on a short Cantonese clip and a 5-minute English meeting recording:
+# Purpose: Compare three call patterns on a short English clip (and a 5-minute meeting recording):
 #          1) Baseline: default model.generate(audio, text=...) (text before audio, thinking=False);
 #          2) Recommended (low latency): explicit messages with audio before text, thinking=False, no system_prompt;
 #          3) Optional (deep reasoning): thinking=True with max_new_tokens=1024.
-# Focus: Putting audio before text eliminates "<lang>\t<transcript>" fallback without rewriting the prompt while keeping latency near ~1 s.
-short_cantonese = "../../../resources/assets/ming-3.0-tts/dialect-cantonese.mp3"
-prompt_short = "Identify the language or dialect of this audio clip, and analyze the speaker's tone, emotion, and intent."
+# Focus: Putting audio before text eliminates "<lang>\t<transcript>" fallback without rewriting the prompt while keeping latency low.
+short_clip = "../../../resources/assets/ming-3.0-tts/en-whisper-female-v2.mp3"
+prompt_short = "Identify the language of this audio clip, and analyze the speaker's tone, vocal delivery, and intent."
 
 # Matches [Example 1A / Baseline] below: default shortcut (text before audio), prone to transcription fallback
 res_short_base = model.generate(
-    short_cantonese,
+    short_clip,
     task="audio_understanding",
     text=prompt_short,
     thinking=False,
@@ -188,7 +188,7 @@ messages_audio_first = [
     {
         "role": "user",
         "content": [
-            {"type": "audio", "audio": short_cantonese},
+            {"type": "audio", "audio": short_clip},
             {"type": "text", "text": prompt_short},
         ],
     }
@@ -204,7 +204,7 @@ print("[Short clip recommended - low latency]", res_short_fast.text)
 
 # Matches [Example 1C / Optional] below: enable thinking=True with >= 1024 tokens for multi-step reasoning
 res_short_think = model.generate(
-    short_cantonese,
+    short_clip,
     task="audio_understanding",
     text=prompt_short,
     thinking=True,
@@ -219,7 +219,7 @@ print("[Short clip optional - thinking]", res_short_think.text[:200])
 #         "role": "user",
 #         "content": [
 #             {"type": "audio", "audio": "meeting_300s.mp3"},
-#             {"type": "text", "text": "Summarize the main topics, speaker roles, key figures, and conclusions of this recording in bullet points."},
+#             {"type": "text", "text": "Summarize the main topics, speaker roles, key figures, and conclusions of this recording in concise bullet points."},
 #         ],
 #     }],
 #     task="audio_understanding",
@@ -231,11 +231,11 @@ print("[Short clip optional - thinking]", res_short_think.text[:200])
 
 | ID | Scenario & Call Pattern | Role | Typical Output Behavior |
 | :--- | :--- | :--- | :--- |
-| Example 1A | Short Cantonese clip with default shortcut (`text` before `audio`, `thinking=False`) | Baseline (prone to transcription fallback) | Outputs `粤语\t今日天气几好，我哋食完饭，一齐去海边行下啦。` directly, dropping tone and intent analysis |
-| Example 1B | Short Cantonese clip via `messages` (`audio` before `text`, `thinking=False`, no `system_prompt`) | Recommended (low latency, reliable) | Returns complete dialect identification, warm/friendly tone analysis, and invitation intent in ~0.4 s |
-| Example 1C | Short Cantonese clip with `thinking=True`, `max_new_tokens=1024` | Optional (for deeper reasoning) | More elaborate analysis, but latency is over 4× higher than the low-latency setup |
-| Example 1D | 5-minute English meeting summarized into Chinese (default shortcut, `thinking=False`) | Baseline (prone to transcription fallback) | Frequently outputs hundreds of words of verbatim English transcript until hitting `max_new_tokens` |
-| Example 1E | 5-minute English meeting summarized into Chinese (`messages` audio before text, `thinking=False`, `no_repeat_ngram_size=10`) | Recommended (low latency, avoids empty output) | Produces a structured summary reliably without risking `thinking=True` exhausting 1024 tokens and returning empty text |
+| Example 1A | Short 2–4 s clip with default shortcut (`text` before `audio`, `thinking=False`) | Baseline (prone to transcription fallback) | Frequently falls back to `<language>\t<transcript>` verbatim transcription, dropping tone and intent analysis |
+| Example 1B | Short 2–4 s clip via `messages` (`audio` before `text`, `thinking=False`, no `system_prompt`) | Recommended (low latency, reliable) | Returns complete language identification, tone/vocal-delivery analysis, and speaker intent directly at low latency |
+| Example 1C | Short 2–4 s clip with `thinking=True`, `max_new_tokens=1024` | Optional (for deeper reasoning) | More elaborate analysis, but latency is roughly 4× higher than the low-latency setup |
+| Example 1D | 5-minute English meeting summarized into bullet points (default shortcut, `thinking=False`) | Baseline (prone to transcription fallback) | Frequently outputs hundreds of words of verbatim transcript until hitting `max_new_tokens` |
+| Example 1E | 5-minute English meeting summarized into bullet points (`messages` audio before text, `thinking=False`, `no_repeat_ngram_size=10`) | Recommended (low latency, avoids empty output) | Produces a structured summary reliably without risking `thinking=True` exhausting 1024 tokens and returning empty text |
 
 +++
 
@@ -310,8 +310,8 @@ Spoken math question preview (a bookstore offers \$30 off orders over \$200, fol
 
 | ID | Setup | Role | Preview & File | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Example 2A | `thinking=True`, no plain-speech format constraint | Baseline (format inflates audio) | *(English audio sample pending)* | Thinker outputs Markdown with asterisks, numbering, and equations; Talker reads symbols verbatim (verified in Chinese at 88.5 s) |
-| Example 2B | `thinking=True`, `max_new_tokens=1024`, plain-speech `system_prompt` | Recommended (better) | *(English audio sample pending)* | Reasoning runs silently in `result.reasoning`, and Talker speaks the 220 → 190 → 171 steps concisely (verified in Chinese at 6.7 s) |
+| Example 2A | `thinking=True`, no plain-speech format constraint | Baseline (format inflates audio) | *(English audio sample pending)* | Thinker outputs Markdown with asterisks, numbering, and equations; Talker reads formatting and symbols verbatim, stretching a short answer into a long clip |
+| Example 2B | `thinking=True`, `max_new_tokens=1024`, plain-speech `system_prompt` | Recommended (better) | *(English audio sample pending)* | Reasoning runs silently in `result.reasoning`, and Talker speaks the 220 → 190 → 171 steps concisely in two sentences |
 
 +++
 
@@ -320,7 +320,7 @@ Spoken math question preview (a bookstore offers \$30 off orders over \$200, fol
 In `task="asr"`, do not pass `hotwords=[...]` as a keyword argument—`model.generate()` ignores `**kwargs` silently, leaving the output identical to calling without vocabulary hints. Use one of two working patterns instead:
 
 - Standard unpunctuated format: append `Hotwords: term1, term2, term3.` after `ASR_INSTRUCTION`, matching the dedicated ASR model's unpunctuated output style.
-- Custom transcription instruction with punctuation: pass a custom instruction string listing reference proper nouns (for example, in Chinese `请准确转写这段中文语音，参考专有名词：……`, which corrects homophones while also adding natural punctuation).
+- Custom transcription instruction with punctuation: pass a custom instruction string listing reference proper nouns (for example, `"Transcribe this English recording accurately with natural punctuation. Reference proper nouns: Nicky Case, Singapore, Canadian."`, which guides proper-noun spelling while adding natural punctuation).
 
 For dedicated batch transcription, long-audio subtitling, or an OpenAI-compatible `/v1/audio/transcriptions` server, prefer the lighter dedicated recognition model covered in the [Ming-3.0-asr-tiny (~8.6B–9B) Usage & Prompting Guide](../ming-3.0-asr-tiny/ming-3-0-asr-tiny.ipynb).
 
@@ -355,7 +355,7 @@ print("[Custom instruction]", r_punc.text)
 
 In `spoken_dialogue`, Thinker can insert punctuation and paralinguistic tags directly into its reply text so Talker renders natural sighs, laughs, and pauses.
 
-The critical guardrail is to **explicitly list the 14 official tags as a strict whitelist in `system_prompt` and forbid inventing any other bracketed text**. Without a whitelist—especially under open-ended English prompts—Thinker readily invents stage directions like `[chuckles warmly]` or `[pauses dramatically]`, which Talker reads out verbatim. (In our verified tests, a Chinese `system_prompt` with the 14-tag whitelist paired with expressive voices such as `悟空` triggered tags cleanly and stayed concise.)
+The critical guardrail is to explicitly list the 14 official tags as a strict whitelist in `system_prompt` and forbid inventing any other bracketed text. Without a whitelist, Thinker readily invents stage directions like `[chuckles warmly]` or `[pauses dramatically]`, which Talker reads out verbatim.
 
 Official 14 case-sensitive ASCII bracket tags: `[Breathing]`, `[Cough]`, `[Sigh]`, `[Laughter]`, `[Uhm]`, `[Surprise-ah]`, `[Surprise-oh]`, `[Dissatisfaction-hnn]`, `[Confirmation-en]`, `[Question-ei]`, `[Question-ah]`, `[Question-en]`, `[Question-oh]`, `[Question-huh]`.
 
@@ -395,7 +395,7 @@ print("[14-tag whitelist text]", res_ok_tag.text)
 | ID | Setup | Role | Preview & File | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | Example 3A | Open-ended English `system_prompt` without whitelist | Baseline (avoid) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/audio-01-dont-en-bracket-leak.mp3"></audio><br>[audio-01-dont-en-bracket-leak.mp3](../../../resources/assets/model-usage/ming-3.0-speech/audio-01-dont-en-bracket-leak.mp3) | Model invents `[chuckles warmly]` and `[pauses dramatically]` and speaks the bracket text aloud verbatim |
-| Example 3B | Explicit 14-tag whitelist `system_prompt` | Recommended (better) | *(English audio sample pending)* | Triggers official tags naturally without leaking invented stage directions (verified in Chinese with `悟空` at 7.7 s) |
+| Example 3B | Explicit 14-tag whitelist `system_prompt` | Recommended (better) | *(English audio sample pending)* | Constrains Thinker to official tags without leaking invented stage directions |
 
 +++
 
@@ -447,8 +447,8 @@ sf.write(OUT_DIR / "audio_03_do_zero.wav", np.array(r_zero.audio, dtype=np.float
 
 | ID | Setup | Role | Preview & File | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Example 4A | Bound preset speaker embedding + English style prompt | Baseline (constrained prosody) | *(English audio sample pending)* | Speaker embedding pulls delivery back toward flat reading with limited pauses and stress (verified in Chinese with `灵小柔` at 5.7 s) |
-| Example 4B | `use_zero_spk_emb=True` + English style prompt | Recommended (better) | *(English audio sample pending)* | Slower suspenseful pacing with noticeably wider pitch and pause contrast (verified in Chinese at 8.0 s) |
+| Example 4A | Bound preset speaker embedding + English style prompt | Baseline (constrained prosody) | *(English audio sample pending)* | Speaker embedding pulls delivery back toward flat reading with limited pauses and stress |
+| Example 4B | `use_zero_spk_emb=True` + English style prompt | Recommended (better) | *(English audio sample pending)* | Wider pitch range and clearer suspense pauses under the same style prompt |
 
 +++
 
@@ -459,32 +459,27 @@ When using the built-in Talker for long-form or cross-lingual synthesis:
 - Long-form cloning (5–10 s clean 44.1 kHz `ref_audio` + `ref_text`, keeping natural room tone or tight crop without zero-padding, default `raw_text=False`): Talker auto-splits into ~24-unit fragments anchored to the original reference and remains generally stable. Spot-check outputs before delivery because occasional fragments can contain heavier intake breaths.
 - Never feed previously generated audio back into `ref_audio`: doing so causes the second half of a long passage to speed up and drift off-voice.
 - Never combine a text style prompt with a full long article: style instructions bypass auto-chunking and cause garbled or looping output on long text. Use the two-step first-sentence anchor workflow on `Ming-3.0-tts-tiny (7.9B)` instead.
-- Cross-lingual cloning: as with the rest of the family, Chinese references speaking English or Japanese perform well, whereas English or Japanese references speaking Chinese preserve timbre with a noticeable foreign accent.
+- Cross-lingual cloning: quality is asymmetric across language pairs—for example, built-in `UK_George` speaking Japanese (as well as Chinese references speaking English or Japanese) performs reliably, whereas English or Japanese references speaking Chinese preserve timbre with a noticeable foreign accent.
 
 +++
 
 ### 3.8 Built-In Preset Voice Catalog
 
-In `spoken_dialogue` or `tts` mode, omit `ref_audio` and `spk_emb` and pass `voice="<name>"` (`mlx-audio` defaults to `US_James`). The built-in Talker of `Ming-3.0-audio-tiny (9.3B)` shares the same preset catalog as `Ming-3.0-tts-0.5B`. Common voices are listed first; pass all call names verbatim without translation.
+In `spoken_dialogue` or `tts` mode, omit `ref_audio` and `spk_emb` and pass `voice="<name>"` (`mlx-audio` defaults to `US_James`). The built-in Talker of `Ming-3.0-audio-tiny (9.3B)` shares the same preset catalog as `Ming-3.0-tts-0.5B`. Pass all call names verbatim without translation.
 
-#### Common Voices
+#### English Voices
 
-| Gender | Style Category | Language / Accent | Call Name | Common Use Cases |
+| Gender | Style Category | Accent | Call Name | Common Use Cases |
 | :--- | :--- | :--- | :--- | :--- |
-| Female | General / Assistant | English (American) | `US_Emma` | Voice assistant, narration, product dialogue |
-| Male | Broadcast / Explanation | English (British) | `UK_George` | Audiobooks, formal announcements |
-| Male | General / Assistant | English (American) | `US_James` | Everyday dialogue, English reading (`mlx-audio` default) |
-| Female | General / Assistant | Chinese | `灵小柔` | Voice assistant, customer support, everyday dialogue |
-| Male | Narration / Storytelling | Chinese | `灵楷` | Documentary narration, radio, audiobooks |
-| Male | Character Voice | Chinese | `悟空` | Expressive dialogue, storytelling |
-| Male | Character Voice | Chinese | `皮六` | Commercial voiceover, commentary |
+| Female | General / Assistant | American | `US_Emma` | Voice assistant, narration, product dialogue |
+| Female | Narration / Storytelling | British | `UK_Charlotte` | Audiobooks, slower-paced narration |
+| Male | Broadcast / Explanation | British | `UK_George` | Audiobooks, formal announcements |
+| Male | General / Assistant | American | `US_James` | Everyday dialogue, English reading (`mlx-audio` default) |
 
 <details>
-<summary>Expand full shared voice catalog (additional English voice, 33 standard Chinese voices, 49 emotion-suffixed Chinese voice groups)</summary>
+<summary>Expand Chinese preset voice catalog (33 standard Chinese voices and 49 emotion-suffixed Chinese voice groups)</summary>
 
 For full upstream details, see [instructions.md](https://github.com/inclusionAI/Ming-3.0-tts/blob/main/cookbooks/instructions.md).
-
-- Additional English voice: `UK_Charlotte` (Female, British, Narration / Storytelling; suited to audiobooks and slower-paced narration).
 
 #### Standard Chinese Voices (33)
 
@@ -603,20 +598,21 @@ Pass `<base_voice>_<emotion>` verbatim in Chinese (for example, `灵惜梦_高�
 | Observed Symptom | Likely Cause | Recommended Fix |
 | :--- | :--- | :--- |
 | Asked to analyze emotion and intent on a short clip, but output is only `<language>\t<transcript>` | Default shortcut puts text before audio, so under `thinking=False` the model continues transcribing after the audio end token | Switch to `messages` with `audio` before `text` and no `system_prompt` (low-latency default), or enable `thinking=True` with `max_new_tokens=1024` (Section 3.2) |
-| Summarizing a 5-minute English meeting into another language falls back to verbatim English transcription, or returns empty under `thinking=True` | Default layout drifts into transcription on long audio, while `thinking=True` can exhaust `max_new_tokens=1024` | Use `messages` with `audio` before `text`, `thinking=False`, `max_new_tokens=512`, and `no_repeat_ngram_size=10` (Section 3.2); if thinking is required, raise `max_new_tokens` further |
-| After switching to audio-first layout, foreign short clips omit language ID or replies feel too brief | An extra Chinese `system_prompt` interferes with foreign language detection; non-thinking replies are terse by default | Remove the extra Chinese `system_prompt`; append a short bullet-point instruction to the user text if more detail is needed (Section 3.2) |
+| Summarizing a 5-minute recording falls back to verbatim transcription, or returns empty under `thinking=True` | Default layout drifts into transcription on long audio, while `thinking=True` can exhaust `max_new_tokens=1024` | Use `messages` with `audio` before `text`, `thinking=False`, `max_new_tokens=512`, and `no_repeat_ngram_size=10` (Section 3.2); if thinking is required, raise `max_new_tokens` further |
+| After switching to audio-first layout, short multilingual clips omit language ID or replies feel too brief | An extra generic `system_prompt` interferes with language detection; non-thinking replies are terse by default | Remove the extra `system_prompt`; append a short bullet-point instruction to the user text if more detail is needed (Section 3.2) |
 | `result.text` is empty under `thinking=True` and `spoken_dialogue` returns `audio=None` | Reasoning exhausted `max_new_tokens` (default `512`) before emitting `</think>` | Raise `max_new_tokens` to at least `1024` and check `finish_reason == "length" and not result.text` |
-| A two-sentence spoken Q&A answer turns into 80+ seconds of audio | No plain-speech constraint in `spoken_dialogue`, so Thinker emitted Markdown with asterisks, lists, and formulas | Add a plain-speech instruction in `system_prompt` forbidding Markdown and math symbols (Section 3.3) |
+| A two-sentence spoken Q&A answer turns into an overly long clip | No plain-speech constraint in `spoken_dialogue`, so Thinker emitted Markdown with asterisks, lists, and formulas | Add a plain-speech instruction in `system_prompt` forbidding Markdown and math symbols (Section 3.3) |
 | Passing `hotwords=[...]`, `cfg_scale=`, or `ddpm_steps=` raises no error yet changes nothing | `model.generate()` accepts `**kwargs` without forwarding them | Embed ASR vocabulary inside `text` (Section 3.4), and pass Talker parameters via `BailingModel.generate(model._get_talker(), ...)` (Section 3.6) |
 | Calling `model._get_talker().generate(..., instruct=...)` raises `TypeError` | `Talker.generate()` already constructs and passes `instruct` internally | Call the parent method `BailingModel.generate(model._get_talker(), ...)` instead |
 | Spoken reply reads `[chuckles warmly]` or `(smiling)` aloud verbatim | `system_prompt` lacked a strict whitelist, so Thinker invented unregistered tags | List the 14 official tags explicitly in `system_prompt` and forbid inventing other brackets (Section 3.5) |
-| Direct Talker call with a bound speaker embedding ignores style shifts or sounds overly sharp | Bound speaker embeddings restrict prosodic range; high-pitch Chinese JSON templates push pitch too high | Use `use_zero_spk_emb=True` with an English style prompt; if fixed-speaker nuanced control is required, switch to `Ming-3.0-tts-tiny (7.9B)` |
+| Direct Talker call with a bound speaker embedding ignores style shifts or sounds overly sharp | Bound speaker embeddings restrict prosodic range; overly high pitch settings in structured templates push pitch too high | Use `use_zero_spk_emb=True` with an English style prompt; if fixed-speaker nuanced control is required, switch to `Ming-3.0-tts-tiny (7.9B)` |
 | Reading a long article with a text style description garbles or loops near the end | Style instructions skip the ~24-unit auto-chunker and hit the single-call context ceiling | Split into short sentences externally, or use the two-step anchor workflow on `Ming-3.0-tts-tiny (7.9B)` |
 | Cloned long-form audio occasionally has loud intake breaths | Heavy breathing at individual fragment boundaries | Re-run affected fragments with a different seed, or switch to `Ming-3.0-tts-tiny (7.9B)` with gentle edge trimming and room-tone bedding |
 
 ---
 
-## Related Guides
+## Reference Audio Licenses & Related Guides
 
+- `sample-en-context.mp3`: CC0 1.0, trimmed from [File:Nicky Case Words.wav](https://commons.wikimedia.org/wiki/File:Nicky_Case_Words.wav)
 - Local deployment guide: [Ming-3.0-audio-tiny on Apple Silicon Mac (MLX-Audio) Deployment Guide](../../local-deploy/ming-3.0-audio/mac-mlx-ming-3-0-audio-tiny.ipynb)
 - Related guides in this series: [Ming-3.0-tts-tiny (7.9B) Usage & Prompting Guide](../ming-3.0-tts-tiny/ming-3-0-tts-tiny.ipynb) · [Ming-3.0-tts-0.5B Usage & Prompting Guide](../ming-3.0-tts-0.5b/ming-3-0-tts-0-5b.ipynb) · [Ming-3.0-asr-tiny (~8.6B–9B) Usage & Prompting Guide](../ming-3.0-asr-tiny/ming-3-0-asr-tiny.ipynb)

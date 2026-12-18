@@ -86,7 +86,7 @@ This guide is based on the following model and framework:
 | Breathy character voices, noise-sensitive output, or designing a new voice from scratch | Prefer `Ming-3.0-tts-tiny (7.9B)`; if you want a custom voice for long-form reading on `Ming-3.0-tts-0.5B`, transfer only a clean, non-breathy narrator reference | Design heavy breathy characters directly on `Ming-3.0-tts-0.5B`, or feed a breathy reference into it for cloning | `Ming-3.0-tts-0.5B` tends to amplify high-frequency noise on soft breathiness and trailing sighs. Switching to `Ming-3.0-tts-tiny (7.9B)` reduces this noise, while transferring a clean narrator reference to `Ming-3.0-tts-0.5B` stays stable for long-form reading |
 | Controlling emotion and style | Set `use_zero_spk_emb=True` for broad, distinct emotions (such as dramatic storytelling, anger, or high energy) | Use it for subtle suspense whispers, late-night gentle radio delivery, or dry sarcasm | At ~0.5B parameters, the model handles large prosodic swings better than delicate nuances. Pushing it toward subtle transitions or irony often sounds unnatural |
 | Controlling pauses and local vocalizations | Use standard punctuation and the 14 official case-sensitive ASCII bracket tags directly in the text (no reference audio required) | Invent custom tags like `[Pause]`, `(laughter)`, or ask the model to stress only one specific word | Unregistered tags are not in the vocabulary and word-level emphasis rules are unsupported. Custom bracket notes are often read aloud verbatim, and single-word stress rules rarely take effect |
-| Cross-lingual voice cloning | Use Chinese references to speak English or Japanese, or the built-in `UK_George` voice to speak Japanese | Use an English or Japanese reference to speak Chinese while expecting standard native Mandarin pronunciation | Cross-lingual quality is asymmetric. Using an English or Japanese reference to read Chinese usually carries a noticeable foreign accent |
+| Cross-lingual voice cloning | Use built-in `UK_George` (or other clean references) to speak Japanese or English across supported directions | Expect identical accent neutrality across every language direction (for example, English or Japanese references speaking Chinese carry a heavy accent) | Cross-lingual quality is asymmetric across language pairs; for heavier cross-lingual needs or accented target languages, `Ming-3.0-tts-tiny (7.9B)` holds up better |
 
 ### Choosing an Approach by Task
 
@@ -149,7 +149,7 @@ article = (
 ref_wav = "../../../resources/assets/ming-3.0-tts/cc0-ref-en-nicky.mp3"
 ref_txt = "Hello, my name is Nicky Case. I was born in 1994 in Singapore, and I'm now a Canadian citizen."
 
-# Matches [Example 1 / Recommended] below: default raw_text=False with full passage
+# Matches [Example 1 / Recommended] below: default raw_text=False with full passage (preview: en-lf-04-do-05b-full-auto.mp3)
 res = next(tts_05b.generate(
     article, ref_audio=ref_wav, ref_text=ref_txt, lang_code="en",
     cfg_scale=1.8, ddpm_steps=15, temperature=0.2, seed=42,
@@ -159,7 +159,7 @@ sf.write("05b_longform_auto.wav", np.array(res.audio, dtype=np.float32), res.sam
 
 | ID | Setup | Role | Preview & File | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Example 1 | Default `raw_text=False` with full passage directly | Recommended (default) | *(English audio sample pending)* | Auto-splits into ~24-unit fragments anchored to the original reference, with a clean ending (verified in Chinese on a 407-char passage at 75.88 s) |
+| Example 1 | Default `raw_text=False` with full passage directly (~207 words) | Recommended (default) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-lf-04-do-05b-full-auto.mp3"></audio><br>[en-lf-04-do-05b-full-auto.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-lf-04-do-05b-full-auto.mp3) | Complete 66.8 s output; auto-splits into ~24-word fragments anchored to the original reference, with stable timbre and a clean ending |
 
 Avoid two failure modes:
 
@@ -190,30 +190,30 @@ def pad_with_roomtone(x: np.ndarray, sr: int = 44100, pad_ms: int = 300, peak_db
     tail = rng.standard_normal(pad_n).astype(np.float32) * quiet
     return np.concatenate([lead, x, tail]).astype(np.float32)
 
-# Matches [Example 2B / Recommended] below: 44.1 kHz reference with matched room-tone padding
-# Matches [Example 3 / Recommended] below: clean calm narrator crafted on Ming-3.0-tts-tiny (7.9B) fed to Ming-3.0-tts-0.5B
+# Matches [Example 2B / Recommended] below: 44.1 kHz reference with matched room-tone padding (preview: en-ref-04-do-05b-roomtone-pad.mp3)
+# Matches [Example 3 / Recommended] below: clean calm narrator crafted on Ming-3.0-tts-tiny (7.9B) fed to Ming-3.0-tts-0.5B (preview: en-craft-02-do-tiny-narrator-to-05b.mp3)
 # res_transfer = next(tts_05b.generate(article, ref_audio="tiny_narrator_clean.wav", ref_text=narrator_txt, lang_code="en", cfg_scale=1.8, ddpm_steps=20, temperature=0.25, seed=42))
 ```
 
 | ID | Setup | Role | Preview & File | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Example 2A | Reference padded with 300 ms of pure digital zeros (long passage) | Baseline (avoid) | *(English audio sample pending)* | Pure zeros at the tail enter continuation history and increase audible noise |
-| Example 2B | Reference padded with 300 ms of matched natural room tone (long passage) | Recommended (better) | *(English audio sample pending)* | Cleaner voice texture and more stable timbre |
-| Example 3 | Clean calm male narrator crafted on `Ming-3.0-tts-tiny (7.9B)` fed into `Ming-3.0-tts-0.5B` for long-form reading | Recommended (cross-model) | *(English audio sample pending)* | Clean, non-breathy references transfer reliably across models |
+| Example 2A | Reference padded with 300 ms of pure digital zeros (~134-word passage) | Baseline (avoid) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-ref-04-dont-05b-zero-pad.mp3"></audio><br>[en-ref-04-dont-05b-zero-pad.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-ref-04-dont-05b-zero-pad.mp3) | Pure zeros at the tail enter continuation history, reducing reference consistency and raising noise risk on sources with natural room tone (39.0 s) |
+| Example 2B | Reference padded with 300 ms of matched natural room tone (~134-word passage) | Recommended (better) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-ref-04-do-05b-roomtone-pad.mp3"></audio><br>[en-ref-04-do-05b-roomtone-pad.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-ref-04-do-05b-roomtone-pad.mp3) | Matched room tone keeps continuation edges smooth with higher timbre consistency (40.6 s) |
+| Example 3 | Clean calm male narrator crafted on `Ming-3.0-tts-tiny (7.9B)` fed into `Ming-3.0-tts-0.5B` for long-form reading (~134 words) | Recommended (cross-model) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-craft-02-do-tiny-narrator-to-05b.mp3"></audio><br>[en-craft-02-do-tiny-narrator-to-05b.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-craft-02-do-tiny-narrator-to-05b.mp3) | Clean, non-breathy narrator reference transfers reliably across models with strong timbre stability across 44.5 s |
 
 +++
 
 ### 3.5 Cross-Lingual Cloning and Model Boundaries
 
-- Chinese references speaking English or Japanese, as well as the built-in British English voice `UK_George` speaking Japanese (`lang_code="ja"`), perform reliably.
-- English or Japanese references speaking Chinese carry a heavy accent on `Ming-3.0-tts-0.5B`. If you need non-Chinese references to speak Chinese, switch to `Ming-3.0-tts-tiny (7.9B)`.
-- `Ming-3.0-tts-0.5B` does not support Cantonese, Sichuanese, or multi-speaker podcast dialogue.
+- The built-in British English voice `UK_George` speaking Japanese (`lang_code="ja"`), as well as Chinese references speaking English or Japanese, perform reliably.
+- Cross-lingual quality is asymmetric across language pairs (for instance, English or Japanese references speaking Chinese carry a heavy accent on `Ming-3.0-tts-0.5B`); for broader cross-lingual workloads, switch to `Ming-3.0-tts-tiny (7.9B)`.
+- `Ming-3.0-tts-0.5B` does not support regional Chinese dialects or multi-speaker podcast dialogue.
 
 +++
 
 ### 3.6 Built-In Preset Voice Catalog
 
-`Ming-3.0-tts-0.5B` includes built-in English and Chinese preset voices (pass `voice="<name>"` without reference audio; pass call names verbatim without translating or modifying them). Official documentation recommends starting with `US_Emma`, `UK_George`, `灵小柔`, or `灵楷`. For full upstream details, see [instructions.md](https://github.com/inclusionAI/Ming-3.0-tts/blob/main/cookbooks/instructions.md).
+`Ming-3.0-tts-0.5B` includes built-in English and Chinese preset voices (pass `voice="<name>"` without reference audio; pass call names verbatim without translating or modifying them). For full upstream details, see [instructions.md](https://github.com/inclusionAI/Ming-3.0-tts/blob/main/cookbooks/instructions.md).
 
 #### English Voices
 
@@ -226,7 +226,8 @@ def pad_with_roomtone(x: np.ndarray, sr: int = 44100, pad_ms: int = 300, peak_db
 
 Note: the first three appear in the official catalog; `US_James` is available in `mlx-audio` examples and runtime calls.
 
-#### Standard Chinese Voices (33)
+<details>
+<summary>Expand standard Chinese preset voices (33 voices, grouped by gender and style)</summary>
 
 Pass these call names verbatim in Chinese.
 
@@ -272,6 +273,8 @@ Pass these call names verbatim in Chinese.
 | Character Voice | `灵朗` | Deep timbre, steady pace | Character voice acting, voice messages, audio drama |
 | Character Voice | `悟空` | Wide prosodic range, varied rhythm | Storytelling, animation narration, audio fiction |
 | Character Voice | `皮六` | Bright crisp timbre, strong rhythmic punch | Commercial voiceover, plot-twist commentary, trailers |
+
+</details>
 
 <details>
 <summary>Expand all 49 Chinese voice groups with emotion suffixes (197 call names total, grouped by gender and style)</summary>
@@ -361,7 +364,7 @@ These names are taken from the upstream catalog without gender or style annotati
 | Manually split paragraphs sound metallic or electronic near the end of each chunk | Individual chunks are too long (over ~100 words/characters) | Remove manual long-chunk splitting and rely on default `raw_text=False` (~24-unit auto-chunking) |
 | Cloned output has sporadic noise, or breathy voices sound rough | Clipped reference audio, pure digital zeros padded onto the tail, or breathy material beyond the lightweight model's clean range | Remove clipping and replace zero-padding with natural room tone (or keep tight-cropped); switch to `Ming-3.0-tts-tiny (7.9B)` for breathy or quality-critical tasks |
 | Subtle suspense or gentle delivery sounds unnatural | Expression boundary of the ~0.5B dense parameter size | Switch to `Ming-3.0-tts-tiny (7.9B)` |
-| English reference speaking Chinese has a heavy foreign accent | Asymmetric cross-lingual transfer, amplified on the smaller model | Use a native Mandarin reference or switch to `Ming-3.0-tts-tiny (7.9B)` |
+| Cross-lingual transfer carries a noticeable foreign accent in some directions | Asymmetric cross-lingual transfer, amplified on the smaller model | Use a native-language reference for the target language or switch to `Ming-3.0-tts-tiny (7.9B)` |
 | Bracketed stage directions are spoken aloud verbatim | Unregistered tags (such as `[Pause]` or `(laughter)`) were used | Stick strictly to the 14 official case-sensitive ASCII bracket tags listed in Section 3.2 |
 
 ---
