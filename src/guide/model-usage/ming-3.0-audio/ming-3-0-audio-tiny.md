@@ -164,15 +164,15 @@ The fastest and cleanest fix is to pass explicit `messages` with audio first and
 - Control output length on demand: audio-first non-thinking replies are concise by default. If you want itemized detail, append a brief instruction at the end of the user prompt (such as `"Cover each requested aspect in concise bullet points without omitting items"`), which roughly doubles output length and latency. Reserve `thinking=True` (with `max_new_tokens >= 1024`) for tasks that genuinely require multi-step reasoning.
 
 ```{code-cell}
-# Purpose: Compare three call patterns on a short English clip (and a 5-minute meeting recording):
+# Purpose: Compare three call patterns on a short French clip (and a 5-minute English meeting recording):
 #          1) Baseline: default model.generate(audio, text=...) (text before audio, thinking=False);
 #          2) Recommended (low latency): explicit messages with audio before text, thinking=False, no system_prompt;
 #          3) Optional (deep reasoning): thinking=True with max_new_tokens=1024.
-# Focus: Putting audio before text eliminates "<lang>\t<transcript>" fallback without rewriting the prompt while keeping latency low.
-short_clip = "../../../resources/assets/ming-3.0-tts/en-whisper-female-v2.mp3"
-prompt_short = "Identify the language of this audio clip, and analyze the speaker's tone, vocal delivery, and intent."
+# Focus: Putting audio before text eliminates "<lang>\t<transcript>" fallback on short multilingual clips without rewriting the prompt.
+short_clip = "../../../resources/assets/model-usage/ming-3.0-speech/en-vc-05-cross-en2fr.mp3"
+prompt_short = "Identify the language of this audio clip, and analyze the speaker's tone, emotion, and intent."
 
-# Matches [Example 1A / Baseline] below: default shortcut (text before audio), prone to transcription fallback
+# Matches [Example 1A / Baseline] below: default shortcut (text before audio), falls back to "French\tle ferry du matin..."
 res_short_base = model.generate(
     short_clip,
     task="audio_understanding",
@@ -213,13 +213,13 @@ res_short_think = model.generate(
 )
 print("[Short clip optional - thinking]", res_short_think.text[:200])
 
-# For summarizing a 5-minute recording, put audio before text as well (low latency and avoids thinking truncation):
+# For summarizing a 5-minute recording, put audio before text as well (clean stop and avoids thinking overhead):
 # res_long_fast = model.generate(
 #     messages=[{
 #         "role": "user",
 #         "content": [
 #             {"type": "audio", "audio": "meeting_300s.mp3"},
-#             {"type": "text", "text": "Summarize the main topics, speaker roles, key figures, and conclusions of this recording in concise bullet points."},
+#             {"type": "text", "text": "Summarize the main topics, speaker roles, key figures, and conclusions of this recording in concise bullet points in English."},
 #         ],
 #     }],
 #     task="audio_understanding",
@@ -231,11 +231,11 @@ print("[Short clip optional - thinking]", res_short_think.text[:200])
 
 | ID | Scenario & Call Pattern | Role | Typical Output Behavior |
 | :--- | :--- | :--- | :--- |
-| Example 1A | Short 2–4 s clip with default shortcut (`text` before `audio`, `thinking=False`) | Baseline (prone to transcription fallback) | Frequently falls back to `<language>\t<transcript>` verbatim transcription, dropping tone and intent analysis |
-| Example 1B | Short 2–4 s clip via `messages` (`audio` before `text`, `thinking=False`, no `system_prompt`) | Recommended (low latency, reliable) | Returns complete language identification, tone/vocal-delivery analysis, and speaker intent directly at low latency |
-| Example 1C | Short 2–4 s clip with `thinking=True`, `max_new_tokens=1024` | Optional (for deeper reasoning) | More elaborate analysis, but latency is roughly 4× higher than the low-latency setup |
-| Example 1D | 5-minute English meeting summarized into bullet points (default shortcut, `thinking=False`) | Baseline (prone to transcription fallback) | Frequently outputs hundreds of words of verbatim transcript until hitting `max_new_tokens` |
-| Example 1E | 5-minute English meeting summarized into bullet points (`messages` audio before text, `thinking=False`, `no_repeat_ngram_size=10`) | Recommended (low latency, avoids empty output) | Produces a structured summary reliably without risking `thinking=True` exhausting 1024 tokens and returning empty text |
+| Example 1A | Short French clip (`en-vc-05-cross-en2fr.mp3`) with default shortcut (`text` before `audio`, `thinking=False`) | Baseline (transcription fallback) | Outputs `French\tle ferry du matin part à sept heures précises alors prenez un manteau chaud avant d'aller au quai` directly in 0.36 s, dropping all tone, emotion, and intent analysis |
+| Example 1B | Short French clip via `messages` (`audio` before `text`, `thinking=False`, no `system_prompt`) | Recommended (low latency, reliable) | Returns complete language identification, calm/informative tone, neutral practical emotion, and ferry-departure intent in 1.79 s |
+| Example 1C | Short French clip with `thinking=True`, `max_new_tokens=1024` | Optional (for deeper reasoning) | Similar analysis at higher latency (3.05 s on this clip; ~3–4× slower on short English whisper clips such as `en-whisper-female-v2.mp3`: 3.59 s vs 0.96 s) |
+| Example 1D | 5-minute English meeting summarized into bullet points (default shortcut, `thinking=False`, `max_new_tokens=512`) | Baseline (truncation / fallback risk) | Hits `finish_reason="length"` at 7.13 s (and on cross-lingual summary prompts frequently falls back to verbatim transcription) |
+| Example 1E | 5-minute English meeting summarized into bullet points (`messages` audio before text, `thinking=False`, `no_repeat_ngram_size=10`) | Recommended (low latency, clean stop) | Completes cleanly (`finish_reason="stop"`) in 6.14 s with structured bullet points, faster than `thinking=True` (9.87 s) without risking empty output |
 
 +++
 
@@ -244,23 +244,23 @@ print("[Short clip optional - thinking]", res_short_think.text[:200])
 When `thinking=True` is enabled, Thinker's internal reasoning and its final answer share the same `max_new_tokens` budget. Handle two details when answering spoken reasoning questions:
 
 - Allocate enough tokens and check for empty output: if reasoning uses up `max_new_tokens` before emitting `</think>`, `mlx-audio` returns an empty `result.text`, and `spoken_dialogue` skips Talker completely (`result.audio` is `None`). Set `max_new_tokens` to at least `1024`, keep `temperature=0.0` for numerical reasoning, and check `finish_reason == "length" and not result.text` in application code.
-- Enforce plain spoken output for voice replies: without formatting guidance, Thinker under `thinking=True` often outputs `**bold**` headings, numbered lists, `=`, and `%` symbols. Passing that Markdown directly to Talker stretches a brief answer past 80 seconds. Instructing Thinker in `system_prompt` to answer in one or two plain spoken sentences without Markdown or math symbols keeps spoken replies short and natural.
+- Enforce plain spoken output and spelled-out amounts for voice replies: without formatting guidance, Thinker under `thinking=True` often outputs `**bold**` headings, bullet lists, `$`, and `%` symbols. Passing that Markdown directly to Talker stretches a brief answer to 80 seconds, and currency digits like `$190` or `$171` can be misread as `"one hundred dollars"`. Instructing Thinker in `system_prompt` to reply in two short plain spoken sentences and spell out dollar amounts in words keeps spoken replies concise and accurate. (For short math reasoning under `thinking=True`, leave `no_repeat_ngram_size=0` so arithmetic self-checking is not disrupted when repeating an equation.)
 
 To compare multiple clips or run multi-turn voice Q&A, organize turns in `messages` (and choose `task="audio_understanding"` or `task="speech_to_text"` whenever you do not need spoken output, keeping Talker unloaded).
 
 ```{code-cell}
 # Purpose: Demonstrate two workflows:
-#          1) Spoken math Q&A with thinking=True: unformatted Markdown reply (long speech) vs plain-speech system_prompt (concise reply);
+#          1) Spoken math Q&A with thinking=True: unformatted Markdown reply (80.0 s) vs plain-speech system_prompt (10.6 s);
 #          2) Multi-audio comparison via messages without loading Talker.
-# Focus: Check finish_reason and empty result.text when thinking=True, and compare speech duration with and without plain-speech constraints.
-math_q = "en_input_math_q.mp3"  # Spoken math question: 3 books ($85, $75, $60), $30 off over $200, then 10% off
+# Focus: Check finish_reason and empty result.text when thinking=True, and spell out dollar amounts in words so Talker reads numbers accurately.
+math_q = "../../../resources/assets/model-usage/ming-3.0-speech/en-audio-02-input-math-q.mp3"
 
-# Matches [Example 2A / Baseline] below: no plain-speech constraint, so Markdown equations produce overly long audio
+# Matches [Example 2A / Baseline] below: no plain-speech constraint, so Markdown equations stretch speech to 80.0 s
 res_md = model.generate(
     math_q,
     task="spoken_dialogue",
     thinking=True,
-    max_new_tokens=512,
+    max_new_tokens=1024,
     temperature=0.0,
     voice="US_Emma",
     seed=42,
@@ -268,14 +268,17 @@ res_md = model.generate(
 if res_md.audio is not None:
     sf.write(OUT_DIR / "audio_02_dont_markdown.wav", np.array(res_md.audio, dtype=np.float32), res_md.sample_rate)
 
-# Matches [Example 2B / Recommended] below: max_new_tokens=1024 + plain-speech system_prompt
+# Matches [Example 2B / Recommended] below: max_new_tokens=1024 + plain-speech system_prompt with spelled-out currency
 res_clean = model.generate(
     math_q,
     task="spoken_dialogue",
     thinking=True,
     max_new_tokens=1024,
     temperature=0.0,
-    system_prompt="Give the final steps and answer in plain spoken English within two sentences. Do not use Markdown, asterisks, numbered lists, or math symbols.",
+    system_prompt=(
+        "Reply in plain spoken English in two short sentences, without Markdown or bullet points. "
+        "Spell out dollar amounts in words without using currency symbols."
+    ),
     voice="US_Emma",
     seed=42,
 )
@@ -304,14 +307,14 @@ res_cmp = model.generate(
 print("\n[Multi-audio comparison]", res_cmp.text[:220])
 ```
 
-Spoken math question preview (a bookstore offers \$30 off orders over \$200, followed by an extra 10% discount; three books cost \$85, \$75, and \$60—how much is the final total?):
+Spoken math question preview (a bookstore offers \$30 off orders over \$200, followed by an extra 10% discount; three books cost \$85, \$75, and \$60—how much is the final total? 17.05 s):
 
-*(English audio sample pending)*
+<audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-audio-02-input-math-q.mp3"></audio><br>[en-audio-02-input-math-q.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-audio-02-input-math-q.mp3)
 
 | ID | Setup | Role | Preview & File | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Example 2A | `thinking=True`, no plain-speech format constraint | Baseline (format inflates audio) | *(English audio sample pending)* | Thinker outputs Markdown with asterisks, numbering, and equations; Talker reads formatting and symbols verbatim, stretching a short answer into a long clip |
-| Example 2B | `thinking=True`, `max_new_tokens=1024`, plain-speech `system_prompt` | Recommended (better) | *(English audio sample pending)* | Reasoning runs silently in `result.reasoning`, and Talker speaks the 220 → 190 → 171 steps concisely in two sentences |
+| Example 2A | `thinking=True`, no plain-speech format constraint | Baseline (format inflates audio) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-audio-02-dont-markdown-reply.mp3"></audio><br>[en-audio-02-dont-markdown-reply.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-audio-02-dont-markdown-reply.mp3) | Thinker outputs Markdown (`**Step 1**`, bullet dashes, `$`, `−`, `%`); Talker reads formatting step by step, stretching the answer to 80.0 s |
+| Example 2B | `thinking=True`, `max_new_tokens=1024`, plain-speech `system_prompt` (numbers spelled out) | Recommended (better) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-audio-02-do-thinking-reply.mp3"></audio><br>[en-audio-02-do-thinking-reply.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-audio-02-do-thinking-reply.mp3) | Reasoning runs silently in `result.reasoning`, and Talker speaks the 220 → 190 → 171 steps cleanly in 10.6 s with exact spoken numbers |
 
 +++
 
@@ -376,17 +379,17 @@ res_bad_tag = model.generate(
 sf.write(OUT_DIR / "audio_01_dont_bracket.wav", np.array(res_bad_tag.audio, dtype=np.float32), res_bad_tag.sample_rate)
 print("[No-whitelist text]", res_bad_tag.text)
 
-# Matches [Example 3B / Recommended] below: explicit 14-tag whitelist forbidding invented brackets
+# Matches [Example 3B / Recommended] below: explicit 14-tag whitelist forbidding invented brackets (en-audio-01-do-en-whitelist.mp3)
 sys_en_ok = (
-    "You are a friendly science explainer. Answer in two short spoken English sentences. "
-    "Use standard commas, periods, and ellipses for pauses, and you may pick 1 to 2 tags ONLY from this exact list "
-    "(never invent any other brackets or stage directions): "
+    "You are a warm, lively science explainer. Answer in two short spoken English sentences. "
+    "Use standard punctuation for pauses, and naturally include 1 or 2 expressive tags (such as [Surprise-oh], [Laughter], or [Uhm]) "
+    "ONLY from this exact 14-tag whitelist (never invent any other bracketed text or stage directions): "
     "[Breathing], [Cough], [Sigh], [Laughter], [Uhm], [Surprise-ah], [Surprise-oh], "
     "[Dissatisfaction-hnn], [Confirmation-en], [Question-ei], [Question-ah], [Question-en], [Question-oh], [Question-huh]."
 )
 res_ok_tag = model.generate(
     question_wav, task="spoken_dialogue", system_prompt=sys_en_ok,
-    voice="US_Emma", max_new_tokens=160, seed=42,
+    voice="US_Emma", max_new_tokens=160, temperature=0.0, seed=42,
 )
 sf.write(OUT_DIR / "audio_01_do_whitelist.wav", np.array(res_ok_tag.audio, dtype=np.float32), res_ok_tag.sample_rate)
 print("[14-tag whitelist text]", res_ok_tag.text)
@@ -395,7 +398,7 @@ print("[14-tag whitelist text]", res_ok_tag.text)
 | ID | Setup | Role | Preview & File | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | Example 3A | Open-ended English `system_prompt` without whitelist | Baseline (avoid) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/audio-01-dont-en-bracket-leak.mp3"></audio><br>[audio-01-dont-en-bracket-leak.mp3](../../../resources/assets/model-usage/ming-3.0-speech/audio-01-dont-en-bracket-leak.mp3) | Model invents `[chuckles warmly]` and `[pauses dramatically]` and speaks the bracket text aloud verbatim |
-| Example 3B | Explicit 14-tag whitelist `system_prompt` | Recommended (better) | *(English audio sample pending)* | Constrains Thinker to official tags without leaking invented stage directions |
+| Example 3B | Explicit 14-tag whitelist `system_prompt` (`US_Emma`) | Recommended (better) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-audio-01-do-en-whitelist.mp3"></audio><br>[en-audio-01-do-en-whitelist.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-audio-01-do-en-whitelist.mp3) | Emits `[Question-oh]` and `[Laughter]` cleanly in 9.8 s with zero invented brackets or spoken stage directions |
 
 +++
 
@@ -437,18 +440,18 @@ r_bound = next(BailingModel.generate(
 ))
 sf.write(OUT_DIR / "audio_03_dont_bound.wav", np.array(r_bound.audio, dtype=np.float32), r_bound.sample_rate)
 
-# Matches [Example 4B / Recommended] below: use_zero_spk_emb=True frees up prosodic variation
+# Matches [Example 4B / Recommended] below: use_zero_spk_emb=True frees up prosodic variation (en-audio-03-do-talker-zero-en.mp3)
 r_zero = next(BailingModel.generate(
     talker, text=demo_text, instruct=inst_en, use_zero_spk_emb=True,
-    cfg_scale=2.0, ddpm_steps=20, temperature=0.3, seed=42,
+    cfg_scale=2.0, ddpm_steps=20, temperature=0.3, seed=23,
 ))
 sf.write(OUT_DIR / "audio_03_do_zero.wav", np.array(r_zero.audio, dtype=np.float32), r_zero.sample_rate)
 ```
 
 | ID | Setup | Role | Preview & File | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Example 4A | Bound preset speaker embedding + English style prompt | Baseline (constrained prosody) | *(English audio sample pending)* | Speaker embedding pulls delivery back toward flat reading with limited pauses and stress |
-| Example 4B | `use_zero_spk_emb=True` + English style prompt | Recommended (better) | *(English audio sample pending)* | Wider pitch range and clearer suspense pauses under the same style prompt |
+| Example 4A | Bound preset speaker embedding (`US_Emma`) + English style prompt | Baseline (constrained prosody) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-audio-03-dont-talker-bound.mp3"></audio><br>[en-audio-03-dont-talker-bound.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-audio-03-dont-talker-bound.mp3) | Speaker embedding keeps delivery steady and compact (6.9 s), with minimal pauses and narrow dynamic range |
+| Example 4B | `use_zero_spk_emb=True` + English style prompt | Recommended (better) | <audio controls preload="metadata" src="https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/model-usage/ming-3.0-speech/en-audio-03-do-talker-zero-en.mp3"></audio><br>[en-audio-03-do-talker-zero-en.mp3](../../../resources/assets/model-usage/ming-3.0-speech/en-audio-03-do-talker-zero-en.mp3) | Slower suspenseful pacing (8.1 s) with noticeably longer dramatic pauses and roughly 2× wider dynamic range |
 
 +++
 
