@@ -727,6 +727,9 @@ Benchmark summary (Apple M5 Pro 48 GB, mean of 3 warm runs, 44.1 kHz output):
 
 ### Step 5: Advanced Voice Creation & Control Techniques
 
+> [!TIP]
+> For hardware-agnostic prosody control, prompt writing, paralinguistic tags, stable long-form synthesis, and Do's / Don'ts, see the dedicated usage guides: [Ming-3.0-tts-tiny (7.9B) Usage & Prompting Guide](../../model-usage/ming-3.0-tts-tiny/ming-3-0-tts-tiny.ipynb) and [Ming-3.0-tts-0.5B Usage & Prompting Guide](../../model-usage/ming-3.0-tts-0.5b/ming-3-0-tts-0-5b.ipynb).
+
 Combining `Ming-3.0-tts-tiny`'s native MLX CAMPPlus speaker encoder (192-D vectors), the 7.9B MoE backbone's natural-language style control, and AudioVAE's acoustic continuation opens up four voice-creation workflows. For non-human or heavily stylized textures outside a neural human-voice model's range (such as metallic robots, vintage narrowband radio, or pitch-shifted forest sprites), you can generate a base voice, apply `ffmpeg` DSP effects, and feed the processed clip back into `task="seed"` to fix and reuse that texture on new lines.
 
 | Goal | Recommended Workflow | Vocal Behavior |

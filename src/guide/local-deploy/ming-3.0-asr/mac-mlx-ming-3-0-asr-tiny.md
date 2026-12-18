@@ -54,6 +54,9 @@ limitations under the License.
 > [!NOTE]
 > GitHub's web viewer strips inline `<audio>` players inside `.ipynb` files. To play all embedded audio samples directly in the browser, open this guide in [nbviewer](https://nbviewer.org/github/inclusionAI/ling-cookbook/blob/main/guide/local-deploy/ming-3.0-asr/mac-mlx-ming-3-0-asr-tiny.ipynb) or run it locally in JupyterLab.
 
+> [!TIP]
+> If you have already completed deployment and want guidance on vocabulary lists for proper nouns, long-audio chunked transcription, dialect parameters, and input pitfalls, see the [Ming-3.0-asr-tiny (~8.6B–9B) Usage & Prompting Guide](../../model-usage/ming-3.0-asr-tiny/ming-3-0-asr-tiny.ipynb).
+
 Ming-3.0-asr-tiny is an open-source speech recognition model combining a Whisper audio encoder with a 7.9B-total / 1.3B-active MoE language backbone (roughly 8.6B–9B total parameters). It supports automatic English/Chinese language identification, Chinese dialect transcription, and vocabulary-guided Context ASR.
 
 This guide shows how to run BF16, 8-bit, and 4-bit quantized `Ming-3.0-asr-tiny` locally on Apple Silicon Macs using `mlx-audio`, with no dependency on PyTorch, FLA, or remote model code.
