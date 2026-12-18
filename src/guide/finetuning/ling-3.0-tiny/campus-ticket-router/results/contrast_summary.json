@@ -1,0 +1,15 @@
+{
+  "pairs": 15,
+  "base": {
+    "correct": 12,
+    "accuracy": 0.4,
+    "both_correct": 2,
+    "same_choice": 5
+  },
+  "tuned": {
+    "correct": 24,
+    "accuracy": 0.8,
+    "both_correct": 9,
+    "same_choice": 3
+  }
+}
