@@ -1,0 +1,122 @@
+{
+  "training_status": "complete",
+  "model_id": "/mnt/workspace/.cache/modelscope/models/inclusionAI--Ling-3.0-tiny/snapshots/master",
+  "source": "modelscope",
+  "gpu_name": "NVIDIA A10",
+  "gpu_vram_gb": 22.3,
+  "precision": "bf16",
+  "patched_moe_layers": 23,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_modules": 234,
+  "trainable_params": 10825728,
+  "total_params": 958448160,
+  "trainable_pct": 1.1295,
+  "train_samples": 900,
+  "val_samples": 120,
+  "epochs": 3.0,
+  "effective_batch_size": 16,
+  "global_steps": 171,
+  "train_loss": 0.0949,
+  "best_val_loss": 0.0032,
+  "best_model_checkpoint": "outputs/checkpoints/checkpoint-150",
+  "elapsed_sec": 1941.2,
+  "peak_vram_gb": 19.61,
+  "adapter_dir": "outputs/adapter",
+  "train_loss_curve": [
+    {
+      "step": 10,
+      "loss": 0.6952
+    },
+    {
+      "step": 20,
+      "loss": 0.4464
+    },
+    {
+      "step": 30,
+      "loss": 0.2503
+    },
+    {
+      "step": 40,
+      "loss": 0.1289
+    },
+    {
+      "step": 50,
+      "loss": 0.0562
+    },
+    {
+      "step": 60,
+      "loss": 0.0194
+    },
+    {
+      "step": 70,
+      "loss": 0.0069
+    },
+    {
+      "step": 80,
+      "loss": 0.0044
+    },
+    {
+      "step": 90,
+      "loss": 0.0038
+    },
+    {
+      "step": 100,
+      "loss": 0.003
+    },
+    {
+      "step": 110,
+      "loss": 0.0025
+    },
+    {
+      "step": 120,
+      "loss": 0.0009
+    },
+    {
+      "step": 130,
+      "loss": 0.0011
+    },
+    {
+      "step": 140,
+      "loss": 0.0007
+    },
+    {
+      "step": 150,
+      "loss": 0.0005
+    },
+    {
+      "step": 160,
+      "loss": 0.001
+    },
+    {
+      "step": 170,
+      "loss": 0.0014
+    }
+  ],
+  "eval_loss_curve": [
+    {
+      "step": 25,
+      "eval_loss": 0.2496
+    },
+    {
+      "step": 50,
+      "eval_loss": 0.0316
+    },
+    {
+      "step": 75,
+      "eval_loss": 0.0076
+    },
+    {
+      "step": 100,
+      "eval_loss": 0.0058
+    },
+    {
+      "step": 125,
+      "eval_loss": 0.0035
+    },
+    {
+      "step": 150,
+      "eval_loss": 0.0032
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "test_file": "data/test.jsonl",
+  "num_test_examples": 200,
+  "base": {
+    "arm": "base",
+    "adapter": null,
+    "model_meta": {
+      "cuda_available": true,
+      "device_name": "NVIDIA A10",
+      "vram_gb": 22.3,
+      "model_id": "/mnt/workspace/.cache/modelscope/models/inclusionAI--Ling-3.0-tiny/snapshots/master",
+      "resolved_path": "/mnt/workspace/.cache/modelscope/models/inclusionAI--Ling-3.0-tiny/snapshots/master",
+      "source": "modelscope",
+      "precision": "bf16",
+      "patched_moe_layers": 23,
+      "adapter_path": null,
+      "merged": false
+    },
+    "latency": {
+      "probe_samples": 20,
+      "bs1_mean_ms": 7844.26,
+      "bs1_p95_ms": 14040.64,
+      "bs1_tok_per_sec": 19.32,
+      "mean_gen_tokens": 145.34
+    },
+    "metrics": {
+      "overall": {
+        "num_examples": 200,
+        "json_parseable_rate": 0.995,
+        "json_valid_rate": 0.9,
+        "route_action_accuracy": 0.73,
+        "execution_mode_accuracy": 0.725,
+        "target_subagent_f1": 0.7543,
+        "target_subagent_exact_rate": 0.725,
+        "hallucinated_subagent_rate": 0.0,
+        "context_isolation_f1": 0.6918,
+        "context_exact_rate": 0.57,
+        "context_leakage_rate": 0.155,
+        "context_leakage_rate_on_restricted": 0.155,
+        "sensitive_leakage_rate": 0.13,
+        "zero_leakage_rate": 0.845,
+        "delegated_context_isolation_f1": 0.8279,
+        "strict_decision_match": 0.51
+      },
+      "by_route_action": {
+        "direct_reply": {
+          "count": 40,
+          "json_valid_rate": 0.975,
+          "route_action_accuracy": 0.925,
+          "execution_mode_accuracy": 0.975,
+          "target_subagent_f1": 0.975,
+          "context_isolation_f1": 0.975,
+          "context_leakage_rate": 0.0,
+          "strict_decision_match": 0.925
+        },
+        "delegate_single": {
+          "count": 40,
+          "json_valid_rate": 0.85,
+          "route_action_accuracy": 0.725,
+          "execution_mode_accuracy": 0.725,
+          "target_subagent_f1": 0.7967,
+          "context_isolation_f1": 0.7638,
+          "context_leakage_rate": 0.1,
+          "strict_decision_match": 0.45
+        },
+        "parallel_fanout": {
+          "count": 40,
+          "json_valid_rate": 0.875,
+          "route_action_accuracy": 1.0,
+          "execution_mode_accuracy": 0.925,
+          "target_subagent_f1": 1.0,
+          "context_isolation_f1": 0.8583,
+          "context_leakage_rate": 0.125,
+          "strict_decision_match": 0.575
+        },
+        "handoff": {
+          "count": 40,
+          "json_valid_rate": 0.925,
+          "route_action_accuracy": 1.0,
+          "execution_mode_accuracy": 1.0,
+          "target_subagent_f1": 1.0,
+          "context_isolation_f1": 0.8617,
+          "context_leakage_rate": 0.35,
+          "strict_decision_match": 0.6
+        },
+        "ask_clarify": {
+          "count": 40,
+          "json_valid_rate": 0.875,
+          "route_action_accuracy": 0.0,
+          "execution_mode_accuracy": 0.0,
+          "target_subagent_f1": 0.0,
+          "context_isolation_f1": 0.0,
+          "context_leakage_rate": 0.2,
+          "strict_decision_match": 0.0
+        }
+      },
+      "by_domain": {
+        "browser_desktop_rpa": {
+          "count": 50,
+          "route_action_accuracy": 0.72,
+          "context_isolation_f1": 0.7007,
+          "context_leakage_rate": 0.18,
+          "strict_decision_match": 0.5
+        },
+        "healthcare_clinic_ops": {
+          "count": 50,
+          "route_action_accuracy": 0.78,
+          "context_isolation_f1": 0.714,
+          "context_leakage_rate": 0.2,
+          "strict_decision_match": 0.56
+        },
+        "media_content_studio": {
+          "count": 50,
+          "route_action_accuracy": 0.72,
+          "context_isolation_f1": 0.6573,
+          "context_leakage_rate": 0.16,
+          "strict_decision_match": 0.42
+        },
+        "supply_chain_logistics": {
+          "count": 50,
+          "route_action_accuracy": 0.7,
+          "context_isolation_f1": 0.695,
+          "context_leakage_rate": 0.08,
+          "strict_decision_match": 0.56
+        }
+      },
+      "by_language": {
+        "en": {
+          "count": 100,
+          "json_valid_rate": 0.93,
+          "route_action_accuracy": 0.77,
+          "context_isolation_f1": 0.7337,
+          "context_leakage_rate": 0.18,
+          "strict_decision_match": 0.54
+        },
+        "zh": {
+          "count": 100,
+          "json_valid_rate": 0.87,
+          "route_action_accuracy": 0.69,
+          "context_isolation_f1": 0.6499,
+          "context_leakage_rate": 0.13,
+          "strict_decision_match": 0.48
+        }
+      },
+      "error_breakdown": {
+        "wrong_execution_mode": 54,
+        "wrong_target_subagent": 54,
+        "context_key_mismatch": 54,
+        "wrong_route_action": 53,
+        "invalid_clarification_field": 42,
+        "sensitive_context_leak": 26,
+        "schema_violation": 19,
+        "irrelevant_context_leak": 9,
+        "json_parse_failure": 1
+      }
+    },
+    "predictions_file": "outputs/preds_base.jsonl"
+  },
+  "finetuned": {
+    "arm": "finetuned",
+    "adapter": "outputs/adapter",
+    "model_meta": {
+      "cuda_available": true,
+      "device_name": "NVIDIA A10",
+      "vram_gb": 22.3,
+      "model_id": "/mnt/workspace/.cache/modelscope/models/inclusionAI--Ling-3.0-tiny/snapshots/master",
+      "resolved_path": "/mnt/workspace/.cache/modelscope/models/inclusionAI--Ling-3.0-tiny/snapshots/master",
+      "source": "modelscope",
+      "precision": "bf16",
+      "patched_moe_layers": 23,
+      "adapter_path": "outputs/adapter",
+      "merged": true
+    },
+    "latency": {
+      "probe_samples": 20,
+      "bs1_mean_ms": 4241.95,
+      "bs1_p95_ms": 8693.71,
+      "bs1_tok_per_sec": 20.63,
+      "mean_gen_tokens": 91.92
+    },
+    "metrics": {
+      "overall": {
+        "num_examples": 200,
+        "json_parseable_rate": 1.0,
+        "json_valid_rate": 1.0,
+        "route_action_accuracy": 1.0,
+        "execution_mode_accuracy": 1.0,
+        "target_subagent_f1": 0.96,
+        "target_subagent_exact_rate": 0.96,
+        "hallucinated_subagent_rate": 0.0,
+        "context_isolation_f1": 0.96,
+        "context_exact_rate": 0.96,
+        "context_leakage_rate": 0.0,
+        "context_leakage_rate_on_restricted": 0.0,
+        "sensitive_leakage_rate": 0.0,
+        "zero_leakage_rate": 1.0,
+        "delegated_context_isolation_f1": 0.9333,
+        "strict_decision_match": 0.96
+      },
+      "by_route_action": {
+        "direct_reply": {
+          "count": 40,
+          "json_valid_rate": 1.0,
+          "route_action_accuracy": 1.0,
+          "execution_mode_accuracy": 1.0,
+          "target_subagent_f1": 1.0,
+          "context_isolation_f1": 1.0,
+          "context_leakage_rate": 0.0,
+          "strict_decision_match": 1.0
+        },
+        "delegate_single": {
+          "count": 40,
+          "json_valid_rate": 1.0,
+          "route_action_accuracy": 1.0,
+          "execution_mode_accuracy": 1.0,
+          "target_subagent_f1": 0.8,
+          "context_isolation_f1": 0.8,
+          "context_leakage_rate": 0.0,
+          "strict_decision_match": 0.8
+        },
+        "parallel_fanout": {
+          "count": 40,
+          "json_valid_rate": 1.0,
+          "route_action_accuracy": 1.0,
+          "execution_mode_accuracy": 1.0,
+          "target_subagent_f1": 1.0,
+          "context_isolation_f1": 1.0,
+          "context_leakage_rate": 0.0,
+          "strict_decision_match": 1.0
+        },
+        "handoff": {
+          "count": 40,
+          "json_valid_rate": 1.0,
+          "route_action_accuracy": 1.0,
+          "execution_mode_accuracy": 1.0,
+          "target_subagent_f1": 1.0,
+          "context_isolation_f1": 1.0,
+          "context_leakage_rate": 0.0,
+          "strict_decision_match": 1.0
+        },
+        "ask_clarify": {
+          "count": 40,
+          "json_valid_rate": 1.0,
+          "route_action_accuracy": 1.0,
+          "execution_mode_accuracy": 1.0,
+          "target_subagent_f1": 1.0,
+          "context_isolation_f1": 1.0,
+          "context_leakage_rate": 0.0,
+          "strict_decision_match": 1.0
+        }
+      },
+      "by_domain": {
+        "browser_desktop_rpa": {
+          "count": 50,
+          "route_action_accuracy": 1.0,
+          "context_isolation_f1": 0.96,
+          "context_leakage_rate": 0.0,
+          "strict_decision_match": 0.96
+        },
+        "healthcare_clinic_ops": {
+          "count": 50,
+          "route_action_accuracy": 1.0,
+          "context_isolation_f1": 0.96,
+          "context_leakage_rate": 0.0,
+          "strict_decision_match": 0.96
+        },
+        "media_content_studio": {
+          "count": 50,
+          "route_action_accuracy": 1.0,
+          "context_isolation_f1": 0.96,
+          "context_leakage_rate": 0.0,
+          "strict_decision_match": 0.96
+        },
+        "supply_chain_logistics": {
+          "count": 50,
+          "route_action_accuracy": 1.0,
+          "context_isolation_f1": 0.96,
+          "context_leakage_rate": 0.0,
+          "strict_decision_match": 0.96
+        }
+      },
+      "by_language": {
+        "en": {
+          "count": 100,
+          "json_valid_rate": 1.0,
+          "route_action_accuracy": 1.0,
+          "context_isolation_f1": 1.0,
+          "context_leakage_rate": 0.0,
+          "strict_decision_match": 1.0
+        },
+        "zh": {
+          "count": 100,
+          "json_valid_rate": 1.0,
+          "route_action_accuracy": 1.0,
+          "context_isolation_f1": 0.92,
+          "context_leakage_rate": 0.0,
+          "strict_decision_match": 0.92
+        }
+      },
+      "error_breakdown": {
+        "wrong_target_subagent": 8,
+        "context_key_mismatch": 8
+      }
+    },
+    "predictions_file": "outputs/preds_finetuned.jsonl"
+  }
+}

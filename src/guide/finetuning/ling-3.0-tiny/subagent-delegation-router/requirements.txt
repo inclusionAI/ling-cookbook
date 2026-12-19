@@ -1,0 +1,15 @@
+# Tested for NVIDIA A10 (24GB) / RTX 4090 (24GB) BF16 LoRA and T4 (16GB) 4-bit QLoRA
+# Python 3.10-3.12, PyTorch >= 2.5 (PyTorch 2.7+ / 2.13+ recommended for torch._grouped_mm)
+transformers==4.57.6
+peft==0.18.1
+accelerate==1.10.1
+datasets>=3.0.0
+modelscope>=1.20.0
+bitsandbytes>=0.45.0
+matplotlib>=3.8.0
+pyyaml>=6.0
+
+# IMPORTANT: Install flash-linear-attention separately with --no-deps so transformers
+# stays pinned at 4.57.6 (newer fla releases upgrade transformers to 5.x, which breaks
+# Ling-3.0-tiny remote modeling code):
+#   pip install --no-deps flash-linear-attention==0.4.2 fla-core==0.4.2

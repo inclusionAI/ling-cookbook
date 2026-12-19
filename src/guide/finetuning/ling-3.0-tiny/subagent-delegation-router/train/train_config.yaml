@@ -1,0 +1,54 @@
+# Surgical MoE LoRA Training Configuration for Ling-3.0-tiny Subagent Delegation Router
+model:
+  base_model_id: inclusionAI/Ling-3.0-tiny
+  source: modelscope          # modelscope | huggingface
+  precision: bf16             # bf16 (24GB A10/4090/L4) | 4bit (16GB T4/P100) | auto
+  enable_thinking: false
+  fused_moe_patch: true       # Applied automatically in bf16 mode
+  masked_completion_lm_head: true
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: none
+  # 234 surgical modules: 162 KDA/MLA attention + 69 shared experts + 3 layer-0 dense MLP.
+  # Strictly 0 routed experts (128x) and 0 router gates to preserve MoE routing stability.
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - f_proj
+    - b_proj
+    - g_proj
+    - q_a_proj
+    - q_b_proj
+    - kv_a_proj_with_mqa
+    - kv_b_proj
+    - dense
+    - shared_experts.gate_proj
+    - shared_experts.up_proj
+    - shared_experts.down_proj
+    - mlp.gate_proj
+    - mlp.up_proj
+    - mlp.down_proj
+
+training:
+  max_seq_len: 2048
+  completion_only_loss: true
+  num_train_epochs: 3.0
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+  effective_batch_size: 16
+  learning_rate: 1.5e-4
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.06
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  eval_steps: 25
+  logging_steps: 10
+  save_total_limit: 2
+  load_best_model_at_end: true
+  metric_for_best_model: eval_loss
+  seed: 42
