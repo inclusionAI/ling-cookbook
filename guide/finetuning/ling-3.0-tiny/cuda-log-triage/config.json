@@ -1,0 +1,15 @@
+{
+  "model_id": "inclusionAI/Ling-3.0-tiny",
+  "modelscope_revision": "0a9ee734a409577fa0cff0ff48b48df008e7d8d4",
+  "seed": 71,
+  "max_length": 512,
+  "max_new_tokens": 64,
+  "batch_size": 4,
+  "gradient_accumulation_steps": 2,
+  "epochs": 2,
+  "learning_rate": 0.0002,
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"]
+}

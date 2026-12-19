@@ -1,0 +1,4 @@
+INFO CUDA device selected for this attempt
+INFO precision config: BF16, accumulation enabled
+RuntimeError: expected scalar type Half but found Float
+ERROR worker returned a nonzero exit status
