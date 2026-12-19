@@ -1,0 +1,13 @@
+# 在 Google Colab（L4）上实测通过的版本。torch / triton 用 Colab 预装的即可（实测 torch 2.14.1+cu130、triton 3.8.0）。
+# 必须一条命令装完，且先卸载 Colab 里可能已有的 flash-linear-attention / fla-core：
+#   pip uninstall -y flash-linear-attention fla-core
+#   pip install -r requirements.txt
+# - transformers 必须是 4.x：模型的 remote code 依赖 5.x 中已移除的接口。
+# - flash-linear-attention 必须 <0.6：0.6.x 引用了 transformers 5.x 才有的 PreTrainedConfig。
+#   注意 pip 包名是 flash-linear-attention（import 名为 fla），不要 pip install fla。
+transformers==4.57.6
+flash-linear-attention==0.5.2
+peft==0.22.0
+accelerate==1.16.0
+# 评测画图（Colab 已预装）
+matplotlib
