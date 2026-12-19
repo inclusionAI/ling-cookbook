@@ -1,0 +1,83 @@
+{
+  "benchmark": "AllenAI SciFact (Wadden et al., EMNLP 2020)",
+  "source_url": "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz",
+  "seed": 42,
+  "splits": {
+    "train": {
+      "count": 926,
+      "unique_claims": 707,
+      "unique_docs": 606,
+      "verdicts": {
+        "NOT_ENOUGH_INFO": 432,
+        "CONTRADICT": 176,
+        "SUPPORT": 318
+      },
+      "sources": {
+        "scifact_oracle": 806,
+        "bm25_hard_negative": 120
+      }
+    },
+    "val": {
+      "count": 127,
+      "unique_claims": 100,
+      "unique_docs": 82,
+      "verdicts": {
+        "NOT_ENOUGH_INFO": 57,
+        "SUPPORT": 52,
+        "CONTRADICT": 18
+      },
+      "sources": {
+        "scifact_oracle": 111,
+        "bm25_hard_negative": 16
+      }
+    },
+    "test_scifact_dev": {
+      "count": 339,
+      "unique_claims": 300,
+      "unique_docs": 283,
+      "verdicts": {
+        "NOT_ENOUGH_INFO": 130,
+        "SUPPORT": 138,
+        "CONTRADICT": 71
+      },
+      "sources": {
+        "scifact_oracle": 339
+      },
+      "unseen_doc_pairs": 123,
+      "unseen_doc_verdicts": {
+        "SUPPORT": 51,
+        "NOT_ENOUGH_INFO": 49,
+        "CONTRADICT": 23
+      }
+    },
+    "test_hard_neg_nei": {
+      "count": 150,
+      "unique_claims": 150,
+      "unique_docs": 135,
+      "verdicts": {
+        "NOT_ENOUGH_INFO": 150
+      },
+      "sources": {
+        "bm25_hard_negative": 150
+      }
+    }
+  },
+  "zero_leakage_audit": {
+    "decontaminated_raw_train_claim_ids": [
+      871,
+      1291
+    ],
+    "train_vs_val_claim_id_overlap": 0,
+    "train_vs_val_doc_id_overlap": 0,
+    "train_vs_dev_claim_id_overlap": 0,
+    "train_vs_dev_claim_text_overlap": 0,
+    "test_hard_neg_vs_trainval_doc_overlap": 0
+  },
+  "sha256": {
+    "train.jsonl": "bc77ca1ddec53cdc068edfc4bad0c67287ab235419a712cc74ee0ef05a3a29a6",
+    "val.jsonl": "52fc071257e5cdd2ef2a5bc4402674977f253e9102fe135b29971520340cde8e",
+    "test_scifact_dev.jsonl": "59c726e5335c17b01dfa3130080f87c7bb09a48c76cf0ba38982b1ab113d0dee",
+    "test_hard_neg_nei.jsonl": "affd3e38e69edde85641e6fd0ae55a0fa3c19bf9c16fede76a5a176aad568879",
+    "sample_train_10.jsonl": "c48fb691ae5539b8e4d2ff17402f74b6b67ecde38a2fcdcda0bec53b919cecdd"
+  }
+}

@@ -1,0 +1,31 @@
+model_id: inclusionAI/Ling-3.0-tiny
+precision: native_bf16_fused_moe_masked_lm_head
+enable_thinking: false
+max_seq_len: 2048
+
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  bias: none
+  surgical_modules_count: 234
+  routed_experts_targeted: 0
+  router_gates_targeted: 0
+
+training:
+  epochs: 4.0
+  learning_rate: 1.5e-4
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.06
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+  effective_batch_size: 16
+  eval_steps: 15
+  optim: adamw_torch_fused
+  seed: 42
+  best_checkpoint_step: 195
+  best_val_loss: 0.0324
+  peak_vram_gb: 18.74
+  elapsed_sec: 726.6
