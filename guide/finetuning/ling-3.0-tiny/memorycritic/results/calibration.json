@@ -1,0 +1,48 @@
+{
+  "cosine": {
+    "threshold": 0.707028,
+    "validation": {
+      "n": 239,
+      "correct": 121,
+      "accuracy": 0.5062761506276151,
+      "all_skip_accuracy": 0.5774058577405857,
+      "prediction_counts": {
+        "ADD": 147,
+        "SKIP": 92
+      },
+      "invalid": 0,
+      "valid_json_decision_rate": 1.0,
+      "precision_add": 0.4421768707482993,
+      "recall_add": 0.6435643564356436,
+      "f1_add": 0.5241935483870968,
+      "precision_skip": 0.6086956521739131,
+      "recall_skip": 0.4057971014492754,
+      "f1_skip": 0.48695652173913045,
+      "macro_f1": 0.5055750350631136,
+      "balanced_accuracy": 0.5246807289424595
+    }
+  },
+  "reranker": {
+    "threshold": 5.183622360229492,
+    "validation": {
+      "n": 239,
+      "correct": 180,
+      "accuracy": 0.7531380753138075,
+      "all_skip_accuracy": 0.5774058577405857,
+      "prediction_counts": {
+        "SKIP": 129,
+        "ADD": 110
+      },
+      "invalid": 0,
+      "valid_json_decision_rate": 1.0,
+      "precision_add": 0.6909090909090909,
+      "recall_add": 0.7524752475247525,
+      "f1_add": 0.7203791469194313,
+      "precision_skip": 0.8062015503875969,
+      "recall_skip": 0.7536231884057971,
+      "f1_skip": 0.7790262172284644,
+      "macro_f1": 0.7497026820739479,
+      "balanced_accuracy": 0.7530492179652748
+    }
+  }
+}

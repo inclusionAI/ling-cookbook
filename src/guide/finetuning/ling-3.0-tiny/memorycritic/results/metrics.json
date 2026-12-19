@@ -1,0 +1,1177 @@
+{
+  "methods": {
+    "cosine": {
+      "n": 391,
+      "correct": 221,
+      "accuracy": 0.5652173913043478,
+      "all_skip_accuracy": 0.5907928388746803,
+      "prediction_counts": {
+        "SKIP": 289,
+        "ADD": 102
+      },
+      "invalid": 0,
+      "valid_json_decision_rate": 1.0,
+      "precision_add": 0.45098039215686275,
+      "recall_add": 0.2875,
+      "f1_add": 0.3511450381679389,
+      "precision_skip": 0.6055363321799307,
+      "recall_skip": 0.7575757575757576,
+      "f1_skip": 0.6730769230769231,
+      "macro_f1": 0.512110980622431,
+      "balanced_accuracy": 0.5225378787878787,
+      "flip": {
+        "both_correct": 0,
+        "pairs": 36,
+        "accuracy": 0.0
+      },
+      "stable": {
+        "both_correct": 51,
+        "pairs": 103,
+        "accuracy": 0.49514563106796117
+      },
+      "question_macro_accuracy": 0.5623053665910809,
+      "reason": {
+        "new": {
+          "n": 100,
+          "accuracy": 0.31
+        },
+        "irrelevant": {
+          "n": 195,
+          "accuracy": 0.7333333333333333
+        },
+        "redundant": {
+          "n": 36,
+          "accuracy": 0.8888888888888888
+        },
+        "complement": {
+          "n": 55,
+          "accuracy": 0.2727272727272727
+        },
+        "partial_overlap": {
+          "n": 5,
+          "accuracy": 0.0
+        }
+      },
+      "selected_count": {
+        "0": {
+          "n": 113,
+          "accuracy": 0.5309734513274337
+        },
+        "2": {
+          "n": 157,
+          "accuracy": 0.5987261146496815
+        },
+        "1": {
+          "n": 121,
+          "accuracy": 0.5537190082644629
+        }
+      },
+      "conversation": {
+        "conv-50": {
+          "n": 197,
+          "accuracy": 0.6040609137055838
+        },
+        "conv-48": {
+          "n": 194,
+          "accuracy": 0.5257731958762887
+        }
+      },
+      "question": {
+        "conv-50/5": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "conv-48/24": {
+          "n": 14,
+          "accuracy": 0.42857142857142855
+        },
+        "conv-50/15": {
+          "n": 18,
+          "accuracy": 0.7222222222222222
+        },
+        "conv-48/128": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/62": {
+          "n": 18,
+          "accuracy": 0.6666666666666666
+        },
+        "conv-48/112": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/11": {
+          "n": 32,
+          "accuracy": 0.5
+        },
+        "conv-48/20": {
+          "n": 14,
+          "accuracy": 0.21428571428571427
+        },
+        "conv-48/39": {
+          "n": 16,
+          "accuracy": 0.125
+        },
+        "conv-50/56": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "conv-50/1": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "conv-48/168": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/61": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "conv-48/6": {
+          "n": 21,
+          "accuracy": 0.47619047619047616
+        },
+        "conv-48/25": {
+          "n": 6,
+          "accuracy": 0.0
+        },
+        "conv-48/136": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/20": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/60": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "conv-50/32": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-48/53": {
+          "n": 18,
+          "accuracy": 0.6666666666666666
+        },
+        "conv-48/0": {
+          "n": 6,
+          "accuracy": 0.0
+        },
+        "conv-48/63": {
+          "n": 14,
+          "accuracy": 0.7857142857142857
+        },
+        "conv-50/128": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-48/1": {
+          "n": 27,
+          "accuracy": 0.7037037037037037
+        },
+        "conv-48/5": {
+          "n": 5,
+          "accuracy": 0.4
+        },
+        "conv-50/62": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "conv-50/53": {
+          "n": 16,
+          "accuracy": 0.625
+        },
+        "conv-50/152": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/49": {
+          "n": 14,
+          "accuracy": 0.7857142857142857
+        },
+        "conv-50/40": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/6": {
+          "n": 18,
+          "accuracy": 0.6666666666666666
+        },
+        "conv-48/15": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/3": {
+          "n": 6,
+          "accuracy": 0.0
+        },
+        "conv-50/30": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-48/48": {
+          "n": 5,
+          "accuracy": 0.2
+        }
+      }
+    },
+    "reranker": {
+      "n": 391,
+      "correct": 262,
+      "accuracy": 0.670076726342711,
+      "all_skip_accuracy": 0.5907928388746803,
+      "prediction_counts": {
+        "SKIP": 318,
+        "ADD": 73
+      },
+      "invalid": 0,
+      "valid_json_decision_rate": 1.0,
+      "precision_add": 0.7123287671232876,
+      "recall_add": 0.325,
+      "f1_add": 0.44635193133047213,
+      "precision_skip": 0.660377358490566,
+      "recall_skip": 0.9090909090909091,
+      "f1_skip": 0.7650273224043715,
+      "macro_f1": 0.6056896268674219,
+      "balanced_accuracy": 0.6170454545454546,
+      "flip": {
+        "both_correct": 0,
+        "pairs": 36,
+        "accuracy": 0.0
+      },
+      "stable": {
+        "both_correct": 63,
+        "pairs": 103,
+        "accuracy": 0.6116504854368932
+      },
+      "question_macro_accuracy": 0.7387755102040816,
+      "reason": {
+        "new": {
+          "n": 100,
+          "accuracy": 0.37
+        },
+        "irrelevant": {
+          "n": 195,
+          "accuracy": 0.9025641025641026
+        },
+        "redundant": {
+          "n": 36,
+          "accuracy": 0.9444444444444444
+        },
+        "complement": {
+          "n": 55,
+          "accuracy": 0.2727272727272727
+        },
+        "partial_overlap": {
+          "n": 5,
+          "accuracy": 0.0
+        }
+      },
+      "selected_count": {
+        "0": {
+          "n": 113,
+          "accuracy": 0.6460176991150443
+        },
+        "2": {
+          "n": 157,
+          "accuracy": 0.6942675159235668
+        },
+        "1": {
+          "n": 121,
+          "accuracy": 0.6611570247933884
+        }
+      },
+      "conversation": {
+        "conv-50": {
+          "n": 197,
+          "accuracy": 0.6598984771573604
+        },
+        "conv-48": {
+          "n": 194,
+          "accuracy": 0.6804123711340206
+        }
+      },
+      "question": {
+        "conv-50/5": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "conv-48/24": {
+          "n": 14,
+          "accuracy": 1.0
+        },
+        "conv-50/15": {
+          "n": 18,
+          "accuracy": 0.6666666666666666
+        },
+        "conv-48/128": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/62": {
+          "n": 18,
+          "accuracy": 0.4444444444444444
+        },
+        "conv-48/112": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/11": {
+          "n": 32,
+          "accuracy": 0.5
+        },
+        "conv-48/20": {
+          "n": 14,
+          "accuracy": 0.42857142857142855
+        },
+        "conv-48/39": {
+          "n": 16,
+          "accuracy": 0.375
+        },
+        "conv-50/56": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "conv-50/1": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "conv-48/168": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/61": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "conv-48/6": {
+          "n": 21,
+          "accuracy": 0.47619047619047616
+        },
+        "conv-48/25": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/136": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/20": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/60": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "conv-50/32": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/53": {
+          "n": 18,
+          "accuracy": 0.7222222222222222
+        },
+        "conv-48/0": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-48/63": {
+          "n": 14,
+          "accuracy": 0.7857142857142857
+        },
+        "conv-50/128": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/1": {
+          "n": 27,
+          "accuracy": 0.6666666666666666
+        },
+        "conv-48/5": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "conv-50/62": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "conv-50/53": {
+          "n": 16,
+          "accuracy": 0.625
+        },
+        "conv-50/152": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/49": {
+          "n": 14,
+          "accuracy": 0.7857142857142857
+        },
+        "conv-50/40": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/6": {
+          "n": 18,
+          "accuracy": 0.6666666666666666
+        },
+        "conv-48/15": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/3": {
+          "n": 6,
+          "accuracy": 0.0
+        },
+        "conv-50/30": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/48": {
+          "n": 5,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "base": {
+      "n": 391,
+      "correct": 164,
+      "accuracy": 0.4194373401534527,
+      "all_skip_accuracy": 0.5907928388746803,
+      "prediction_counts": {
+        "ADD": 385,
+        "SKIP": 6
+      },
+      "invalid": 0,
+      "valid_json_decision_rate": 1.0,
+      "precision_add": 0.412987012987013,
+      "recall_add": 0.99375,
+      "f1_add": 0.5834862385321101,
+      "precision_skip": 0.8333333333333334,
+      "recall_skip": 0.021645021645021644,
+      "f1_skip": 0.04219409282700422,
+      "macro_f1": 0.3128401656795572,
+      "balanced_accuracy": 0.5076975108225108,
+      "flip": {
+        "both_correct": 0,
+        "pairs": 36,
+        "accuracy": 0.0
+      },
+      "stable": {
+        "both_correct": 52,
+        "pairs": 103,
+        "accuracy": 0.5048543689320388
+      },
+      "question_macro_accuracy": 0.39814814814814814,
+      "reason": {
+        "new": {
+          "n": 100,
+          "accuracy": 0.99
+        },
+        "irrelevant": {
+          "n": 195,
+          "accuracy": 0.02564102564102564
+        },
+        "redundant": {
+          "n": 36,
+          "accuracy": 0.0
+        },
+        "complement": {
+          "n": 55,
+          "accuracy": 1.0
+        },
+        "partial_overlap": {
+          "n": 5,
+          "accuracy": 1.0
+        }
+      },
+      "selected_count": {
+        "0": {
+          "n": 113,
+          "accuracy": 0.4778761061946903
+        },
+        "2": {
+          "n": 157,
+          "accuracy": 0.35668789808917195
+        },
+        "1": {
+          "n": 121,
+          "accuracy": 0.4462809917355372
+        }
+      },
+      "conversation": {
+        "conv-50": {
+          "n": 197,
+          "accuracy": 0.41116751269035534
+        },
+        "conv-48": {
+          "n": 194,
+          "accuracy": 0.42783505154639173
+        }
+      },
+      "question": {
+        "conv-50/5": {
+          "n": 14,
+          "accuracy": 0.42857142857142855
+        },
+        "conv-48/24": {
+          "n": 14,
+          "accuracy": 0.42857142857142855
+        },
+        "conv-50/15": {
+          "n": 18,
+          "accuracy": 0.3333333333333333
+        },
+        "conv-48/128": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-48/62": {
+          "n": 18,
+          "accuracy": 0.3333333333333333
+        },
+        "conv-48/112": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/11": {
+          "n": 32,
+          "accuracy": 0.5
+        },
+        "conv-48/20": {
+          "n": 14,
+          "accuracy": 0.42857142857142855
+        },
+        "conv-48/39": {
+          "n": 16,
+          "accuracy": 0.375
+        },
+        "conv-50/56": {
+          "n": 14,
+          "accuracy": 0.42857142857142855
+        },
+        "conv-50/1": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "conv-48/168": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/61": {
+          "n": 5,
+          "accuracy": 0.0
+        },
+        "conv-48/6": {
+          "n": 21,
+          "accuracy": 0.5238095238095238
+        },
+        "conv-48/25": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-48/136": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/20": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/60": {
+          "n": 5,
+          "accuracy": 0.0
+        },
+        "conv-50/32": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-48/53": {
+          "n": 18,
+          "accuracy": 0.3333333333333333
+        },
+        "conv-48/0": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-48/63": {
+          "n": 14,
+          "accuracy": 0.42857142857142855
+        },
+        "conv-50/128": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-48/1": {
+          "n": 27,
+          "accuracy": 0.5185185185185185
+        },
+        "conv-48/5": {
+          "n": 5,
+          "accuracy": 0.0
+        },
+        "conv-50/62": {
+          "n": 5,
+          "accuracy": 0.0
+        },
+        "conv-50/53": {
+          "n": 16,
+          "accuracy": 0.375
+        },
+        "conv-50/152": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/49": {
+          "n": 14,
+          "accuracy": 0.42857142857142855
+        },
+        "conv-50/40": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/6": {
+          "n": 18,
+          "accuracy": 0.3333333333333333
+        },
+        "conv-48/15": {
+          "n": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "conv-50/3": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/30": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-48/48": {
+          "n": 5,
+          "accuracy": 0.0
+        }
+      }
+    },
+    "without_memory": {
+      "n": 391,
+      "correct": 319,
+      "accuracy": 0.8158567774936062,
+      "all_skip_accuracy": 0.5907928388746803,
+      "prediction_counts": {
+        "SKIP": 233,
+        "ADD": 158
+      },
+      "invalid": 0,
+      "valid_json_decision_rate": 1.0,
+      "precision_add": 0.7784810126582279,
+      "recall_add": 0.76875,
+      "f1_add": 0.7735849056603774,
+      "precision_skip": 0.8412017167381974,
+      "recall_skip": 0.8484848484848485,
+      "f1_skip": 0.8448275862068966,
+      "macro_f1": 0.809206245933637,
+      "balanced_accuracy": 0.8086174242424242,
+      "flip": {
+        "both_correct": 0,
+        "pairs": 36,
+        "accuracy": 0.0
+      },
+      "stable": {
+        "both_correct": 88,
+        "pairs": 103,
+        "accuracy": 0.8543689320388349
+      },
+      "question_macro_accuracy": 0.8664701436130008,
+      "reason": {
+        "new": {
+          "n": 100,
+          "accuracy": 0.78
+        },
+        "irrelevant": {
+          "n": 195,
+          "accuracy": 0.9435897435897436
+        },
+        "redundant": {
+          "n": 36,
+          "accuracy": 0.3333333333333333
+        },
+        "complement": {
+          "n": 55,
+          "accuracy": 0.7272727272727273
+        },
+        "partial_overlap": {
+          "n": 5,
+          "accuracy": 1.0
+        }
+      },
+      "selected_count": {
+        "0": {
+          "n": 113,
+          "accuracy": 0.8584070796460177
+        },
+        "2": {
+          "n": 157,
+          "accuracy": 0.8152866242038217
+        },
+        "1": {
+          "n": 121,
+          "accuracy": 0.7768595041322314
+        }
+      },
+      "conversation": {
+        "conv-50": {
+          "n": 197,
+          "accuracy": 0.8324873096446701
+        },
+        "conv-48": {
+          "n": 194,
+          "accuracy": 0.7989690721649485
+        }
+      },
+      "question": {
+        "conv-50/5": {
+          "n": 14,
+          "accuracy": 0.7857142857142857
+        },
+        "conv-48/24": {
+          "n": 14,
+          "accuracy": 1.0
+        },
+        "conv-50/15": {
+          "n": 18,
+          "accuracy": 0.7777777777777778
+        },
+        "conv-48/128": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/62": {
+          "n": 18,
+          "accuracy": 0.6666666666666666
+        },
+        "conv-48/112": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/11": {
+          "n": 32,
+          "accuracy": 0.75
+        },
+        "conv-48/20": {
+          "n": 14,
+          "accuracy": 1.0
+        },
+        "conv-48/39": {
+          "n": 16,
+          "accuracy": 0.875
+        },
+        "conv-50/56": {
+          "n": 14,
+          "accuracy": 1.0
+        },
+        "conv-50/1": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "conv-48/168": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/61": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "conv-48/6": {
+          "n": 21,
+          "accuracy": 0.5238095238095238
+        },
+        "conv-48/25": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/136": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/20": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/60": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "conv-50/32": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/53": {
+          "n": 18,
+          "accuracy": 0.7222222222222222
+        },
+        "conv-48/0": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/63": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "conv-50/128": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/1": {
+          "n": 27,
+          "accuracy": 0.7407407407407407
+        },
+        "conv-48/5": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "conv-50/62": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "conv-50/53": {
+          "n": 16,
+          "accuracy": 0.875
+        },
+        "conv-50/152": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/49": {
+          "n": 14,
+          "accuracy": 1.0
+        },
+        "conv-50/40": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/6": {
+          "n": 18,
+          "accuracy": 0.6666666666666666
+        },
+        "conv-48/15": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/3": {
+          "n": 6,
+          "accuracy": 0.5
+        },
+        "conv-50/30": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/48": {
+          "n": 5,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "critic": {
+      "n": 391,
+      "correct": 334,
+      "accuracy": 0.8542199488491049,
+      "all_skip_accuracy": 0.5907928388746803,
+      "prediction_counts": {
+        "SKIP": 252,
+        "ADD": 139
+      },
+      "invalid": 0,
+      "valid_json_decision_rate": 1.0,
+      "precision_add": 0.8705035971223022,
+      "recall_add": 0.75625,
+      "f1_add": 0.8093645484949833,
+      "precision_skip": 0.8452380952380952,
+      "recall_skip": 0.922077922077922,
+      "f1_skip": 0.8819875776397516,
+      "macro_f1": 0.8456760630673674,
+      "balanced_accuracy": 0.839163961038961,
+      "flip": {
+        "both_correct": 18,
+        "pairs": 36,
+        "accuracy": 0.5
+      },
+      "stable": {
+        "both_correct": 85,
+        "pairs": 103,
+        "accuracy": 0.8252427184466019
+      },
+      "question_macro_accuracy": 0.8881490929705216,
+      "reason": {
+        "new": {
+          "n": 100,
+          "accuracy": 0.81
+        },
+        "irrelevant": {
+          "n": 195,
+          "accuracy": 0.958974358974359
+        },
+        "redundant": {
+          "n": 36,
+          "accuracy": 0.7222222222222222
+        },
+        "complement": {
+          "n": 55,
+          "accuracy": 0.7090909090909091
+        },
+        "partial_overlap": {
+          "n": 5,
+          "accuracy": 0.2
+        }
+      },
+      "selected_count": {
+        "0": {
+          "n": 113,
+          "accuracy": 0.8584070796460177
+        },
+        "2": {
+          "n": 157,
+          "accuracy": 0.8535031847133758
+        },
+        "1": {
+          "n": 121,
+          "accuracy": 0.8512396694214877
+        }
+      },
+      "conversation": {
+        "conv-50": {
+          "n": 197,
+          "accuracy": 0.8730964467005076
+        },
+        "conv-48": {
+          "n": 194,
+          "accuracy": 0.8350515463917526
+        }
+      },
+      "question": {
+        "conv-50/5": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "conv-48/24": {
+          "n": 14,
+          "accuracy": 1.0
+        },
+        "conv-50/15": {
+          "n": 18,
+          "accuracy": 0.8888888888888888
+        },
+        "conv-48/128": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/62": {
+          "n": 18,
+          "accuracy": 0.7222222222222222
+        },
+        "conv-48/112": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "conv-50/11": {
+          "n": 32,
+          "accuracy": 0.96875
+        },
+        "conv-48/20": {
+          "n": 14,
+          "accuracy": 1.0
+        },
+        "conv-48/39": {
+          "n": 16,
+          "accuracy": 0.8125
+        },
+        "conv-50/56": {
+          "n": 14,
+          "accuracy": 1.0
+        },
+        "conv-50/1": {
+          "n": 14,
+          "accuracy": 0.5714285714285714
+        },
+        "conv-48/168": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "conv-50/61": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "conv-48/6": {
+          "n": 21,
+          "accuracy": 0.5238095238095238
+        },
+        "conv-48/25": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/136": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/20": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/60": {
+          "n": 5,
+          "accuracy": 0.8
+        },
+        "conv-50/32": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/53": {
+          "n": 18,
+          "accuracy": 0.7777777777777778
+        },
+        "conv-48/0": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "conv-48/63": {
+          "n": 14,
+          "accuracy": 0.7142857142857143
+        },
+        "conv-50/128": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/1": {
+          "n": 27,
+          "accuracy": 0.8888888888888888
+        },
+        "conv-48/5": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "conv-50/62": {
+          "n": 5,
+          "accuracy": 1.0
+        },
+        "conv-50/53": {
+          "n": 16,
+          "accuracy": 0.75
+        },
+        "conv-50/152": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/49": {
+          "n": 14,
+          "accuracy": 0.9285714285714286
+        },
+        "conv-50/40": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/6": {
+          "n": 18,
+          "accuracy": 0.8333333333333334
+        },
+        "conv-48/15": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-50/3": {
+          "n": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "conv-50/30": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "conv-48/48": {
+          "n": 5,
+          "accuracy": 1.0
+        }
+      }
+    }
+  },
+  "ablation": {
+    "all": {
+      "n": 391,
+      "full_accuracy": 0.8542199488491049,
+      "without_memory_accuracy": 0.8158567774936062,
+      "corrected": 29,
+      "regressed": 14,
+      "accuracy_delta": 0.03836317135549872
+    },
+    "nonempty": {
+      "n": 278,
+      "full_accuracy": 0.8525179856115108,
+      "without_memory_accuracy": 0.7985611510791367,
+      "corrected": 29,
+      "regressed": 14,
+      "accuracy_delta": 0.0539568345323741
+    },
+    "one": {
+      "n": 121,
+      "full_accuracy": 0.8512396694214877,
+      "without_memory_accuracy": 0.7768595041322314,
+      "corrected": 14,
+      "regressed": 5,
+      "accuracy_delta": 0.0743801652892562
+    },
+    "two": {
+      "n": 157,
+      "full_accuracy": 0.8535031847133758,
+      "without_memory_accuracy": 0.8152866242038217,
+      "corrected": 15,
+      "regressed": 9,
+      "accuracy_delta": 0.03821656050955414
+    },
+    "nonempty_by_reason": {
+      "new": {
+        "n": 48,
+        "full_accuracy": 0.8541666666666666,
+        "without_memory_accuracy": 0.7916666666666666,
+        "corrected": 5,
+        "regressed": 2,
+        "accuracy_delta": 0.0625
+      },
+      "irrelevant": {
+        "n": 134,
+        "full_accuracy": 0.9701492537313433,
+        "without_memory_accuracy": 0.9477611940298507,
+        "corrected": 5,
+        "regressed": 2,
+        "accuracy_delta": 0.022388059701492536
+      },
+      "redundant": {
+        "n": 36,
+        "full_accuracy": 0.7222222222222222,
+        "without_memory_accuracy": 0.3333333333333333,
+        "corrected": 15,
+        "regressed": 1,
+        "accuracy_delta": 0.3888888888888889
+      },
+      "complement": {
+        "n": 55,
+        "full_accuracy": 0.7090909090909091,
+        "without_memory_accuracy": 0.7272727272727273,
+        "corrected": 4,
+        "regressed": 5,
+        "accuracy_delta": -0.01818181818181818
+      },
+      "partial_overlap": {
+        "n": 5,
+        "full_accuracy": 0.2,
+        "without_memory_accuracy": 1.0,
+        "corrected": 0,
+        "regressed": 4,
+        "accuracy_delta": -0.8
+      }
+    }
+  },
+  "questions": 35,
+  "flip_questions": 9
+}
