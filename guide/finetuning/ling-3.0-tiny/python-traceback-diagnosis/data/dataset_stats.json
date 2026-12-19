@@ -1,0 +1,158 @@
+{
+  "total_samples": 950,
+  "total_families": 160,
+  "splits": {
+    "train": {
+      "num_samples": 700,
+      "num_families": 100,
+      "faulty_line_range": [
+        1,
+        13
+      ],
+      "exception_counts": {
+        "AssertionError": 70,
+        "AttributeError": 70,
+        "IndexError": 70,
+        "KeyError": 70,
+        "NameError": 70,
+        "RecursionError": 70,
+        "TypeError": 70,
+        "UnboundLocalError": 70,
+        "ValueError": 70,
+        "ZeroDivisionError": 70
+      },
+      "root_cause_counts": {
+        "empty_denominator_length": 35,
+        "empty_sequence_access": 35,
+        "incompatible_operand_types": 35,
+        "incorrect_boundary_assertion": 35,
+        "invalid_type_conversion": 35,
+        "invalid_unpack_or_domain": 35,
+        "inverted_invariant_condition": 35,
+        "local_shadowing_before_assignment": 35,
+        "missing_base_case": 35,
+        "missing_branch_initialization": 35,
+        "missing_dict_key": 35,
+        "non_converging_recursive_step": 35,
+        "none_attribute_access": 35,
+        "none_type_operation": 35,
+        "off_by_one_index": 35,
+        "typo_identifier": 35,
+        "undefined_variable_in_scope": 35,
+        "wrong_attribute_name": 35,
+        "wrong_key_name": 35,
+        "zero_divisor_unchecked": 35
+      },
+      "token_lengths": {
+        "min_tokens": 529,
+        "median_tokens": 611,
+        "p95_tokens": 695,
+        "max_tokens": 761
+      }
+    },
+    "val": {
+      "num_samples": 100,
+      "num_families": 20,
+      "faulty_line_range": [
+        1,
+        11
+      ],
+      "exception_counts": {
+        "AssertionError": 10,
+        "AttributeError": 10,
+        "IndexError": 10,
+        "KeyError": 10,
+        "NameError": 10,
+        "RecursionError": 10,
+        "TypeError": 10,
+        "UnboundLocalError": 10,
+        "ValueError": 10,
+        "ZeroDivisionError": 10
+      },
+      "root_cause_counts": {
+        "empty_denominator_length": 5,
+        "empty_sequence_access": 5,
+        "incompatible_operand_types": 5,
+        "incorrect_boundary_assertion": 5,
+        "invalid_type_conversion": 5,
+        "invalid_unpack_or_domain": 5,
+        "inverted_invariant_condition": 5,
+        "local_shadowing_before_assignment": 5,
+        "missing_base_case": 5,
+        "missing_branch_initialization": 5,
+        "missing_dict_key": 5,
+        "non_converging_recursive_step": 5,
+        "none_attribute_access": 5,
+        "none_type_operation": 5,
+        "off_by_one_index": 5,
+        "typo_identifier": 5,
+        "undefined_variable_in_scope": 5,
+        "wrong_attribute_name": 5,
+        "wrong_key_name": 5,
+        "zero_divisor_unchecked": 5
+      },
+      "token_lengths": {
+        "min_tokens": 548,
+        "median_tokens": 606,
+        "p95_tokens": 695,
+        "max_tokens": 718
+      }
+    },
+    "test": {
+      "num_samples": 150,
+      "num_families": 40,
+      "faulty_line_range": [
+        2,
+        10
+      ],
+      "exception_counts": {
+        "AssertionError": 15,
+        "AttributeError": 15,
+        "IndexError": 15,
+        "KeyError": 15,
+        "NameError": 15,
+        "RecursionError": 15,
+        "TypeError": 15,
+        "UnboundLocalError": 15,
+        "ValueError": 15,
+        "ZeroDivisionError": 15
+      },
+      "root_cause_counts": {
+        "empty_denominator_length": 8,
+        "empty_sequence_access": 7,
+        "incompatible_operand_types": 7,
+        "incorrect_boundary_assertion": 7,
+        "invalid_type_conversion": 8,
+        "invalid_unpack_or_domain": 7,
+        "inverted_invariant_condition": 8,
+        "local_shadowing_before_assignment": 7,
+        "missing_base_case": 8,
+        "missing_branch_initialization": 8,
+        "missing_dict_key": 8,
+        "non_converging_recursive_step": 7,
+        "none_attribute_access": 8,
+        "none_type_operation": 8,
+        "off_by_one_index": 8,
+        "typo_identifier": 8,
+        "undefined_variable_in_scope": 7,
+        "wrong_attribute_name": 7,
+        "wrong_key_name": 7,
+        "zero_divisor_unchecked": 7
+      },
+      "token_lengths": {
+        "min_tokens": 538,
+        "median_tokens": 601,
+        "p95_tokens": 689,
+        "max_tokens": 703
+      }
+    }
+  },
+  "leakage_check": {
+    "train_val_family_overlap": 0,
+    "train_test_family_overlap": 0,
+    "val_test_family_overlap": 0,
+    "train_val_ast_overlap": 0,
+    "train_test_ast_overlap": 0,
+    "val_test_ast_overlap": 0
+  }
+}

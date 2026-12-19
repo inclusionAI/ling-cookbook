@@ -1,0 +1,17 @@
+# Local virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Training runs, model weights & archives (never commit weights to Git)
+runs/
+adapters/
+checkpoints/
+models/
+*.safetensors
+*.bin
+*.pt
+*.tar.gz
+*.zip

@@ -1,0 +1,19 @@
+# Tested on Kaggle NVIDIA T4 (16GB, CUDA 12.x, Python 3.12) and local RTX 4060 Ti (8GB, inference)
+# Pin transformers < 5.0.0 because Ling-3.0-tiny remote modeling code imports DynamicLayer from 4.5x
+transformers==4.57.6
+peft==0.18.1
+bitsandbytes>=0.45.0
+accelerate>=1.6.0
+datasets>=2.20.0
+huggingface_hub>=0.30.0,<1.0.0
+einops>=0.8.0
+pyyaml>=6.0
+protobuf>=4.25.0
+jinja2>=3.1.0
+ninja>=1.11.0
+nbformat>=5.10.0
+pytest>=8.0.0
+
+# IMPORTANT: Install flash-linear-attention & fla-core with --no-deps so transformers stays pinned at 4.57.6
+# (newer flash-linear-attention releases pull transformers 5.x which breaks Ling-3.0-tiny remote code):
+#   pip install --no-deps flash-linear-attention==0.4.2 fla-core==0.4.2
