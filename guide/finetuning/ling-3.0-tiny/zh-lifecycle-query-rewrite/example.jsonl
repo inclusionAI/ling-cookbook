@@ -1,0 +1,4 @@
+{"id":"upgrade","project":"example/editor","turns":["v1.8.2 导出时一直闪退。","换成 v1.8.3 后能正常导出了。"]}
+{"id":"still","project":"example/editor","turns":["v1.8.2 导出时一直闪退。","我升级到 v1.8.3 也会闪退。"]}
+{"id":"advice","project":"example/editor","turns":["你试过 v1.8.2 吗？","建议使用 v1.8.3。"]}
+{"id":"regression","project":"example/editor","turns":["v1.8.2 导出正常。","换成 v1.8.3 之后一直闪退。"]}

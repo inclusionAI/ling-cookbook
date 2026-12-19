@@ -1,0 +1,150 @@
+{
+  "base": "inclusionAI/Ling-3.0-tiny",
+  "checkpoint": {
+    "model": "inclusionAI/Ling-3.0-tiny",
+    "revision": "0a9ee734a409577fa0cff0ff48b48df008e7d8d4"
+  },
+  "extras": {
+    "download": "python get_lab.py --list",
+    "evidence": {
+      "component": "ground/strong.json",
+      "decoder": {
+        "historical_mapping": [
+          [
+            1.2150467859620793,
+            0.3673658391849813,
+            0.7223584687823906,
+            -1.2578530189887651,
+            0.28457258175938493,
+            0.8029010584404298,
+            0.2731357669189001,
+            -0.9770033365844056,
+            0.003574514333246087
+          ],
+          [
+            1.2428586118444829,
+            0.34593897896453707,
+            0.3089616381109452,
+            -0.831243440013264,
+            -0.32583874787713596,
+            0.2875512161126497,
+            -0.17034808636144244,
+            -0.876953468065623,
+            -0.48796439364430166
+          ]
+        ],
+        "policy": {
+          "both": 0.9,
+          "other": 1.0,
+          "scale": 1.0,
+          "shift": 0.0,
+          "temperature": 1.0
+        }
+      },
+      "mixture": {
+        "guided": 0.7,
+        "linear": 0.3
+      }
+    },
+    "options": {
+      "audit": "audit.py",
+      "course": "course.py",
+      "evidence": "evidence.py",
+      "experts": "confirm_seal.py",
+      "replication": "compare_panels.py",
+      "replication-fit": "validation_score.py",
+      "serving": "selected_reader.py",
+      "sparse": "sparse_review.py",
+      "sparse-fit": "sparse_train.py"
+    },
+    "release": "ling-issue11-evidence-20261216",
+    "replication": {
+      "adapter_sha256": "786d5805a4b104916a470c60c43622ae5c340b4ef0100c44fd7e8d05dc2dd76b",
+      "arms": [
+        "G",
+        "H"
+      ],
+      "attention": {
+        "blend": 0.8,
+        "epoch": 6,
+        "lr": 0.0008,
+        "method": "risk"
+      },
+      "budgets": [
+        100,
+        1000
+      ],
+      "extraction": "python selected_reader.py encode --input example.jsonl --model Ling --out new-cache",
+      "primary": "selected",
+      "protocol_sha256": "6129abe0c2b40664d17cc036002338bec1079889ba9f9c7524c6de78db17e684",
+      "scoring": "python attention_infer.py --inputs G/raw.jsonl --model Ling --adapter deep-full --output repeat-G",
+      "selection_sha256": "d05e18d0a9b4f6ac52e0416ee37c7728299604876dd4ef4a1b67bc0bf3a5314f",
+      "serving": "python selected_reader.py plan --budget 4",
+      "sites": [
+        "model.layers.19.attention.q_a_proj",
+        "model.layers.19.attention.q_b_proj",
+        "model.layers.19.attention.kv_a_proj_with_mqa",
+        "model.layers.19.attention.kv_b_proj",
+        "model.layers.19.attention.g_proj",
+        "model.layers.19.attention.dense"
+      ]
+    }
+  },
+  "files": {
+    "NOTICE.txt": "7736de16a9138526feed69cce898b4e2f22d7e80bc684e234f6e82a97fac6c4a",
+    "adapter_check.py": "2b791dc6469ad8383679339b37673129c8e30bcca9cfb80c0691ab57e91fed8e",
+    "assets.json": "ea35e5d9231f6662b973d8292ae6608a0615939fcaa135accfe900387cb376ee",
+    "checkpoints.csv": "9bf7637f4cb139ed52198d99f3f6dea840bc343ddb1e73fa8c01f514d81306d8",
+    "checkpoints.py": "1831be80a86d7c69c74a1284941a5470dfdb82ac141679846d070ec469899202",
+    "confirmation.csv": "9aa07aefe74b152fa1c354a6e7e060edb6333bf5b79b32147526561647b86349",
+    "example.jsonl": "0a4390df6231438bceb8015dfe4b936a26dc93765526f67c3663bf7238d24158",
+    "get_lab.py": "8b1d29b292c8c560ef897f634eff1f21e04e1ad4b7a2e7baf4ccaf0fb000a515",
+    "lesson-adapter.zip": "399703ad967b5c8fdbfb4699d19feb20fafdd18c065fe058969ab3e3a42cf39e",
+    "lesson-cache.zip": "cb49879fa531ea08bc325f9139541fd67f49747ee5d2cd24ac4aba3e0517a1f8",
+    "lesson-sources.jsonl": "db9caa0debe8f3cc1e2f99e4a78784791c23917a690edede17a3e4249a17bdfd",
+    "lesson_checks.py": "6b179d782a554950260fa2fb6303e3dad380f846c41b7cc0aed0b093f68854ca",
+    "lesson_search.py": "149be54e54103e10efc535894cedf5939f5f8944be591ca5f1bf41ccf1e62f3e",
+    "quickfit.py": "cc6bc44ee503cfc6f10de07fb03beda7d2ff0fcd6a1da3a92e830480ed624694",
+    "replay.py": "90f524cc0cbe019bb13b73687d38a21212f46d17a8340a7725525af89f8637f1",
+    "tickets.csv": "952a3f09e51b6bd8e735ba3e6135f221ee17993de28481006b12f99c5525b526",
+    "walkthrough.py": "230cd0f6fcdd8a246268bdf2b9370527787c01d5b8431a2bec3fa5471bc5fa51"
+  },
+  "index_sha256": "84ef9fe8ef967eeb0545deb1d23c0ce54e86e6b18fa943a7903d7354a79f9cf9",
+  "name": "zh-lifecycle-query-rewrite",
+  "replay": {
+    "depth": 5,
+    "estimated_history": 823,
+    "logical_searches_per_version": 1,
+    "one_command": "python -B -S walkthrough.py",
+    "primary": "bare",
+    "second_discount": 0.75,
+    "sensitivity": "prefix"
+  },
+  "revision": "0a9ee734a409577fa0cff0ff48b48df008e7d8d4",
+  "task": "Chinese multi-turn issue search",
+  "training": {
+    "active": 6160,
+    "alpha": 8,
+    "answers": {
+      "A": "10",
+      "B": "01",
+      "C": "11",
+      "D": "00"
+    },
+    "batch": 16,
+    "epochs": 6,
+    "frozen": "NF4 base, BF16 activations, four output rows read as FP32",
+    "full_sha256": "ab0e51ff84a97cb4c762d90f463e2597880a013b7ea750bddc8ecd1d46879dfb",
+    "lr": 0.002,
+    "module": "lm_head",
+    "objective": "cross entropy over A-D",
+    "optimizer": "Adam",
+    "rank": 4,
+    "script": "quickfit.py",
+    "seed": 1216,
+    "training_sizes": [
+      128,
+      3593
+    ]
+  }
+}
