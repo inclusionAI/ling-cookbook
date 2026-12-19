@@ -1,0 +1,83 @@
+{
+  "1": {
+    "n": 239,
+    "accuracy": 0.8284518828451883,
+    "all_skip_accuracy": 0.5774058577405857,
+    "precision_add": 0.7586206896551724,
+    "recall_add": 0.8712871287128713,
+    "f1_add": 0.8110599078341014,
+    "valid_json_decision_rate": 1.0,
+    "prediction_counts": {
+      "SKIP": 123,
+      "ADD": 116
+    },
+    "flip": {
+      "both_correct": 6,
+      "pairs": 30,
+      "accuracy": 0.2
+    },
+    "stable": {
+      "both_correct": 51,
+      "pairs": 59,
+      "accuracy": 0.864406779661017
+    },
+    "recall_skip": 0.7971014492753623,
+    "f1_skip": 0.842911877394636,
+    "macro_f1": 0.8269858926143687,
+    "balanced_accuracy": 0.8341942889941167
+  },
+  "2": {
+    "n": 239,
+    "accuracy": 0.8535564853556485,
+    "all_skip_accuracy": 0.5774058577405857,
+    "precision_add": 0.7946428571428571,
+    "recall_add": 0.8811881188118812,
+    "f1_add": 0.8356807511737089,
+    "valid_json_decision_rate": 1.0,
+    "prediction_counts": {
+      "SKIP": 127,
+      "ADD": 112
+    },
+    "flip": {
+      "both_correct": 11,
+      "pairs": 30,
+      "accuracy": 0.36666666666666664
+    },
+    "stable": {
+      "both_correct": 52,
+      "pairs": 59,
+      "accuracy": 0.8813559322033898
+    },
+    "recall_skip": 0.8333333333333334,
+    "f1_skip": 0.8679245283018868,
+    "macro_f1": 0.8518026397377978,
+    "balanced_accuracy": 0.8572607260726073
+  },
+  "3": {
+    "n": 239,
+    "accuracy": 0.8619246861924686,
+    "all_skip_accuracy": 0.5774058577405857,
+    "precision_add": 0.8207547169811321,
+    "recall_add": 0.8613861386138614,
+    "f1_add": 0.8405797101449275,
+    "valid_json_decision_rate": 1.0,
+    "prediction_counts": {
+      "SKIP": 133,
+      "ADD": 106
+    },
+    "flip": {
+      "both_correct": 13,
+      "pairs": 30,
+      "accuracy": 0.43333333333333335
+    },
+    "stable": {
+      "both_correct": 51,
+      "pairs": 59,
+      "accuracy": 0.864406779661017
+    },
+    "recall_skip": 0.8623188405797102,
+    "f1_skip": 0.8782287822878229,
+    "macro_f1": 0.8594042462163751,
+    "balanced_accuracy": 0.8618524895967858
+  }
+}
