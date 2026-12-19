@@ -491,7 +491,7 @@ Arguments JSON: {"ticker": "贵州茅台", "report_period": "2025Q3", "metrics":
 
 2. **Cold Start Latency (TTFT) and Triton JIT Compilation**:
    - Symptom: The initial inference request after server readiness may take 20–30 seconds.
-   - Resolution: This is expected behavior. SGLang uses Triton-optimized kernels tailored for Ling-3.0's 42-layer hybrid architecture (alternating KDA linear attention and MLA softmax attention). The first request triggers JIT kernel compilation and CUDA Graph capture; subsequent requests achieve stable TTFT within ~120–170 ms.
+   - Resolution: This is expected behavior. SGLang uses Triton-optimized kernels tailored for Ling-3.0's 42-layer hybrid architecture (alternating KDA linear attention and MLA softmax attention). The first request triggers JIT kernel compilation and CUDA Graph capture; subsequent requests achieve stable TTFT at ~128 ms.
 
 3. **Compilation Memory Protection (`MAX_JOBS=4`)**:
    - Symptom: An Out of Memory (OOM) error occurs while building C++/CUDA extensions via `MAX_JOBS=4 uv pip install -e "./sglang/python[all]"`.

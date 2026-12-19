@@ -229,7 +229,6 @@ client = OpenAI(
     base_url="http://localhost:30000/v1",
     api_key="sk-ling-cookbook-test"
 )
-```
 
 def benchmark_stream(name, messages):
     print(f"\n============================================================")

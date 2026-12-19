@@ -78,6 +78,7 @@ def main() -> None:
         "dev_mean_mcc": mean_mcc(threshold),
         "dev_records": len(pooled),
     }
+    os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as handle:
         json.dump(frozen, handle, indent=2)
     print(json.dumps(frozen, indent=2))

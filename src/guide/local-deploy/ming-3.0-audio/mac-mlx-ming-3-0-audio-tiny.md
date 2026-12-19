@@ -193,18 +193,23 @@ Saved: outputs/ming_audio_verify/cli_answer_bf16.txt
 Create a JSON message list referencing both the question and reply recordings, then run with `--messages` and `--thinking`:
 
 ```{code-cell}
-!cat <<'JSON' > outputs/ming_audio_verify/multi_messages.json
-[
-  {
-    "role": "user",
-    "content": [
-      {"type": "text", "text": "Summarize each of the two audio clips below in English, and state whether the second clip answers the question asked in the first clip."},
-      {"type": "audio", "audio": "outputs/ming_audio_samples/en_sample_rainbow.wav"},
-      {"type": "audio", "audio": "outputs/ming_audio_verify/cli_answer_bf16.wav"}
-    ]
-  }
+import json
+from pathlib import Path
+
+multi_messages = [
+    {
+        "role": "user",
+        "content": [
+            {"type": "text", "text": "Summarize each of the two audio clips below in English, and state whether the second clip answers the question asked in the first clip."},
+            {"type": "audio", "audio": "outputs/ming_audio_samples/en_sample_rainbow.wav"},
+            {"type": "audio", "audio": "outputs/ming_audio_verify/cli_answer_bf16.wav"},
+        ],
+    }
 ]
-JSON
+msg_path = Path("outputs/ming_audio_verify/multi_messages.json")
+msg_path.parent.mkdir(parents=True, exist_ok=True)
+msg_path.write_text(json.dumps(multi_messages, ensure_ascii=False, indent=2), encoding="utf-8")
+
 !source .venv/bin/activate && python -m mlx_audio.sts.generate \
   --model mlx-community/Ming-3.0-audio-tiny-8bit \
   --messages outputs/ming_audio_verify/multi_messages.json \

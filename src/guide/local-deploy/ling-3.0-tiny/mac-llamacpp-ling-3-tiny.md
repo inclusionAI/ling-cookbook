@@ -566,7 +566,7 @@ Below are comprehensive empirical benchmark results measured on an Apple Silicon
    - Issue: macOS restricts a single process from allocating more than ~75% of physical unified memory by default. When loading large context windows, you may encounter `ggml_metal_init: error allocating buffer`.
    - Solution: You can temporarily raise the allocation ceiling via `sysctl` (requires root privileges):
      ```bash
-     sudo sysctl iogpu.wired_mem_limit=30000000000  # Adjust to ~30GB
+     sudo sysctl iogpu.wired_limit_mb=30720  # Unit is MB (adjust to 30 GB)
      ```
 
 2. **Context Window Out of Memory (OOM)**:

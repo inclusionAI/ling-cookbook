@@ -8,6 +8,7 @@ set -u
 gpu=$1 name=$2 data=$3 steps=$4
 shift 4
 cd "$L"
+mkdir -p "$L/logs"
 CUDA_VISIBLE_DEVICES=$gpu HF_HUB_OFFLINE=1 setsid nohup areno train \
   --algo jev --backend cuda \
   --ckpt "$L/models/Ling-3.0-tiny" \

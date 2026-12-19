@@ -193,18 +193,23 @@ Saved: outputs/ming_audio_verify/cli_answer_bf16.txt
 先准备包含提问与回复两段音频的 JSON 消息文件，再通过 `--messages` 与 `--thinking` 调用：
 
 ```{code-cell}
-!cat <<'JSON' > outputs/ming_audio_verify/multi_messages.json
-[
-  {
-    "role": "user",
-    "content": [
-      {"type": "text", "text": "请分别概括以下两段音频各自说了什么，并说明第二段音频是否在回答第一段音频的问题。"},
-      {"type": "audio", "audio": "outputs/ming_audio_samples/sample_rainbow.wav"},
-      {"type": "audio", "audio": "outputs/ming_audio_verify/cli_answer_bf16.wav"}
-    ]
-  }
+import json
+from pathlib import Path
+
+multi_messages = [
+    {
+        "role": "user",
+        "content": [
+            {"type": "text", "text": "请分别概括以下两段音频各自说了什么，并说明第二段音频是否在回答第一段音频的问题。"},
+            {"type": "audio", "audio": "outputs/ming_audio_samples/sample_rainbow.wav"},
+            {"type": "audio", "audio": "outputs/ming_audio_verify/cli_answer_bf16.wav"},
+        ],
+    }
 ]
-JSON
+msg_path = Path("outputs/ming_audio_verify/multi_messages.json")
+msg_path.parent.mkdir(parents=True, exist_ok=True)
+msg_path.write_text(json.dumps(multi_messages, ensure_ascii=False, indent=2), encoding="utf-8")
+
 !source .venv/bin/activate && python -m mlx_audio.sts.generate \
   --model mlx-community/Ming-3.0-audio-tiny-8bit \
   --messages outputs/ming_audio_verify/multi_messages.json \

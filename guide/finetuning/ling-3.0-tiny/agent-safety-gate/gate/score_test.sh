@@ -3,7 +3,7 @@
 . "$(dirname "$(readlink -f "$0")")/../env.sh"
 cd $L/gate
 gpu=$1; shift
-mkdir -p $L/runs/preds_test
+mkdir -p "$L/runs/preds_test" "$L/logs"
 for item in "$@"; do
   arm=${item%%=*}; ckpt=${item#*=}
   if [ -f "$L/runs/preds_test/$arm.rjudge.jsonl" ]; then echo "refusing to rerun $arm"; continue; fi

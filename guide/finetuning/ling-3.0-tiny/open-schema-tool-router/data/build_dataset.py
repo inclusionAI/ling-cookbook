@@ -40,7 +40,9 @@ from __future__ import annotations
 
 import argparse
 import collections
+import importlib.util
 import json
+import os
 import random
 import re
 import sys
@@ -459,12 +461,52 @@ def apply_masking(row: Dict[str, Any], rng: random.Random) -> Dict[str, Any]:
     return v2._apply_function_masking(row, rng)
 
 
+def _resolve_official_data_dir(explicit_dir: str | None, bfcl_root: str | None) -> Path:
+    """Resolve `bfcl_eval/data` from CLI flags, env vars, or installed `bfcl_eval` package."""
+    candidates: list[Path] = []
+    if explicit_dir:
+        candidates.append(Path(explicit_dir).expanduser())
+    if bfcl_root:
+        candidates.append(Path(bfcl_root).expanduser())
+    for env_key in ("BFCL_OFFICIAL_DATA_DIR", "BFCL_ROOT"):
+        val = os.environ.get(env_key)
+        if val:
+            candidates.append(Path(val).expanduser())
+    legacy_dir = SCRIPT_DIR.parent / "third_party" / "bfcl_eval_pkg" / "extracted" / "bfcl_eval" / "data"
+    if legacy_dir.exists():
+        candidates.append(legacy_dir)
+
+    for cand in candidates:
+        for probe in (cand, cand / "bfcl_eval" / "data", cand / "data"):
+            if (probe / "BFCL_v4_simple_python.json").is_file():
+                return probe
+
+    spec = importlib.util.find_spec("bfcl_eval")
+    if spec is not None and spec.origin:
+        pkg_data = Path(spec.origin).resolve().parent / "data"
+        if (pkg_data / "BFCL_v4_simple_python.json").is_file():
+            return pkg_data
+
+    raise SystemExit(
+        "Official BFCL v4 data directory not found. Third-party BFCL files are not bundled in this repository.\n"
+        "Install `bfcl-eval==2026.3.23` (`pip install --no-deps bfcl-eval==2026.3.23`) or download Gorilla BFCL "
+        "from https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard and pass "
+        "`--bfcl-root <dir>` / `--official-data-dir <dir>` (or set `BFCL_ROOT=<dir>`)."
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw-cache-dir", default=str(SCRIPT_DIR / "raw_datasets_cache"))
     ap.add_argument(
+        "--bfcl-root",
+        default=None,
+        help="Path to extracted bfcl_eval package or Gorilla BFCL directory (defaults to BFCL_ROOT or installed bfcl_eval)",
+    )
+    ap.add_argument(
         "--official-data-dir",
-        default=str(SCRIPT_DIR.parent / "third_party" / "bfcl_eval_pkg" / "extracted" / "bfcl_eval" / "data"),
+        default=None,
+        help="Path to bfcl_eval/data directory containing BFCL_v4_*.json (overrides --bfcl-root)",
     )
     ap.add_argument("--v2-data-dir", default=str(SCRIPT_DIR))
     ap.add_argument("--out-dir", default=str(SCRIPT_DIR))
@@ -479,7 +521,8 @@ def main() -> int:
     v2_dir = Path(args.v2_data_dir)
 
     # 1. Guards: official BFCL v4 (non-live + live + java/js) + frozen v2 val/test
-    bfcl_tools, bfcl_queries = load_official_guard(Path(args.official_data_dir))
+    official_data_dir = _resolve_official_data_dir(args.official_data_dir, args.bfcl_root)
+    bfcl_tools, bfcl_queries = load_official_guard(official_data_dir)
     print(f"[Guard] Official BFCL v4 single-turn: {len(bfcl_tools)} tool variants, {len(bfcl_queries)} queries")
 
     val_sft = _read_jsonl(v2_dir / "val.jsonl")

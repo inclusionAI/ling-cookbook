@@ -106,7 +106,7 @@ Typical output:
 
 ### Step 3: Obtain Ling-3.0-flash-Fin Model Weights
 
-Download the original weights. If downloading within mainland China, the [ModelScope CLI](https://github.com/modelscope/modelscope/blob/master/README_zh.md) is recommended; alternatively, use the [Hugging Face CLI](https://huggingface.co/docs/hub/agents-cli):
+Download the original weights. If downloading within mainland China, the [ModelScope CLI](https://github.com/modelscope/modelscope/blob/master/README.md) is recommended; alternatively, use the [Hugging Face CLI](https://huggingface.co/docs/hub/agents-cli):
 
 - [Ling-3.0-flash-Fin on ModelScope](https://modelscope.cn/models/inclusionAI/Ling-3.0-flash-Fin)
 - [Ling-3.0-flash-Fin on Hugging Face](https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin)

@@ -381,6 +381,10 @@ Typical startup logs:
 
 ### Step 6: Verify Deployment and Test API Calls
 
+Once the service is started, verify the deployment using the following steps:
+
++++
+
 #### Step 6.1: Connectivity & Model Health Check
 
 Query `GET /v1/models` to inspect the served model:

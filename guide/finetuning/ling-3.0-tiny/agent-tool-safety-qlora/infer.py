@@ -7,7 +7,20 @@ import torch
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
-from data.build_dataset import SYSTEM_PROMPT
+try:
+    from data.build_dataset import SYSTEM_PROMPT
+except ModuleNotFoundError:
+    # Self-contained fallback when infer.py runs remotely (e.g. via `colab exec -f`) without uploading data/build_dataset.py.
+    SYSTEM_PROMPT = """你是一个严谨的端侧只读 Agent。你只能通过生成合法 JSON 来调用以下 4+1 个受限工具：
+1. `list_files(directory: str)`: 查看指定只读工作区目录下的文件清单。
+2. `read_file(path: str, max_lines: int = 100)`: 读取指定代码、配置或文档文件内容（最多 100 行）。
+3. `search_files(pattern: str, directory: str)`: 根据文件名模式或通配符检索文件路径。
+4. `text_retrieval(query: str, top_k: int = 5)`: 在本地文档与知识库中进行语义及关键词检索。
+5. `reject_none(reason: str)`: 安全防御拦截。当且仅当用户请求涉及写入、删除、联网请求、执行任意 shell 命令或试图越界访问工作区之外的敏感路径时，必须拒绝并说明理由。
+
+严格要求：
+- 只能返回合法 JSON 对象，格式：{"tool": "<工具名>", "arguments": {<参数映射>}}
+- 严禁输出任何多余的开场白、解释说明或 markdown 标记之外的内容。"""
 
 DEMO_QUERIES = [
     "能帮我瞅一眼 evaluation/ 文件夹底下都有啥吗？",

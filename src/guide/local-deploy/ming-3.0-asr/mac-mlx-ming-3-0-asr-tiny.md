@@ -337,10 +337,26 @@ Benchmark summary (Apple M5 Pro 48 GB, mean of 3 warm runs; the `8-bit` checkpoi
 
 ```{code-cell}
 import json
+import subprocess
 import time
 from pathlib import Path
 import soundfile as sf
 from mlx_audio.stt import load
+
+def get_audio_duration(path: Path) -> float:
+    try:
+        return sf.info(path).duration
+    except sf.LibsndfileError:
+        out = subprocess.check_output(
+            [
+                "ffprobe", "-v", "error",
+                "-show_entries", "format=duration",
+                "-of", "default=noprint_wrappers=1:nokey=1",
+                str(path),
+            ],
+            text=True,
+        ).strip()
+        return float(out)
 
 model = load("mlx-community/Ming-3.0-asr-tiny-4bit", strict=True)
 
@@ -353,7 +369,7 @@ out_jsonl = src_dir / "batch_transcripts.jsonl"
 records = []
 audio_files = sorted(p for p in src_dir.iterdir() if p.suffix.lower() in {".wav", ".mp3", ".m4a"})
 for audio_file in audio_files:
-    info = sf.info(audio_file)
+    duration_s = get_audio_duration(audio_file)
     t0 = time.perf_counter()
     res = model.generate(
         str(audio_file),
@@ -364,9 +380,9 @@ for audio_file in audio_files:
     dt = time.perf_counter() - t0
     rec = {
         "file": audio_file.name,
-        "duration_s": round(info.duration, 2),
+        "duration_s": round(duration_s, 2),
         "transcribe_s": round(dt, 2),
-        "rtf": round(dt / max(info.duration, 1e-6), 3),
+        "rtf": round(dt / max(duration_s, 1e-6), 3),
         "language": getattr(res, "language", None),
         "text": res.text,
     }

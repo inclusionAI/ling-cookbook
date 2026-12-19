@@ -133,6 +133,13 @@ Download the pre-quantized MXFP4 weights (~60.5GB) from ModelScope or Hugging Fa
 !source .venv/bin/activate && uv run modelscope download --model inclusionAI/Ling-3.0-flash-Fin-fp4 --local-dir ~/models/Ling-3.0-flash-Fin-fp4
 ```
 
+Typical output:
+```text
+Downloading [model-00024-of-00024.safetensors]: 100%|█| 2.80G/2.80G [00:15<00:00]
+Processing 35 items: 100%|███████████████████| 35.0/35.0 [02:40<00:00, 16.5s/it]
+Successfully downloaded Ling-3.0-flash-Fin-fp4 to ~/models/Ling-3.0-flash-Fin-fp4
+```
+
 +++
 
 ### Step 4: Verify or Pre-compile FlashInfer CUTLASS MXFP4 Kernels
@@ -165,7 +172,16 @@ else:
 
 ### Step 5: Launch Inference Server with Humming Optimizations
 
-Launch the server with Humming MoE backend, online FP8 LM Head, and MTP 3-step speculative decoding:
+Launch the SGLang HTTP server to expose OpenAI-compatible API endpoints with the following optimizations enabled:
+
+- `--moe-runner-backend humming`: Enables Humming MoE kernels optimized for the Blackwell hardware architecture.
+- `SGLANG_ENABLE_FP8_LM_HEAD=1`: Dynamically quantizes the LM Head to FP8 online, reducing memory bandwidth pressure by half.
+- `--speculative-algorithm NEXTN --speculative-num-steps 3`: Enables 3-step MTP speculative decoding.
+- `--reasoning-parser ling3 --tool-call-parser glm`: Natively separates `<think>` reasoning chains and produces structured financial Tool Calling output.
+- `--mem-fraction-static 0.65`: Sets the static GPU memory fraction (~79 GB), leaving sufficient unified memory and space for MTP draft caches.
+
+> [!NOTE]
+> `sglang.launch_server` runs as a foreground service. In practice, run it in an independent terminal session or as a background process.
 
 ```{code-cell}
 !source .venv/bin/activate && \
@@ -227,6 +243,10 @@ Server ready log:
 
 ### Step 6: Functional Verification and Financial Benchmark
 
+After the server starts, run connectivity checks, financial reasoning benchmarks, and Tool Calling verification:
+
++++
+
 #### Step 6.1: Health Check
 
 ```{code-cell}
@@ -244,6 +264,12 @@ try:
         print(f"Models response: {body}")
 except Exception as e:
     print(f"❌ Connection failed: {e}")
+```
+
+Typical output:
+```text
+✅ Health check passed!
+Models response: {"object":"list","data":[{"id":"ling-3.0-flash-fin-fp4","object":"model","created":1791612000,"owned_by":"sglang","root":"ling-3.0-flash-fin-fp4","max_model_len":262144}]}
 ```
 
 +++

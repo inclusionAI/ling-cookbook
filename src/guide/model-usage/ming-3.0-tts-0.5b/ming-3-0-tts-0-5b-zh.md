@@ -84,7 +84,7 @@ limitations under the License.
 | 克隆音色并朗读长文章 | 保持默认的 `raw_text=False`，直接传入整篇中文长文与原始 `ref_audio`、`ref_text` | 把上一段生成的音频拼回 `ref_audio` 里再次输入，或者手工切成 100 字以上的长段 | 默认模式会自动按约 24 字短句切分并固定使用原始参考。如果把上一段音频拼回参考，容易中途变声或陷入复读；如果手工切成长段，每段末尾容易出现电音或金属音 |
 | 没有参考音频，用文字描述朗读长文章 | 改用 `Ming-3.0-tts-tiny (7.9B)` 先生成第一句固定参考的做法 | 直接把风格指令和整篇长文一起传给 `Ming-3.0-tts-0.5B` | 风格指令会跳过底层的自动切分，容易触及长度上限。如果直接把长文和风格指令一起传入，音频通常会在约 10 秒处被直接截断 |
 | 带气声角色、杂音敏感或从零捏音色 | 优先改用 `Ming-3.0-tts-tiny (7.9B)`；若希望在 `Ming-3.0-tts-0.5B` 上用定制音色跑长文，只迁移干净、气声不重的旁白参考 | 在 `Ming-3.0-tts-0.5B` 上直接用文字捏重气声角色，或把重气声参考喂给它克隆 | 在轻柔气声和细腻尾音上，`Ming-3.0-tts-0.5B` 容易放大高频杂音。改用 `Ming-3.0-tts-tiny (7.9B)` 可以明显减少这类杂音，而把干净无重气声的旁白参考迁移给 `Ming-3.0-tts-0.5B` 跑长文则比较稳定 |
-| 情绪与风格控制 | 用于轮廓分明的大情绪（如说书、愤怒、高能量）时，开启 `use_zero_spk_emb=True` | 用来做细腻的悬疑气声、深夜温柔电台或讽刺语气 | 受限于约 0.5B 的参数规模，模型更擅长幅度大的情绪变化。如果强行要求细腻过渡或复杂反讽，听起来往往不够自然 |
+| 情绪与风格控制 | 用于轮廓分明的大情绪（如说书、愤怒、高能量）时，通过 `instruct=ming3_instruction(style=...)` 传入风格描述并开启 `use_zero_spk_emb=True` | 用来做细腻的悬疑气声、深夜温柔电台或讽刺语气 | 受限于约 0.5B 的参数规模，模型更擅长幅度大的情绪变化。如果强行要求细腻过渡或复杂反讽，听起来往往不够自然 |
 | 停顿与局部发声 | 直接在正文中使用标准标点和 14 个官方半角方括号标签（无需参考音频） | 自己编写 `[Pause]`、`(laughter)` 或要求只重读某一个指定汉字 | 词表里没有未登记的标签，且模型不支持单字级规则。如果自行编写括号说明，会被直接念出；如果要求只重读某个汉字，通常不会按预期生效 |
 | 跨语种复刻音色 | 用于中文参考音转英文或日语，或者内置英伦音色 `UK_George` 转日语 | 用于英文或日语参考音转中文并期待标准中文发音 | 跨语种效果在不同方向上并不对称。如果用英文或日语参考音读中文，通常会带有比较明显的外国口音 |
 
@@ -95,7 +95,7 @@ limitations under the License.
 | 克隆参考音频，稳定朗读一篇中文长文章，同时希望调用简单、内存占用低。 | 参考准备：整理为 5 到 10 秒、44.1 kHz 干声，无截幅、峰值 -6 至 -3 dBFS，前后保留原录音自然底噪（不要在末尾补纯数字零）<br>参数设置：保持默认 `raw_text=False`，直接传入全文，无需手动切分 |
 | 想用低内存的 `Ming-3.0-tts-0.5B` 稳定朗读定制旁白长文。 | 先捏音：用 `Ming-3.0-tts-tiny (7.9B)` 批量捏出干净、气声不重的 5 到 10 秒旁白干声并规范保存<br>跨模型克隆：把这条参考音频传给 `Ming-3.0-tts-0.5B`，保持默认 `raw_text=False` 直接传入全文 |
 | 克隆参考音频，同时希望带入细腻的悬疑、温柔或带气声的定制角色。 | 模型选择：优先换用 `Ming-3.0-tts-tiny (7.9B)`（可明显减少气声题材下的高频杂音，细腻过渡也更自然） |
-| 不提供参考音频，快速生成大情绪、高能量的朗读或原型。 | 参数设置：开启 `use_zero_spk_emb=True`<br>提示词：写简短明确的情绪描述 |
+| 不提供参考音频，快速生成大情绪、高能量的朗读或原型。 | 参数设置：开启 `use_zero_spk_emb=True`，通过 `instruct=ming3_instruction(style=...)` 传入风格描述<br>提示词：写简短明确的情绪描述 |
 | 精确描述用户的发音习惯（例如让英语中的 `/t/` 爆破音更清晰），或做日常英语合成。 | 提示词：用简洁具体的英文描述目标发音习惯和咬字方式 |
 
 ---
@@ -104,7 +104,36 @@ limitations under the License.
 
 ### 3.1 用文本描述做出明显的情绪起伏
 
-在 `mlx-audio 0.6.11` 中，`Ming-3.0-tts-0.5B` 支持 `use_zero_spk_emb=True`。在不需要固定特定说话人时开启这个参数，模型对愤怒、高能量说书这类轮廓分明的指令响应很直接。
+在 `mlx-audio 0.6.11` 中，`Ming-3.0-tts-0.5B` 支持 `use_zero_spk_emb=True`。在不需要固定特定说话人时，通过 `instruct=ming3_instruction(style=...)` 传入风格描述并开启该参数，模型对愤怒、高能量说书这类轮廓分明的指令响应很直接。
+
+需要注意的是，`Ming-3.0-tts-0.5B` 通过 `instruct=ming3_instruction(...)` 传入风格指令，而不是沿用 `Ming-3.0-tts-tiny (7.9B)` 的 `task=` 或 `style=` 参数；如果直接传 `task=`、`style=` 或 `seed=`，框架会直接忽略且不报错（需要固定随机结果时，请在调用前使用 `mx.random.seed(...)`）。
+
+```{code-cell}
+# 用途：演示 Ming-3.0-tts-0.5B 的 BF16 全精度版本通过 instruct=ming3_instruction(style=...) 与 use_zero_spk_emb=True 生成高能量说书语气。
+# 关注点：不要传 task=、style= 或 seed=（会被框架直接忽略）；固定随机种子请提前调用 mx.random.seed(42)。
+import mlx.core as mx
+import numpy as np
+import soundfile as sf
+from mlx_audio.tts.models.bailingmm.bailingmm import ming3_instruction
+from mlx_audio.tts.utils import load_model
+
+tts_05b = load_model("mlx-community/Ming-3.0-tts-0.5B-bf16")
+
+demo_text = "推开那扇老旧的木门，屋里静得出奇，只有墙角那座挂钟还在慢悠悠地滴答作响。"
+inst = ming3_instruction(style="传统评书说书人口吻，情绪饱满，抑扬顿挫明显，节奏有张力。")
+
+mx.random.seed(42)
+res_style = next(tts_05b.generate(
+    demo_text,
+    instruct=inst,
+    use_zero_spk_emb=True,
+    lang_code="zh",
+    cfg_scale=2.0,
+    ddpm_steps=15,
+    temperature=0.3,
+))
+sf.write("05b_style_storyteller.wav", np.array(res_style.audio, dtype=np.float32), res_style.sample_rate)
+```
 
 但需要留意它的边界：虽然它的音高和音量变化幅度可以很大，但实际听起来，它在音色质感、吐字顺滑度以及细腻情绪过渡（如深夜温柔、低沉悬疑、反讽调侃）上弱于 `Ming-3.0-tts-tiny (7.9B)`，更适合作为低资源、低延迟的轻量替代方案。
 
@@ -128,6 +157,7 @@ limitations under the License.
 # 用途：演示 Ming-3.0-tts-0.5B 的 BF16 全精度版本在默认模式（raw_text=False）下直接克隆并朗读 407 字中文长文。
 # 关注点：不需要手工切分文章，也不要把上一段生成音频拼回 ref_audio；模型底层会自动按短句切分并固定复用最初的参考音频。
 from mlx_audio.tts.utils import load_model
+import mlx.core as mx
 import numpy as np
 import soundfile as sf
 
@@ -150,9 +180,10 @@ ref_wav = "../../../resources/assets/ming-3.0-tts/cc0-ref-zh-edmund.mp3"
 ref_txt = "大家好，我是杨一恒，Edmund Yeo，我是马来西亚的导演。"
 
 # 对应下方输出表【示例 1 / 推荐】：默认 raw_text=False 直接输入全文（试听：lf-04-do-05b-full-auto.mp3）
+mx.random.seed(42)
 res = next(tts_05b.generate(
     article, ref_audio=ref_wav, ref_text=ref_txt, lang_code="zh",
-    cfg_scale=1.8, ddpm_steps=15, temperature=0.2, seed=42,
+    cfg_scale=1.8, ddpm_steps=15, temperature=0.2,
 ))
 sf.write("05b_longform_auto.wav", np.array(res.audio, dtype=np.float32), res.sample_rate)
 ```
@@ -191,7 +222,8 @@ def pad_with_roomtone(x: np.ndarray, sr: int = 44100, pad_ms: int = 300, peak_db
 
 # 对应下方对比表【示例 2B / 推荐】：44.1 kHz 规范参考配自然底噪留白（试听：ref-04-do-05b-roomtone-pad.mp3）
 # 对应下方对比表【示例 3 / 推荐】：将 Ming-3.0-tts-tiny (7.9B) 捏出的沉稳男旁白喂给 Ming-3.0-tts-0.5B 跑长文（试听：craft-02-do-tiny-narrator-to-05b.mp3）
-# res_transfer = next(tts_05b.generate(article, ref_audio="tiny_narrator_clean.wav", ref_text=narrator_txt, lang_code="zh", cfg_scale=1.8, ddpm_steps=20, temperature=0.25, seed=42))
+# mx.random.seed(42)
+# res_transfer = next(tts_05b.generate(article, ref_audio="tiny_narrator_clean.wav", ref_text=narrator_txt, lang_code="zh", cfg_scale=1.8, ddpm_steps=20, temperature=0.25))
 ```
 
 | 编号 | 方案 | 对比定位 | 试听与文件 | 说明 |

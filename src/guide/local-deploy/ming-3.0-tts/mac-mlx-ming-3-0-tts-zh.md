@@ -377,8 +377,23 @@ file=freeform_en.wav | sample_rate=44100 | duration_s=3.04
 调用方式与上面的 `seed` / `multilingual` 一致：同语种德、西、法、日语合成传入 `task="multilingual"` 并指定对应 `lang_code`（`de` / `es` / `fr` / `ja`）；中英合成或跨语种克隆传入 `task="seed"` 与目标 `lang_code`（`zh` / `en`），建议配合 `cfg_scale=1.8`、`ddpm_steps=20`、`temperature=0.25`、`sigma=0.20`，并在切分参考音频时保持完整句界、去掉末尾静音以防提前截断：
 
 ```{code-cell}
+import urllib.request
+
+def get_cc0_ref(asset_name: str) -> str:
+    for candidate in (
+        Path("../../../resources/assets/ming-3.0-tts") / asset_name,
+        Path("resources/assets/ming-3.0-tts") / asset_name,
+    ):
+        if candidate.exists():
+            return str(candidate)
+    dst = OUT_DIR / asset_name
+    if not dst.exists():
+        url = f"https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/{asset_name}"
+        urllib.request.urlretrieve(url, dst)
+    return str(dst)
+
 # 以德语男低音（Public Domain）跨语种合成中文与同语种合成德语为例
-ref_de_bass = str(OUT_DIR / "cc0_de_bass_male.wav")
+ref_de_bass = get_cc0_ref("cc0-ref-de-bass.mp3")
 ref_de_text = "Abschiedskomplimente der Chineser, von Georg Christoph Lichtenberg."
 
 res_de_zh = next(model.generate(

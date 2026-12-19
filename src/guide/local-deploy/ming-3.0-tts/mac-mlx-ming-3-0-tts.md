@@ -376,8 +376,23 @@ To test `Ming-3.0-tts-tiny` across genders, ages, pitch registers, and languages
 For same-language German, Spanish, French, or Japanese output, pass `task="multilingual"` with `lang_code` (`de`, `es`, `fr`, `ja`); for English, Chinese, or cross-lingual cloning into English/Chinese, pass `task="seed"` with `lang_code` (`en` / `zh`). Recommended settings are `cfg_scale=1.8`, `ddpm_steps=20`, `temperature=0.25`, `sigma=0.20`, trimming reference clips on clean sentence boundaries without trailing silence:
 
 ```{code-cell}
+import urllib.request
+
+def get_cc0_ref(asset_name: str) -> str:
+    for candidate in (
+        Path("../../../resources/assets/ming-3.0-tts") / asset_name,
+        Path("resources/assets/ming-3.0-tts") / asset_name,
+    ):
+        if candidate.exists():
+            return str(candidate)
+    dst = OUT_DIR / asset_name
+    if not dst.exists():
+        url = f"https://raw.githubusercontent.com/inclusionAI/ling-cookbook/main/resources/assets/ming-3.0-tts/{asset_name}"
+        urllib.request.urlretrieve(url, dst)
+    return str(dst)
+
 # Example: Mandarin male reference (CC0 1.0) cloned cross-lingually into English, plus German bass cloned in German
-ref_zh_edmund = str(OUT_DIR / "cc0_zh_edmund.wav")
+ref_zh_edmund = get_cc0_ref("cc0-ref-zh-edmund.mp3")
 ref_zh_text = "你好，我叫杨毅恒，我是一名电影导演。"
 
 res_zh_en = next(model.generate(
@@ -394,7 +409,7 @@ res_zh_en = next(model.generate(
 ))
 write(str(OUT_DIR / "clone_zh_edmund_en.wav"), res_zh_en.audio, res_zh_en.sample_rate)
 
-ref_de_bass = str(OUT_DIR / "cc0_de_bass_male.wav")
+ref_de_bass = get_cc0_ref("cc0-ref-de-bass.mp3")
 ref_de_text = "Abschiedskomplimente der Chineser, von Georg Christoph Lichtenberg."
 
 res_de_de = next(model.generate(

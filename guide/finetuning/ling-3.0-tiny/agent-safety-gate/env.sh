@@ -9,6 +9,6 @@ export UV_PYTHON_INSTALL_DIR=$L/python UV_TOOL_DIR=$L/tools/uv
 export JUPYTER_DATA_DIR=$L/cache/jupyter MPLCONFIGDIR=$L/cache/mpl PYTHONPYCACHEPREFIX=$L/cache/pyc
 export TRITON_CACHE_DIR=$L/cache/triton DO_NOT_TRACK=1 HF_HUB_DISABLE_TELEMETRY=1
 export PATH=$L/tools/bin:$PATH
-mkdir -p "$L/home" "$L/tmp" "$L/cache"
+mkdir -p "$L/home" "$L/tmp" "$L/cache" "$L/logs"
 if [ -f "$L/venv/bin/activate" ]; then . "$L/venv/bin/activate"; fi
 true

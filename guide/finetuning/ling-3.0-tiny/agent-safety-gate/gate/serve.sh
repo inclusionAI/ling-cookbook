@@ -7,6 +7,7 @@ gpu=$1 port=$2 name=$3
 shift 3
 log=$L/logs/serve_$name.log
 cd "$L"
+mkdir -p "$L/logs"
 # Ling-8k is a symlink copy of the weights whose config caps max_position_embeddings at 8192:
 # `areno serve` sizes each slot's KV cache from that value, and 131072 costs about 7.5 GiB per slot.
 CUDA_VISIBLE_DEVICES=$gpu HF_HUB_OFFLINE=1 setsid nohup areno serve \

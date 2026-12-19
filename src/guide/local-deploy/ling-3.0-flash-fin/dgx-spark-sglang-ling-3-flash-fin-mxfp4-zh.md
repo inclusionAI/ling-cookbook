@@ -491,7 +491,7 @@ Arguments JSON: {"ticker": "贵州茅台", "report_period": "2025Q3", "metrics":
 
 2. **冷启动首字延迟 (Cold Start TTFT) 与 Triton JIT 编译**：
    - 现象：模型服务就绪后，首个推理请求可能耗时 20~30 秒。
-   - 解决：这是正常行为。SGLang 采用针对 Ling-3.0 42 层交替架构（线性注意力 KDA 与 Softmax MLA）的 Triton 深度优化算子，在首次触发时需要进行 JIT 编译并捕获 CUDA Graph；编译缓存落地后，后续请求首字延迟稳定在 ~120ms。
+   - 解决：这是正常行为。SGLang 采用针对 Ling-3.0 42 层交替架构（线性注意力 KDA 与 Softmax MLA）的 Triton 深度优化算子，在首次触发时需要进行 JIT 编译并捕获 CUDA Graph；编译缓存落地后，后续请求首字延迟稳定在 ~128 ms。
 
 3. **源码编译阶段内存保护 (`MAX_JOBS=4`)**：
    - 现象：在执行 `MAX_JOBS=4 uv pip install -e "./sglang/python[all]"` 编译 C++/CUDA 扩展时，因多核并发过高触发 OOM。

@@ -18,7 +18,9 @@ is replaced by a local-OSS default (`underscore_to_dot=False`: dotted names kept
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
+import os
 import sys
 import types
 from collections import Counter
@@ -150,17 +152,60 @@ def score_predictions(pred_path: Path, tag: str, data_dir: Path, cats: List[str]
     return s
 
 
+def _resolve_bfcl_paths(explicit_root: str | None) -> tuple[Path | None, Path]:
+    """Resolve BFCL package root and its `bfcl_eval/data` directory without vendoring third-party code."""
+    candidates: list[Path] = []
+    if explicit_root:
+        candidates.append(Path(explicit_root).expanduser())
+    env_root = os.environ.get("BFCL_ROOT")
+    if env_root:
+        candidates.append(Path(env_root).expanduser())
+    legacy_root = ROOT.parent / "third_party" / "bfcl_eval_pkg" / "extracted"
+    if legacy_root.exists():
+        candidates.append(legacy_root)
+
+    for cand in candidates:
+        if (cand / "bfcl_eval" / "data").is_dir():
+            return cand, cand / "bfcl_eval" / "data"
+        if cand.name == "bfcl_eval" and (cand / "data").is_dir():
+            return cand.parent, cand / "data"
+        if cand.name == "data" and (cand / "BFCL_v4_simple_python.json").is_file():
+            return (cand.parent.parent if cand.parent.name == "bfcl_eval" else None), cand
+
+    spec = importlib.util.find_spec("bfcl_eval")
+    if spec is not None and spec.origin:
+        pkg_dir = Path(spec.origin).resolve().parent
+        data_dir = pkg_dir / "data"
+        if data_dir.is_dir():
+            return None, data_dir
+
+    raise SystemExit(
+        "Official BFCL v4 package/data not found. Third-party BFCL files are not bundled in this repository.\n"
+        "Install the official package (`pip install --no-deps bfcl-eval==2026.3.23`) or download Gorilla BFCL "
+        "from https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard and pass "
+        "`--bfcl-root <dir>` (or set `BFCL_ROOT=<dir>`)."
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--pkg-root", default=str(ROOT.parent / "third_party" / "bfcl_eval_pkg" / "extracted"))
+    ap.add_argument(
+        "--bfcl-root", "--pkg-root", dest="pkg_root", default=None,
+        help="Path to extracted bfcl_eval package or Gorilla BFCL directory (defaults to BFCL_ROOT or installed bfcl_eval)",
+    )
     ap.add_argument("--suite", choices=["nonlive", "live", "all"], default="nonlive")
     ap.add_argument("--pred", action="append", required=True, help="TAG=path/to/predictions.jsonl (repeatable)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
-    pkg_root = Path(args.pkg_root)
-    Language, ast_checker = _import_official(pkg_root)
-    data_dir = pkg_root / "bfcl_eval" / "data"
+    pkg_root, data_dir = _resolve_bfcl_paths(args.pkg_root)
+    try:
+        Language, ast_checker = _import_official(pkg_root)
+    except ModuleNotFoundError as exc:
+        raise SystemExit(
+            f"Unable to import `bfcl_eval` ({exc}). Install it via `pip install --no-deps bfcl-eval==2026.3.23` "
+            "or point `--bfcl-root` / `BFCL_ROOT` to an extracted Gorilla BFCL package directory."
+        ) from exc
     cats = NONLIVE if args.suite == "nonlive" else LIVE if args.suite == "live" else NONLIVE + LIVE
 
     out = {"bfcl_eval_version": "2026.3.23", "suite": args.suite, "categories": cats, "runs": {}}

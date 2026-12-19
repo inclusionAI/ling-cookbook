@@ -260,25 +260,32 @@ run_stream(
 
 ### 6.2 校验数据并导出官方 BFCL 考卷
 
-先核对仓库内置验证集 `data/val.jsonl`（250 条）与留出测试集 `data/heldout_test_eval.jsonl`（400 条）的 SHA-256 指纹，并从 `bfcl-eval==2026.3.23` 导出 1,240 题 Non-Live 标准集与 2,251 题 Sealed Live 真实用户集。完整训练集 `data/train.jsonl`（3,200 条）可从 [GitHub Release (`open-schema-tool-router-v1`)](https://github.com/loulanrevo/ling-cookbook/releases/tag/open-schema-tool-router-v1) 下载解压到 `data/`，也可运行 `data/build_dataset.py` 从开源数据确定性重建。
+先核对仓库内置验证集 `data/val.jsonl`（250 条）与留出测试集 `data/heldout_test_eval.jsonl`（400 条）的 SHA-256 指纹（统一按 LF 换行符校验，兼容 Linux、macOS 与 Windows 检出），再从官方 BFCL v4 数据导出 1,240 题 Non-Live 标准集与 2,251 题 Sealed Live 真实用户集。本仓库不打包第三方 BFCL 考题与评测代码；运行本步、数据重建脚本 `data/build_dataset.py` 或步骤 6.5 官方判分前，请先安装 `pip install --no-deps bfcl-eval==2026.3.23`，或从 [UC Berkeley Gorilla BFCL](https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard) 获取官方 BFCL v4 目录并通过环境变量 `BFCL_ROOT`（或 `--bfcl-root` 参数）指定路径。完整训练集 `data/train.jsonl`（3,200 条）可从 [GitHub Release (`open-schema-tool-router-v1`)](https://github.com/loulanrevo/ling-cookbook/releases/tag/open-schema-tool-router-v1) 下载解压到 `data/`，也可运行 `data/build_dataset.py` 从开源数据确定性重建。
 
 ```{code-cell} ipython3
 EXPECTED_SHA = json.loads((DATA_DIR / "dataset_stats.json").read_text(encoding="utf-8"))["sha256"]
 
+
+def sha256_lf(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 for fn in ("val.jsonl", "heldout_test_eval.jsonl"):
     p = DATA_DIR / fn
-    got = hashlib.sha256(p.read_bytes()).hexdigest()
+    got = sha256_lf(p)
     assert got == EXPECTED_SHA[fn], f"SHA-256 mismatch on {fn}: {got}"
     print(f"[SHA OK] {fn:26s} {got[:16]}...")
 
 TRAIN_FILE = DATA_DIR / "train.jsonl"
 if TRAIN_FILE.exists():
-    got = hashlib.sha256(TRAIN_FILE.read_bytes()).hexdigest()
-    print(f"[Train ] Found {TRAIN_FILE} (sha256={got[:16]}..., match_ref={got == EXPECTED_SHA['train.jsonl']})")
+    got_raw = hashlib.sha256(TRAIN_FILE.read_bytes()).hexdigest()
+    got_lf = sha256_lf(TRAIN_FILE)
+    matched = EXPECTED_SHA["train.jsonl"] in (got_raw, got_lf)
+    print(f"[Train ] Found {TRAIN_FILE} (sha256={got_lf[:16]}..., match_ref={matched})")
 else:
     print(
         "[Train ] data/train.jsonl not found yet. Download from GitHub Release or build via:\n"
-        f"  {PYTHON_BIN} {DATA_DIR / 'build_dataset.py'} --raw-cache-dir <raw_cache> --out-dir {DATA_DIR}"
+        f"  {PYTHON_BIN} {DATA_DIR / 'build_dataset.py'} --raw-cache-dir <raw_cache> --bfcl-root <bfcl_dir> --out-dir {DATA_DIR}"
     )
 
 NONLIVE_CASES = WORK_DIR / "bfcl_v4_nonlive_1240.jsonl"
@@ -286,16 +293,24 @@ LIVE_CASES = WORK_DIR / "bfcl_v4_live_python_2251.jsonl"
 HELDOUT_CASES = DATA_DIR / "heldout_test_eval.jsonl"
 
 if not NONLIVE_CASES.exists() or not LIVE_CASES.exists():
+    bfcl_source = os.environ.get("BFCL_ROOT", "")
+    if not bfcl_source:
+        import importlib.util
+
+        spec = importlib.util.find_spec("bfcl_eval")
+        if spec is None or not spec.origin:
+            raise RuntimeError(
+                "Official BFCL v4 package not found. Install it via `pip install --no-deps bfcl-eval==2026.3.23` "
+                "or set BFCL_ROOT to a downloaded Gorilla BFCL directory."
+            )
+        bfcl_source = str(Path(spec.origin).resolve().parent / "data")
     run_stream(
         [
             PYTHON_BIN,
-            "-c",
-            "import sys, bfcl_eval; from pathlib import Path; "
-            f"sys.path.insert(0, {str(EVAL_DIR)!r}); "
-            "from bfcl_official_data import build_official_eval_jsonl; "
-            "data_root = Path(bfcl_eval.__file__).resolve().parent / 'data'; "
-            f"build_official_eval_jsonl(data_root, 'nonlive', Path({str(NONLIVE_CASES)!r})); "
-            f"build_official_eval_jsonl(data_root, 'live', Path({str(LIVE_CASES)!r}))",
+            EVAL_DIR / "bfcl_official_data.py",
+            "--wheel", bfcl_source,
+            "--extract-dir", WORK_DIR / "bfcl_extract",
+            "--out-dir", WORK_DIR,
         ],
         "export official BFCL v4 exam files",
     )
@@ -368,7 +383,7 @@ else:
 
 ### 6.5 微调后合并权重复测与官方 `bfcl-eval` 判分
 
-评测前通过 `merge_and_unload()` 将 LoRA 合并回 BF16 基座再应用 FusedMoE 补丁，消除运行期适配器额外开销；全部预测生成后调用 `eval/official_bfcl_rescore.py` 在 CPU 上执行官方 `bfcl-eval==2026.3.23` 判分。
+评测前通过 `merge_and_unload()` 将 LoRA 合并回 BF16 基座再应用 FusedMoE 补丁，消除运行期适配器额外开销；全部预测生成后调用 `eval/official_bfcl_rescore.py` 在 CPU 上执行官方 `bfcl-eval==2026.3.23` 判分（自动定位已安装的 `bfcl_eval` 或环境变量 `BFCL_ROOT` 指向的官方 BFCL 目录）。
 
 ```{code-cell} ipython3
 run_eval(NONLIVE_CASES, RES_DIR / "ft_nonlive", ADAPTER_DIR, "Fine-Tuned: BFCL Standard Non-Live (1,240)")

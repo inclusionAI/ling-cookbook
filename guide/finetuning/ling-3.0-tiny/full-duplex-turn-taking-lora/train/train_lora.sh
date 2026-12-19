@@ -2,7 +2,17 @@
 # LoRA SFT of Ling-3.0-tiny into the full-duplex dialogue brain with AReno.
 # Usage: train/train_lora.sh <base_model_path> <train.jsonl> <output_dir> [gpus]
 set -eu
-model=$1 data=$2 out=$3 gpus=${4:-0,1,2,3}
+orig_pwd=$(pwd)
+abs_path() {
+  case "$1" in
+    /*) printf '%s\n' "$1" ;;
+    *)  printf '%s/%s\n' "$orig_pwd" "$1" ;;
+  esac
+}
+model=$1 data=$(abs_path "$2") out=$(abs_path "$3") gpus=${4:-0,1,2,3}
+if [ -e "$model" ] || [[ "$model" == ./* ]] || [[ "$model" == ../* ]]; then
+  model=$(abs_path "$model")
+fi
 here=$(cd "$(dirname "$0")" && pwd)
 AR=${ARENO_VENV:+$ARENO_VENV/bin/}areno  # set ARENO_VENV, or have `areno` on PATH
 ngpu=$(echo "$gpus" | tr ',' '\n' | wc -l)

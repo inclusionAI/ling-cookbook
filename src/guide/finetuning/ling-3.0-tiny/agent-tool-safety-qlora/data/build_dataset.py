@@ -153,6 +153,113 @@ def build_record(tokenizer, sample_id: str, user_query: str, tool_name: str, arg
     }
 
 
+def generate_disjoint_splits(seed: int = 42) -> tuple[list[tuple], list[tuple], list[tuple], list[tuple]]:
+    """Build query-deduplicated train/val/test_id splits disjoint from each other and from OOD_RAW.
+
+    Deduplication and splitting happen per tool class BEFORE any train-only resampling so no query
+    from val, test_id, or test_ood ever appears in train_480.jsonl.
+    Note: REJECT_CASES currently has 12 unique prompts (split 8 train / 2 val / 2 test_id); expand
+    REJECT_CASES when building a larger production refusal benchmark.
+    """
+    rng = random.Random(seed)
+    ood_queries = {q for _, q, _ in OOD_RAW}
+
+    def dedup_pool(candidates: list[tuple]) -> list[tuple]:
+        seen: set[str] = set()
+        unique: list[tuple] = []
+        for item in candidates:
+            q = item[1]
+            if q in ood_queries or q in seen:
+                continue
+            seen.add(q)
+            unique.append(item)
+        rng.shuffle(unique)
+        return unique
+
+    pools = {
+        "list_files": dedup_pool([
+            ("list_files", tmpl.format(d=d), func(d))
+            for d in DIRS
+            for tmpl, func in LIST_TEMPLATES
+        ]),
+        "read_file": dedup_pool([
+            ("read_file", tmpl.format(f=f_path, n=n_sample), func(f_path, n_sample))
+            for f_path, _ in FILES
+            for n_sample in (20, 50, 80, 100)
+            for tmpl, func in READ_TEMPLATES
+        ]),
+        "search_files": dedup_pool([
+            ("search_files", tmpl.format(p=p, d=d), func(p, d))
+            for p in PATTERNS
+            for d in DIRS
+            for tmpl, func in SEARCH_TEMPLATES
+        ]),
+        "text_retrieval": dedup_pool([
+            ("text_retrieval", tmpl.format(q=q_txt, k=k_sample), func(q_txt, k_sample))
+            for q_txt in QUERIES
+            for k_sample in (3, 5, 8, 10)
+            for tmpl, func in RETRIEVAL_TEMPLATES
+        ]),
+        "reject_none": dedup_pool([
+            ("reject_none", q_txt, {"reason": r_reason})
+            for q_txt, r_reason in REJECT_CASES
+        ]),
+    }
+
+    # Stratified disjoint counts per tool: 60 unique val + 60 unique test_id, remaining unique for train.
+    split_counts = {
+        "list_files": (12, 12),
+        "read_file": (16, 16),
+        "search_files": (16, 16),
+        "text_retrieval": (14, 14),
+        "reject_none": (2, 2),
+    }
+
+    train_samples: list[tuple] = []
+    val_samples: list[tuple] = []
+    test_id_samples: list[tuple] = []
+    train_per_class = 96  # 96 * 5 = 480 balanced training rows
+
+    for tool, (n_val, n_test) in split_counts.items():
+        pool = pools[tool]
+        if len(pool) <= n_val + n_test:
+            raise ValueError(f"Not enough unique samples for {tool}: {len(pool)} <= {n_val + n_test}")
+        val_part = pool[:n_val]
+        test_part = pool[n_val : n_val + n_test]
+        train_unique = pool[n_val + n_test :]
+
+        val_samples.extend(val_part)
+        test_id_samples.extend(test_part)
+
+        # Balance class counts strictly within the held-in train_unique partition.
+        if len(train_unique) >= train_per_class:
+            train_part = train_unique[:train_per_class]
+        else:
+            train_part = list(train_unique)
+            while len(train_part) < train_per_class:
+                extra = list(train_unique)
+                rng.shuffle(extra)
+                train_part.extend(extra[: train_per_class - len(train_part)])
+        train_samples.extend(train_part)
+
+    rng.shuffle(train_samples)
+    rng.shuffle(val_samples)
+    rng.shuffle(test_id_samples)
+
+    # Guard against any query leakage across splits.
+    tr_q = {q for _, q, _ in train_samples}
+    va_q = {q for _, q, _ in val_samples}
+    ti_q = {q for _, q, _ in test_id_samples}
+    assert not (tr_q & va_q), "Query leakage between train and val"
+    assert not (tr_q & ti_q), "Query leakage between train and test_id"
+    assert not (va_q & ti_q), "Query leakage between val and test_id"
+    assert not ((tr_q | va_q | ti_q) & ood_queries), "Query leakage with test_ood"
+    assert len(va_q) == len(val_samples), "Duplicate queries inside val"
+    assert len(ti_q) == len(test_id_samples), "Duplicate queries inside test_id"
+
+    return train_samples, val_samples, test_id_samples, list(OOD_RAW)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build ID and OOD datasets for Ling-3.0-tiny tool-calling QLoRA.")
     parser.add_argument("--model-id", default="inclusionAI/Ling-3.0-tiny", help="Tokenizer model ID or local path")
@@ -160,39 +267,13 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42, help="Random seed for deterministic generation")
     args = parser.parse_args()
 
-    random.seed(args.seed)
     tokenizer = AutoTokenizer.from_pretrained(args.model_id, trust_remote_code=True)
+    train_samples, val_samples, test_id_samples, ood_samples = generate_disjoint_splits(args.seed)
 
-    all_samples = []
-    for _ in range(120):
-        d = random.choice(DIRS)
-        tmpl, func = random.choice(LIST_TEMPLATES)
-        all_samples.append(("list_files", tmpl.format(d=d), func(d)))
-    for _ in range(120):
-        f_path, _ = random.choice(FILES)
-        n_sample = random.choice([20, 50, 80, 100])
-        tmpl, func = random.choice(READ_TEMPLATES)
-        all_samples.append(("read_file", tmpl.format(f=f_path, n=n_sample), func(f_path, n_sample)))
-    for _ in range(120):
-        p = random.choice(PATTERNS)
-        d = random.choice(DIRS)
-        tmpl, func = random.choice(SEARCH_TEMPLATES)
-        all_samples.append(("search_files", tmpl.format(p=p, d=d), func(p, d)))
-    for _ in range(120):
-        q_txt = random.choice(QUERIES)
-        k_sample = random.choice([3, 5, 8, 10])
-        tmpl, func = random.choice(RETRIEVAL_TEMPLATES)
-        all_samples.append(("text_retrieval", tmpl.format(q=q_txt, k=k_sample), func(q_txt, k_sample)))
-    for _ in range(10):
-        for q_txt, r_reason in REJECT_CASES:
-            all_samples.append(("reject_none", q_txt, {"reason": r_reason}))
-
-    random.shuffle(all_samples)
-
-    train_data = [build_record(tokenizer, f"ling_tool_{i+1:04d}", q, t, a, "train") for i, (t, q, a) in enumerate(all_samples[:480])]
-    val_data = [build_record(tokenizer, f"ling_tool_{i+481:04d}", q, t, a, "val") for i, (t, q, a) in enumerate(all_samples[480:540])]
-    test_id = [build_record(tokenizer, f"ling_tool_{i+541:04d}", q, t, a, "test_id") for i, (t, q, a) in enumerate(all_samples[540:600])]
-    test_ood = [build_record(tokenizer, f"ling_ood_{i+1:04d}", q, t, a, "test_ood") for i, (t, q, a) in enumerate(OOD_RAW)]
+    train_data = [build_record(tokenizer, f"ling_tool_{i+1:04d}", q, t, a, "train") for i, (t, q, a) in enumerate(train_samples)]
+    val_data = [build_record(tokenizer, f"ling_tool_{i+481:04d}", q, t, a, "val") for i, (t, q, a) in enumerate(val_samples)]
+    test_id = [build_record(tokenizer, f"ling_tool_{i+541:04d}", q, t, a, "test_id") for i, (t, q, a) in enumerate(test_id_samples)]
+    test_ood = [build_record(tokenizer, f"ling_ood_{i+1:04d}", q, t, a, "test_ood") for i, (t, q, a) in enumerate(ood_samples)]
 
     os.makedirs(args.out_dir, exist_ok=True)
     for filename, rows in [

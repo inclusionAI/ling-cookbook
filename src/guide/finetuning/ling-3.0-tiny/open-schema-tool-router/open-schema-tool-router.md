@@ -260,25 +260,32 @@ run_stream(
 
 ### 6.2 Verify Frozen Data and Export Official BFCL v4 Exams
 
-Verify the SHA-256 digests of the bundled `data/val.jsonl` and `data/heldout_test_eval.jsonl` splits, and export the 1,240 Non-Live and 2,251 Sealed Live questions from `bfcl-eval==2026.3.23`. Download the full 3,200-row `data/train.jsonl` from [GitHub Release (`open-schema-tool-router-v1`)](https://github.com/loulanrevo/ling-cookbook/releases/tag/open-schema-tool-router-v1) or rebuild it deterministically with `data/build_dataset.py`.
+Verify the SHA-256 digests of the bundled `data/val.jsonl` and `data/heldout_test_eval.jsonl` splits (normalized to LF line endings so checks pass consistently on Linux, macOS, and Windows), then export the 1,240 Non-Live and 2,251 Sealed Live questions from official BFCL v4 data. Third-party BFCL files are not bundled in this repository; before running this step, rebuilding the dataset with `data/build_dataset.py`, or running official rescoring in Step 6.5, install `pip install --no-deps bfcl-eval==2026.3.23` or download the official benchmark from [UC Berkeley Gorilla BFCL](https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard) and set `BFCL_ROOT` (or pass `--bfcl-root`). Download the full 3,200-row `data/train.jsonl` from [GitHub Release (`open-schema-tool-router-v1`)](https://github.com/loulanrevo/ling-cookbook/releases/tag/open-schema-tool-router-v1) or rebuild it deterministically with `data/build_dataset.py`.
 
 ```{code-cell} ipython3
 EXPECTED_SHA = json.loads((DATA_DIR / "dataset_stats.json").read_text(encoding="utf-8"))["sha256"]
 
+
+def sha256_lf(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 for fn in ("val.jsonl", "heldout_test_eval.jsonl"):
     p = DATA_DIR / fn
-    got = hashlib.sha256(p.read_bytes()).hexdigest()
+    got = sha256_lf(p)
     assert got == EXPECTED_SHA[fn], f"SHA-256 mismatch on {fn}: {got}"
     print(f"[SHA OK] {fn:26s} {got[:16]}...")
 
 TRAIN_FILE = DATA_DIR / "train.jsonl"
 if TRAIN_FILE.exists():
-    got = hashlib.sha256(TRAIN_FILE.read_bytes()).hexdigest()
-    print(f"[Train ] Found {TRAIN_FILE} (sha256={got[:16]}..., match_ref={got == EXPECTED_SHA['train.jsonl']})")
+    got_raw = hashlib.sha256(TRAIN_FILE.read_bytes()).hexdigest()
+    got_lf = sha256_lf(TRAIN_FILE)
+    matched = EXPECTED_SHA["train.jsonl"] in (got_raw, got_lf)
+    print(f"[Train ] Found {TRAIN_FILE} (sha256={got_lf[:16]}..., match_ref={matched})")
 else:
     print(
         "[Train ] data/train.jsonl not found yet. Download from GitHub Release or build via:\n"
-        f"  {PYTHON_BIN} {DATA_DIR / 'build_dataset.py'} --raw-cache-dir <raw_cache> --out-dir {DATA_DIR}"
+        f"  {PYTHON_BIN} {DATA_DIR / 'build_dataset.py'} --raw-cache-dir <raw_cache> --bfcl-root <bfcl_dir> --out-dir {DATA_DIR}"
     )
 
 NONLIVE_CASES = WORK_DIR / "bfcl_v4_nonlive_1240.jsonl"
@@ -286,16 +293,24 @@ LIVE_CASES = WORK_DIR / "bfcl_v4_live_python_2251.jsonl"
 HELDOUT_CASES = DATA_DIR / "heldout_test_eval.jsonl"
 
 if not NONLIVE_CASES.exists() or not LIVE_CASES.exists():
+    bfcl_source = os.environ.get("BFCL_ROOT", "")
+    if not bfcl_source:
+        import importlib.util
+
+        spec = importlib.util.find_spec("bfcl_eval")
+        if spec is None or not spec.origin:
+            raise RuntimeError(
+                "Official BFCL v4 package not found. Install it via `pip install --no-deps bfcl-eval==2026.3.23` "
+                "or set BFCL_ROOT to a downloaded Gorilla BFCL directory."
+            )
+        bfcl_source = str(Path(spec.origin).resolve().parent / "data")
     run_stream(
         [
             PYTHON_BIN,
-            "-c",
-            "import sys, bfcl_eval; from pathlib import Path; "
-            f"sys.path.insert(0, {str(EVAL_DIR)!r}); "
-            "from bfcl_official_data import build_official_eval_jsonl; "
-            "data_root = Path(bfcl_eval.__file__).resolve().parent / 'data'; "
-            f"build_official_eval_jsonl(data_root, 'nonlive', Path({str(NONLIVE_CASES)!r})); "
-            f"build_official_eval_jsonl(data_root, 'live', Path({str(LIVE_CASES)!r}))",
+            EVAL_DIR / "bfcl_official_data.py",
+            "--wheel", bfcl_source,
+            "--extract-dir", WORK_DIR / "bfcl_extract",
+            "--out-dir", WORK_DIR,
         ],
         "export official BFCL v4 exam files",
     )
@@ -368,7 +383,7 @@ else:
 
 ### 6.5 Evaluate Fine-Tuned Weights and Score with Official `bfcl-eval`
 
-The evaluator merges the LoRA adapter into the base BF16 weights (`merge_and_unload()`) before applying FusedMoE to avoid runtime adapter overhead, then invokes `eval/official_bfcl_rescore.py` on CPU for official `bfcl-eval==2026.3.23` scoring.
+The evaluator merges the LoRA adapter into the base BF16 weights (`merge_and_unload()`) before applying FusedMoE to avoid runtime adapter overhead, then invokes `eval/official_bfcl_rescore.py` on CPU for official `bfcl-eval==2026.3.23` scoring (automatically locating the installed `bfcl_eval` package or the directory specified by `BFCL_ROOT`).
 
 ```{code-cell} ipython3
 run_eval(NONLIVE_CASES, RES_DIR / "ft_nonlive", ADAPTER_DIR, "Track 1 Fine-Tuned Non-Live (1,240)")

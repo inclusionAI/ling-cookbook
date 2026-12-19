@@ -192,7 +192,7 @@ By default, llama-server listens on port 8080. Here we use port `9102`.
 !./llama.cpp/build/bin/llama-server \
   -m ~/models/Ling-3.0-flash-Q4_K_M.gguf \
   --alias Ling-3.0-flash-Q4_K_M \
-  --ngl all -fa on -c 262144 -cb -np 4 \
+  -ngl all -fa on -c 262144 -cb -np 4 \
   --host 0.0.0.0 --port 9102 --api-key sk-ling-cookbook-test
 ```
 

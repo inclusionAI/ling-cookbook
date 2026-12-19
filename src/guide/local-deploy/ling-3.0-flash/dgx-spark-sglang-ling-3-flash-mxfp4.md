@@ -110,7 +110,7 @@ Pre-quantized FP4 (MXFP4) weights are hosted on:
 - [Ling-3.0-flash-fp4 on ModelScope](https://modelscope.cn/models/inclusionAI/Ling-3.0-flash-fp4)
 - [Ling-3.0-flash-fp4 on Hugging Face](https://huggingface.co/inclusionAI/Ling-3.0-flash-fp4)
 
-Download weights to `~/models/Ling-3.0-flash-fp4` using the ModelScope CLI (or Hugging Face CLI):
+Download weights to `~/models/Ling-3.0-flash-fp4` using the [ModelScope CLI](https://github.com/modelscope/modelscope/blob/master/README.md) (recommended in mainland China) or the [Hugging Face CLI](https://huggingface.co/docs/hub/agents-cli):
 
 ```{code-cell}
 !source .venv/bin/activate && uv pip install -U modelscope
