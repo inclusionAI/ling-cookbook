@@ -126,6 +126,7 @@
 | Ling-3.0-tiny | 单卡 GPU (≥ 16GB) 训练 / Mac MLX 推理 | AReno | LoRA（SFT + JEV 决策头） | [文档: Agent 安全闸门（放行 / 询问 / 拦截决策模型）](guide/finetuning/ling-3.0-tiny/agent-safety-gate/agent-safety-gate-zh.ipynb) |
 | Ling-3.0-tiny | 单卡 NVIDIA A10 (24GB) | Transformers + PEFT | 原生 BF16 LoRA (SFT) | [文档: 通用工具调用路由（Open-Schema Tool Router + BFCL 评测）](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router-zh.ipynb) |
 | Ling-3.0-tiny | 单卡 NVIDIA RTX 4090 (24GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [文档: 可追溯的对话记忆更新引擎](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory-zh.ipynb) |
+| Ling-3.0-tiny | Google Colab L4 (22GB) | Transformers + PEFT | 原生 BF16 LoRA (SFT) | [文档: 校园通知转日程 JSON（相对时间换算、缺失字段置空、非日程拒识）](guide/finetuning/ling-3.0-tiny/notice-to-calendar-lora/notice-to-calendar-lora-zh.ipynb) |
 
 <a id="recommended-skills"></a>
 ### 部分能力 Agent Skill
@@ -163,4 +164,5 @@
 - 感谢 [@EricChan2028](https://github.com/EricChan2028) 提供 [基于 AReno JEV 微调 Ling-3.0-tiny Agent 安全闸门决策模型指南](guide/finetuning/ling-3.0-tiny/agent-safety-gate/agent-safety-gate-zh.ipynb)。
 - 感谢 [@loulanrevo](https://github.com/loulanrevo) 提供 [单卡原生 BF16 LoRA 微调 Ling-3.0-tiny 通用工具调用路由指南](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router-zh.ipynb)。
 - 感谢 [@QuantumHW](https://github.com/QuantumHW) 提供 [单卡 QLoRA 微调 Ling-3.0-tiny 可追溯对话记忆更新引擎指南](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory-zh.ipynb)。
+- 感谢 [@123456789532](https://github.com/123456789532) 提供 [基于 Google Colab BF16 LoRA 微调 Ling-3.0-tiny 校园通知转日程 JSON 指南](guide/finetuning/ling-3.0-tiny/notice-to-calendar-lora/notice-to-calendar-lora-zh.ipynb)。
 

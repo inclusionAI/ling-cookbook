@@ -1,0 +1,13 @@
+val (n=100)
+指标                                run2      run3         差
+event_f1                         1.000     1.000    +0.000
+negative_rejection_rate          1.000     1.000    +0.000
+time_start_em                    0.859     0.894    +0.035
+time_end_em                      0.882     0.941    +0.059
+time_both_em                     0.800     0.871    +0.071
+no_hallucination_rate            0.970     0.978    +0.007
+overall_field_score              0.961     0.972    +0.011
+exact_match_rate                 0.790     0.840    +0.050
+
+time_both_em 提升 +0.071；明显变差的指标：无
+结论：✅ 采用 run3

@@ -1,0 +1,21 @@
+{
+  "data_dir": "/content/notice-to-calendar-lora/data",
+  "out_dir": "/content/drive/MyDrive/notice-to-calendar-lora/run3",
+  "epochs": 3,
+  "lr": 0.0002,
+  "bs": 4,
+  "grad_accum": 4,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "seed": 42,
+  "max_steps": -1,
+  "mem_test": false,
+  "resume": true,
+  "no_calendar": false,
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "revision": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
+  "target_modules": ".*\\.attention\\.(q_proj|k_proj|v_proj|o_proj|q_a_proj|q_b_proj|kv_a_proj_with_mqa|kv_b_proj|dense)",
+  "attn_implementation": "eager",
+  "calendar": true
+}
