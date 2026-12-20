@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+adapters/
+models/
+*.log
+work/
+*.zip
+
+# Local human-readable exports. The submitted guides are built from MyST.
+/README.md
+/DATA.md
+/RESULTS.md

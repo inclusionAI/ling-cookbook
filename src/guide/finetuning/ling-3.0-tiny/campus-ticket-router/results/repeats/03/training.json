@@ -1,0 +1,209 @@
+{
+  "config": {
+    "repo": "Xylolabs/Ling-3.0-tiny-MLX-4bit",
+    "revision": "f145e70205256225406a82993f3f0081334fbd46",
+    "seed": 20261217,
+    "max_length": 144,
+    "encode_batch": 4,
+    "batch_size": 12,
+    "epochs": 6,
+    "weight_decay": 0.01,
+    "clip_norm": 1.0,
+    "rank": 8,
+    "scale": 8.0,
+    "candidates": [
+      {
+        "name": "attention",
+        "learning_rate": 0.0004,
+        "keys": [
+          "attention.q_b_proj",
+          "attention.kv_a_proj_with_mqa",
+          "attention.dense"
+        ]
+      },
+      {
+        "name": "attention_head",
+        "learning_rate": 0.00025,
+        "keys": [
+          "attention.q_b_proj",
+          "attention.kv_a_proj_with_mqa",
+          "attention.dense",
+          "lm_head"
+        ]
+      }
+    ]
+  },
+  "replay": {
+    "base": {
+      "agree": 36,
+      "total": 36,
+      "max_abs_logit_diff": 0.125
+    },
+    "tuned": {
+      "agree": 36,
+      "total": 36,
+      "max_abs_logit_diff": 0.125
+    }
+  },
+  "label_tokens": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "base_valid": {
+    "accuracy": 0.3888888888888889,
+    "macro_f1": 0.2828282828282828,
+    "loss": 2.0667998790740967
+  },
+  "epochs": [
+    {
+      "name": "attention",
+      "trainable": 72192,
+      "epoch": 1,
+      "train_loss": 1.6153004715840023,
+      "valid": {
+        "accuracy": 0.4444444444444444,
+        "macro_f1": 0.3926406926406926,
+        "loss": 1.5770765542984009
+      }
+    },
+    {
+      "name": "attention",
+      "trainable": 72192,
+      "epoch": 2,
+      "train_loss": 1.2252024312814076,
+      "valid": {
+        "accuracy": 0.4166666666666667,
+        "macro_f1": 0.3277511961722488,
+        "loss": 1.691823124885559
+      }
+    },
+    {
+      "name": "attention",
+      "trainable": 72192,
+      "epoch": 3,
+      "train_loss": 1.0894643887877464,
+      "valid": {
+        "accuracy": 0.5,
+        "macro_f1": 0.467063492063492,
+        "loss": 1.4292620420455933
+      }
+    },
+    {
+      "name": "attention",
+      "trainable": 72192,
+      "epoch": 4,
+      "train_loss": 0.870506456742684,
+      "valid": {
+        "accuracy": 0.5,
+        "macro_f1": 0.43653846153846154,
+        "loss": 1.1731818914413452
+      }
+    },
+    {
+      "name": "attention",
+      "trainable": 72192,
+      "epoch": 5,
+      "train_loss": 0.6777979272107283,
+      "valid": {
+        "accuracy": 0.75,
+        "macro_f1": 0.7451159951159951,
+        "loss": 1.0385366678237915
+      }
+    },
+    {
+      "name": "attention",
+      "trainable": 72192,
+      "epoch": 6,
+      "train_loss": 0.5229788903767864,
+      "valid": {
+        "accuracy": 0.6944444444444444,
+        "macro_f1": 0.6447996447996448,
+        "loss": 1.157365322113037
+      }
+    },
+    {
+      "name": "attention_head",
+      "trainable": 1341952,
+      "epoch": 1,
+      "train_loss": 1.4741778870423634,
+      "valid": {
+        "accuracy": 0.5833333333333334,
+        "macro_f1": 0.5767288267288267,
+        "loss": 1.3094288110733032
+      }
+    },
+    {
+      "name": "attention_head",
+      "trainable": 1341952,
+      "epoch": 2,
+      "train_loss": 1.0431397631764412,
+      "valid": {
+        "accuracy": 0.5,
+        "macro_f1": 0.44162134162134165,
+        "loss": 1.2497615814208984
+      }
+    },
+    {
+      "name": "attention_head",
+      "trainable": 1341952,
+      "epoch": 3,
+      "train_loss": 0.7127918750047684,
+      "valid": {
+        "accuracy": 0.6111111111111112,
+        "macro_f1": 0.5964799820062978,
+        "loss": 1.0712374448776245
+      }
+    },
+    {
+      "name": "attention_head",
+      "trainable": 1341952,
+      "epoch": 4,
+      "train_loss": 0.4450332603106896,
+      "valid": {
+        "accuracy": 0.6666666666666666,
+        "macro_f1": 0.6142676767676768,
+        "loss": 0.7467483282089233
+      }
+    },
+    {
+      "name": "attention_head",
+      "trainable": 1341952,
+      "epoch": 5,
+      "train_loss": 0.2961790820894142,
+      "valid": {
+        "accuracy": 0.7222222222222222,
+        "macro_f1": 0.7034798534798535,
+        "loss": 0.8660109639167786
+      }
+    },
+    {
+      "name": "attention_head",
+      "trainable": 1341952,
+      "epoch": 6,
+      "train_loss": 0.11916499119251966,
+      "valid": {
+        "accuracy": 0.6944444444444444,
+        "macro_f1": 0.6373015873015873,
+        "loss": 1.2133861780166626
+      }
+    }
+  ],
+  "selected": {
+    "name": "attention",
+    "trainable": 72192,
+    "epoch": 5,
+    "train_loss": 0.6777979272107283,
+    "valid": {
+      "accuracy": 0.75,
+      "macro_f1": 0.7451159951159951,
+      "loss": 1.0385366678237915
+    }
+  },
+  "device": "Apple M4 Pro",
+  "peak_mlx_bytes": 1542760576,
+  "seconds": 31.023823584000638
+}

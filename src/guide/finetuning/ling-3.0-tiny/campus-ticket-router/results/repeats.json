@@ -1,0 +1,20 @@
+[
+  {
+    "run": "02",
+    "adapter_sha256": "cf9d85ba180e1c3e3fbadafbfd3520441c457f53b60717b9dfccaeee522289ac",
+    "selected": "attention",
+    "epoch": 6,
+    "accuracy": 0.7708333333333334,
+    "macro_f1": 0.7531968031968033,
+    "contrast_both": 6
+  },
+  {
+    "run": "03",
+    "adapter_sha256": "9a37def40cb7475199e5e112d8d955d81e828813212851045ec2c35660e5936d",
+    "selected": "attention",
+    "epoch": 5,
+    "accuracy": 0.6354166666666666,
+    "macro_f1": 0.632686997932007,
+    "contrast_both": 8
+  }
+]
