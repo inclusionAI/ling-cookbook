@@ -1,5 +1,6 @@
 """Optional online teacher rollouts. Only accepts simulated training cases."""
 import argparse
+import http.client
 import json
 import os
 from pathlib import Path
@@ -10,18 +11,20 @@ from netops import GROUPS, cases, compact, episode, parse
 
 class Teacher:
     def __init__(self, limit):
-        import requests
         base = os.environ["TEACHER_BASE_URL"].rstrip("/")
         url = urlsplit(base)
         if (url.scheme != "https" or not url.hostname or url.username is not None
                 or url.password is not None or url.query or url.fragment):
             raise ValueError("Provide the provider's HTTPS base URL without credentials.")
-        self.endpoint = base + "/chat/completions"
+        self.host = url.hostname
+        self.port = url.port or 443
+        self.path = url.path + "/chat/completions"
         self.model = os.environ.get("TEACHER_MODEL", "deepseek-flash")
         self.remaining = limit
-        self.session = requests.Session()
-        self.session.trust_env = False
-        self.session.headers.update(Authorization="Bearer " + os.environ["TEACHER_API_KEY"])
+        self.requests = 0
+        self.key = os.environ["TEACHER_API_KEY"].strip()
+        if not self.key or any(c.isspace() for c in self.key):
+            raise ValueError("Invalid API key format")
 
     def __call__(self, history):
         if self.remaining <= 0:
@@ -32,11 +35,19 @@ class Teacher:
                     if m["role"] == "tool" else m for m in history]
         payload = dict(model=self.model, messages=messages, max_tokens=128,
                        thinking={"type": "disabled"}, response_format={"type": "json_object"})
-        response = self.session.post(self.endpoint, json=payload, timeout=(8, 60),
-                                     allow_redirects=False)
-        if response.status_code != 200:
-            raise RuntimeError(f"Teacher HTTP {response.status_code}. Check provider settings.")
-        choice = response.json()["choices"][0]
+        # One verified HTTPS request, no redirects and no automatic retries.
+        self.requests += 1
+        conn = http.client.HTTPSConnection(self.host, self.port, timeout=60)
+        try:
+            conn.request("POST", self.path, body=compact(payload).encode("utf8"),
+                         headers={"Content-Type": "application/json",
+                                  "Authorization": "Bearer " + self.key})
+            response = conn.getresponse()
+            if response.status != 200:
+                raise RuntimeError(f"Teacher HTTP {response.status}. Check provider settings.")
+            choice = json.loads(response.read())["choices"][0]
+        finally:
+            conn.close()
         content = choice["message"]["content"]
         if choice["finish_reason"] != "stop" or not isinstance(content, str) or not content.strip():
             raise ValueError("Empty or truncated teacher response.")
@@ -68,7 +79,10 @@ def collect(policy, group_count, dest):
                 actions = None
             kept.append(actions)
         tmp = dest.with_name(dest.name + ".tmp")
-        tmp.write_text(compact(dict(model=policy.model, actions=kept)) + "\n", encoding="utf8")
+        record = dict(model=policy.model, actions=kept)
+        if hasattr(policy, "requests"):
+            record["requests"] = policy.requests
+        tmp.write_text(compact(record) + "\n", encoding="utf8")
         tmp.replace(dest)
         print(f"{len(kept)} attempted | {sum(a is not None for a in kept)} accepted", flush=True)
 

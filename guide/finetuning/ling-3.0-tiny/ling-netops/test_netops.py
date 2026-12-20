@@ -119,6 +119,29 @@ class TestEnvironment(unittest.TestCase):
             recipe.report("dev", 1)
             self.assertIn("n/a", (root / "comparison.md").read_text())
 
+    def test_teacher_no_redirects_and_request_limit(self):
+        from teacher import Teacher
+        conf = {"TEACHER_BASE_URL": "https://api.deepseek.com",
+                "TEACHER_API_KEY": "dummy", "TEACHER_MODEL": "deepseek-flash"}
+        with patch.dict("os.environ", conf), patch("teacher.http.client.HTTPSConnection") as connect:
+            policy = Teacher(2)
+            conn = connect.return_value
+            response = conn.getresponse.return_value
+            response.status = 302
+            with self.assertRaisesRegex(RuntimeError, "HTTP 302"):
+                policy([])
+            response.status = 200
+            response.read.return_value = compact({"choices": [{"finish_reason": "stop",
+                "message": {"content": compact(self.lookup)}}]})
+            self.assertEqual(parse(policy([{"role": "tool", "content": "{}"}])), self.lookup)
+            with self.assertRaisesRegex(RuntimeError, "cap reached"):
+                policy([])
+            self.assertEqual((conn.request.call_count, conn.close.call_count, policy.requests),
+                             (2, 2, 2))
+            self.assertEqual(conn.request.call_args.args, ("POST", "/chat/completions"))
+            self.assertEqual(parse(conn.request.call_args.kwargs["body"])["messages"][0]["role"],
+                             "user")
+
     def test_teacher_replay(self):
         from teacher import collect, mix
         actions = []

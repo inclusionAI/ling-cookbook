@@ -37,6 +37,10 @@ PY
 
 ## 2. 数据与判定规则
 
+[下载规则示范数据 v1（ZIP）](https://github.com/ljh136123/ling-cookbook/raw/fc44d76ba1e6d4e74e22ed4b4860e99124a0146c/ling-netops-v1.zip) · [查看固定版本](https://github.com/ljh136123/ling-cookbook/blob/fc44d76ba1e6d4e74e22ed4b4860e99124a0146c/ling-netops-v1.zip)
+
+压缩包 SHA-256 为 `d73be2b25dfbd088f660e8a1e09f0353603743b0ddac00a8c2b67783f3aed97c`。包含训练、验证、测试三份 JSONL 和校验清单。数据全部来自模拟环境，无客户记录或教师采样。默认流程也能从源码生成同一份数据。
+
 [生成器、工具及证据规则](netops.py) 随代码一同发布。运行 `python3 recipe.py build` 生成 `data/{train,dev,test}.jsonl` 和带 SHA-256 的 manifest。每行只有 messages 列，依次包含 system、user、assistant、tool 等消息。训练时读取 train，按 dev 平均轨迹损失选择适配器。测试时从相同生成器重建环境，模型只接收当前对话。示例见 [examples.jsonl](examples.jsonl)。
 
 | 集合 | 站点数 | 轨迹数 | 参考查询数 |
@@ -108,7 +112,7 @@ python recipe.py report --split test
 - 评测中断后按相同参数重跑，已完成案例会从磁盘恢复。完整训练结束后重复运行会复用已完成的适配器。训练中断后不恢复优化器，重新训练前需先备份并移走 `runs/train/`。修改源码或配置后应另存整个 runs 目录再重跑。
 - 若显存不足，先检查 GPU 占用并关闭其他实验。不要截断最后几轮诊断标签。缓存异常可在新实验中将 use_cache 设为 false，并对两种模型使用相同设置。
 
-本目录不自动上传任何数据或权重。发布前需补充实测结果、适配器与数据下载链接。参见 [AI 使用说明](AI_USAGE.md) 和 [Issue #11](https://github.com/inclusionAI/ling-cookbook/issues/11)。
+本目录不自动上传任何数据或权重。发布前需补充实测结果与适配器下载链接。参见 [AI 使用说明](AI_USAGE.md) 和 [Issue #11](https://github.com/inclusionAI/ling-cookbook/issues/11)。
 
 ## 5. 可选实验：用 DeepSeek Flash 收集训练轨迹
 
