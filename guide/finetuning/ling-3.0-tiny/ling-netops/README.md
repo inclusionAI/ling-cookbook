@@ -118,17 +118,16 @@ python recipe.py report --split test
 
 默认流程不调用外部服务。仅当需要比较不同示范来源时，在独立的实验目录运行下面的采样步骤。教师只能看到模拟训练工单和已执行的工具反馈。每个场景最多 7 次查询加一次终止决策，8 个场景至多请求 64 次，按服务商定价计费。脚本不自动重试。
 
-在已安装依赖的环境中运行。下面是 [DeepSeek 官方接口](https://api-docs.deepseek.com/quick_start/pricing/) 示例，只有该平台签发的密钥才可用于该地址。使用其他服务商时，先核对其 HTTPS Base URL、模型名和 JSON 输出支持。请在 Bash 中交互输入密钥，勿写入项目文件。
+教师采样只依赖 Python 标准库。下面以 [ZenMux 的 DeepSeek V4.1 Flash](https://zenmux.ai/deepseek/deepseek-v4.1-flash) 为例，通过 OpenAI 兼容的 Chat Completions 接口请求 JSON 对象，并设置 `reasoning.enabled=false`。请在 Bash 中交互输入该平台签发的密钥，勿写入项目文件。若使用 [DeepSeek 官方接口](https://api-docs.deepseek.com/quick_start/pricing/)，请同时切换为该平台签发的密钥、`https://api.deepseek.com` 和 `deepseek-flash`。
 
 ```bash
-source .venv/bin/activate
-export TEACHER_BASE_URL=https://api.deepseek.com
-export TEACHER_MODEL=deepseek-flash
+export TEACHER_BASE_URL=https://zenmux.ai/api/v1
+export TEACHER_MODEL=deepseek/deepseek-v4.1-flash
 (
   read -rsp 'Teacher API key: ' TEACHER_API_KEY
   echo
   export TEACHER_API_KEY
-  python teacher.py --groups 1 --max-requests 64
+  python3 teacher.py --groups 1 --max-requests 64
 )
 NETOPS_TEACHER_FILE=data/teacher.json bash run.sh check
 # 核对 data/manifest.json 中的 teacher 字段后再运行

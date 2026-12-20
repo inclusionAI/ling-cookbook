@@ -19,7 +19,11 @@ class Teacher:
         self.host = url.hostname
         self.port = url.port or 443
         self.path = url.path + "/chat/completions"
-        self.model = os.environ.get("TEACHER_MODEL", "deepseek-flash")
+        self.zenmux = self.host == "zenmux.ai"
+        if self.zenmux and (self.path != "/api/v1/chat/completions" or self.port != 443):
+            raise ValueError("ZenMux requires https://zenmux.ai/api/v1")
+        default_model = "deepseek/deepseek-v4.1-flash" if self.zenmux else "deepseek-flash"
+        self.model = os.environ.get("TEACHER_MODEL", default_model)
         self.remaining = limit
         self.requests = 0
         self.key = os.environ["TEACHER_API_KEY"].strip()
@@ -34,7 +38,11 @@ class Teacher:
         messages = [dict(role="user", content="工具返回：" + m["content"])
                     if m["role"] == "tool" else m for m in history]
         payload = dict(model=self.model, messages=messages, max_tokens=128,
-                       thinking={"type": "disabled"}, response_format={"type": "json_object"})
+                       response_format={"type": "json_object"})
+        if self.zenmux:
+            payload["reasoning"] = {"enabled": False}
+        else:
+            payload["thinking"] = {"type": "disabled"}
         # One verified HTTPS request, no redirects and no automatic retries.
         self.requests += 1
         conn = http.client.HTTPSConnection(self.host, self.port, timeout=60)

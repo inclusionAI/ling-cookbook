@@ -142,6 +142,29 @@ class TestEnvironment(unittest.TestCase):
             self.assertEqual(parse(conn.request.call_args.kwargs["body"])["messages"][0]["role"],
                              "user")
 
+    def test_zenmux_chat_protocol(self):
+        from teacher import Teacher
+        conf = {"TEACHER_BASE_URL": "https://zenmux.ai/api/v1", "TEACHER_API_KEY": "dummy"}
+        with patch.dict("os.environ", conf, clear=True), patch("teacher.http.client.HTTPSConnection") as connect:
+            policy = Teacher(64)
+            conn = connect.return_value
+            response = conn.getresponse.return_value
+            response.status = 200
+            response.read.return_value = compact({"choices": [{"finish_reason": "stop",
+                "message": {"content": compact(self.lookup)}}]})
+            for _ in range(64):
+                policy([{"role": "user", "content": "JSON"}])
+            with self.assertRaisesRegex(RuntimeError, "cap reached"):
+                policy([])
+            self.assertEqual(conn.request.call_count, 64)
+            connect.assert_called_with("zenmux.ai", 443, timeout=60)
+            self.assertEqual(conn.request.call_args.args, ("POST", "/api/v1/chat/completions"))
+            payload = parse(conn.request.call_args.kwargs["body"])
+            self.assertEqual(payload["model"], "deepseek/deepseek-v4.1-flash")
+            self.assertEqual(payload["response_format"], {"type": "json_object"})
+            self.assertEqual(payload["reasoning"], {"enabled": False})
+            self.assertNotIn("thinking", payload)
+
     def test_teacher_replay(self):
         from teacher import collect, mix
         actions = []
