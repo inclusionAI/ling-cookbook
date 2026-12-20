@@ -8,7 +8,11 @@ case "$mode" in
   *) echo "Usage: bash run.sh check|smoke|full"; exit 2 ;;
 esac
 python3 -m unittest -v
-python3 recipe.py build
+if [[ -n "${NETOPS_TEACHER_FILE:-}" ]]; then
+  python3 recipe.py build --teacher-file "$NETOPS_TEACHER_FILE"
+else
+  python3 recipe.py build
+fi
 if [[ "$mode" == check ]]; then exit 0; fi
 
 export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"

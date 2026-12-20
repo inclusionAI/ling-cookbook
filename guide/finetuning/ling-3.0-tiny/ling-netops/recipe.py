@@ -28,14 +28,18 @@ def load_json(path):
     return json.loads(path.read_text(encoding="utf8"))
 
 
-def build():
+def build(teacher_file=None):
     data = Path("data")
     data.mkdir(exist_ok=True)
     manifest = {}
     for split in GROUPS:
-        rows = [episode(c) for c in cases(split)]
+        if split == "train" and teacher_file:
+            from teacher import mix
+            rows, manifest["teacher"] = mix(teacher_file)
+        else:
+            rows = [episode(c) for c in cases(split)]
         stats = summary(rows)
-        if stats["success"] != 1 or stats["counts"]["repeat"]:
+        if stats["success"] != 1 or stats["counts"].get("repeat", 0):
             raise ValueError("invalid reference traces")
         path = data / f"{split}.jsonl"
         # Only the conversational record is serialized, no simulator state.
@@ -317,6 +321,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["build", "download", "smoke", "train",
                                          "demo", "eval", "report"])
+    parser.add_argument("--teacher-file", help="Optional verified action bundle for build only")
     parser.add_argument("--tuned", action="store_true")
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--groups", type=int)
@@ -324,8 +329,10 @@ def main():
     groups = GROUPS[args.split] if args.groups is None else args.groups
     if not 1 <= groups <= GROUPS[args.split]:
         parser.error("choose a positive number of complete eight-case groups within the split")
+    if args.teacher_file and args.mode != "build":
+        parser.error("--teacher-file applies only to build")
     if args.mode == "build":
-        build()
+        build(args.teacher_file)
     elif args.mode == "download":
         download()
     elif args.mode in ("smoke", "train"):

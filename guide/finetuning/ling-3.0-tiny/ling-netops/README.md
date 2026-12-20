@@ -109,3 +109,26 @@ python recipe.py report --split test
 - 若显存不足，先检查 GPU 占用并关闭其他实验。不要截断最后几轮诊断标签。缓存异常可在新实验中将 use_cache 设为 false，并对两种模型使用相同设置。
 
 本目录不自动上传任何数据或权重。发布前需补充实测结果、适配器与数据下载链接。参见 [AI 使用说明](AI_USAGE.md) 和 [Issue #11](https://github.com/inclusionAI/ling-cookbook/issues/11)。
+
+## 5. 可选实验：用 DeepSeek Flash 收集训练轨迹
+
+默认流程不调用外部服务。仅当需要比较不同示范来源时，在独立的实验目录运行下面的采样步骤。教师只能看到模拟训练工单和已执行的工具反馈。每个场景最多 7 次查询加一次终止决策，8 个场景至多请求 64 次，按服务商定价计费。脚本不自动重试。
+
+在已安装依赖的环境中运行。下面是 [DeepSeek 官方接口](https://api-docs.deepseek.com/quick_start/pricing/) 示例，只有该平台签发的密钥才可用于该地址。使用其他服务商时，先核对其 HTTPS Base URL、模型名和 JSON 输出支持。请在 Bash 中交互输入密钥，勿写入项目文件。
+
+```bash
+source .venv/bin/activate
+export TEACHER_BASE_URL=https://api.deepseek.com
+export TEACHER_MODEL=deepseek-flash
+(
+  read -rsp 'Teacher API key: ' TEACHER_API_KEY
+  echo
+  export TEACHER_API_KEY
+  python teacher.py --groups 1 --max-requests 64
+)
+NETOPS_TEACHER_FILE=data/teacher.json bash run.sh check
+# 核对 data/manifest.json 中的 teacher 字段后再运行
+NETOPS_TEACHER_FILE=data/teacher.json bash run.sh full
+```
+
+[采样脚本](teacher.py) 只保存已完成的整组动作。工具参数错误、重复查询、诊断错误或证据不足的示范均淘汰，保留相应的规则示范。构建数据时重放动作，从本地环境重新取得观测。模型别名、尝试数、通过数、实际改变的轨迹数分别记录在 model、attempted、accepted、changed 中。成功调用不保证产生不同示范。保留动作文件及 manifest 以复现实验。训练规模、验证集与测试集保持不变。重复采样时用 --output 指定新文件，并同步调整 NETOPS_TEACHER_FILE。

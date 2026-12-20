@@ -119,6 +119,31 @@ class TestEnvironment(unittest.TestCase):
             recipe.report("dev", 1)
             self.assertIn("n/a", (root / "comparison.md").read_text())
 
+    def test_teacher_replay(self):
+        from teacher import collect, mix
+        actions = []
+        population = list(islice(cases("train"), 8))
+        for c in population:
+            seq = [parse(m["content"]) for m in episode(c)["messages"]
+                   if m["role"] == "assistant"]
+            if c["truth"] == "drop":
+                seq[2], seq[3] = seq[3], seq[2]
+            if c["truth"] == "power":
+                seq = [seq[-1]]
+            actions.extend(seq)
+        policy = replay(actions)
+        policy.model = "mock"
+        with tempfile.TemporaryDirectory() as d, redirect_stdout(io.StringIO()):
+            output = Path(d) / "teacher.json"
+            collect(policy, 1, output)
+            rows, meta = mix(output)
+            self.assertEqual((len(rows), meta["accepted"], meta["changed"]), (800, 7, 1))
+            bundle = parse(output.read_text())
+            bundle["actions"][0][0]["arguments"]["service"] = "fabricated"
+            output.write_text(compact(bundle))
+            with self.assertRaises(ValueError):
+                mix(output)
+
     def test_assistant_only_mask(self):
         class ToyTokenizer:
             eos_token_id = ord("~")
