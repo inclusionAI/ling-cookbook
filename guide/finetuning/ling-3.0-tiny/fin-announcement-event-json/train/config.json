@@ -1,0 +1,12 @@
+{
+  "base_model": "inclusionAI/Ling-3.0-tiny",
+  "method": "QLoRA",
+  "quantization": {"load_in_4bit": true, "bnb_4bit_quant_type": "nf4", "bnb_4bit_use_double_quant": true, "bnb_4bit_compute_dtype": "bfloat16"},
+  "lora": {"r": 16, "alpha": 32, "dropout": 0.05, "target_modules": "all-linear", "task_type": "CAUSAL_LM"},
+  "data": {"train_size": 500, "test_size": 100, "stratified_per_class_train": 50, "stratified_per_class_test": 10, "synthetic_total": 1600},
+  "training": {"epochs": 2, "total_steps": 126, "batch_size": 8, "learning_rate": 0.0001, "lr_scheduler": "onecycle", "max_length": 1024, "completion_only_loss": true, "gradient_checkpointing": true},
+  "inference": {"enable_thinking": false, "do_sample": false, "max_new_tokens": 512, "batch_size": 8},
+  "hardware": "Kaggle T4 x2 session, single GPU for training",
+  "train_seconds": 3148,
+  "adapter_bytes": 16534296
+}
