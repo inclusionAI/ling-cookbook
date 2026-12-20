@@ -30,7 +30,11 @@ from scripts.common import (
     serialize_expected_json,
     validate_prediction_schema,
 )
-from scripts.evaluate import render_comparison_markdown, score_predictions
+from scripts.evaluate import (
+    is_complete_top_level_json,
+    render_comparison_markdown,
+    score_predictions,
+)
 from scripts.validate_dataset import validate_dataset
 
 
@@ -106,6 +110,14 @@ def test_json_extraction_and_schema_validation() -> None:
     bad_multiline = dict(valid_obj, fixed_line="    x = 1\n    return x")
     ok_ml, _ = validate_prediction_schema(bad_multiline, max_line=10)
     assert ok_ml is False
+
+    # Partial top-level JSON containing an inner Python `{}` literal must NOT trigger early stop
+    partial_with_inner_dict = (
+        '{"exception_type": "TypeError", "root_cause": "none_type_operation", '
+        '"faulty_line": 2, "fixed_line": "    sec = cfg.get(section) or {}'
+    )
+    assert is_complete_top_level_json(partial_with_inner_dict) is False
+    assert is_complete_top_level_json(raw_strict) is True
 
 
 def test_patch_and_sandbox_execution() -> None:

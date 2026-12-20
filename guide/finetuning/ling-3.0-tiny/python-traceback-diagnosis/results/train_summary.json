@@ -1,0 +1,21 @@
+{
+  "model_id": "inclusionAI/Ling-3.0-tiny",
+  "gpu_name": "Tesla T4",
+  "compute_dtype": "torch.float16",
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_modules": 102,
+  "trainable_params": 2804736,
+  "train_samples": 700,
+  "val_samples": 100,
+  "epochs": 3.0,
+  "effective_batch_size": 16,
+  "learning_rate": 0.0002,
+  "global_step": 132,
+  "train_loss": 0.2624,
+  "best_metric_eval_loss": 0.3583,
+  "elapsed_sec": 18381.64,
+  "peak_allocated_gb": 6.43,
+  "peak_reserved_gb": 10.07,
+  "best_adapter_dir": "/kaggle/working/ling-cookbook/guide/finetuning/ling-3.0-tiny/python-traceback-diagnosis/runs/ling3-traceback2fix-qlora/best_adapter"
+}

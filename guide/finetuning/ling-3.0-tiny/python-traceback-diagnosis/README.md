@@ -53,7 +53,10 @@ python-traceback-diagnosis/
 ├── notebooks/
 │   └── kaggle_train_eval.ipynb       # One-click Kaggle T4 notebook (Base eval -> Train -> Compare -> Export)
 ├── results/
-│   └── .gitkeep                      # Place eval_results.json & comparison_table.md here after Kaggle run
+│   ├── eval_results.json             # Measured Base vs. QLoRA metrics & all 300 test traces (Kaggle T4)
+│   ├── comparison_table.md           # Rendered comparison summary table
+│   ├── train_summary.json            # Measured T4 VRAM, wall time, LoRA params & best eval_loss
+│   └── train_log_history.json        # Step-by-step loss, grad_norm, LR & per-epoch eval_loss log
 ├── scripts/
 │   ├── common.py                     # Schema, prompts, JSON parser, subprocess sandbox, FastLMHead patch
 │   ├── family_schema.py              # Declarative FamilySpec dataclass
@@ -76,12 +79,12 @@ python-traceback-diagnosis/
 
 > **Git Hygiene**: Model checkpoints and LoRA adapter binary weights (`*.safetensors`, `*.bin`, `*.tar.gz`) are strictly excluded from Git (see `.gitignore`) and hosted externally.
 
-| Asset | Hosting Location (Replace After Kaggle Run) |
+| Asset | Hosting Location |
 | :--- | :--- |
 | Base Model | [inclusionAI/Ling-3.0-tiny](https://huggingface.co/inclusionAI/Ling-3.0-tiny) |
-| Trained LoRA Adapter (`r=8, alpha=16`) | `[TODO: https://huggingface.co/Zeyu66666/ling-3.0-tiny-traceback2fix-qlora]` / `[TODO: GitHub Release URL]` |
-| Dataset & Held-Out Benchmark (950 samples) | Included reproducibly in [`data/`](data/) + `[TODO: https://huggingface.co/datasets/Zeyu66666/python-traceback2fix-950]` |
-| Raw Evaluation Report & Traces | `[TODO: results/eval_results.json after Kaggle T4 run]` |
+| Trained LoRA Adapter (`r=8, alpha=16`, `adapter_model.safetensors` 11.2 MB) | [GitHub Release (`ling3-traceback2fix-v1.0`)](https://github.com/Zeyu66666/ling-cookbook/releases/tag/ling3-traceback2fix-v1.0) (`ling3-traceback2fix-qlora-adapter.tar.gz`, SHA-256: `a679d85a...72e43`) |
+| Dataset & Held-Out Benchmark (950 samples) | Included reproducibly in [`data/`](data/) (100% rebuildable via `scripts/build_dataset.py`) |
+| Measured Evaluation Report & Training Logs | [`results/eval_results.json`](results/eval_results.json), [`results/comparison_table.md`](results/comparison_table.md), [`results/train_summary.json`](results/train_summary.json) |
 
 ---
 
@@ -156,12 +159,17 @@ CUDA_VISIBLE_DEVICES=0 python scripts/evaluate.py --mode compare \
 
 ### Step 3: Local 8GB GPU 4-bit Inference Demo (RTX 4060 Ti 8GB)
 
-After downloading the trained LoRA adapter (e.g. to `./adapters/best_adapter`):
+Download the pre-trained LoRA adapter from the [GitHub Release (`ling3-traceback2fix-v1.0`)](https://github.com/Zeyu66666/ling-cookbook/releases/tag/ling3-traceback2fix-v1.0) and unpack into `./adapters/`:
 
 ```bash
+mkdir -p adapters
+curl -L -o adapters/ling3-traceback2fix-qlora-adapter.tar.gz \
+  https://github.com/Zeyu66666/ling-cookbook/releases/download/ling3-traceback2fix-v1.0/ling3-traceback2fix-qlora-adapter.tar.gz
+tar -xzf adapters/ling3-traceback2fix-qlora-adapter.tar.gz -C adapters
+
 # Note: flash-linear-attention requires Triton (Linux/WSL2 recommended; on native Windows use triton-windows)
 python scripts/infer_demo.py \
-  --adapter ./adapters/best_adapter \
+  --adapter ./adapters/ling3-traceback2fix-qlora-adapter \
   --max-gpu-mib 7200 \
   --verify-fix
 ```
@@ -170,36 +178,82 @@ To diagnose a custom Python file:
 
 ```bash
 python scripts/infer_demo.py \
-  --adapter ./adapters/best_adapter \
+  --adapter ./adapters/ling3-traceback2fix-qlora-adapter \
   --code-file path/to/buggy.py \
   --traceback-file path/to/error.txt
 ```
 
 ---
 
-## 6. Evaluation Results (Placeholder — To Be Filled After Kaggle T4 Run)
+## 6. Measured Evaluation Results (Kaggle NVIDIA T4 16GB)
 
-Evaluated on the held-out `data/test.jsonl` split (`N = 150`, 40 completely unseen function families across all 10 exception types and 20 root causes, greedy decoding `do_sample=False`, thinking disabled):
+Evaluated on the held-out [`data/test.jsonl`](data/test.jsonl) split (`N = 150`, 40 completely unseen function families across all 10 exception types and 20 root causes; greedy decoding `do_sample=False`, `enable_thinking=False`, 4-bit NF4). Raw per-sample traces are saved in [`results/eval_results.json`](results/eval_results.json).
+
+### Overall Base vs. QLoRA Comparison
 
 | Metric | Ling-3.0-tiny Base (4-bit) | Ling-3.0-tiny QLoRA (4-bit) | Improvement |
 | :--- | ---: | ---: | ---: |
-| JSON Schema Compliance Rate ↑ | `[TODO]` | `[TODO]` | `[TODO]` |
-| Root-Cause Macro-F1 (20 classes) ↑ | `[TODO]` | `[TODO]` | `[TODO]` |
-| Faulty Line Accuracy ↑ | `[TODO]` | `[TODO]` | `[TODO]` |
-| Sandbox Exec Pass@1 ↑ | `[TODO]` | `[TODO]` | `[TODO]` |
-| Exception Type Accuracy (10 classes) ↑ | `[TODO]` | `[TODO]` | `[TODO]` |
+| **JSON Schema Compliance Rate** ↑ | 14.67% (22/150) | **96.67% (145/150)** | **+82.00 pp** |
+| **Root-Cause Macro-F1 (20 classes)** ↑ | 0.1452 | **0.9219** | **+0.7767** |
+| **Faulty Line Accuracy** ↑ | 52.00% (78/150) | **85.33% (128/150)** | **+33.33 pp** |
+| **Sandbox Exec Pass@1** ↑ | 32.00% (48/150) | **76.67% (115/150)** | **+44.67 pp** |
+| Exception Type Accuracy (10 classes) ↑ | 100.00% (150/150) | 97.33% (146/150)* | -2.67 pp |
+| Eval Generation Wall Time (150 samples) ↓ | 1408.5s (9.39s/sample) | **977.2s (6.51s/sample)** | **-30.6% latency** |
 
-| Training Resource Metric | Value (Kaggle NVIDIA T4 16GB) |
+> \*All 4 `exception_type` misses in the recorded Kaggle run occurred on a single family (`test_type_none_08`, see Error Analysis below) where the early-stop helper matched an inner `{}` literal inside `"fixed_line": "    sec = cfg.get(section) or {}"` before the JSON object closed. The reported table preserves the exact unedited Kaggle measurements; `CompleteJsonStop` in [`scripts/evaluate.py`](scripts/evaluate.py) has since been hardened via `is_complete_top_level_json()` so future runs avoid premature truncation.
+
+### Per-Exception Sandbox Exec Pass@1 Breakdown
+
+Every single one of the 10 Python exception classes improved substantially on unseen test families (`+26.7 pp` to `+80.0 pp`), with zero category regressions:
+
+| Exception Type | N | Base Exec Pass@1 | QLoRA Exec Pass@1 | Improvement |
+| :--- | ---: | ---: | ---: | ---: |
+| `ZeroDivisionError` | 15 | 40.00% | **100.00%** | **+60.00 pp** |
+| `KeyError` | 15 | 20.00% | **93.33%** | **+73.33 pp** |
+| `AttributeError` | 15 | 46.67% | **93.33%** | **+46.66 pp** |
+| `NameError` | 15 | 66.67% | **93.33%** | **+26.66 pp** |
+| `AssertionError` | 15 | 33.33% | **86.67%** | **+53.34 pp** |
+| `RecursionError` | 15 | 0.00% | **80.00%** | **+80.00 pp** |
+| `TypeError` | 15 | 40.00% | **66.67%** | **+26.67 pp** |
+| `ValueError` | 15 | 40.00% | **66.67%** | **+26.67 pp** |
+| `IndexError` | 15 | 33.33% | **60.00%** | **+26.67 pp** |
+| `UnboundLocalError` | 15 | 0.00% | **26.67%** | **+26.67 pp** |
+
+### Training Resource & Convergence Summary (Kaggle Tesla T4)
+
+| Training Metric | Measured Value ([`results/train_summary.json`](results/train_summary.json)) |
 | :--- | :--- |
-| Peak VRAM Allocated / Reserved | `[TODO] GB / [TODO] GB` (Budget ≤ 12 GB) |
-| Trainable LoRA Parameters | `[TODO]` (~0.05% of 7.9B, 0 routed experts) |
-| Total Training Wall Time (3 epochs) | `[TODO] min` |
-| Best Validation Loss | `[TODO]` |
+| GPU & Precision | Single NVIDIA Tesla T4 (14.6 GB usable, SM75), `torch.float16` |
+| Peak VRAM Allocated / Reserved | **6.43 GB / 10.07 GB** (comfortably within ≤ 12 GB budget) |
+| Surgical LoRA Modules | **102** attention projections (`0` routed experts, `0` router gates) |
+| Trainable Parameters | **2,804,736** (~0.035% of 7.9B total; `adapter_model.safetensors` = 11.2 MB) |
+| Training Schedule & Steps | 3 epochs, effective batch size 16, **132** global steps, cosine LR `2e-4` |
+| Loss Trajectory | Train loss `0.8352` (step 5) → `0.1033` (step 125); Val loss Epoch 1 = `0.3632`, **Epoch 2 = `0.3583` (auto-selected best)**, Epoch 3 = `0.3884` |
+| Total Training Wall Time | 18,381.6s (~5.1 h including `fla` Triton JIT compilation & per-epoch validation on single T4) |
+
+### Representative Before / After Examples (Unseen Test Families)
+
+1. **Upstream Faulty-Line Localization + Novel Equivalent Fix (`test_zero_len_08_v02`, `ZeroDivisionError`)**
+   - Crash occurs at Line 6 (`sum(open_bals) / len(open_bals)`), while the root bug is upstream at Line 4 (`if len(wallets) == 0:`).
+   - **Base**: Omitted `faulty_line`, placed prose in `root_cause`, emitted unindented `"return 0.0"` → **Exec Fail**.
+   - **QLoRA**: Localized `faulty_line: 4` and synthesized a semantically equivalent patch distinct from the ground-truth string (`"    if len(wallets) == 0 or len(open_bals) == 0:"`) → **Sandbox Exec Pass**.
+2. **Minimal Single-Line Recursive Base Case (`test_rec_base_08_v04`, `RecursionError`)**
+   - **Base**: Blamed Line 7 (the recursive call) and emitted a multi-line `\n` replacement → **Schema Fail & Exec Fail**.
+   - **QLoRA**: Traced upstream to Line 5 (`if n == 1:`), classified `missing_base_case`, and replaced with `"    if n <= 1:"` → **Sandbox Exec Pass**.
+3. **Exact Key & Indentation Preservation (`test_key_wrong_07_v01`, `KeyError`)**
+   - **Base**: Omitted `faulty_line`, emitted prose `root_cause`, stripped 4-space indentation → **Schema Fail & Exec Fail**.
+   - **QLoRA**: Emitted exact `wrong_key_name`, `faulty_line: 7`, and properly indented `"    return f\"[{level}] #{t['ticket_id']}: {t['title']}\""` → **Sandbox Exec Pass**.
+
+### Error Analysis & Lessons Learned
+
+- **Why Base failed so often on Schema & Exec (14.67% Schema, 32.00% Exec)**: Despite explicit instructions in `SYSTEM_PROMPT`, the un-tuned base model omitted `faulty_line` on 40/150 samples, wrote free-form English sentences into `root_cause` instead of the 20 canonical taxonomy IDs (yielding only 0.1452 Macro-F1), stripped leading Python indentation, or emitted multi-line `\n` fixes on 16/150 samples.
+- **Why `UnboundLocalError` remained the hardest category for QLoRA (0% → 26.67%)**: Inspecting `eval_results.json` shows QLoRA actually localized the faulty line and root cause accurately on unseen `UnboundLocalError` families (e.g., `test_unbound_branch_08`), but initialized the fallback variable to `None` (`default_promo, promo = 'NONE', None`) instead of the domain default `'NONE'`—eliminating the crash while failing the unit-test return assertion. On closure shadowing (`test_unbound_shadow_08`), adding a `nonlocal` statement on a comment placeholder line proved harder than rebinding a local variable.
+- **Early-stop bug discovery on `test_type_none_08` (4 samples)**: In the Kaggle evaluation run, `CompleteJsonStop` called `extract_json_prediction()` which scanned forward for any `{...}` object and terminated decoding right after `"fixed_line": "    sec = cfg.get(section) or {}"`. All 4 `exception_type` misses and 4 of the 5 schema failures came strictly from this single stopping-criteria artifact; `scripts/evaluate.py` now uses `is_complete_top_level_json()` (with a dedicated regression test in `tests/test_pipeline.py`).
 
 ---
 
-## 7. AI 使用策略报告（Draft）
+## 7. AI 使用策略报告
 
-在本任务中，我将 AI 编程助手（Antigravity / Gemini）定位为“架构评审 + 工程执行搭档”，而不是盲目生成不可验证代码的黑盒。具体协作方式分为三层：第一，在动手写代码前先用 AI 对照 `ling-cookbook` 已合入的高质量 Recipe 及 `inclusionAI/Ling-3.0-tiny` 的远端 `modeling_bailing_moe_v3.py` 和 `chat_template.jinja` 做只读源码体检，提前识别出 5 个极易踩坑的底层细节——包括 `transformers==4.57.6` 与 `fla-core --no-deps` 版本锁定、Kaggle T4（SM75）不支持原生 `bf16` 需自动切 `fp16`、157K 词表 logits 显存峰值需用 `FastLMHead` 补丁压缩、KDA 线性注意力训练态要求 `q_len > 64`，以及仅微调 24 层 KDA+MLA 注意力投影以保护 128 个 MoE 路由专家的稳定性；第二，在数据工程阶段，让 AI 协助编写覆盖 10 类异常、20 类细粒度根因的 160 个独立程序家族与 AST 标识符/行号偏移扰动框架，但强制所有样本必须经过本地 Python 3.12 隔离沙箱真实执行以捕获真实 Traceback 并 100% 通过补丁单测；第三，用 AI 编写包含离线 `score-only` 模式的评测框架、Kaggle 一键 Notebook 与 `pytest` 自动化测试。
+在本任务中，我将 AI 编程助手（Antigravity / Gemini）定位为“架构审计 + 工程实现 + 误差复盘”全流程搭档，所有关键结论均通过源码查证或沙箱实测闭环验证，而非盲信生成结果。动手前，先借助 AI 对照 `ling-cookbook` 已合入案例及 `inclusionAI/Ling-3.0-tiny` 的远端 `modeling_bailing_moe_v3.py` 与 `chat_template.jinja` 做只读排查，提前锁定了 5 个底层约束：`transformers==4.57.6` 与 `fla-core==0.4.2 --no-deps` 版本绑定、Kaggle T4（SM75）自动切 `fp16`、157K 词表 logits 显存压缩补丁（`FastLMHead` 实测将 T4 峰值显存压至 6.43 GB allocated / 10.07 GB reserved）、KDA 训练态 `q_len > 64` 长度下界，以及仅向 102 个 KDA+MLA 注意力投影注入 LoRA（0 routed experts / 0 router gates）。随后在数据工程阶段，让 AI 协助编写覆盖 10 类异常、20 类细粒度根因的 160 个独立程序家族与 AST 扰动流水线，但用自动化沙箱与单元测试把关所有产出。
 
-在协作过程中也遇到了几处 AI 容易“看似合理实则有坑”的典型情况，均通过强制自动化验证及时暴露并修正：例如在初版 `TypeError` 家族中，AI 构造的嵌套配置访问在 `None` 上调用 `.get()` 实际触发的是 `AttributeError` 而非 `TypeError`；又如在 `UnboundLocalError` 的三元表达式 `return result if found else -1` 中，由于条件短路导致 `result` 未被求值，真实运行并不会报错。通过将这些规则固化进 `validate_dataset.py`（家族零重叠、匿名化 AST 骨架零重叠、真实异常类型复现、补丁单测 100% 通过）和 `tests/test_pipeline.py`，我们将 AI 的高产优势转化为可复现、零泄漏、经沙箱实测背书的工程交付。
+实战中也遇到多处 AI 生成代码“静态看似合理、实跑暴露缺陷”的典型案例，全部通过测试门禁及时修复：例如在构建数据时，初版 `TypeError` 家族在 `None` 上调用 `.get()` 实测触发了 `AttributeError`，初版 `UnboundLocalError` 的三元表达式因条件短路未复现异常，且初版 `AssertionError` 缺少负向回归断言导致删断言补丁 `pass` 可混过评测；又如 Kaggle 实测后通过 AI 逐条解析 `eval_results.json`，定位出评测器早停钩子误把补丁字符串内的空字典字面量 `{}` 当成顶层 JSON 闭合，导致 4 条 `TypeError` 样本被提前截断。通过将上述排查全部沉淀为 `validate_dataset.py`（双重零泄漏 + 950/950 真实沙箱校验 + 真实分词对齐）和 `tests/test_pipeline.py` 回归测试，最终在未见测试集上把 Schema 合规率从 `14.67%` 提升至 `96.67%`、20 类根因 Macro-F1 从 `0.1452` 提升至 `0.9219`、沙箱 `Exec Pass@1` 从 `32.00%` 提升至 `76.67%`。

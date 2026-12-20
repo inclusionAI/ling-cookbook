@@ -274,6 +274,22 @@ def render_comparison_markdown(base_metrics: dict[str, Any], qlora_metrics: dict
     return "\n".join(lines) + "\n"
 
 
+def is_complete_top_level_json(raw_text: str) -> bool:
+    """Return True iff raw_text starts with a complete top-level JSON object.
+
+    Unlike `extract_json_prediction`, this never scans into inner `{}` substrings
+    (such as Python empty dict literals inside a `fixed_line` string value).
+    """
+    stripped = raw_text.lstrip()
+    if not stripped.startswith("{"):
+        return False
+    try:
+        val, _ = json.JSONDecoder().raw_decode(stripped)
+    except json.JSONDecodeError:
+        return False
+    return isinstance(val, dict)
+
+
 def generate_predictions_gpu(
     model: Any,
     tokenizer: Any,
@@ -295,10 +311,7 @@ def generate_predictions_gpu(
             decoded = self.tok.batch_decode(
                 input_ids[:, self.prefix_len :], skip_special_tokens=True
             )
-            done = []
-            for text in decoded:
-                parsed, _ = extract_json_prediction(text)
-                done.append(parsed is not None)
+            done = [is_complete_top_level_json(text) for text in decoded]
             return torch.tensor(done, dtype=torch.bool, device=input_ids.device)
 
     model.eval()
