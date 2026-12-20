@@ -1,0 +1,16 @@
+# Verified on Kaggle T4 (Python 3.12, CUDA). Install bitsandbytes/accelerate
+# BEFORE importing transformers, or restart the kernel after installing.
+transformers==4.57.3
+peft==0.17.1
+accelerate
+bitsandbytes
+fla-core==0.5.2
+torch
+
+
+
+
+
+
+
+
