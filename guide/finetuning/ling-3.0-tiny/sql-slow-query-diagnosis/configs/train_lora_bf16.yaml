@@ -1,0 +1,17 @@
+model_name_or_path: inclusionAI/Ling-3.0-tiny
+lora_r: 8
+lora_alpha: 16
+lora_dropout: 0.05
+# 只适配注意力投影，排除 MoE 专家层
+target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "q_a_proj", "q_b_proj", "kv_b_proj", "dense"]
+bf16: true
+gradient_checkpointing: true
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 1.5e-4
+num_train_epochs: 3
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+max_seq_length: 1024
+logging_steps: 10
+seed: 42

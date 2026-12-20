@@ -1,0 +1,11 @@
+transformers==4.57.1
+flash-linear-attention==0.4.2
+peft
+trl==0.24.0
+accelerate
+datasets
+pyyaml
+scikit-learn
+matplotlib
+tqdm
+# 仅本地 demo 模式需要额外安装 bitsandbytes
