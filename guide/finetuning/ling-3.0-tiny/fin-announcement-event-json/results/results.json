@@ -1,0 +1,12 @@
+{
+  "base_model": "inclusionAI/Ling-3.0-tiny",
+  "task": "financial announcement event JSON extraction",
+  "hardware": "Kaggle T4 x2 session, single GPU for training",
+  "data": {"synthetic_total": 1600, "train": 500, "test": 100, "stratified_per_class_train": 50, "stratified_per_class_test": 10},
+  "training": {"method": "QLoRA", "lora_r": 16, "lora_alpha": 32, "batch_size": 8, "learning_rate": 0.0001, "lr_scheduler": "onecycle", "epochs": 2, "total_steps": 126, "max_length": 1024, "train_seconds": 3148, "adapter_bytes": 16534296},
+  "inference": {"enable_thinking": false, "do_sample": false, "max_new_tokens": 512, "batch_size": 8},
+  "baseline": {"n": 100, "json_valid": 1.0, "event_accuracy": 0.79, "company_accuracy": 0.97, "impact_accuracy": 0.73, "impact_macro_f1": 0.7813, "key_numbers_f1": 0.02, "evidence_hit": 0.92, "field_exact": 0.0, "gen_seconds": 469},
+  "qlora_ft": {"n": 100, "json_valid": 1.0, "event_accuracy": 0.89, "company_accuracy": 1.0, "impact_accuracy": 0.92, "impact_macro_f1": 0.915, "key_numbers_f1": 0.98, "evidence_hit": 1.0, "field_exact": 0.77, "gen_seconds": 608,
+    "per_event_accuracy": {"none": 1.0, "业绩": 1.0, "分红": 1.0, "合同": 1.0, "回购": 1.0, "并购": 1.0, "股权": 0.9, "风险": 0.8, "增减持": 0.7, "其他": 0.5}},
+  "kaggle_notebook": "https://www.kaggle.com/code/llgfhfg/notebook230d8428e6"
+}
