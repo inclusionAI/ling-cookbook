@@ -1,0 +1,10 @@
+{
+  "queries": 440,
+  "known_positive": 289,
+  "bm25_top_is_gold": 214,
+  "selected_bm25_fallback": 168,
+  "chosen_hardest_also_bm25_first": 58,
+  "gold_is_sixth": 8,
+  "weak_negatives": 880,
+  "impostor_scored_above_zero": 433
+}
