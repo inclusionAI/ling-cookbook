@@ -1,0 +1,16 @@
+{
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "revision": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
+  "seed": 42,
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "targets": ["q_proj", "k_proj", "v_proj", "o_proj"],
+  "lr": 0.00015,
+  "epochs": 2,
+  "accumulation": 8,
+  "max_length": 2048,
+  "max_new_tokens": 64,
+  "use_cache": true,
+  "budget": 7
+}
