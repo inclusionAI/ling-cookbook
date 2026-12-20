@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "tokens_per_issue": 44,
+  "batch_size": 8,
+  "epochs": 2,
+  "learning_rate": 0.00008,
+  "rank": 8,
+  "alpha": 16,
+  "last_layers": 8,
+  "target_modules": [
+    "q_proj", "k_proj", "v_proj", "o_proj",
+    "q_a_proj", "q_b_proj", "kv_a_proj_with_mqa", "kv_b_proj", "dense"
+  ]
+}

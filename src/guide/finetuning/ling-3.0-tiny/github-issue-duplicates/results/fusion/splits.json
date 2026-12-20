@@ -1,0 +1,85 @@
+{
+  "blind": {
+    "n": 156,
+    "covered": 70,
+    "new": 50,
+    "missing": 36,
+    "by_repo": {
+      "flutter/flutter": 156
+    },
+    "sha256": "9c0f7b63cf4f60183caa8b9e53e430ba036ab69c05b9d71aa1e4c78446ad987f"
+  },
+  "fresh": {
+    "n": 51,
+    "covered": 23,
+    "new": 0,
+    "missing": 28,
+    "by_repo": {
+      "zed-industries/zed": 51
+    },
+    "sha256": "7ea2d67adbd84a5d0a87fafc6f76d43a2d9009733d4e790f9de155d11800f9e0"
+  },
+  "holdout": {
+    "n": 18,
+    "covered": 9,
+    "new": 0,
+    "missing": 9,
+    "by_repo": {
+      "QwenLM/qwen-code": 2,
+      "langchain-ai/langchain": 16
+    },
+    "sha256": "796b53f682d207812100a13497ec790561dce81fc12c7cdc564f652f4858eb08"
+  },
+  "multi_train": {
+    "n": 189,
+    "covered": 38,
+    "new": 123,
+    "missing": 28,
+    "by_repo": {
+      "microsoft/PowerToys": 127,
+      "rust-lang/rust": 62
+    },
+    "sha256": "331bf62031f414e3881856c306b3536d9d569005b4d10ba67a1755df4200d438"
+  },
+  "multi_validation": {
+    "n": 68,
+    "covered": 31,
+    "new": 10,
+    "missing": 27,
+    "by_repo": {
+      "microsoft/PowerToys": 47,
+      "rust-lang/rust": 21
+    },
+    "sha256": "9e92169ca239ba367befffa5d4304b8cac064c54b7de31203dddbfff3f3953b6"
+  },
+  "test": {
+    "n": 98,
+    "covered": 78,
+    "new": 0,
+    "missing": 20,
+    "by_repo": {
+      "microsoft/vscode": 98
+    },
+    "sha256": "20c212ef09aad720f8110e103e3da2dd143230d2a372af7e8fe8b3e66610523f"
+  },
+  "train": {
+    "n": 440,
+    "covered": 289,
+    "new": 0,
+    "missing": 151,
+    "by_repo": {
+      "microsoft/vscode": 440
+    },
+    "sha256": "9b522bc57b0c1ed89ea45902148e331063776aa39bb4c6ab53d8bf081765097c"
+  },
+  "validation": {
+    "n": 92,
+    "covered": 68,
+    "new": 0,
+    "missing": 24,
+    "by_repo": {
+      "microsoft/vscode": 92
+    },
+    "sha256": "50f0f33788daefe827c4d1953f882416cbf475c1da0239c9237cf5cdfe730757"
+  }
+}

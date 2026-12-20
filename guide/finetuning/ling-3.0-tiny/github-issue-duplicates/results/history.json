@@ -1,0 +1,38 @@
+[
+  {
+    "epoch": 1,
+    "loss": 1.8806190360676158,
+    "validation": {
+      "n": 92,
+      "covered": 68,
+      "missing": 24,
+      "accuracy": 0.3804347826086957,
+      "retrieval_coverage": 0.7391304347826086,
+      "selection_accuracy": 0.25,
+      "false_selection_rate": 0.25,
+      "balanced_accuracy": 0.5,
+      "rotation_consistency": null,
+      "rotated_accuracy": null
+    },
+    "elapsed_s": 384.5834068097174,
+    "peak_mib": 18603.865234375
+  },
+  {
+    "epoch": 2,
+    "loss": 1.5912403258410368,
+    "validation": {
+      "n": 92,
+      "covered": 68,
+      "missing": 24,
+      "accuracy": 0.41304347826086957,
+      "retrieval_coverage": 0.7391304347826086,
+      "selection_accuracy": 0.23529411764705882,
+      "false_selection_rate": 0.08333333333333333,
+      "balanced_accuracy": 0.5759803921568627,
+      "rotation_consistency": null,
+      "rotated_accuracy": null
+    },
+    "elapsed_s": 85.40621570497751,
+    "peak_mib": 18603.865234375
+  }
+]
