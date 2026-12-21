@@ -165,4 +165,4 @@
 - 感谢 [@loulanrevo](https://github.com/loulanrevo) 提供 [单卡原生 BF16 LoRA 微调 Ling-3.0-tiny 通用工具调用路由指南](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router-zh.ipynb)。
 - 感谢 [@QuantumHW](https://github.com/QuantumHW) 提供 [单卡 QLoRA 微调 Ling-3.0-tiny 可追溯对话记忆更新引擎指南](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory-zh.ipynb)。
 - 感谢 [@yanzhi12](https://github.com/yanzhi12) 提供 [单卡 BF16 LoRA 微调 Ling-3.0-tiny 科研实验表格可追溯抽取指南（Paper2Data）](guide/finetuning/ling-3.0-tiny/paper2data/paper2data-zh.ipynb)。
-- 
+
