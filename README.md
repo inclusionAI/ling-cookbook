@@ -165,4 +165,4 @@ After editing files under `src/`, run `python3 scripts/compile_notebooks.py` to 
 - Thanks to [@loulanrevo](https://github.com/loulanrevo) for contributing the [Open-Schema Tool Router Single-GPU Native BF16 LoRA Fine-Tuning Guide](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router.ipynb).
 - Thanks to [@QuantumHW](https://github.com/QuantumHW) for contributing the [Traceable Dialogue Memory Update Engine Single-GPU QLoRA Fine-Tuning Guide](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory.ipynb).
 - Thanks to [@yanzhi12](https://github.com/yanzhi12) for contributing the [Paper2Data Traceable Scientific Table Extraction Guide](guide/finetuning/ling-3.0-tiny/paper2data/paper2data.ipynb).
-- 
+
