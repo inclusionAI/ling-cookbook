@@ -1,0 +1,17 @@
+# Never commit raw upstream GPL-3.0 datasets, local traces, model weights, or cache files into PR
+local_audit/
+work_run/
+data/
+models/
+runs/
+__pycache__/
+*.pyc
+.pytest_cache/
+results/test_eval/final_comparison_report.json
+results_v2/test_eval/final_comparison_report.json
+
+*.safetensors
+*.pt
+*.ckpt
+*.bin
+.ipynb_checkpoints/
