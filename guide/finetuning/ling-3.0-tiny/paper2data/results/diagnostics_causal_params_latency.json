@@ -1,0 +1,98 @@
+{
+  "causal_prefix_invariance": {
+    "prefix_len": 128,
+    "suffix_len": 64,
+    "batch_size": 1,
+    "modes": {
+      "sdpa": {
+        "resolved_attn_impl": "sdpa",
+        "model_use_sdpa": true,
+        "prefix_all_max_abs_diff": 5.671875,
+        "prefix_all_mean_abs_diff": 0.138988,
+        "prefix_last_token_max_abs_diff": 5.331787,
+        "prefix_top1_agreement": 0.914062,
+        "strictly_causal": false
+      },
+      "eager": {
+        "resolved_attn_impl": "eager",
+        "model_use_sdpa": false,
+        "prefix_all_max_abs_diff": 1.351074,
+        "prefix_all_mean_abs_diff": 0.050963,
+        "prefix_last_token_max_abs_diff": 0.203125,
+        "prefix_top1_agreement": 0.96875,
+        "strictly_causal": false
+      }
+    }
+  },
+  "exact_parameter_audit": {
+    "full_base_params": 7893389856,
+    "lora_adapter_params": 10825728,
+    "lora_tensor_count": 468,
+    "routed_expert_or_gate_lora_count": 0,
+    "full_total_with_lora": 7904215584,
+    "lora_pct_of_full_model": 0.137
+  },
+  "matched_bs1_latency_probe": {
+    "n_requests": 20,
+    "batch_size": 1,
+    "warmup_requests": 2,
+    "request_ids": [
+      "2210.00044v1_table0__g000",
+      "2210.00044v1_table2__g013",
+      "2210.00055v1_table3__g000",
+      "2210.00055v1_table4__g003",
+      "2210.00084v1_table1__g013",
+      "2210.00084v1_table3__g004",
+      "2210.00193v1_table2__g013",
+      "2210.00193v1_table4__g008",
+      "2210.00193v1_table5__g019",
+      "2210.00448v1_table9__g002",
+      "2210.00543v1_table8__g003",
+      "2210.00705v1_table1__g009",
+      "2210.00705v1_table5__g003",
+      "2210.00740v1_table1__g003",
+      "2210.00740v1_table2__g003",
+      "2210.00740v1_table4__g003",
+      "2210.00910v1_table9__g005",
+      "2210.00912v1_table1__g004",
+      "2210.00912v1_table5__g006",
+      "2211.05783v1_table1__g001"
+    ],
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "arms": {
+      "A_base_zs": {
+        "latency_median_sec": 5.649,
+        "latency_mean_sec": 6.151,
+        "latency_p95_sec": 7.438,
+        "total_wall_sec": 123.03,
+        "input_tokens_median": 1801.5,
+        "output_tokens_median": 144.0,
+        "output_tokens_mean": 157.3,
+        "decode_tok_per_sec_overall": 25.57,
+        "peak_vram_alloc_gb": 15.412
+      },
+      "B_base_fs": {
+        "latency_median_sec": 5.927,
+        "latency_mean_sec": 5.959,
+        "latency_p95_sec": 6.849,
+        "total_wall_sec": 119.17,
+        "input_tokens_median": 4890.5,
+        "output_tokens_median": 140.0,
+        "output_tokens_mean": 143.3,
+        "decode_tok_per_sec_overall": 24.05,
+        "peak_vram_alloc_gb": 18.853
+      },
+      "C_lora_fixed": {
+        "latency_median_sec": 5.18,
+        "latency_mean_sec": 4.335,
+        "latency_p95_sec": 6.299,
+        "total_wall_sec": 86.69,
+        "input_tokens_median": 1801.5,
+        "output_tokens_median": 134.0,
+        "output_tokens_mean": 110.8,
+        "decode_tok_per_sec_overall": 25.55,
+        "peak_vram_alloc_gb": 15.412
+      }
+    }
+  }
+}

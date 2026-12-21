@@ -1,0 +1,96 @@
+{
+  "config": {
+    "model_dir": "inclusionAI/Ling-3.0-tiny",
+    "route": "bf16_lora",
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "f_proj",
+      "b_proj",
+      "g_proj",
+      "q_a_proj",
+      "q_b_proj",
+      "kv_a_proj_with_mqa",
+      "kv_b_proj",
+      "dense",
+      "shared_experts.gate_proj",
+      "shared_experts.up_proj",
+      "shared_experts.down_proj",
+      "mlp.gate_proj",
+      "mlp.up_proj",
+      "mlp.down_proj"
+    ],
+    "trainable_tensor_count": 468,
+    "trainable_params": 10825728,
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "epochs": 4,
+    "grad_accum": 8,
+    "max_len": 2048,
+    "warmup_steps": 16,
+    "total_steps": 324,
+    "train_items": 641,
+    "val_items": 98,
+    "seed": 42,
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "torch_version": "2.9.1+cu130",
+    "total_params_full_base_pre_fusion": 7893389856,
+    "total_params_post_fused_moe_nonbuffer": 958448160,
+    "lora_pct_of_full_model": 0.137
+  },
+  "total_wall_sec": 2102.89,
+  "peak_vram_alloc_gb": 16.194,
+  "peak_vram_reserved_gb": 19.781,
+  "history": [
+    {
+      "epoch": 0,
+      "global_step": 0,
+      "val_loss": 0.94702
+    },
+    {
+      "epoch": 1,
+      "global_step": 81,
+      "train_loss_mean": 0.10647,
+      "val_loss": 0.06806,
+      "epoch_sec": 514.36,
+      "peak_vram_alloc_gb": 16.194,
+      "peak_vram_reserved_gb": 19.781,
+      "checkpoint_dir": "checkpoint-epoch1"
+    },
+    {
+      "epoch": 2,
+      "global_step": 162,
+      "train_loss_mean": 0.01004,
+      "val_loss": 0.11981,
+      "epoch_sec": 515.5,
+      "peak_vram_alloc_gb": 16.194,
+      "peak_vram_reserved_gb": 19.781,
+      "checkpoint_dir": "checkpoint-epoch2"
+    },
+    {
+      "epoch": 3,
+      "global_step": 243,
+      "train_loss_mean": 0.00249,
+      "val_loss": 0.07787,
+      "epoch_sec": 518.12,
+      "peak_vram_alloc_gb": 16.194,
+      "peak_vram_reserved_gb": 19.781,
+      "checkpoint_dir": "checkpoint-epoch3"
+    },
+    {
+      "epoch": 4,
+      "global_step": 324,
+      "train_loss_mean": 0.00119,
+      "val_loss": 0.08101,
+      "epoch_sec": 516.86,
+      "peak_vram_alloc_gb": 16.194,
+      "peak_vram_reserved_gb": 19.781,
+      "checkpoint_dir": "checkpoint-epoch4"
+    }
+  ]
+}

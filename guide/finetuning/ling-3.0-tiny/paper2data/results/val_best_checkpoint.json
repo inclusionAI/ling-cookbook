@@ -1,0 +1,49 @@
+{
+  "best": {
+    "epoch": 1,
+    "checkpoint_dir": "checkpoint-epoch1",
+    "strict_f1": 0.116279,
+    "relaxed_f1": 0.168605,
+    "localization_f1": 0.883721,
+    "json_valid_rate": 1.0,
+    "neg_group_fp_rate": 0.132075
+  },
+  "all_epochs": [
+    {
+      "epoch": 1,
+      "checkpoint_dir": "checkpoint-epoch1",
+      "strict_f1": 0.116279,
+      "relaxed_f1": 0.168605,
+      "localization_f1": 0.883721,
+      "json_valid_rate": 1.0,
+      "neg_group_fp_rate": 0.132075
+    },
+    {
+      "epoch": 3,
+      "checkpoint_dir": "checkpoint-epoch3",
+      "strict_f1": 0.115274,
+      "relaxed_f1": 0.167147,
+      "localization_f1": 0.876081,
+      "json_valid_rate": 1.0,
+      "neg_group_fp_rate": 0.169811
+    },
+    {
+      "epoch": 4,
+      "checkpoint_dir": "checkpoint-epoch4",
+      "strict_f1": 0.114943,
+      "relaxed_f1": 0.166667,
+      "localization_f1": 0.873563,
+      "json_valid_rate": 1.0,
+      "neg_group_fp_rate": 0.169811
+    },
+    {
+      "epoch": 2,
+      "checkpoint_dir": "checkpoint-epoch2",
+      "strict_f1": 0.097686,
+      "relaxed_f1": 0.143959,
+      "localization_f1": 0.791774,
+      "json_valid_rate": 1.0,
+      "neg_group_fp_rate": 0.358491
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+[
+  {
+    "group_index": 0,
+    "target_candidates": [
+      {
+        "evidence_id": "N001",
+        "value_raw": "5",
+        "char_span": [
+          386,
+          387
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N002",
+        "value_raw": "38.4",
+        "char_span": [
+          995,
+          999
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N003",
+        "value_raw": "45.6",
+        "char_span": [
+          1024,
+          1028
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N004",
+        "value_raw": "47.2",
+        "char_span": [
+          1054,
+          1058
+        ],
+        "source": "auto_scan"
+      }
+    ],
+    "was_chunked": false,
+    "overflow_failed": false,
+    "raw_response": "{\"results\": [{\"model\": \"LLaMA 7B\", \"test_dataset\": \"Alpaca\", \"metric\": \"MMLU Accuracy\", \"evidence_id\": \"N002\"}, {\"model\": \"LLaMA 7B\", \"test_dataset\": \"FLAN v2\", \"metric\": \"MMLU Accuracy\", \"evidence_id\": \"N003\"}, {\"model\": \"LLaMA 13B\", \"test_dataset\": \"Alpaca\", \"metric\": \"MMLU Accuracy\", \"evidence_id\": \"N004\"}]}",
+    "json_valid": true
+  },
+  {
+    "group_index": 1,
+    "target_candidates": [
+      {
+        "evidence_id": "N005",
+        "value_raw": "50.6",
+        "char_span": [
+          1083,
+          1087
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N006",
+        "value_raw": "57.7",
+        "char_span": [
+          1113,
+          1117
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N007",
+        "value_raw": "60.5",
+        "char_span": [
+          1143,
+          1147
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N008",
+        "value_raw": "61.8",
+        "char_span": [
+          1178,
+          1182
+        ],
+        "source": "auto_scan"
+      }
+    ],
+    "was_chunked": false,
+    "overflow_failed": false,
+    "raw_response": "{\"results\": [{\"model\": \"LLaMA 7-65B\", \"test_dataset\": \"Alpaca\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N005\"}, {\"model\": \"LLaMA 7-65B\", \"test_dataset\": \"FLAN v2\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N006\"}, {\"model\": \"LLaMA 7-65B\", \"test_dataset\": \"Alpaca\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N007\"}, {\"model\": \"LLaMA 7-65B\", \"test_dataset\": \"FLAN v2\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N008\"}]}",
+    "json_valid": true
+  },
+  {
+    "group_index": 2,
+    "target_candidates": [
+      {
+        "evidence_id": "N009",
+        "value_raw": "62.5",
+        "char_span": [
+          1217,
+          1221
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N010",
+        "value_raw": "53.0",
+        "char_span": [
+          1236,
+          1240
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N011",
+        "value_raw": "37.2",
+        "char_span": [
+          1280,
+          1284
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N012",
+        "value_raw": "44.0",
+        "char_span": [
+          1309,
+          1313
+        ],
+        "source": "auto_scan"
+      }
+    ],
+    "was_chunked": false,
+    "overflow_failed": false,
+    "raw_response": "{\"results\": [{\"model\": \"LLaMA 7-65B\", \"test_dataset\": \"Alpaca\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N009\"}, {\"model\": \"LLaMA 7-65B\", \"test_dataset\": \"FLAN v2\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N010\"}, {\"model\": \"LLaMA 7-65B\", \"test_dataset\": \"Alpaca\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N011\"}, {\"model\": \"LLaMA 7-65B\", \"test_dataset\": \"FLAN v2\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N012\"}]}",
+    "json_valid": true
+  },
+  {
+    "group_index": 3,
+    "target_candidates": [
+      {
+        "evidence_id": "N013",
+        "value_raw": "47.3",
+        "char_span": [
+          1339,
+          1343
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N014",
+        "value_raw": "50.0",
+        "char_span": [
+          1368,
+          1372
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N015",
+        "value_raw": "55.9",
+        "char_span": [
+          1398,
+          1402
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N016",
+        "value_raw": "58.5",
+        "char_span": [
+          1428,
+          1432
+        ],
+        "source": "auto_scan"
+      }
+    ],
+    "was_chunked": false,
+    "overflow_failed": false,
+    "raw_response": "{\"results\": [{\"model\": \"LLaMA 7B\", \"test_dataset\": \"Alpaca\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N013\"}, {\"model\": \"LLaMA 7B\", \"test_dataset\": \"FLAN v2\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N014\"}, {\"model\": \"LLaMA 13B\", \"test_dataset\": \"Alpaca\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N015\"}, {\"model\": \"LLaMA 13B\", \"test_dataset\": \"FLAN v2\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N016\"}]}",
+    "json_valid": true
+  },
+  {
+    "group_index": 4,
+    "target_candidates": [
+      {
+        "evidence_id": "N017",
+        "value_raw": "61.3",
+        "char_span": [
+          1442,
+          1446
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N018",
+        "value_raw": "63.3",
+        "char_span": [
+          1473,
+          1477
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N019",
+        "value_raw": "52.2",
+        "char_span": [
+          1498,
+          1502
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N020",
+        "value_raw": "39.0",
+        "char_span": [
+          1549,
+          1553
+        ],
+        "source": "auto_scan"
+      }
+    ],
+    "was_chunked": false,
+    "overflow_failed": false,
+    "raw_response": "{\"results\": [{\"model\": \"LLaMA 7-65B\", \"test_dataset\": \"Alpaca\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N017\"}, {\"model\": \"LLaMA 7-65B\", \"test_dataset\": \"FLAN v2\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N018\"}, {\"model\": \"LLaMA 7-65B\", \"test_dataset\": \"Alpaca\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N019\"}, {\"model\": \"LLaMA 7-65B\", \"test_dataset\": \"Alpaca\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N020\"}]}",
+    "json_valid": true
+  },
+  {
+    "group_index": 5,
+    "target_candidates": [
+      {
+        "evidence_id": "N021",
+        "value_raw": "44.5",
+        "char_span": [
+          1578,
+          1582
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N022",
+        "value_raw": "47.5",
+        "char_span": [
+          1608,
+          1612
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N023",
+        "value_raw": "50.7",
+        "char_span": [
+          1637,
+          1641
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N024",
+        "value_raw": "57.3",
+        "char_span": [
+          1667,
+          1671
+        ],
+        "source": "auto_scan"
+      }
+    ],
+    "was_chunked": false,
+    "overflow_failed": false,
+    "raw_response": "{\"results\": [{\"model\": \"LLaMA 7B\", \"test_dataset\": \"Alpaca\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N021\"}, {\"model\": \"LLaMA 7B\", \"test_dataset\": \"FLAN v2\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N021\"}, {\"model\": \"LLaMA 13B\", \"test_dataset\": \"Alpaca\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N022\"}, {\"model\": \"LLaMA 13B\", \"test_dataset\": \"FLAN v2\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N022\"}, {\"model\": \"LLaMA 33B\", \"test_dataset\": \"Alpaca\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N023\"}, {\"model\": \"LLaMA 33B\", \"test_dataset\": \"FLAN v2\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N023\"}, {\"model\": \"LLaMA 65B\", \"test_dataset\": \"Alpaca\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N024\"}, {\"model\": \"LLaMA 65B\", \"test_dataset\": \"FLAN v2\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N024\"}]}",
+    "json_valid": true
+  },
+  {
+    "group_index": 6,
+    "target_candidates": [
+      {
+        "evidence_id": "N025",
+        "value_raw": "59.2",
+        "char_span": [
+          1697,
+          1701
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N026",
+        "value_raw": "61.8",
+        "char_span": [
+          1706,
+          1710
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N027",
+        "value_raw": "63.9",
+        "char_span": [
+          1714,
+          1718
+        ],
+        "source": "auto_scan"
+      },
+      {
+        "evidence_id": "N028",
+        "value_raw": "53.1",
+        "char_span": [
+          1722,
+          1726
+        ],
+        "source": "auto_scan"
+      }
+    ],
+    "was_chunked": false,
+    "overflow_failed": false,
+    "raw_response": "{\"results\": [{\"model\": \"LLaMA 7-65B\", \"test_dataset\": \"Alpaca\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N025\"}, {\"model\": \"LLaMA 7-65B\", \"test_dataset\": \"FLAN v2\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N026\"}, {\"model\": \"LLaMA 7-65B\", \"test_dataset\": \"Alpaca\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N027\"}, {\"model\": \"LLaMA 7-65B\", \"test_dataset\": \"FLAN v2\", \"metric\": \"Mean 5-shot MMLU Accuracy\", \"evidence_id\": \"N028\"}]}",
+    "json_valid": true
+  }
+]
