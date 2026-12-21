@@ -93,6 +93,14 @@
 | Ming-3.0-audio-tiny | Apple Silicon Mac | MLX-Audio | BF16 / 8-bit / 4-bit | [文档: MLX-Audio 端侧部署指南](guide/local-deploy/ming-3.0-audio/mac-mlx-ming-3-0-audio-tiny-zh.ipynb) |
 | Ming-3.0-asr-tiny | Apple Silicon Mac | MLX-Audio | BF16 / 8-bit / 4-bit | [文档: MLX-Audio 端侧部署指南](guide/local-deploy/ming-3.0-asr/mac-mlx-ming-3-0-asr-tiny-zh.ipynb) |
 
+<a id="ming-image-02"></a>
+#### Ming-Image-0.2 视觉设计系列
+
+| 模型 | 设备 | 框架 | 量化 | 说明 |
+| :--- | :--- | :--- | :--- | :--- |
+| Ming-Image-0.2-Design | Apple Silicon Mac (≥ 16GB) | MLX (纯 Python) | Q8 MLLM + BF16 DiT | [文档: MLX 端侧部署指南](guide/local-deploy/ming-image-0.2-design/mac-mlx-ming-image-0-2-design-zh.ipynb) |
+| Ming-Image-0.2-Design-Layer | Apple Silicon Mac (≥ 16GB) | MLX (纯 Python) | Q8 MLLM + BF16 DiT | [文档: MLX 端侧部署指南](guide/local-deploy/ming-image-0.2-design-layer/mac-mlx-ming-image-0-2-design-layer-zh.ipynb) |
+
 <a id="model-usage"></a>
 ### 模型使用与提示词指南 (`guide/model-usage/`)
 
@@ -108,6 +116,8 @@
 | Ming-3.0-tts-0.5B | 使用与提示词指南 | 情绪控制、参考音频与跨模型捏音边界、副语言标签、自动切分长文本克隆 | [文档: Ming-3.0-tts-0.5B 使用与提示词指南](guide/model-usage/ming-3.0-tts-0.5b/ming-3-0-tts-0-5b-zh.ipynb) |
 | Ming-3.0-audio-tiny (9.3B) | 使用与提示词指南 | 短录音与外语长录音理解、思考模式语音问答、多音频对比、语音对话与内置合成控制 | [文档: Ming-3.0-audio-tiny (9.3B) 使用与提示词指南](guide/model-usage/ming-3.0-audio/ming-3-0-audio-tiny-zh.ipynb) |
 | Ming-3.0-asr-tiny (~8.6B–9B) | 使用与提示词指南 | 词汇表纠正专有名词、长录音切段转写、方言自动识别、内存音频数组与预处理 | [文档: Ming-3.0-asr-tiny (~8.6B–9B) 使用与提示词指南](guide/model-usage/ming-3.0-asr-tiny/ming-3-0-asr-tiny-zh.ipynb) |
+| Ming-Image-0.2-Design | 使用与提示词调优指南 | Figma 结构化 JSON 排版、原生透明底生成与编辑门控、素瓶贴标、纯视觉画风参考、小配饰正向锚定与 2048 小字 | [文档: Ming-Image-0.2-Design 使用与提示词调优指南](guide/model-usage/ming-image-0.2-design/ming-image-0-2-design-zh.ipynb) |
+| Ming-Image-0.2-Design-Layer | 使用与拆层调优指南 | 物理前后顺序、0–999 边界框与独立阴影分离、2D 角色绑定拆件、无痕物体与气泡消除、密集卡片合框、单层局部精修与 `.ora` 导出 | [文档: Ming-Image-0.2-Design-Layer 使用与拆层调优指南](guide/model-usage/ming-image-0.2-design-layer/ming-image-0-2-design-layer-zh.ipynb) |
 
 <a id="finetuning"></a>
 ### 后训练与微调 (`guide/finetuning/`)
