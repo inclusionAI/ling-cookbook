@@ -1,0 +1,214 @@
+---
+jupytext:
+  text_representation:
+    extension: .md
+    format_name: myst
+    format_version: 0.13
+    jupytext_version: 1.19.6
+kernelspec:
+  display_name: Python 3
+  language: python
+  name: python3
+---
+
+- Thanks to [@dengfuping](https://github.com/dengfuping) for providing this evaluation recipe.
+
+Licensed under the MIT License (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://opensource.org/licenses/MIT
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
++++
+
+# Chinese Benchmark Evaluation of Ling-mini-2.0: C-Eval, CMMLU and CMATH on a Single 46 GB GPU
+
+<table align="left">
+  <td>
+    <a target="_blank" href="https://www.ant-ling.com/"><img src="https://img.shields.io/badge/Official_Website-ant--ling.com-6366f1?style=flat-square" alt="Website" /></a>
+  </td>
+  <td>
+    <a target="_blank" href="https://github.com/inclusionAI/ling-cookbook"><img src="https://img.shields.io/badge/GitHub-Ling_Cookbook-181717?style=flat-square&logo=github" alt="GitHub" /></a>
+  </td>
+  <td>
+    <a target="_blank" href="https://huggingface.co/inclusionAI"><img src="https://img.shields.io/badge/Hugging_Face-inclusionAI-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face" /></a>
+  </td>
+  <td>
+    <a target="_blank" href="https://www.modelscope.cn/organization/inclusionAI"><img src="https://img.shields.io/badge/ModelScope-inclusionAI-624AFF?style=flat-square&logo=modelscope" alt="ModelScope" /></a>
+  </td>
+</table>
+
+<br><br>
+
++++
+
+## 1. What This Recipe Does
+
+This recipe evaluates [Ling-mini-2.0](https://huggingface.co/inclusionAI/Ling-mini-2.0) on three Chinese benchmarks with deterministic greedy decoding and the model's own chat template:
+
+- **C-Eval** (`ceval/ceval-exam`, `val` split, 52 subjects, 1,346 four-choice questions)
+- **CMMLU** (`lmlmcat/cmmlu`, `test` split, 67 subjects, 11,582 four-choice questions)
+- **CMATH** (`weitianwen/cmath`, `test` split, 1,098 elementary math word problems; this recipe reports a deterministic 200-problem sample by default)
+
+`Ling-mini-2.0` is a 16.8B-total / 1.4B-active MoE model. Its BF16 weights occupy ~32.5 GB, so the whole evaluation fits on a single 46 GB NVIDIA L20 with `transformers` and `trust_remote_code=True`. No training, quantization, or tensor parallelism is required.
+
+Measured results on one NVIDIA L20 (46 GB), BF16, `transformers==4.57.1`, model revision `a810f6416bc4e1e29c9d7f271dd2fa7e56e71eab` (2026-12-21):
+
+| Benchmark | Budget used in this run | Problems | Score |
+| --- | --- | --- | --- |
+| C-Eval | `mc_max_new_tokens=512` | 1,346 (all) | **71.69%** (965/1346) |
+| CMMLU | `mc_max_new_tokens=16` | 11,582 (all) | **72.67%** (8417/11582) |
+| CMATH | `max_new_tokens=512` | 200 (seed 1234 sample) | **87.00%** (174/200) |
+
+CMATH by grade on the same 200-problem sample: grade 1 100% (36/36), grade 2 89.1% (41/46), grade 3 92.1% (35/38), grade 4 85.7% (18/21), grade 5 78.9% (15/19), grade 6 72.5% (29/40).
+
++++
+
+## 2. Important Notes
+
+- **Short answer budget undercounts verbose answers.** On 95%+ of C-Eval/CMMLU questions Ling-mini-2.0 replies with a single letter. A small number of math/physics questions trigger a full Markdown/LaTeX derivation instead. The C-Eval run with a 512-token budget scored 71.69%, versus 70.51% with a 16-token budget. The CMMLU number above used a 16-token budget to keep the run under an hour: 414 of 11,582 items (3.6%) were truncated or left unparsed, so 72.67% is a conservative lower bound. The script defaults to `--mc-max-new-tokens 512` for fresh runs.
+- **CMATH answer formatting matters.** The prompt asks the model to end with `#### 答案`, and Ling-mini-2.0 often takes it literally (`#### 答案：45`, `#### 答案\n18`). `eval_zh_benchmarks.py` accepts an optional `答案` label after `####`. Of the 26 failures in the 200-problem sample, 23 are formatting artifacts rather than wrong arithmetic: LaTeX answers (`\boxed{39}`, `\frac{2}{5}`), Markdown bold markers, `#### 答案####` without a number, and answers cut off by the 512-token budget. Fraction gold answers such as `4/10` are compared as strings by `normalize_answer`, which only parses integers and decimals.
+- **Runtime is single-sequence generation bound.** On one L20, C-Eval with a 512-token budget takes about 23 minutes, CMMLU with a 16-token budget about 50 minutes, and the 200-problem CMATH sample about 22 minutes (~0.15 it/s). Expect roughly 1.5 hours for all 1,098 CMATH problems. Use `--max-problems` and `--max-problems-cmath` for quick smoke runs.
+- **These are local benchmark numbers, not official leaderboard submissions.** C-Eval `test` has no public labels locally; we report the `val` split. Prompt wording, decoding budget, and answer parsing are all fixed in `eval_zh_benchmarks.py` so the protocol is reproducible.
+
++++
+
+## 3. Model and Environment
+
+- **Model**: [inclusionAI/Ling-mini-2.0](https://huggingface.co/inclusionAI/Ling-mini-2.0), revision `a810f6416bc4e1e29c9d7f271dd2fa7e56e71eab` (2026-09-24), BF16 safetensors (~32.5 GB across 4 shards).
+- **Hardware**: 1× NVIDIA L20, 46 GB VRAM, CUDA 12.8, driver 570.86.10.
+- **Software**: Python 3.10, PyTorch `2.9.1+cu128`, `transformers==4.57.1`, `tokenizers==0.22.2`, `accelerate==1.15.0`, `pyarrow>=21.0.0`.
+- **Loading**: Ling-mini-2.0 ships custom `modeling_bailing_moe_v2.py` / `configuration_bailing_moe_v2.py`, so both the model and tokenizer are loaded with `trust_remote_code=True`. `transformers` 5.x is not required; 4.57.1 is pinned because it matches the repository code.
+- **Dataset cache**: downloads go to `$LING_EVAL_CACHE` (default `~/.cache/ling-zh-eval`).
+
+The companion script `eval_zh_benchmarks.py` and `requirements.txt` live next to this notebook.
+
++++
+
+## 4. Protocol
+
+- **C-Eval / CMMLU**: build a Chinese multiple-choice prompt with options bound to bare ASCII letters (`- choice=A`, ..., ending with `只回答正确选项的字母。`), wrap it as a single `user` message in the model's chat template (`add_generation_prompt=True`), and greedily decode. The parser first strips anything before `</think>` (for hybrid reasoning modes), then checks `\boxed{X}`, an explicit `答案/选项/answer` pattern, a leading letter, and finally a standalone letter.
+- **CMATH**: use the Chinese prompt `请一步一步解答下面的数学题，并在最后一行用「#### 答案」的格式给出最终答案。` followed by the problem, greedily decode up to 512 new tokens, extract the number after `####` (optional `答案：` / `答案\n` label), strip thousands separators, and compare numerically with the gold answer.
+- **Sampling**: when `--max-problems` / `--max-problems-cmath` is set, indices are sampled with `random.Random(1234)` and sorted, so smoke runs are deterministic and spread over subjects.
+- **Outputs**: `--output results.json` writes the summary JSON plus `results.json.predictions.jsonl` with per-problem gold answers, predictions, and raw completions for auditing.
+
++++
+
+## 5. Setup
+
+```{code-cell} ipython3
+import os
+import sys
+import json
+import subprocess
+from pathlib import Path
+
+import torch
+import transformers
+import accelerate
+
+print("Python:", sys.version.split()[0])
+print("PyTorch:", torch.__version__, "| CUDA available:", torch.cuda.is_available())
+print("Transformers:", transformers.__version__, "| Accelerate:", accelerate.__version__)
+if torch.cuda.is_available():
+    print("GPU:", torch.cuda.get_device_name(0),
+          f"| {torch.cuda.get_device_properties(0).total_memory / 2**30:.1f} GiB")
+
+# Auto-locate this recipe directory whether the notebook is opened from the repo root or the recipe folder.
+RECIPE_DIR = Path.cwd()
+if not (RECIPE_DIR / "eval_zh_benchmarks.py").exists():
+    candidate = RECIPE_DIR / "guide" / "finetuning" / "ling-mini-2.0" / "zh-benchmark-eval"
+    if (candidate / "eval_zh_benchmarks.py").exists():
+        RECIPE_DIR = candidate
+print("Recipe dir:", RECIPE_DIR)
+
+# Uncomment on a fresh environment after installing a CUDA-matched PyTorch build:
+# subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", str(RECIPE_DIR / "requirements.txt")], check=True)
+```
+
++++
+
+Download the model weights once (~32.5 GB). `hf download` resumes interrupted downloads and stores the revision in the local directory's metadata.
+
+```{code-cell} ipython3
+MODEL_DIR = Path(os.environ.get("MODEL_DIR", RECIPE_DIR / "models" / "Ling-mini-2.0"))
+RESULTS_DIR = RECIPE_DIR / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+if not (MODEL_DIR / "config.json").exists():
+    subprocess.run(
+        ["hf", "download", "inclusionAI/Ling-mini-2.0", "--local-dir", str(MODEL_DIR)],
+        check=True,
+    )
+print("Model directory:", MODEL_DIR)
+```
+
++++
+
+## 6. Run the Evaluation
+
+A quick smoke run on 20 C-Eval problems and 20 CMATH problems (about two minutes after weights are loaded) validates the pipeline before the full benchmark:
+
+```{code-cell} ipython3
+subprocess.run(
+    [
+        sys.executable, str(RECIPE_DIR / "eval_zh_benchmarks.py"),
+        "--model", str(MODEL_DIR),
+        "--trust-remote-code",
+        "--tasks", "ceval,cmath",
+        "--max-problems", "20",
+        "--max-problems-cmath", "20",
+        "--output", str(RESULTS_DIR / "smoke.json"),
+    ],
+    cwd=str(RECIPE_DIR),
+    check=True,
+)
+```
+
++++
+
+Full C-Eval and CMMLU, plus the deterministic 200-problem CMATH sample used for the results table. Keep `--mc-max-new-tokens 512` to avoid truncating verbose answers; the CMMLU run above was done with `--mc-max-new-tokens 16` to shorten wall-clock time and is therefore a lower bound.
+
+```{code-cell} ipython3
+subprocess.run(
+    [
+        sys.executable, str(RECIPE_DIR / "eval_zh_benchmarks.py"),
+        "--model", str(MODEL_DIR),
+        "--trust-remote-code",
+        "--tasks", "ceval,cmmu,cmath",
+        "--mc-max-new-tokens", "512",
+        "--max-new-tokens", "512",
+        "--max-problems-cmath", "200",
+        "--output", str(RESULTS_DIR / "ling-mini-2.0-zh.json"),
+    ],
+    cwd=str(RECIPE_DIR),
+    check=True,
+)
+```
+
++++
+
+## 7. Inspect Results
+
+```{code-cell} ipython3
+summary = json.loads((RESULTS_DIR / "ling-mini-2.0-zh.json").read_text(encoding="utf-8"))
+for name, result in summary["results"].items():
+    print(f"{name:6s} {100 * result['accuracy']:6.2f}%  ({result['correct']}/{result['num_problems']}, {result['elapsed_s']:.0f}s)")
+    if "per_grade" in result:
+        for grade, acc in result["per_grade"].items():
+            print(f"  grade {grade}: {100 * acc:.1f}%")
+
+# Audit a few predictions (wrong ones first) alongside the raw completions.
+pred_path = RESULTS_DIR / "ling-mini-2.0-zh.json.predictions.jsonl"
+predictions = [json.loads(line) for line in pred_path.read_text(encoding="utf-8").splitlines()]
+wrong = [p for p in predictions if p.get("passed") == 0 or (p.get("predicted") != p.get("gold") and p.get("passed") is None)]
+print(f"\n{len(wrong)} wrong/unparsed predictions out of {len(predictions)}; first 3:")
+for p in wrong[:3]:
+    print(p["task"], p["index"], "gold=", p["gold"], "pred=", p["predicted"], "| tail:", repr(p["completion"][-120:]))
+```

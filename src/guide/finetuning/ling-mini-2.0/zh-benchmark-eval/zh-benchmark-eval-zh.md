@@ -1,0 +1,214 @@
+---
+jupytext:
+  text_representation:
+    extension: .md
+    format_name: myst
+    format_version: 0.13
+    jupytext_version: 1.19.6
+kernelspec:
+  display_name: Python 3
+  language: python
+  name: python3
+---
+
+- 感谢 [@dengfuping](https://github.com/dengfuping) 提供此评测用例。
+
+Licensed under the MIT License (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://opensource.org/licenses/MIT
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
++++
+
+# Ling-mini-2.0 中文基准评测：单卡 46GB L20 上的 C-Eval、CMMLU 与 CMATH
+
+<table align="left">
+  <td>
+    <a target="_blank" href="https://www.ant-ling.com/"><img src="https://img.shields.io/badge/Official_Website-ant--ling.com-6366f1?style=flat-square" alt="Website" /></a>
+  </td>
+  <td>
+    <a target="_blank" href="https://github.com/inclusionAI/ling-cookbook"><img src="https://img.shields.io/badge/GitHub-Ling_Cookbook-181717?style=flat-square&logo=github" alt="GitHub" /></a>
+  </td>
+  <td>
+    <a target="_blank" href="https://huggingface.co/inclusionAI"><img src="https://img.shields.io/badge/Hugging_Face-inclusionAI-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face" /></a>
+  </td>
+  <td>
+    <a target="_blank" href="https://www.modelscope.cn/organization/inclusionAI"><img src="https://img.shields.io/badge/ModelScope-inclusionAI-624AFF?style=flat-square&logo=modelscope" alt="ModelScope" /></a>
+  </td>
+</table>
+
+<br><br>
+
++++
+
+## 1. 这份评测做什么
+
+本用例使用模型自带的 chat template 和确定性贪心解码，评测 [Ling-mini-2.0](https://huggingface.co/inclusionAI/Ling-mini-2.0) 在三个中文基准上的表现：
+
+- **C-Eval**（`ceval/ceval-exam`，`val` split，52 个科目，1,346 道四选一题）
+- **CMMLU**（`lmlmcat/cmmlu`，`test` split，67 个科目，11,582 道四选一题）
+- **CMATH**（`weitianwen/cmath`，`test` split，1,098 道小学到初中数学应用题；本用例默认评测固定随机种子抽出的 200 题）
+
+`Ling-mini-2.0` 是 16.8B 总参数 / 1.4B 激活参数的 MoE 模型，BF16 权重约 32.5 GB，因此整场评测可以放在单张 46GB 的 NVIDIA L20 上，只需 `transformers` 加 `trust_remote_code=True`，不需要训练、量化或张量并行。
+
+单张 NVIDIA L20（46GB）、BF16、`transformers==4.57.1`、模型 revision `a810f6416bc4e1e29c9d7f271dd2fa7e56e71eab` 上的实测结果（2026-12-21）：
+
+| 基准 | 本次运行预算 | 题量 | 成绩 |
+| --- | --- | --- | --- |
+| C-Eval | `mc_max_new_tokens=512` | 1,346（全量） | **71.69%**（965/1346） |
+| CMMLU | `mc_max_new_tokens=16` | 11,582（全量） | **72.67%**（8417/11582） |
+| CMATH | `max_new_tokens=512` | 200（seed 1234 采样） | **87.00%**（174/200） |
+
+同一批 200 道 CMATH 按年级拆分：grade 1 100%（36/36）、grade 2 89.1%（41/46）、grade 3 92.1%（35/38）、grade 4 85.7%（18/21）、grade 5 78.9%（15/19）、grade 6 72.5%（29/40）。
+
++++
+
+## 2. 注意事项
+
+- **短生成预算会低估长解答题目。** 在 95%+ 的 C-Eval/CMMLU 题目上 Ling-mini-2.0 直接输出一个字母；少数数学/物理题会展开 Markdown/LaTeX 完整推导。C-Eval 在 512-token 预算下为 71.69%，在 16-token 预算下为 70.51%。上表 CMMLU 为了把运行时间压到 1 小时以内用了 16-token 预算：11,582 题里有 414 题（3.6%）因截断或未解析失败，因此 72.67% 是保守下界。脚本默认使用 `--mc-max-new-tokens 512`。
+- **CMATH 答案解析对格式敏感。** 题面要求以「#### 答案」结尾，Ling-mini-2.0 常按字面输出 `#### 答案：45`、`#### 答案\n18`。`eval_zh_benchmarks.py` 的正则允许 `####` 后带可选的「答案」标签。200 题采样里的 26 道错题中，有 23 道不是算错而是格式问题：LaTeX 答案（`\boxed{39}`、`\frac{2}{5}`）、Markdown 粗体、`#### 答案####` 漏数字，以及被 512-token 预算截断。另外 `normalize_answer` 只解析整数和小数，像 `4/10` 这样的分数 gold 会被当作字符串比较。
+- **单序列生成速度决定耗时。** 单张 L20 上，C-Eval（512-token 预算）约 23 分钟，CMMLU（16-token 预算）约 50 分钟，200 题 CMATH 采样约 22 分钟（约 0.15 it/s）；1,098 题 CMATH 全量约需 1.5 小时。调试时请使用 `--max-problems` 和 `--max-problems-cmath` 做小样本冒烟。
+- **这是本地复现协议，不是官方榜单提交。** C-Eval `test` split 没有公开标签，本地评的是 `val`；题面、生成长度和答案解析全部固定在同一份脚本里，保证可复现。
+
++++
+
+## 3. 模型与环境
+
+- **模型**：[inclusionAI/Ling-mini-2.0](https://huggingface.co/inclusionAI/Ling-mini-2.0)，revision `a810f6416bc4e1e29c9d7f271dd2fa7e56e71eab`（2026-09-24），BF16 safetensors，4 个分片共约 32.5 GB。
+- **硬件**：1× NVIDIA L20，46 GB 显存，CUDA 12.8，驱动 570.86.10。
+- **软件**：Python 3.10，PyTorch `2.9.1+cu128`，`transformers==4.57.1`，`tokenizers==0.22.2`，`accelerate==1.15.0`，`pyarrow>=21.0.0`。
+- **加载**：Ling-mini-2.0 自带自定义 `modeling_bailing_moe_v2.py` / `configuration_bailing_moe_v2.py`，模型和 tokenizer 都需要 `trust_remote_code=True`；当前固定 transformers 4.57.1 与仓库代码匹配。
+- **数据缓存**：下载文件存放在 `$LING_EVAL_CACHE`（默认 `~/.cache/ling-zh-eval`）。
+
+配套脚本 `eval_zh_benchmarks.py` 和 `requirements.txt` 与本 notebook 位于同一目录。
+
++++
+
+## 4. 评测协议
+
+- **C-Eval / CMMLU**：构造中文四选一 prompt，选项字母紧跟选项文本（`- choice=A` ...，结尾 `只回答正确选项的字母。`），作为单条 `user` 消息套入模型 chat template（`add_generation_prompt=True`），贪心解码。答案解析先去掉 `</think>` 之前的内容（兼容混合推理模式），再依次匹配 `\boxed{X}`、显式 `答案/选项/answer` 模式、开头字母以及独立字母。
+- **CMATH**：使用中文 prompt `请一步一步解答下面的数学题，并在最后一行用「#### 答案」的格式给出最终答案。` 拼接题目，贪心生成最多 512 个新 token，取 `####` 后的数字（支持可选的 `答案：` / `答案\n` 标签），去掉千位分隔符后与 gold 数值比较。
+- **采样**：使用 `--max-problems` / `--max-problems-cmath` 时按 `random.Random(1234)` 采样并排序，小样本结果确定且覆盖不同科目。
+- **产物**：`--output results.json` 写出汇总 JSON，同时生成 `results.json.predictions.jsonl`，记录每题 gold、预测和原始生成文本，方便抽查。
+
++++
+
+## 5. 环境准备
+
+```{code-cell} ipython3
+import os
+import sys
+import json
+import subprocess
+from pathlib import Path
+
+import torch
+import transformers
+import accelerate
+
+print("Python:", sys.version.split()[0])
+print("PyTorch:", torch.__version__, "| CUDA available:", torch.cuda.is_available())
+print("Transformers:", transformers.__version__, "| Accelerate:", accelerate.__version__)
+if torch.cuda.is_available():
+    print("GPU:", torch.cuda.get_device_name(0),
+          f"| {torch.cuda.get_device_properties(0).total_memory / 2**30:.1f} GiB")
+
+# 无论从仓库根目录还是用例目录打开 notebook，都能定位到本用例目录。
+RECIPE_DIR = Path.cwd()
+if not (RECIPE_DIR / "eval_zh_benchmarks.py").exists():
+    candidate = RECIPE_DIR / "guide" / "finetuning" / "ling-mini-2.0" / "zh-benchmark-eval"
+    if (candidate / "eval_zh_benchmarks.py").exists():
+        RECIPE_DIR = candidate
+print("Recipe dir:", RECIPE_DIR)
+
+# 在全新环境中安装与驱动匹配的 CUDA PyTorch 后，可取消注释安装其余依赖：
+# subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", str(RECIPE_DIR / "requirements.txt")], check=True)
+```
+
++++
+
+模型权重（约 32.5 GB）只需下载一次。`hf download` 支持断点续传，并把 revision 记录到本地目录元数据里。
+
+```{code-cell} ipython3
+MODEL_DIR = Path(os.environ.get("MODEL_DIR", RECIPE_DIR / "models" / "Ling-mini-2.0"))
+RESULTS_DIR = RECIPE_DIR / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+if not (MODEL_DIR / "config.json").exists():
+    subprocess.run(
+        ["hf", "download", "inclusionAI/Ling-mini-2.0", "--local-dir", str(MODEL_DIR)],
+        check=True,
+    )
+print("Model directory:", MODEL_DIR)
+```
+
++++
+
+## 6. 运行评测
+
+先用 C-Eval 20 题和 CMATH 20 题做一次冒烟（权重加载完成后约两分钟），确认链路正常：
+
+```{code-cell} ipython3
+subprocess.run(
+    [
+        sys.executable, str(RECIPE_DIR / "eval_zh_benchmarks.py"),
+        "--model", str(MODEL_DIR),
+        "--trust-remote-code",
+        "--tasks", "ceval,cmath",
+        "--max-problems", "20",
+        "--max-problems-cmath", "20",
+        "--output", str(RESULTS_DIR / "smoke.json"),
+    ],
+    cwd=str(RECIPE_DIR),
+    check=True,
+)
+```
+
++++
+
+完整跑 C-Eval、CMMLU 以及结果表使用的 200 题确定性 CMATH 采样。建议保留 `--mc-max-new-tokens 512` 以免截断长解答；上面结果表中的 CMMLU 为了缩短耗时使用了 `--mc-max-new-tokens 16`，因此数字是保守下界。
+
+```{code-cell} ipython3
+subprocess.run(
+    [
+        sys.executable, str(RECIPE_DIR / "eval_zh_benchmarks.py"),
+        "--model", str(MODEL_DIR),
+        "--trust-remote-code",
+        "--tasks", "ceval,cmmu,cmath",
+        "--mc-max-new-tokens", "512",
+        "--max-new-tokens", "512",
+        "--max-problems-cmath", "200",
+        "--output", str(RESULTS_DIR / "ling-mini-2.0-zh.json"),
+    ],
+    cwd=str(RECIPE_DIR),
+    check=True,
+)
+```
+
++++
+
+## 7. 查看结果
+
+```{code-cell} ipython3
+summary = json.loads((RESULTS_DIR / "ling-mini-2.0-zh.json").read_text(encoding="utf-8"))
+for name, result in summary["results"].items():
+    print(f"{name:6s} {100 * result['accuracy']:6.2f}%  ({result['correct']}/{result['num_problems']}, {result['elapsed_s']:.0f}s)")
+    if "per_grade" in result:
+        for grade, acc in result["per_grade"].items():
+            print(f"  grade {grade}: {100 * acc:.1f}%")
+
+# 抽查预测（优先看错题）及其原始生成文本。
+pred_path = RESULTS_DIR / "ling-mini-2.0-zh.json.predictions.jsonl"
+predictions = [json.loads(line) for line in pred_path.read_text(encoding="utf-8").splitlines()]
+wrong = [p for p in predictions if p.get("passed") == 0 or (p.get("predicted") != p.get("gold") and p.get("passed") is None)]
+print(f"\n{len(wrong)} wrong/unparsed predictions out of {len(predictions)}; first 3:")
+for p in wrong[:3]:
+    print(p["task"], p["index"], "gold=", p["gold"], "pred=", p["predicted"], "| tail:", repr(p["completion"][-120:]))
+```
