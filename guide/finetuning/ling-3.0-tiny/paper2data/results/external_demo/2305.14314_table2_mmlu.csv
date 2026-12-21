@@ -1,0 +1,32 @@
+paper_id,table_id,model,test_dataset,metric,value_raw,evidence_id,char_start,char_end,status,dataset_version,table_hash
+2305.14314,2305.14314_table2_mmlu,LLaMA 7B,Alpaca,MMLU Accuracy,38.4,N002,995,999,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7B,FLAN v2,MMLU Accuracy,45.6,N003,1024,1028,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 13B,Alpaca,MMLU Accuracy,47.2,N004,1054,1058,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7-65B,Alpaca,Mean 5-shot MMLU Accuracy,50.6,N005,1083,1087,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7-65B,FLAN v2,Mean 5-shot MMLU Accuracy,57.7,N006,1113,1117,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7-65B,Alpaca,Mean 5-shot MMLU Accuracy,60.5,N007,1143,1147,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7-65B,FLAN v2,Mean 5-shot MMLU Accuracy,61.8,N008,1178,1182,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7-65B,Alpaca,Mean 5-shot MMLU Accuracy,62.5,N009,1217,1221,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7-65B,FLAN v2,Mean 5-shot MMLU Accuracy,53.0,N010,1236,1240,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7-65B,Alpaca,Mean 5-shot MMLU Accuracy,37.2,N011,1280,1284,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7-65B,FLAN v2,Mean 5-shot MMLU Accuracy,44.0,N012,1309,1313,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7B,Alpaca,Mean 5-shot MMLU Accuracy,47.3,N013,1339,1343,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7B,FLAN v2,Mean 5-shot MMLU Accuracy,50.0,N014,1368,1372,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 13B,Alpaca,Mean 5-shot MMLU Accuracy,55.9,N015,1398,1402,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 13B,FLAN v2,Mean 5-shot MMLU Accuracy,58.5,N016,1428,1432,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7-65B,Alpaca,Mean 5-shot MMLU Accuracy,61.3,N017,1442,1446,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7-65B,FLAN v2,Mean 5-shot MMLU Accuracy,63.3,N018,1473,1477,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7-65B,Alpaca,Mean 5-shot MMLU Accuracy,52.2,N019,1498,1502,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7-65B,Alpaca,Mean 5-shot MMLU Accuracy,39.0,N020,1549,1553,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7B,Alpaca,Mean 5-shot MMLU Accuracy,44.5,N021,1578,1582,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7B,FLAN v2,Mean 5-shot MMLU Accuracy,44.5,N021,1578,1582,duplicate_evidence_id,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 13B,Alpaca,Mean 5-shot MMLU Accuracy,47.5,N022,1608,1612,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 13B,FLAN v2,Mean 5-shot MMLU Accuracy,47.5,N022,1608,1612,duplicate_evidence_id,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 33B,Alpaca,Mean 5-shot MMLU Accuracy,50.7,N023,1637,1641,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 33B,FLAN v2,Mean 5-shot MMLU Accuracy,50.7,N023,1637,1641,duplicate_evidence_id,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 65B,Alpaca,Mean 5-shot MMLU Accuracy,57.3,N024,1667,1671,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 65B,FLAN v2,Mean 5-shot MMLU Accuracy,57.3,N024,1667,1671,duplicate_evidence_id,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7-65B,Alpaca,Mean 5-shot MMLU Accuracy,59.2,N025,1697,1701,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7-65B,FLAN v2,Mean 5-shot MMLU Accuracy,61.8,N026,1706,1710,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7-65B,Alpaca,Mean 5-shot MMLU Accuracy,63.9,N027,1714,1718,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
+2305.14314,2305.14314_table2_mmlu,LLaMA 7-65B,FLAN v2,Mean 5-shot MMLU Accuracy,53.1,N028,1722,1726,source_matched,external_user_table,6c34df87892869a39e42f4094cd3ff20d4478f8d22e3aedd55de9f826b6ef4b0
