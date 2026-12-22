@@ -1,0 +1,13 @@
+{
+  "epochs": 2,
+  "seed": 42,
+  "learning_rate": 0.0001,
+  "gradient_accumulation_steps": 16,
+  "max_grad_norm": 1.0,
+  "lora": {
+    "r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": ["q_proj", "v_proj", "o_proj", "q_b_proj", "kv_b_proj"]
+  }
+}
