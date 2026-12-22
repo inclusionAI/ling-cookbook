@@ -63,7 +63,7 @@ Measured results on one NVIDIA L20 (46 GB), BF16, `transformers==4.57.1`, model 
 | Benchmark | Budget used in this run | Problems | Score |
 | --- | --- | --- | --- |
 | C-Eval | `mc_max_new_tokens=512` | 1,346 (all) | **71.69%** (965/1346) |
-| CMMLU | `mc_max_new_tokens=16` | 11,582 (all) | **72.67%** (8417/11582) |
+| CMMLU | `mc_max_new_tokens=512` | 11,582 (all) | **73.44%** (8506/11582) |
 | CMATH | `max_new_tokens=512` | 200 (seed 1234 sample) | **87.00%** (174/200) |
 
 CMATH by grade on the same 200-problem sample: grade 1 100% (36/36), grade 2 89.1% (41/46), grade 3 92.1% (35/38), grade 4 85.7% (18/21), grade 5 78.9% (15/19), grade 6 72.5% (29/40).
@@ -72,9 +72,9 @@ CMATH by grade on the same 200-problem sample: grade 1 100% (36/36), grade 2 89.
 
 ## 2. Important Notes
 
-- **Short answer budget undercounts verbose answers.** On 95%+ of C-Eval/CMMLU questions Ling-mini-2.0 replies with a single letter. A small number of math/physics questions trigger a full Markdown/LaTeX derivation instead. The C-Eval run with a 512-token budget scored 71.69%, versus 70.51% with a 16-token budget. The CMMLU number above used a 16-token budget to keep the run under an hour: 414 of 11,582 items (3.6%) were truncated or left unparsed, so 72.67% is a conservative lower bound. The script defaults to `--mc-max-new-tokens 512` for fresh runs.
+- **Short answer budget undercounts verbose answers.** On 95%+ of C-Eval/CMMLU questions Ling-mini-2.0 replies with a single letter. A small number of math/physics questions trigger a full Markdown/LaTeX derivation instead. The C-Eval run with a 512-token budget scored 71.69%, versus 70.51% with a 16-token budget; CMMLU scored 73.44% with 512 tokens, versus 72.67% with 16 tokens (414 truncated or unparsed items at 16 tokens). Even at 512 tokens, 186 of 11,582 CMMLU items (1.6%) remain unparsed, mostly verbose derivations that never return a bare letter. The script defaults to `--mc-max-new-tokens 512` for fresh runs.
 - **CMATH answer formatting matters.** The prompt asks the model to end with `#### 答案`, and Ling-mini-2.0 often takes it literally (`#### 答案：45`, `#### 答案\n18`). `eval_zh_benchmarks.py` accepts an optional `答案` label after `####`. Of the 26 failures in the 200-problem sample, 23 are formatting artifacts rather than wrong arithmetic: LaTeX answers (`\boxed{39}`, `\frac{2}{5}`), Markdown bold markers, `#### 答案####` without a number, and answers cut off by the 512-token budget. Fraction gold answers such as `4/10` are compared as strings by `normalize_answer`, which only parses integers and decimals.
-- **Runtime is single-sequence generation bound.** On one L20, C-Eval with a 512-token budget takes about 23 minutes, CMMLU with a 16-token budget about 50 minutes, and the 200-problem CMATH sample about 22 minutes (~0.15 it/s). Expect roughly 1.5 hours for all 1,098 CMATH problems. Use `--max-problems` and `--max-problems-cmath` for quick smoke runs.
+- **Runtime is single-sequence generation bound.** On one L20, C-Eval with a 512-token budget takes about 23 minutes, CMMLU with a 512-token budget about 82 minutes, and the 200-problem CMATH sample about 22 minutes (~0.15 it/s). A 16-token CMMLU budget runs in about 50 minutes but truncates some verbose answers. Expect roughly 1.5 hours for all 1,098 CMATH problems. Use `--max-problems` and `--max-problems-cmath` for quick smoke runs.
 - **These are local benchmark numbers, not official leaderboard submissions.** C-Eval `test` has no public labels locally; we report the `val` split. Prompt wording, decoding budget, and answer parsing are all fixed in `eval_zh_benchmarks.py` so the protocol is reproducible.
 
 +++
@@ -173,7 +173,7 @@ subprocess.run(
 
 +++
 
-Full C-Eval and CMMLU, plus the deterministic 200-problem CMATH sample used for the results table. Keep `--mc-max-new-tokens 512` to avoid truncating verbose answers; the CMMLU run above was done with `--mc-max-new-tokens 16` to shorten wall-clock time and is therefore a lower bound.
+Full C-Eval and CMMLU, plus the deterministic 200-problem CMATH sample used for the results table. All three table rows use the default 512-token budgets; a 16-token CMMLU budget is faster (~50 minutes) but truncates 414 verbose items and scores 72.67%.
 
 ```{code-cell} ipython3
 subprocess.run(

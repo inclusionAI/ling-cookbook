@@ -63,7 +63,7 @@ limitations under the License.
 | 基准 | 本次运行预算 | 题量 | 成绩 |
 | --- | --- | --- | --- |
 | C-Eval | `mc_max_new_tokens=512` | 1,346（全量） | **71.69%**（965/1346） |
-| CMMLU | `mc_max_new_tokens=16` | 11,582（全量） | **72.67%**（8417/11582） |
+| CMMLU | `mc_max_new_tokens=512` | 11,582（全量） | **73.44%**（8506/11582） |
 | CMATH | `max_new_tokens=512` | 200（seed 1234 采样） | **87.00%**（174/200） |
 
 同一批 200 道 CMATH 按年级拆分：grade 1 100%（36/36）、grade 2 89.1%（41/46）、grade 3 92.1%（35/38）、grade 4 85.7%（18/21）、grade 5 78.9%（15/19）、grade 6 72.5%（29/40）。
@@ -72,9 +72,9 @@ limitations under the License.
 
 ## 2. 注意事项
 
-- **短生成预算会低估长解答题目。** 在 95%+ 的 C-Eval/CMMLU 题目上 Ling-mini-2.0 直接输出一个字母；少数数学/物理题会展开 Markdown/LaTeX 完整推导。C-Eval 在 512-token 预算下为 71.69%，在 16-token 预算下为 70.51%。上表 CMMLU 为了把运行时间压到 1 小时以内用了 16-token 预算：11,582 题里有 414 题（3.6%）因截断或未解析失败，因此 72.67% 是保守下界。脚本默认使用 `--mc-max-new-tokens 512`。
+- **短生成预算会低估长解答题目。** 在 95%+ 的 C-Eval/CMMLU 题目上 Ling-mini-2.0 直接输出一个字母；少数数学/物理题会展开 Markdown/LaTeX 完整推导。C-Eval 在 512-token 预算下为 71.69%，在 16-token 预算下为 70.51%；CMMLU 在 512-token 预算下为 73.44%，16-token 预算下为 72.67%（16-token 时有 414 题截断或未解析）。即便 512 token，11,582 题里仍有 186 题（1.6%）未解析，主要是没有回到单个字母的长推导。脚本默认使用 `--mc-max-new-tokens 512`。
 - **CMATH 答案解析对格式敏感。** 题面要求以「#### 答案」结尾，Ling-mini-2.0 常按字面输出 `#### 答案：45`、`#### 答案\n18`。`eval_zh_benchmarks.py` 的正则允许 `####` 后带可选的「答案」标签。200 题采样里的 26 道错题中，有 23 道不是算错而是格式问题：LaTeX 答案（`\boxed{39}`、`\frac{2}{5}`）、Markdown 粗体、`#### 答案####` 漏数字，以及被 512-token 预算截断。另外 `normalize_answer` 只解析整数和小数，像 `4/10` 这样的分数 gold 会被当作字符串比较。
-- **单序列生成速度决定耗时。** 单张 L20 上，C-Eval（512-token 预算）约 23 分钟，CMMLU（16-token 预算）约 50 分钟，200 题 CMATH 采样约 22 分钟（约 0.15 it/s）；1,098 题 CMATH 全量约需 1.5 小时。调试时请使用 `--max-problems` 和 `--max-problems-cmath` 做小样本冒烟。
+- **单序列生成速度决定耗时。** 单张 L20 上，C-Eval（512-token 预算）约 23 分钟，CMMLU（512-token 预算）约 82 分钟，200 题 CMATH 采样约 22 分钟（约 0.15 it/s）；16-token 预算下 CMMLU 约 50 分钟，但会截断部分长解答。1,098 题 CMATH 全量约需 1.5 小时。调试时请使用 `--max-problems` 和 `--max-problems-cmath` 做小样本冒烟。
 - **这是本地复现协议，不是官方榜单提交。** C-Eval `test` split 没有公开标签，本地评的是 `val`；题面、生成长度和答案解析全部固定在同一份脚本里，保证可复现。
 
 +++
@@ -173,7 +173,7 @@ subprocess.run(
 
 +++
 
-完整跑 C-Eval、CMMLU 以及结果表使用的 200 题确定性 CMATH 采样。建议保留 `--mc-max-new-tokens 512` 以免截断长解答；上面结果表中的 CMMLU 为了缩短耗时使用了 `--mc-max-new-tokens 16`，因此数字是保守下界。
+完整跑 C-Eval、CMMLU 以及结果表使用的 200 题确定性 CMATH 采样。结果表三行均使用默认 512-token 预算；16-token 预算下 CMMLU 约 50 分钟更快，但会截断 414 道长解答题，成绩为 72.67%。
 
 ```{code-cell} ipython3
 subprocess.run(
