@@ -220,32 +220,32 @@ mode: RGBA size: (1024, 1024) transparent(<10): 81.9%
 
 ![2048 高清双语茶叶礼盒全图及中心小字局部放大](../../../resources/assets/ming-image-0.2-design/03-packaging-2048-with-crop.jpg)
 
-#### 步骤 3.4: 参考图编辑与人物重打光
+#### 步骤 3.4: 参考图编辑、换装与重打光
 
-通过 `--input-image` 传入 1 张（或重复传入 2 张）参考图即可进入图像编辑模式。下面先生成一张棚拍人像，再传入该图把光影改为傍晚咖啡馆暖光：
+通过 `--input-image` 传入 1 张（或重复传入 2 张）参考图即可进入图像编辑模式。下面先生成一张自然光陶艺室人像，再传入该图保持五官和捧杯姿态不变，把米色亚麻围裙换成藏蓝针织开衫并将环境光影改为晚间暖光茶室：
 
 ```{code-cell}
-# 用途：验证单参考图编辑流程（先生成一张棚拍人像，再保持五官不变修改环境光影）
+# 用途：验证单参考图编辑流程（先生成日光陶艺室人像，再保持五官与姿态不变换装并调整环境光影）
 # 关注点：参考图编辑需要编码视觉特征和参考潜变量，单参考 12 步耗时约 90 至 100 秒，峰值约 12.5 GiB
 !PYTHONPATH=./Phosphene/scripts .venv/bin/python -m ming_image.run \
   --model ./models/Ming-Image-0.2-Design-MLX \
-  --prompt "Editorial studio portrait photograph of a calm East Asian woman in her late twenties wearing a charcoal turtleneck sweater, soft cool window side light, clean light gray studio backdrop, natural skin texture, shallow depth of field, 85mm lens." \
-  --tier standard --aspect 3:4 --steps 12 --seed 42 \
+  --prompt "Natural window-lit editorial portrait photography of a smiling East Asian female ceramic artisan in her late 20s wearing a beige linen apron in a sunlit pottery studio, gently holding a handmade celadon ceramic teacup with both hands, warm natural skin texture, shallow depth of field, 85mm lens, subtle 35mm film grain." \
+  --tier standard --aspect 3:4 --steps 12 --seed 106 \
   --low-memory llm \
   --out ./outputs/design_demo/06_portrait_src.png
 
 !PYTHONPATH=./Phosphene/scripts .venv/bin/python -m ming_image.run \
   --model ./models/Ming-Image-0.2-Design-MLX \
   --input-image ./outputs/design_demo/06_portrait_src.png \
-  --prompt "Keep the exact same woman, facial features, hairstyle, calm expression, and charcoal turtleneck sweater from the reference photo unchanged. Relight the scene with warm golden sunset light streaming through a cafe window from the right side, soft warm bokeh background of an artisan coffee shop at dusk, natural warm rim light on hair and cheek." \
-  --tier standard --aspect 3:4 --steps 12 --seed 102 \
+  --prompt "Keep the exact same East Asian woman's face, expression, hairstyle, and pose holding the celadon teacup, change her beige linen apron to a dark navy knit cardigan, and change the background to a cozy warm-lit evening tea house with soft wooden lattice windows and golden bokeh." \
+  --aspect match --steps 12 --seed 115 \
   --low-memory llm \
   --out ./outputs/design_demo/15_portrait_relight.png
 ```
 
-实测编辑前后对比（参考原图 42.8 秒，编辑重打光 92.1 秒，峰值 12.49 GiB）：
+实测编辑前后对比（参考原图 42.8 秒，编辑换装重打光 92.1 秒，峰值 12.49 GiB）：
 
-![单参考图人像重打光前后对比](../../../resources/assets/ming-image-0.2-design/04-edit-relight-compare.jpg)
+![单参考图人像换装与重打光前后对比](../../../resources/assets/ming-image-0.2-design/04-edit-relight-compare.jpg)
 
 也可以直接在 Python 中调用 `MingImageEngine` 复用已加载的配置或定制采样流程：
 
