@@ -127,6 +127,7 @@ Practical recipes for fine-tuning and evaluating Ling models on local or cloud h
 | Ling-3.0-tiny | Single NVIDIA A10 (24GB) | Transformers + PEFT | Native BF16 LoRA (SFT) | [Recipe: Open-Schema Tool Router (BFCL Official Eval)](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router.ipynb) |
 | Ling-3.0-tiny | Single NVIDIA RTX 4090 (24GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [Recipe: Traceable Dialogue Memory Update Engine](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory.ipynb) |
 | Ling-mini-2.0 | Single NVIDIA L20 (46GB) | Transformers | Chat-template greedy eval (C-Eval / CMMLU / CMATH) | [Recipe: Chinese Benchmark Evaluation of Ling-mini-2.0 (C-Eval / CMMLU / CMATH)](guide/finetuning/ling-mini-2.0/zh-benchmark-eval/zh-benchmark-eval.ipynb) |
+| Ling-mini-base-2.0 | Single NVIDIA L20 (46GB) | Transformers | Log-likelihood eval (C-Eval / CMMLU) | [Recipe: Chinese Benchmark Evaluation of Ling-mini-2.0 (C-Eval / CMMLU / CMATH)](guide/finetuning/ling-mini-2.0/zh-benchmark-eval/zh-benchmark-eval.ipynb) |
 
 <a id="recommended-skills"></a>
 ### Agent Skills for Specialized Capabilities

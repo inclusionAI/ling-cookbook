@@ -6,16 +6,23 @@ Tasks:
   cmmu  : CMMLU test, 67 subjects, 11,582 four-choice questions
   cmath : CMATH test, 1,098 elementary math word problems, 200-problem sample by default
 
-Protocol (chat-template greedy decoding):
-  - C-Eval / CMMLU: prompt with the question and A-D choices, wrap in the model's
-    chat template, greedily generate, parse the predicted letter.
-  - CMATH: prompt asks for a final `#### <number>` line, greedily generate and
-    compare the normalized number after the marker.
+Protocols:
+  --protocol chat (default): chat-template greedy decoding, meant for instruct/chat models.
+    - C-Eval / CMMLU: prompt with the question and A-D choices, wrap in the model's
+      chat template, greedily generate, parse the predicted letter.
+    - CMATH: prompt asks for a final `#### <number>` line, greedily generate and
+      compare the normalized number after the marker.
+  --protocol ll: log-likelihood protocol, meant for base models.
+    - C-Eval / CMMLU: score the letters A-D by log-probability after the prompt
+      (`question ... 答案：`), matching `scripts/zh_eval.py` in nanochat.
+    - CMATH is not supported in this protocol (requires generation).
 
-Example:
+Examples:
     python eval_zh_benchmarks.py --model /path/to/Ling-mini-2.0 \
         --tasks ceval,cmmu,cmath --max-problems-cmath 200 \
         --output results.json
+    python eval_zh_benchmarks.py --model /path/to/Ling-mini-base-2.0 \
+        --protocol ll --tasks ceval,cmmu --output base-results.json
 """
 import os
 import io
@@ -147,6 +154,13 @@ def render_mc_zh(question, choices):
     return "\n".join(lines)
 
 
+def render_mc_prompt(question, choices):
+    """Completion prompt for base models (same format as scripts/zh_eval.py)."""
+    lines = [question]
+    lines += [f"{letter}. {choice}" for letter, choice in zip(LETTERS, choices)]
+    return "\n".join(lines) + "\n答案："
+
+
 def extract_mc_letter(text):
     t = text.strip()
     if "</think>" in t:
@@ -191,6 +205,16 @@ def subsample(indices, max_problems):
     if max_problems is None or max_problems >= len(indices):
         return list(indices)
     return sorted(random.Random(1234).sample(list(indices), max_problems))
+
+
+def parse_max_memory(text):
+    """Parse '0:28000MiB,1:16000MiB,cpu:64GiB' for accelerate max_memory."""
+    memory = {}
+    for part in text.split(","):
+        key, value = part.split(":", 1)
+        key = key.strip()
+        memory[int(key) if key.isdigit() else key] = value.strip()
+    return memory
 
 
 # -----------------------------------------------------------------------------
@@ -252,6 +276,106 @@ def evaluate_mc(name, items, model, tokenizer, device, args, pred_file):
     }
 
 
+def score_letters_ll(model, tokenizer, prompt_ids_list, batch_size, device):
+    """
+    Score A-D continuations by log-probability.
+    Fast path: each letter is one token, so one forward pass per batch reads
+    the four logits at the last prompt position. If a tokenizer splits a letter
+    into several tokens, fall back to one forward pass per (prompt, letter).
+    """
+    letter_ids = [tokenizer.encode(letter, add_special_tokens=False) for letter in LETTERS]
+    scores = []
+    if all(len(ids) == 1 for ids in letter_ids):
+        letter_token_ids = [ids[0] for ids in letter_ids]
+        pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id
+        for start in range(0, len(prompt_ids_list), batch_size):
+            batch = prompt_ids_list[start:start + batch_size]
+            max_len = max(len(ids) for ids in batch)
+            input_ids = torch.full((len(batch), max_len), pad_id, dtype=torch.long, device=device)
+            attention_mask = torch.zeros((len(batch), max_len), dtype=torch.long, device=device)
+            for row, ids in enumerate(batch):
+                input_ids[row, :len(ids)] = torch.tensor(ids, dtype=torch.long, device=device)
+                attention_mask[row, :len(ids)] = 1
+            position_ids = (attention_mask.cumsum(dim=-1) - 1).clamp(min=0)
+            with torch.no_grad():
+                logits = model(
+                    input_ids=input_ids,
+                    attention_mask=attention_mask,
+                    position_ids=position_ids,
+                    use_cache=False,
+                ).logits
+            last_positions = torch.tensor(
+                [len(ids) - 1 for ids in batch], dtype=torch.long, device=logits.device,
+            )
+            batch_index = torch.arange(len(batch), device=logits.device)
+            last_logits = logits[batch_index, last_positions, :].float()
+            log_probs = torch.log_softmax(last_logits, dim=-1)
+            token_index = torch.tensor(letter_token_ids, dtype=torch.long, device=logits.device)
+            scores.extend(log_probs[:, token_index].tolist())
+            del logits, last_logits, log_probs
+    else:
+        for prompt_ids in prompt_ids_list:
+            row_scores = []
+            for ids in letter_ids:
+                full_ids = prompt_ids + ids
+                input_ids = torch.tensor([full_ids], dtype=torch.long, device=device)
+                with torch.no_grad():
+                    logits = model(input_ids=input_ids, use_cache=False).logits[0].float()
+                log_probs = torch.log_softmax(logits, dim=-1)
+                score = 0.0
+                for offset, token_id in enumerate(ids):
+                    score += log_probs[len(prompt_ids) - 1 + offset, token_id].item()
+                row_scores.append(score)
+            scores.append(row_scores)
+    return scores
+
+
+def evaluate_mc_ll(name, items, model, tokenizer, device, args, pred_file):
+    indices = subsample(range(len(items)), args.max_problems)
+    prompts = [render_mc_prompt(items[index]["question"], items[index]["choices"]) for index in indices]
+    prompt_ids_list = [
+        tokenizer(prompt, add_special_tokens=False, return_token_type_ids=False)["input_ids"]
+        for prompt in prompts
+    ]
+    correct = 0
+    per_subject = defaultdict(lambda: [0, 0])
+    start = time.time()
+    for batch_start in range(0, len(indices), args.batch_size):
+        batch_end = min(batch_start + args.batch_size, len(indices))
+        batch_scores = score_letters_ll(
+            model, tokenizer, prompt_ids_list[batch_start:batch_end], args.batch_size, device,
+        )
+        for offset, batch_score in enumerate(batch_scores):
+            position = batch_start + offset
+            index = indices[position]
+            item = items[index]
+            predicted_index = max(range(len(LETTERS)), key=lambda i: batch_score[i])
+            predicted = LETTERS[predicted_index]
+            hit = int(predicted == LETTERS[item["answer"]])
+            correct += hit
+            per_subject[item["subject"]][0] += hit
+            per_subject[item["subject"]][1] += 1
+            if pred_file:
+                pred_file.write(json.dumps({
+                    "task": name, "index": index, "subject": item["subject"],
+                    "gold": LETTERS[item["answer"]], "predicted": predicted,
+                    "scores": {letter: round(score, 6) for letter, score in zip(LETTERS, batch_score)},
+                }, ensure_ascii=False) + "\n")
+        if batch_end % 20 < args.batch_size or batch_end == len(indices):
+            print(f"\r{name}: {batch_end}/{len(indices)} ({100 * correct / batch_end:.2f}%)",
+                  end="", flush=True)
+    print()
+    elapsed = time.time() - start
+    print(f"{name}: {100 * correct / len(indices):.2f}% ({correct}/{len(indices)}, {elapsed:.1f}s)")
+    return {
+        "accuracy": correct / len(indices),
+        "correct": correct,
+        "num_problems": len(indices),
+        "elapsed_s": elapsed,
+        "per_subject": {k: v[0] / v[1] for k, v in sorted(per_subject.items())},
+    }
+
+
 def evaluate_cmath(items, model, tokenizer, device, args, pred_file):
     indices = subsample(range(len(items)), args.max_problems_cmath)
     correct = 0
@@ -295,17 +419,24 @@ def evaluate_cmath(items, model, tokenizer, device, args, pred_file):
 def main():
     parser = argparse.ArgumentParser(description="Chinese benchmark evaluation for Ling-mini-2.0")
     parser.add_argument("--model", type=str, required=True, help="Local model directory or HF model id")
+    parser.add_argument("--protocol", type=str, default="chat", choices=["chat", "ll"],
+                        help="chat = chat template + greedy decoding, ll = letter log-likelihood (base models)")
     parser.add_argument("--tasks", type=str, default="ceval,cmmu", help="Comma-separated: ceval,cmmu,cmath")
     parser.add_argument("--max-problems", type=int, default=None,
                         help="Deterministic sample per C-Eval/CMMLU task (seed 1234)")
     parser.add_argument("--max-problems-cmath", type=int, default=200,
                         help="Deterministic CMATH sample size (seed 1234); default 200")
+    parser.add_argument("--batch-size", type=int, default=4,
+                        help="Batch size for the ll protocol")
     parser.add_argument("--mc-max-new-tokens", type=int, default=512,
-                        help="Generation budget for C-Eval/CMMLU answers")
+                        help="Generation budget for C-Eval/CMMLU answers (chat protocol)")
     parser.add_argument("--max-new-tokens", type=int, default=512,
-                        help="Generation budget for CMATH solutions")
+                        help="Generation budget for CMATH solutions (chat protocol)")
     parser.add_argument("--dtype", type=str, default="bfloat16", choices=["bfloat16", "float16"])
-    parser.add_argument("--device", type=str, default="cuda:0")
+    parser.add_argument("--device", type=str, default="cuda:0",
+                        help="Device such as cuda:0, or auto to shard with device_map=auto")
+    parser.add_argument("--max-memory", type=str, default=None,
+                        help="Optional accelerate max_memory, e.g. '0:28000MiB,1:16000MiB,cpu:64GiB'")
     parser.add_argument("--trust-remote-code", action="store_true")
     parser.add_argument("--output", type=str, default=None, help="JSON summary path")
     args = parser.parse_args()
@@ -314,15 +445,20 @@ def main():
     invalid = set(tasks) - {"ceval", "cmmu", "cmath"}
     if invalid:
         parser.error(f"Unknown tasks: {invalid}")
+    if args.protocol == "ll" and "cmath" in tasks:
+        parser.error("CMATH requires --protocol chat")
 
-    print(f"Loading {args.model} on {args.device} ({args.dtype}) ...", flush=True)
+    print(f"Loading {args.model} on {args.device} ({args.dtype}, protocol={args.protocol}) ...", flush=True)
     tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=args.trust_remote_code)
-    model = AutoModelForCausalLM.from_pretrained(
-        args.model,
-        dtype=torch.bfloat16 if args.dtype == "bfloat16" else torch.float16,
-        device_map={"": args.device},
-        trust_remote_code=args.trust_remote_code,
-    )
+    device_map = "auto" if args.device == "auto" else {"": args.device}
+    load_kwargs = {
+        "dtype": torch.bfloat16 if args.dtype == "bfloat16" else torch.float16,
+        "device_map": device_map,
+        "trust_remote_code": args.trust_remote_code,
+    }
+    if args.max_memory:
+        load_kwargs["max_memory"] = parse_max_memory(args.max_memory)
+    model = AutoModelForCausalLM.from_pretrained(args.model, **load_kwargs)
     model.eval()
     device = next(model.parameters()).device
 
@@ -334,12 +470,20 @@ def main():
     results = {}
     if "ceval" in tasks:
         print("\n=== C-Eval ===")
-        results["C-Eval"] = evaluate_mc(
-            "C-Eval", load_ceval(), model, tokenizer, device, args, pred_file)
+        if args.protocol == "ll":
+            results["C-Eval"] = evaluate_mc_ll(
+                "C-Eval", load_ceval(), model, tokenizer, device, args, pred_file)
+        else:
+            results["C-Eval"] = evaluate_mc(
+                "C-Eval", load_ceval(), model, tokenizer, device, args, pred_file)
     if "cmmu" in tasks:
         print("\n=== CMMLU ===")
-        results["CMMLU"] = evaluate_mc(
-            "CMMLU", load_cmmlu(), model, tokenizer, device, args, pred_file)
+        if args.protocol == "ll":
+            results["CMMLU"] = evaluate_mc_ll(
+                "CMMLU", load_cmmlu(), model, tokenizer, device, args, pred_file)
+        else:
+            results["CMMLU"] = evaluate_mc(
+                "CMMLU", load_cmmlu(), model, tokenizer, device, args, pred_file)
     if "cmath" in tasks:
         print("\n=== CMATH ===")
         results["CMATH"] = evaluate_cmath(
@@ -355,10 +499,12 @@ def main():
     if args.output:
         summary = {
             "model": args.model,
+            "protocol": args.protocol,
             "tasks": tasks,
             "dtype": args.dtype,
             "max_problems": args.max_problems,
             "max_problems_cmath": args.max_problems_cmath,
+            "batch_size": args.batch_size,
             "mc_max_new_tokens": args.mc_max_new_tokens,
             "max_new_tokens": args.max_new_tokens,
             "results": results,

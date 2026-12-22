@@ -27,7 +27,7 @@ limitations under the License.
 
 +++
 
-# Ling-mini-2.0 中文基准评测：单卡 46GB L20 上的 C-Eval、CMMLU 与 CMATH
+# Ling-mini-2.0 与 Ling-mini-base-2.0 中文基准评测：单卡 46GB L20 上的 C-Eval、CMMLU 与 CMATH
 
 <table align="left">
   <td>
@@ -50,7 +50,12 @@ limitations under the License.
 
 ## 1. 这份评测做什么
 
-本用例使用模型自带的 chat template 和确定性贪心解码，评测 [Ling-mini-2.0](https://huggingface.co/inclusionAI/Ling-mini-2.0) 在三个中文基准上的表现：
+本用例在单张 46GB NVIDIA L20 上评测 Ling-mini-2 系列的中文基准表现：
+
+- [Ling-mini-2.0](https://huggingface.co/inclusionAI/Ling-mini-2.0)（指令/对话模型）：使用模型自带 chat template 和确定性贪心解码，评测 C-Eval、CMMLU 和 CMATH。
+- [Ling-mini-base-2.0](https://huggingface.co/inclusionAI/Ling-mini-base-2.0)（base 模型）：base 模型没有对话模板，使用 A–D 选项对数概率协议（`--protocol ll`）评测 C-Eval 和 CMMLU。
+
+基准数据集：
 
 - **C-Eval**（`ceval/ceval-exam`，`val` split，52 个科目，1,346 道四选一题）
 - **CMMLU**（`lmlmcat/cmmlu`，`test` split，67 个科目，11,582 道四选一题）
@@ -68,20 +73,30 @@ limitations under the License.
 
 同一批 200 道 CMATH 按年级拆分：grade 1 100%（36/36）、grade 2 89.1%（41/46）、grade 3 92.1%（35/38）、grade 4 85.7%（18/21）、grade 5 78.9%（15/19）、grade 6 72.5%（29/40）。
 
+`Ling-mini-base-2.0`（预训练 base checkpoint，revision `1b53ca4c4059624a5ec48c84670ef0299dc5bd7c`，2025-09-26）使用对数概率协议（`--protocol ll`，共享 L20 上 `batch_size=1`）的实测结果：
+
+| 基准 | 协议 | 题量 | 成绩 |
+| --- | --- | --- | --- |
+| C-Eval | `--protocol ll`（A–D 对数概率） | 1,346（全量） | **75.85%**（1021/1346，155s） |
+| CMMLU | `--protocol ll`（A–D 对数概率） | 11,582（全量） | **76.72%**（8886/11582，1232s） |
+
+base 模型没有 chat template：脚本对 `question ... 答案：` 之后的 `A`/`B`/`C`/`D` 延续计算对数概率并取 argmax。它与上面 chat 结果表（贪心生成 + 答案解析）是两种协议，因此两张表说明的是各 checkpoint 的常规评测方式，不是同协议下的模型排名。
+
 +++
 
 ## 2. 注意事项
 
 - **短生成预算会低估长解答题目。** 在 95%+ 的 C-Eval/CMMLU 题目上 Ling-mini-2.0 直接输出一个字母；少数数学/物理题会展开 Markdown/LaTeX 完整推导。C-Eval 在 512-token 预算下为 71.69%，在 16-token 预算下为 70.51%；CMMLU 在 512-token 预算下为 73.44%，16-token 预算下为 72.67%（16-token 时有 414 题截断或未解析）。即便 512 token，11,582 题里仍有 186 题（1.6%）未解析，主要是没有回到单个字母的长推导。脚本默认使用 `--mc-max-new-tokens 512`。
 - **CMATH 答案解析对格式敏感。** 题面要求以「#### 答案」结尾，Ling-mini-2.0 常按字面输出 `#### 答案：45`、`#### 答案\n18`。`eval_zh_benchmarks.py` 的正则允许 `####` 后带可选的「答案」标签。200 题采样里的 26 道错题中，有 23 道不是算错而是格式问题：LaTeX 答案（`\boxed{39}`、`\frac{2}{5}`）、Markdown 粗体、`#### 答案####` 漏数字，以及被 512-token 预算截断。另外 `normalize_answer` 只解析整数和小数，像 `4/10` 这样的分数 gold 会被当作字符串比较。
-- **单序列生成速度决定耗时。** 单张 L20 上，C-Eval（512-token 预算）约 23 分钟，CMMLU（512-token 预算）约 82 分钟，200 题 CMATH 采样约 22 分钟（约 0.15 it/s）；16-token 预算下 CMMLU 约 50 分钟，但会截断部分长解答。1,098 题 CMATH 全量约需 1.5 小时。调试时请使用 `--max-problems` 和 `--max-problems-cmath` 做小样本冒烟。
+- **单序列生成速度决定耗时。** 单张 L20 上，C-Eval（512-token 预算）约 23 分钟，CMMLU（512-token 预算）约 82 分钟，200 题 CMATH 采样约 22 分钟（约 0.15 it/s）；16-token 预算下 CMMLU 约 50 分钟，但会截断部分长解答。1,098 题 CMATH 全量约需 1.5 小时。调试时请使用 `--max-problems` 和 `--max-problems-cmath` 做小样本冒烟。base 模型的对数概率评测快得多：同一张卡 `batch_size=1` 下 C-Eval 约 2.5 分钟，CMMLU 约 20.5 分钟。
+- **base checkpoint 带有 MTP 层。** `Ling-mini-base-2.0` 的 config 里 `num_nextn_predict_layers: 1`，多了一个用于训练的多 token 预测层（约 1.7 GB），但在 next-token 评测中不需要。评测时可在本地 eval 目录中把 `config.json` 的 `num_nextn_predict_layers` 改为 `0`，其余文件从下载的 checkpoint 软链接；主 transformer 的 logits 不变，同时避免加载多余层，以及自定义模型 `eh_proj` 路径在跨设备切分时的 device mismatch 错误。本次在共享 L20 上为了避开其他服务的显存占用使用了 `--batch-size 1`；独占 46GB 卡时可增大 batch。
 - **这是本地复现协议，不是官方榜单提交。** C-Eval `test` split 没有公开标签，本地评的是 `val`；题面、生成长度和答案解析全部固定在同一份脚本里，保证可复现。
 
 +++
 
 ## 3. 模型与环境
 
-- **模型**：[inclusionAI/Ling-mini-2.0](https://huggingface.co/inclusionAI/Ling-mini-2.0)，revision `a810f6416bc4e1e29c9d7f271dd2fa7e56e71eab`（2026-09-24），BF16 safetensors，4 个分片共约 32.5 GB。
+- **模型**：[inclusionAI/Ling-mini-2.0](https://huggingface.co/inclusionAI/Ling-mini-2.0)，revision `a810f6416bc4e1e29c9d7f271dd2fa7e56e71eab`（2026-09-24），BF16 safetensors，4 个分片共约 32.5 GB；[inclusionAI/Ling-mini-base-2.0](https://huggingface.co/inclusionAI/Ling-mini-base-2.0)，revision `1b53ca4c4059624a5ec48c84670ef0299dc5bd7c`（2025-09-26），BF16 safetensors 约 34.2 GB（含 MTP 层，去掉后约 32.5 GB）。
 - **硬件**：1× NVIDIA L20，46 GB 显存，CUDA 12.8，驱动 570.86.10。
 - **软件**：Python 3.10，PyTorch `2.9.1+cu128`，`transformers==4.57.1`，`tokenizers==0.22.2`，`accelerate==1.15.0`，`pyarrow>=21.0.0`。
 - **加载**：Ling-mini-2.0 自带自定义 `modeling_bailing_moe_v2.py` / `configuration_bailing_moe_v2.py`，模型和 tokenizer 都需要 `trust_remote_code=True`；当前固定 transformers 4.57.1 与仓库代码匹配。
@@ -95,6 +110,7 @@ limitations under the License.
 
 - **C-Eval / CMMLU**：构造中文四选一 prompt，选项字母紧跟选项文本（`- choice=A` ...，结尾 `只回答正确选项的字母。`），作为单条 `user` 消息套入模型 chat template（`add_generation_prompt=True`），贪心解码。答案解析先去掉 `</think>` 之前的内容（兼容混合推理模式），再依次匹配 `\boxed{X}`、显式 `答案/选项/answer` 模式、开头字母以及独立字母。
 - **CMATH**：使用中文 prompt `请一步一步解答下面的数学题，并在最后一行用「#### 答案」的格式给出最终答案。` 拼接题目，贪心生成最多 512 个新 token，取 `####` 后的数字（支持可选的 `答案：` / `答案\n` 标签），去掉千位分隔符后与 gold 数值比较。
+- **Base 模型（`--protocol ll`）**：构造补全 prompt `question\nA. choice\n...\n答案：`，一次前向读取 `答案：` 之后的 logits，对 `A`/`B`/`C`/`D` 延续计算对数概率；若 tokenizer 把一个字母切成多个 token 则累加各 token 对数概率，否则单 batch 一次读取四个单 token logits。
 - **采样**：使用 `--max-problems` / `--max-problems-cmath` 时按 `random.Random(1234)` 采样并排序，小样本结果确定且覆盖不同科目。
 - **产物**：`--output results.json` 写出汇总 JSON，同时生成 `results.json.predictions.jsonl`，记录每题 gold、预测和原始生成文本，方便抽查。
 
@@ -194,6 +210,45 @@ subprocess.run(
 
 +++
 
+使用对数概率协议评测 base 模型。先下载 `Ling-mini-base-2.0`，再构造一个复用权重、但在 `config.json` 中关闭未使用 MTP 层的本地 eval 目录；独占显卡且显存允许时可增大 `--batch-size`。
+
+```{code-cell} ipython3
+BASE_MODEL_DIR = Path(os.environ.get("BASE_MODEL_DIR", RECIPE_DIR / "models" / "Ling-mini-base-2.0"))
+BASE_EVAL_DIR = RECIPE_DIR / "models" / "Ling-mini-base-2.0-eval"
+if not (BASE_MODEL_DIR / "config.json").exists():
+    subprocess.run(
+        ["hf", "download", "inclusionAI/Ling-mini-base-2.0", "--local-dir", str(BASE_MODEL_DIR)],
+        check=True,
+    )
+BASE_EVAL_DIR.mkdir(parents=True, exist_ok=True)
+for item in BASE_MODEL_DIR.iterdir():
+    if item.name in ("config.json", ".cache"):
+        continue
+    target = BASE_EVAL_DIR / item.name
+    if not target.exists():
+        target.symlink_to(item.resolve())
+base_config = json.loads((BASE_MODEL_DIR / "config.json").read_text(encoding="utf-8"))
+base_config["num_nextn_predict_layers"] = 0
+(BASE_EVAL_DIR / "config.json").write_text(json.dumps(base_config, indent=2), encoding="utf-8")
+
+subprocess.run(
+    [
+        sys.executable, str(RECIPE_DIR / "eval_zh_benchmarks.py"),
+        "--model", str(BASE_EVAL_DIR),
+        "--trust-remote-code",
+        "--protocol", "ll",
+        "--tasks", "ceval,cmmu",
+        "--device", "cuda:0",
+        "--batch-size", "1",
+        "--output", str(RESULTS_DIR / "ling-mini-base-2.0-ll.json"),
+    ],
+    cwd=str(RECIPE_DIR),
+    check=True,
+)
+```
+
++++
+
 ## 7. 查看结果
 
 ```{code-cell} ipython3
@@ -211,4 +266,11 @@ wrong = [p for p in predictions if p.get("passed") == 0 or (p.get("predicted") !
 print(f"\n{len(wrong)} wrong/unparsed predictions out of {len(predictions)}; first 3:")
 for p in wrong[:3]:
     print(p["task"], p["index"], "gold=", p["gold"], "pred=", p["predicted"], "| tail:", repr(p["completion"][-120:]))
+
+base_summary_path = RESULTS_DIR / "ling-mini-base-2.0-ll.json"
+if base_summary_path.exists():
+    base_summary = json.loads(base_summary_path.read_text(encoding="utf-8"))
+    print("\nLing-mini-base-2.0 (protocol=ll):")
+    for name, result in base_summary["results"].items():
+        print(f"{name:6s} {100 * result['accuracy']:6.2f}%  ({result['correct']}/{result['num_problems']}, {result['elapsed_s']:.1f}s)")
 ```

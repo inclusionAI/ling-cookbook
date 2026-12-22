@@ -127,6 +127,7 @@
 | Ling-3.0-tiny | 单卡 NVIDIA A10 (24GB) | Transformers + PEFT | 原生 BF16 LoRA (SFT) | [文档: 通用工具调用路由（Open-Schema Tool Router + BFCL 评测）](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router-zh.ipynb) |
 | Ling-3.0-tiny | 单卡 NVIDIA RTX 4090 (24GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [文档: 可追溯的对话记忆更新引擎](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory-zh.ipynb) |
 | Ling-mini-2.0 | 单卡 NVIDIA L20 (46GB) | Transformers | Chat 模板贪心评测（C-Eval / CMMLU / CMATH） | [文档: Ling-mini-2.0 中文基准评测（C-Eval / CMMLU / CMATH）](guide/finetuning/ling-mini-2.0/zh-benchmark-eval/zh-benchmark-eval-zh.ipynb) |
+| Ling-mini-base-2.0 | 单卡 NVIDIA L20 (46GB) | Transformers | 对数概率评测（C-Eval / CMMLU） | [文档: Ling-mini-2.0 中文基准评测（C-Eval / CMMLU / CMATH）](guide/finetuning/ling-mini-2.0/zh-benchmark-eval/zh-benchmark-eval-zh.ipynb) |
 
 <a id="recommended-skills"></a>
 ### 部分能力 Agent Skill
