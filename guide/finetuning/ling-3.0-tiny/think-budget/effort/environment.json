@@ -1,0 +1,23 @@
+{
+  "dataset": "openai/gsm8k",
+  "questions_sha256": "f327c407bbb662672997412c7399e6e05530405067871f26658934d5fd5c01f2",
+  "router": {
+    "device": "NVIDIA RTX A6000",
+    "precision": "BF16",
+    "adapter_dtype": "float32",
+    "sha256": {
+      "config.json": "9750d847957913f665a13c0b5a6537199e33c6f3ec970d9fcb55a0e5076d4012",
+      "tokenizer_config.json": "2456b0372956cd3e82f17e33372148b115a94970bfd4878ba5e7e60cd3204f74",
+      "modeling_bailing_moe_v3.py": "c2509bf7ac580c262e2581d34d6403aa21682d2e10beb9ad85ad8820a7e33a40"
+    }
+  },
+  "solver": {
+    "device": "2 x NVIDIA L40S per shard",
+    "precision": "BF16",
+    "sha256": {
+      "config.json": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+      "chat_template.jinja": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+      "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3"
+    }
+  }
+}

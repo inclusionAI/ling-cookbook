@@ -1,0 +1,5 @@
+# Install in a separate Python 3.12 environment on the Qwen host.
+vllm==0.19.1
+transformers==5.24.1
+torch==2.10.0
+tokenizers==0.23.3

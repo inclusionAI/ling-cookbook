@@ -126,6 +126,7 @@ Practical recipes for fine-tuning and evaluating Ling models on local or cloud h
 | Ling-3.0-tiny | Single GPU (≥ 16GB) Training / Mac MLX Inference | AReno | LoRA (SFT + JEV Decision Head) | [Recipe: Agent Safety Gate (Allow / Ask / Deny Decision Model)](guide/finetuning/ling-3.0-tiny/agent-safety-gate/agent-safety-gate.ipynb) |
 | Ling-3.0-tiny | Single NVIDIA A10 (24GB) | Transformers + PEFT | Native BF16 LoRA (SFT) | [Recipe: Open-Schema Tool Router (BFCL Official Eval)](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router.ipynb) |
 | Ling-3.0-tiny | Single NVIDIA RTX 4090 (24GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [Recipe: Traceable Dialogue Memory Update Engine](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory.ipynb) |
+| Ling-3.0-tiny | 1× RTX A6000 for tuning, 2× L40S for labeling | Transformers + PEFT | Last-block LoRA and paired outcome prediction | [Recipe: Choosing Qwen3.8-27B reasoning effort with ThinkBudget](guide/finetuning/ling-3.0-tiny/think-budget/effort/effort.ipynb) |
 
 <a id="recommended-skills"></a>
 ### Agent Skills for Specialized Capabilities

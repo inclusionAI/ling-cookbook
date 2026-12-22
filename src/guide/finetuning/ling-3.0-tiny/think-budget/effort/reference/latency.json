@@ -1,0 +1,11 @@
+{
+  "model": "attention-1221",
+  "device": "NVIDIA RTX A6000",
+  "warmup": 3,
+  "count": 64,
+  "median_ms": 176.9534982740879,
+  "p95_ms": 191.28297455608845,
+  "peak_allocated_GiB": 14.758551597595215,
+  "matched_decisions": 58,
+  "mean_abs_probability_difference": 0.01163457909715362
+}
