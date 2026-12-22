@@ -1,0 +1,8 @@
+transformers==4.57.6
+peft==0.18.1
+accelerate==1.10.1
+einops==0.8.2
+safetensors==0.8.0
+numpy==1.26.4
+flash-linear-attention==0.4.2
+fla-core==0.4.2
