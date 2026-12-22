@@ -35,6 +35,7 @@ import zipfile
 import argparse
 import urllib.request
 from collections import defaultdict
+from fractions import Fraction
 from pathlib import Path
 
 import pyarrow.parquet as pq
@@ -65,7 +66,10 @@ CEVAL_SUBJECTS = (
     "veterinary_medicine",
 )
 
-CMATH_RE = re.compile(r"####\s*(?:答案\s*[:：]?)?\s*(-?[0-9][0-9,]*(?:\.[0-9]+)?)")
+_CMATH_FRAC_RE = re.compile(r"\\(?:d|t)?frac\s*\{\s*([+-]?\d+)\s*\}\s*\{\s*([+-]?\d+)\s*\}")
+_CMATH_NUMBER_RE = re.compile(r"^([+-]?(?:\d+(?:\.\d+)?|\.\d+))(?:\s*/\s*([+-]?\d+))?")
+_CMATH_MARKER_RE = re.compile(r"#{4,}")
+_CMATH_BOXED_RE = re.compile(r"\\boxed")
 
 
 def _fetch_json(url):
@@ -185,20 +189,97 @@ def extract_mc_letter(text):
     return None
 
 
+def _parse_number(text):
+    """Parse a leading number, fraction or \\boxed{...} expression as a Fraction."""
+    text = text.strip().replace(",", "").replace("，", "").replace("−", "-").replace("－", "-")
+    text = re.sub(r"^[\s$*_`~]+", "", text)
+    if text.startswith("\\boxed"):
+        start = text.find("{")
+        if start >= 0:
+            depth = 0
+            for index in range(start, len(text)):
+                if text[index] == "{":
+                    depth += 1
+                elif text[index] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        return _parse_number(text[start + 1:index])
+    match = _CMATH_FRAC_RE.search(text)
+    if match is not None and int(match.group(2)) != 0:
+        return Fraction(int(match.group(1)), int(match.group(2)))
+    match = _CMATH_NUMBER_RE.match(text)
+    if match is None:
+        return None
+    end = match.end()
+    # avoid reading the 100 of an expression like 100\pi as a plain number
+    if end < len(text) and text[end] in "\\π":
+        return None
+    numerator = match.group(1)
+    denominator = match.group(2)
+    if denominator is not None:
+        if int(denominator) == 0:
+            return None
+        return Fraction(numerator) / Fraction(int(denominator))
+    return Fraction(numerator)
+
+
 def normalize_answer(text):
-    text = str(text).strip().replace(",", "")
-    try:
-        value = float(text)
-    except ValueError:
-        return text
-    return int(value) if value.is_integer() else value
+    """Canonical numeric form: commas stripped, ints/decimals/fractions as Fraction."""
+    text = str(text).strip().replace(",", "").replace("，", "")
+    value = _parse_number(text)
+    return value if value is not None else text
 
 
 def extract_cmath_answer(completion):
-    match = CMATH_RE.search(completion)
-    if match is None:
-        return None
-    return normalize_answer(match.group(1))
+    """
+    Pull the final answer from a CMATH completion.
+    Tries `####` answer markers from last to first (accepting optional 答案
+    labels and Markdown/LaTeX wrappers such as `**######**`, `$\\frac{2}{5}$`
+    and `\\boxed{...}`), then any `\\boxed{...}` expression. If an explicit
+    answer marker was emitted with no value (`#### 答案####`), falls back to the
+    last numeric expression before the marker.
+    """
+    text = str(completion)
+    if "</think>" in text:
+        text = text.rsplit("</think>", 1)[1]
+    markers = list(_CMATH_MARKER_RE.finditer(text))
+    empty_answer_marker = None
+    for position in range(len(markers) - 1, -1, -1):
+        marker = markers[position]
+        tail_end = markers[position + 1].start() if position + 1 < len(markers) else len(text)
+        tail = text[marker.end():tail_end]
+        rest = re.sub(r"^[\s$*_`~]+", "", tail)
+        rest = re.sub(r"^(?:最终)?答案\s*[:：]?\s*", "", rest)
+        rest = re.sub(r"^[\s$*_`~]+", "", rest)
+        if not rest.strip():
+            if empty_answer_marker is None and "答案" in tail:
+                empty_answer_marker = marker.start()
+            continue
+        value = _parse_number(rest)
+        if value is not None:
+            return value
+    for match in reversed(list(_CMATH_BOXED_RE.finditer(text))):
+        value = _parse_number(text[match.start():])
+        if value is not None:
+            return value
+    if empty_answer_marker is not None:
+        prefix = text[:empty_answer_marker]
+        candidates = []
+        patterns = (
+            r"\\boxed\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}",
+            r"\\(?:d|t)?frac\s*\{[^{}]+\}\s*\{[^{}]+\}",
+            r"[+-]?\d+(?:\.\d+)?\s*/\s*[+-]?\d+",
+            r"[+-]?\d+(?:\.\d+)?",
+        )
+        for pattern in patterns:
+            for match in re.finditer(pattern, prefix):
+                candidates.append((match.end(), match.group(0)))
+        if candidates:
+            candidates.sort(key=lambda item: item[0])
+            value = _parse_number(candidates[-1][1])
+            if value is not None:
+                return value
+    return None
 
 
 def subsample(indices, max_problems):
@@ -398,7 +479,8 @@ def evaluate_cmath(items, model, tokenizer, device, args, pred_file):
         if pred_file:
             pred_file.write(json.dumps({
                 "task": "CMATH", "index": index, "grade": item["grade"],
-                "gold": f"#### {item['golden']}", "predicted": predicted,
+                "gold": f"#### {item['golden']}",
+                "predicted": None if predicted is None else str(predicted),
                 "passed": hit, "completion": completion[:2000],
             }, ensure_ascii=False) + "\n")
         if (position + 1) % 20 == 0 or position + 1 == len(indices):

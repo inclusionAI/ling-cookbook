@@ -69,9 +69,9 @@ limitations under the License.
 | --- | --- | --- | --- |
 | C-Eval | `mc_max_new_tokens=512` | 1,346（全量） | **71.69%**（965/1346） |
 | CMMLU | `mc_max_new_tokens=512` | 11,582（全量） | **73.44%**（8506/11582） |
-| CMATH | `max_new_tokens=512` | 200（seed 1234 采样） | **87.00%**（174/200） |
+| CMATH | `max_new_tokens=512` | 200（seed 1234 采样） | **92.50%**（185/200） |
 
-同一批 200 道 CMATH 按年级拆分：grade 1 100%（36/36）、grade 2 89.1%（41/46）、grade 3 92.1%（35/38）、grade 4 85.7%（18/21）、grade 5 78.9%（15/19）、grade 6 72.5%（29/40）。
+同一批 200 道 CMATH 按年级拆分：grade 1 100%（36/36）、grade 2 95.7%（44/46）、grade 3 97.4%（37/38）、grade 4 85.7%（18/21）、grade 5 89.5%（17/19）、grade 6 82.5%（33/40）。
 
 `Ling-mini-base-2.0`（预训练 base checkpoint，revision `1b53ca4c4059624a5ec48c84670ef0299dc5bd7c`，2025-09-26）使用对数概率协议（`--protocol ll`，共享 L20 上 `batch_size=1`）的实测结果：
 
@@ -87,7 +87,7 @@ base 模型没有 chat template：脚本对 `question ... 答案：` 之后的 `
 ## 2. 注意事项
 
 - **短生成预算会低估长解答题目。** 在 95%+ 的 C-Eval/CMMLU 题目上 Ling-mini-2.0 直接输出一个字母；少数数学/物理题会展开 Markdown/LaTeX 完整推导。C-Eval 在 512-token 预算下为 71.69%，在 16-token 预算下为 70.51%；CMMLU 在 512-token 预算下为 73.44%，16-token 预算下为 72.67%（16-token 时有 414 题截断或未解析）。即便 512 token，11,582 题里仍有 186 题（1.6%）未解析，主要是没有回到单个字母的长推导。脚本默认使用 `--mc-max-new-tokens 512`。
-- **CMATH 答案解析对格式敏感。** 题面要求以「#### 答案」结尾，Ling-mini-2.0 常按字面输出 `#### 答案：45`、`#### 答案\n18`。`eval_zh_benchmarks.py` 的正则允许 `####` 后带可选的「答案」标签。200 题采样里的 26 道错题中，有 23 道不是算错而是格式问题：LaTeX 答案（`\boxed{39}`、`\frac{2}{5}`）、Markdown 粗体、`#### 答案####` 漏数字，以及被 512-token 预算截断。另外 `normalize_answer` 只解析整数和小数，像 `4/10` 这样的分数 gold 会被当作字符串比较。
+- **CMATH 答案解析对格式敏感。** 题面要求以「#### 答案」结尾，Ling-mini-2.0 常按字面输出 `#### 答案：45`、`#### 答案\n18`、`#### 答案：**450年**`、`#### 答案：$ \frac{2}{5} $ 米`。脚本会从最后一个可解析的 `####` 答案标记往前找，展开 `\boxed{}`/Markdown/LaTeX 分数，并把等价分数归一化（`4/10 == 2/5`）；如果标记后没有值（`#### 答案####`），则回退到标记前最后一个数值表达式。200 题采样里剩 15 道错题：2 道算错，13 道是 512-token 预算截断在最终答案之前；同一批预测在解析改进前只有 87.00%（174/200）。对已保存的 completion 离线重打分比重新生成便宜很多。
 - **单序列生成速度决定耗时。** 单张 L20 上，C-Eval（512-token 预算）约 23 分钟，CMMLU（512-token 预算）约 82 分钟，200 题 CMATH 采样约 22 分钟（约 0.15 it/s）；16-token 预算下 CMMLU 约 50 分钟，但会截断部分长解答。1,098 题 CMATH 全量约需 1.5 小时。调试时请使用 `--max-problems` 和 `--max-problems-cmath` 做小样本冒烟。base 模型的对数概率评测快得多：同一张卡 `batch_size=1` 下 C-Eval 约 2.5 分钟，CMMLU 约 20.5 分钟。
 - **base checkpoint 带有 MTP 层。** `Ling-mini-base-2.0` 的 config 里 `num_nextn_predict_layers: 1`，多了一个用于训练的多 token 预测层（约 1.7 GB），但在 next-token 评测中不需要。评测时可在本地 eval 目录中把 `config.json` 的 `num_nextn_predict_layers` 改为 `0`，其余文件从下载的 checkpoint 软链接；主 transformer 的 logits 不变，同时避免加载多余层，以及自定义模型 `eh_proj` 路径在跨设备切分时的 device mismatch 错误。本次在共享 L20 上为了避开其他服务的显存占用使用了 `--batch-size 1`；独占 46GB 卡时可增大 batch。
 - **这是本地复现协议，不是官方榜单提交。** C-Eval `test` split 没有公开标签，本地评的是 `val`；题面、生成长度和答案解析全部固定在同一份脚本里，保证可复现。
@@ -109,7 +109,7 @@ base 模型没有 chat template：脚本对 `question ... 答案：` 之后的 `
 ## 4. 评测协议
 
 - **C-Eval / CMMLU**：构造中文四选一 prompt，选项字母紧跟选项文本（`- choice=A` ...，结尾 `只回答正确选项的字母。`），作为单条 `user` 消息套入模型 chat template（`add_generation_prompt=True`），贪心解码。答案解析先去掉 `</think>` 之前的内容（兼容混合推理模式），再依次匹配 `\boxed{X}`、显式 `答案/选项/answer` 模式、开头字母以及独立字母。
-- **CMATH**：使用中文 prompt `请一步一步解答下面的数学题，并在最后一行用「#### 答案」的格式给出最终答案。` 拼接题目，贪心生成最多 512 个新 token，取 `####` 后的数字（支持可选的 `答案：` / `答案\n` 标签），去掉千位分隔符后与 gold 数值比较。
+- **CMATH**：使用中文 prompt `请一步一步解答下面的数学题，并在最后一行用「#### 答案」的格式给出最终答案。` 拼接题目，贪心生成最多 512 个新 token；从最后一个可解析的 `####` 答案标记提取答案（支持可选的 `答案：`/`答案\n` 标签、`\boxed{...}`、Markdown 粗体、LaTeX 或普通分数），并按精确分数比较（`4/10 == 2/5`）。若模型输出了无值的答案标记（`#### 答案####`），则回退到标记前最后一个数值表达式。
 - **Base 模型（`--protocol ll`）**：构造补全 prompt `question\nA. choice\n...\n答案：`，一次前向读取 `答案：` 之后的 logits，对 `A`/`B`/`C`/`D` 延续计算对数概率；若 tokenizer 把一个字母切成多个 token 则累加各 token 对数概率，否则单 batch 一次读取四个单 token logits。
 - **采样**：使用 `--max-problems` / `--max-problems-cmath` 时按 `random.Random(1234)` 采样并排序，小样本结果确定且覆盖不同科目。
 - **产物**：`--output results.json` 写出汇总 JSON，同时生成 `results.json.predictions.jsonl`，记录每题 gold、预测和原始生成文本，方便抽查。
