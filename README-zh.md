@@ -126,6 +126,8 @@
 | Ling-3.0-tiny | 单卡 GPU (≥ 16GB) 训练 / Mac MLX 推理 | AReno | LoRA（SFT + JEV 决策头） | [文档: Agent 安全闸门（放行 / 询问 / 拦截决策模型）](guide/finetuning/ling-3.0-tiny/agent-safety-gate/agent-safety-gate-zh.ipynb) |
 | Ling-3.0-tiny | 单卡 NVIDIA A10 (24GB) | Transformers + PEFT | 原生 BF16 LoRA (SFT) | [文档: 通用工具调用路由（Open-Schema Tool Router + BFCL 评测）](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router-zh.ipynb) |
 | Ling-3.0-tiny | 单卡 NVIDIA RTX 4090 (24GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [文档: 可追溯的对话记忆更新引擎](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory-zh.ipynb) |
+| Ling-mini-2.0 | 单卡 NVIDIA L20 (46GB) | Transformers | Chat 模板贪心评测（C-Eval / CMMLU / CMATH） | [文档: Ling-mini-2.0 中文基准评测（C-Eval / CMMLU / CMATH）](guide/finetuning/ling-mini-2.0/zh-benchmark-eval/zh-benchmark-eval-zh.ipynb) |
+| Ling-mini-base-2.0 | 单卡 NVIDIA L20 (46GB) | Transformers | 对数概率评测（C-Eval / CMMLU） | [文档: Ling-mini-2.0 中文基准评测（C-Eval / CMMLU / CMATH）](guide/finetuning/ling-mini-2.0/zh-benchmark-eval/zh-benchmark-eval-zh.ipynb) |
 
 <a id="recommended-skills"></a>
 ### 部分能力 Agent Skill
@@ -163,4 +165,5 @@
 - 感谢 [@EricChan2028](https://github.com/EricChan2028) 提供 [基于 AReno JEV 微调 Ling-3.0-tiny Agent 安全闸门决策模型指南](guide/finetuning/ling-3.0-tiny/agent-safety-gate/agent-safety-gate-zh.ipynb)。
 - 感谢 [@loulanrevo](https://github.com/loulanrevo) 提供 [单卡原生 BF16 LoRA 微调 Ling-3.0-tiny 通用工具调用路由指南](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router-zh.ipynb)。
 - 感谢 [@QuantumHW](https://github.com/QuantumHW) 提供 [单卡 QLoRA 微调 Ling-3.0-tiny 可追溯对话记忆更新引擎指南](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory-zh.ipynb)。
+- 感谢 [@dengfuping](https://github.com/dengfuping) 提供 [Ling-mini-2.0 中文基准评测指南](guide/finetuning/ling-mini-2.0/zh-benchmark-eval/zh-benchmark-eval-zh.ipynb)。
 

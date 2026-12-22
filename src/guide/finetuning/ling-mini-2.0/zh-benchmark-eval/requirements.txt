@@ -1,0 +1,8 @@
+# Tested on NVIDIA L20 (46 GB), CUDA 12.8, Python 3.10, PyTorch 2.9.1+cu128.
+# Install a CUDA build of torch matching your driver first, then install this file.
+torch==2.9.1
+transformers==4.57.1
+tokenizers==0.22.2
+accelerate==1.15.0
+sentencepiece
+pyarrow>=21.0.0
