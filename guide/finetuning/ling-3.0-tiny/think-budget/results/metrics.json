@@ -1,0 +1,252 @@
+{
+  "length_thresholds": [
+    0,
+    50
+  ],
+  "scores": {
+    "direct": {
+      "n": 512,
+      "hits": 173,
+      "accuracy": 0.337890625,
+      "decode": 3.423828125,
+      "prefill": 85.44140625,
+      "shares": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "route_accuracy": 0.3680851063829787,
+      "utility": 0.3361787109375
+    },
+    "compact": {
+      "n": 512,
+      "hits": 406,
+      "accuracy": 0.79296875,
+      "decode": 65.7109375,
+      "prefill": 97.44140625,
+      "shares": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "route_accuracy": 0.5319148936170213,
+      "utility": 0.76011328125
+    },
+    "long": {
+      "n": 512,
+      "hits": 444,
+      "accuracy": 0.8671875,
+      "decode": 272.806640625,
+      "prefill": 96.44140625,
+      "shares": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "route_accuracy": 0.1,
+      "utility": 0.7307841796875
+    },
+    "length": {
+      "n": 512,
+      "hits": 429,
+      "accuracy": 0.837890625,
+      "decode": 146.224609375,
+      "prefill": 97.0859375,
+      "shares": [
+        0.0,
+        0.64453125,
+        0.35546875
+      ],
+      "route_accuracy": 0.38085106382978723,
+      "utility": 0.7647783203125
+    },
+    "base_raw": {
+      "n": 512,
+      "hits": 398,
+      "accuracy": 0.77734375,
+      "decode": 220.404296875,
+      "prefill": 93.927734375,
+      "shares": [
+        0.228515625,
+        0.0,
+        0.771484375
+      ],
+      "route_accuracy": 0.23404255319148937,
+      "utility": 0.6671416015625,
+      "router_input": 147.14453125,
+      "router_decisions": 1
+    },
+    "lora_raw": {
+      "n": 512,
+      "hits": 342,
+      "accuracy": 0.66796875,
+      "decode": 48.63671875,
+      "prefill": 93.4765625,
+      "shares": [
+        0.330078125,
+        0.666015625,
+        0.00390625
+      ],
+      "route_accuracy": 0.5659574468085107,
+      "utility": 0.643650390625,
+      "router_input": 147.14453125,
+      "router_decisions": 1
+    },
+    "base": {
+      "n": 512,
+      "hits": 405,
+      "accuracy": 0.791015625,
+      "decode": 68.349609375,
+      "prefill": 97.4296875,
+      "shares": [
+        0.0,
+        0.98828125,
+        0.01171875
+      ],
+      "route_accuracy": 0.5255319148936171,
+      "utility": 0.7568408203125,
+      "router_input": 147.14453125,
+      "router_decisions": 1
+    },
+    "lora": {
+      "n": 512,
+      "hits": 406,
+      "accuracy": 0.79296875,
+      "decode": 71.45703125,
+      "prefill": 97.416015625,
+      "shares": [
+        0.0,
+        0.974609375,
+        0.025390625
+      ],
+      "route_accuracy": 0.5170212765957447,
+      "utility": 0.757240234375,
+      "router_input": 147.14453125,
+      "router_decisions": 1
+    },
+    "quota_length": {
+      "n": 512,
+      "hits": 392,
+      "accuracy": 0.765625,
+      "decode": 122.685546875,
+      "prefill": 94.75,
+      "shares": [
+        0.19921875,
+        0.5,
+        0.30078125
+      ],
+      "route_accuracy": 0.4553191489361702,
+      "utility": 0.7042822265625
+    },
+    "quota_base": {
+      "n": 512,
+      "hits": 395,
+      "accuracy": 0.771484375,
+      "decode": 123.828125,
+      "prefill": 94.75,
+      "shares": [
+        0.19921875,
+        0.5,
+        0.30078125
+      ],
+      "route_accuracy": 0.4702127659574468,
+      "utility": 0.7095703125,
+      "router_input": 147.14453125,
+      "router_decisions": 1
+    },
+    "assign_base": {
+      "n": 512,
+      "hits": 388,
+      "accuracy": 0.7578125,
+      "decode": 121.875,
+      "prefill": 94.75,
+      "shares": [
+        0.19921875,
+        0.5,
+        0.30078125
+      ],
+      "route_accuracy": 0.46170212765957447,
+      "utility": 0.696875,
+      "router_input": 147.14453125,
+      "router_decisions": 1
+    },
+    "quota_lora": {
+      "n": 512,
+      "hits": 392,
+      "accuracy": 0.765625,
+      "decode": 122.744140625,
+      "prefill": 94.75,
+      "shares": [
+        0.19921875,
+        0.5,
+        0.30078125
+      ],
+      "route_accuracy": 0.4595744680851064,
+      "utility": 0.7042529296875,
+      "router_input": 147.14453125,
+      "router_decisions": 1
+    },
+    "assign_lora": {
+      "n": 512,
+      "hits": 390,
+      "accuracy": 0.76171875,
+      "decode": 122.140625,
+      "prefill": 94.75,
+      "shares": [
+        0.19921875,
+        0.5,
+        0.30078125
+      ],
+      "route_accuracy": 0.4702127659574468,
+      "utility": 0.7006484374999999,
+      "router_input": 147.14453125,
+      "router_decisions": 1
+    },
+    "oracle": {
+      "n": 512,
+      "hits": 470,
+      "accuracy": 0.91796875,
+      "decode": 59.662109375,
+      "prefill": 92.310546875,
+      "shares": [
+        0.419921875,
+        0.48828125,
+        0.091796875
+      ],
+      "route_accuracy": 1,
+      "utility": 0.8881376953125
+    },
+    "value": {
+      "n": 512,
+      "hits": 438,
+      "accuracy": 0.85546875,
+      "decode": 139.134765625,
+      "prefill": 96.9765625,
+      "shares": [
+        0.009765625,
+        0.642578125,
+        0.34765625
+      ],
+      "route_accuracy": 0.425531914893617,
+      "utility": 0.7859013671875,
+      "router_input": 147.14453125,
+      "router_decisions": 1
+    },
+    "quota_value": {
+      "n": 512,
+      "hits": 404,
+      "accuracy": 0.7890625,
+      "decode": 118.388671875,
+      "prefill": 94.75,
+      "shares": [
+        0.19921875,
+        0.5,
+        0.30078125
+      ],
+      "route_accuracy": 0.49361702127659574,
+      "utility": 0.7298681640625,
+      "router_input": 147.14453125,
+      "router_decisions": 1
+    }
+  }
+}

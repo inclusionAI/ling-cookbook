@@ -126,6 +126,7 @@
 | Ling-3.0-tiny | 单卡 GPU (≥ 16GB) 训练 / Mac MLX 推理 | AReno | LoRA（SFT + JEV 决策头） | [文档: Agent 安全闸门（放行 / 询问 / 拦截决策模型）](guide/finetuning/ling-3.0-tiny/agent-safety-gate/agent-safety-gate-zh.ipynb) |
 | Ling-3.0-tiny | 单卡 NVIDIA A10 (24GB) | Transformers + PEFT | 原生 BF16 LoRA (SFT) | [文档: 通用工具调用路由（Open-Schema Tool Router + BFCL 评测）](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router-zh.ipynb) |
 | Ling-3.0-tiny | 单卡 NVIDIA RTX 4090 (24GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [文档: 可追溯的对话记忆更新引擎](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory-zh.ipynb) |
+| Ling-3.0-tiny | 微调 1× RTX A6000，标注 2× L40S | Transformers + PEFT | 末层 LoRA 与多策略结果预测 | [文档: 用 ThinkBudget 动态分配 Qwen3.8-27B 思考强度](guide/finetuning/ling-3.0-tiny/think-budget/effort/effort-zh.ipynb) |
 
 <a id="recommended-skills"></a>
 ### 部分能力 Agent Skill

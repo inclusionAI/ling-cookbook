@@ -1,0 +1,10 @@
+{
+  "strategy": "medium",
+  "numeric": "12",
+  "tokens": 96,
+  "thinking_tokens": 92,
+  "answer": "12",
+  "unclosed": false,
+  "capped": false,
+  "finish": "stop"
+}

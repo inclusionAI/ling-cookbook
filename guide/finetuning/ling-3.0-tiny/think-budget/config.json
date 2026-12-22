@@ -1,0 +1,29 @@
+{
+  "seed": 1221,
+  "price_per_100": 0.05,
+  "data_revision": "740312add88f781978c0658806c59bc2815b9866",
+  "train": 1200,
+  "val": 200,
+  "test": 512,
+  "solver": "Qwen/Qwen3.8-27B",
+  "router": "inclusionAI/Ling-3.0-tiny",
+  "budgets": [
+    [
+      16,
+      "Give only the final numeric answer, no explanation."
+    ],
+    [
+      96,
+      "Solve using compact equations only, within 96 tokens. End with #### followed by the numeric answer."
+    ],
+    [
+      384,
+      "Solve step by step within 384 tokens. End with #### followed by the numeric answer."
+    ]
+  ],
+  "batch": 128,
+  "lora_rank": 8,
+  "epochs": 4,
+  "lr": 0.0002,
+  "router_batch": 16
+}

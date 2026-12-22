@@ -1,0 +1,9 @@
+# Python 3.12, CUDA 12.8. Install the matching torch wheel first.
+torch==2.8.0
+transformers==4.57.6
+peft==0.18.1
+accelerate==1.10.1
+pyarrow==23.0.1
+einops==0.8.1
+# In this same environment, use pip install --no-deps fla-core==0.4.2 flash-linear-attention==0.4.2
+# For Qwen data collection use a separate environment with vllm==0.19.1.

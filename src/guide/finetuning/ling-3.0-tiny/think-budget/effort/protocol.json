@@ -1,0 +1,10 @@
+{
+ "model":"Qwen/Qwen3.8-27B", "router":"inclusionAI/Ling-3.0-tiny",
+ "revision":"740312add88f781978c0658806c59bc2815b9866",
+ "seed":1221, "train":1200, "val":200, "skip_test":512, "test":512,
+ "efforts":["off","low","medium","xhigh","compact"],
+ "cap":1536, "compact_cap":96, "batch":192,
+ "instruction":"Give only the final numeric answer, no explanation.",
+ "compact_instruction":"Solve using compact equations only, within 96 tokens. End with #### followed by the numeric answer.",
+ "cost_per_100":0.05
+}
