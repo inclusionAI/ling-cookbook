@@ -10,6 +10,7 @@
 - 必须用 attn_implementation="eager" 加载（model_utils.load_base_model）：默认 sdpa 下 MLA 层不是因果的。
 - enable_thinking=False；贪心解码；eos = pad = <|role_end|>（156895）；逐条生成，不做批量填充。
 - 输出只做严格解析：json.loads 失败或不符合 schema 时如实报告，不做修补。
+- 加 --check-time 会在模型输出之后另起一行，给出用规则核对过时间的结果（time_check.py），模型的原始输出照常打印。
 """
 import argparse
 import json
@@ -95,6 +96,22 @@ def report(raw: str):
     return line if not errs else f"{line}\n⚠️ 不符合 schema：{'; '.join(errs)}"
 
 
+def time_report(raw: str, reference_time: str, notice: str) -> str:
+    """--check-time：核对时间，返回要追加打印的内容。原始输出不是合法 JSON 对象时跳过。"""
+    from time_check import check_time
+    try:
+        obj = json.loads(raw)
+    except json.JSONDecodeError:
+        return "\n时间校验：跳过（输出不是合法 JSON）"
+    if not isinstance(obj, dict):
+        return "\n时间校验：跳过（输出不是 JSON 对象）"
+    fixed, notes = check_time(obj, notice, reference_time)
+    if not notes:
+        return "\n时间校验：没有发现问题"
+    line = "" if fixed == obj else f"\n校验后：{report(json.dumps(fixed, ensure_ascii=False))}"
+    return "\n时间校验：" + "；".join(notes) + line
+
+
 def main():
     ap = argparse.ArgumentParser(description="Ling-3.0-tiny LoRA：通知 → 日程 JSON")
     ap.add_argument("--adapter", help="LoRA adapter 目录或 Hugging Face 仓库 id")
@@ -104,6 +121,7 @@ def main():
     ap.add_argument("--merge", action="store_true", help="把 LoRA 合并进底座再推理")
     ap.add_argument("--calendar", choices=["none", "grid", "table"], default=None,
                     help="日历行写法，须与 adapter 训练时一致；默认取 common.CALENDAR_STYLE")
+    ap.add_argument("--check-time", action="store_true", help="用规则核对输出的日期和钟点：有把握时纠正，否则只提示")
     ap.add_argument("--print-prompt", action="store_true", help="只打印用户输入，不加载模型")
     args = ap.parse_args()
     if args.calendar:
@@ -120,7 +138,9 @@ def main():
 
     tok, model = load(args.adapter, args.merge)
     for ref, notice in cases:
-        print(f"基准时间：{format_reference_time(ref)}\n通知：{notice}\n输出：{report(extract(tok, model, ref, notice))}\n")
+        raw = extract(tok, model, ref, notice)
+        extra = time_report(raw, ref, notice) if args.check_time else ""
+        print(f"基准时间：{format_reference_time(ref)}\n通知：{notice}\n输出：{report(raw)}{extra}\n")
 
 
 if __name__ == "__main__":
