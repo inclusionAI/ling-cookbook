@@ -1,0 +1,11 @@
+{
+  "reviewed_file": "data/test.jsonl",
+  "sha256_16": "650052aba7f831c8",
+  "reviewed_on": "2026-12-18",
+  "n": 150,
+  "ok": 150,
+  "fix": 0,
+  "note": "人工逐条复核，150/150 ok；复核时 Excel 把 13 个纯日期显示为序列号，已核对与原标签一致",
+  "sha256_16_lf": "b10a8b03e76b576b",
+  "sha256_note": "sha256_16 是复核时在 Windows 上按 CRLF 换行计算的；仓库里的文件是 LF 换行，对应 sha256_16_lf。两者内容相同。"
+}

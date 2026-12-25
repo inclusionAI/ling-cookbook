@@ -1,0 +1,51 @@
+# Bad cases
+
+自动挑选：Base 错、微调后对的样本（修复前后对照），以及微调后仍然出错的样本。
+
+
+## test_dates：修复前后对照（- → Fine-tuned）（共 0 条，列出前 0 条）
+
+
+## test_dates：微调后仍然出错（共 7 条，列出前 7 条）
+
+- **test-d-0018** `date_focus` 基准时间 2027-03-12T16:15 周五
+  - 通知：运动会开幕式将于明天下午4点进行，持续90分钟左右。地址：图书馆三楼报告厅，温馨提示：请假需提前向辅导员说明。谢谢配合
+  - 真值：`{"is_event": true, "title": "运动会开幕式", "event_type": "activity", "start_time": "2027-03-13T16:00", "end_time": "2027-03-13T17:30", "location": "图书馆三楼报告厅", "action_required": "请假需提前向辅导员说明"}`
+  - 模型输出：`{"is_event": true, "title": "运动会开幕式", "event_type": "activity", "start_time": "2027-03-13T16:00", "end_time": "2027-03-13T17:30", "location": "图书馆三楼报告厅", "action_required": null}`
+  - 差异：action_required: None ≠ '请假需提前向辅导员说明'
+
+- **test-d-0030** `date_focus` 基准时间 2026-10-29T21:28 周四
+  - 通知：转发一下～后天 晚七点安排了企业宣讲会，时长约半个小时，温馨提示：填写报名表。
+  - 真值：`{"is_event": true, "title": "企业宣讲会", "event_type": "lecture", "start_time": "2026-10-31T19:00", "end_time": "2026-10-31T19:30", "location": null, "action_required": "填写报名表"}`
+  - 模型输出：`{"is_event": true, "title": "企业宣讲会", "event_type": "lecture", "start_time": "2026-11-01T19:00", "end_time": "2026-11-01T19:30", "location": null, "action_required": "填写报名表"}`
+  - 差异：start_time: '2026-11-01T19:00' ≠ '2026-10-31T19:00'；end_time: '2026-11-01T19:30' ≠ '2026-10-31T19:30'
+
+- **test-d-0052** `date_focus` 基准时间 2026-10-10T12:43 周六
+  - 通知：转发一下～操作系统实验考核将于大后天晚上8点进行，地址：研究生楼602，温馨提示：带好计算器。辛苦大家
+  - 真值：`{"is_event": true, "title": "操作系统实验考核", "event_type": "exam", "start_time": "2026-10-13T20:00", "end_time": null, "location": "研究生楼602", "action_required": "带好计算器"}`
+  - 模型输出：`{"is_event": true, "title": "操作系统实验考核", "event_type": "exam", "start_time": "2026-10-12T20:00", "end_time": null, "location": "研究生楼602", "action_required": "带好计算器"}`
+  - 差异：start_time: '2026-10-12T20:00' ≠ '2026-10-13T20:00'
+
+- **test-d-0079** `date_focus` 基准时间 2026-08-29T11:05 周六
+  - 通知：辩论赛半决赛将于本周日 下午两点到四点进行，大家到主楼学术报告厅集合，务必签到后入场。谢谢配合
+  - 真值：`{"is_event": true, "title": "辩论赛半决赛", "event_type": "activity", "start_time": "2026-08-30T14:00", "end_time": "2026-08-30T16:00", "location": "主楼学术报告厅", "action_required": "签到后入场"}`
+  - 模型输出：`{"is_event": true, "title": "辩论赛半决赛", "event_type": "activity", "start_time": "2026-08-30T14:00", "end_time": "2026-08-30T16:00", "location": "主楼学术报告厅", "action_required": "签到"}`
+  - 差异：action_required: '签到' ≠ '签到后入场'
+
+- **test-d-0105** `date_focus` 基准时间 2027-06-05T15:57 周六
+  - 通知：【新生体检】下星期日 18:00，地址：实验楼B305。有疑问请联系班委
+  - 真值：`{"is_event": true, "title": "新生体检", "event_type": "other", "start_time": "2027-06-13T18:00", "end_time": null, "location": "实验楼B305", "action_required": null}`
+  - 模型输出：`{"is_event": true, "title": "新生体检", "event_type": "other", "start_time": "2027-06-06T18:00", "end_time": null, "location": "实验楼B305", "action_required": null}`
+  - 差异：start_time: '2027-06-06T18:00' ≠ '2027-06-13T18:00'
+
+- **test-d-0107** `date_focus` 基准时间 2027-01-25T18:45 周一
+  - 通知：@所有人 定在下礼拜四上午10点到中午12点进行档案材料核对，温馨提示：准时参加。
+  - 真值：`{"is_event": true, "title": "档案材料核对", "event_type": "other", "start_time": "2027-02-04T10:00", "end_time": "2027-02-04T12:00", "location": null, "action_required": "准时参加"}`
+  - 模型输出：`{"is_event": true, "title": "档案材料核对", "event_type": "other", "start_time": "2027-02-04T10:00", "end_time": "2027-02-04T12:00", "location": null, "action_required": null}`
+  - 差异：action_required: None ≠ '准时参加'
+
+- **test-d-0134** `date_focus` 基准时间 2026-10-26T13:57 周一
+  - 通知：定在10月31号11:30进行趣味运动会，大家到学生活动中心二楼集合。有疑问请联系班委
+  - 真值：`{"is_event": true, "title": "趣味运动会", "event_type": "activity", "start_time": "2026-10-31T11:30", "end_time": null, "location": "学生活动中心二楼", "action_required": null}`
+  - 模型输出：`{"is_event": true, "title": "趣味运动会", "event_type": "activity", "start_time": "2026-10-31T11:30", "end_time": null, "location": "学生活动中心二楼", "action_required": "到学生活动中心二楼集合"}`
+  - 差异：action_required: '到学生活动中心二楼集合' ≠ None

@@ -1,0 +1,57 @@
+# Bad cases
+
+自动挑选：Base 错、微调后对的样本（修复前后对照），以及微调后仍然出错的样本。
+
+
+## test_dates：修复前后对照（- → Fine-tuned）（共 0 条，列出前 0 条）
+
+
+## test_dates：微调后仍然出错（共 45 条，列出前 8 条）
+
+- **test-d-0022** `date_focus` 基准时间 2027-01-13T19:48 周三
+  - 通知：转发一下～【高等数学期末考试】后天上午11点30。大家到逸夫楼报告厅集合。有疑问请联系班委
+  - 真值：`{"is_event": true, "title": "高等数学期末考试", "event_type": "exam", "start_time": "2027-01-15T11:30", "end_time": null, "location": "逸夫楼报告厅", "action_required": null}`
+  - 模型输出：`{"is_event": true, "title": "高等数学期末考试", "event_type": "exam", "start_time": "2027-01-15T11:30", "end_time": null, "location": "逸夫楼报告厅", "action_required": "联系班委"}`
+  - 差异：action_required: '联系班委' ≠ None
+
+- **test-d-0024** `date_focus` 基准时间 2027-01-22T14:42 周五
+  - 通知：转发一下～后天下午五点安排了实验室周例会。大家到学术交流中心A101集合，温馨提示：签到后入场。辛苦大家
+  - 真值：`{"is_event": true, "title": "实验室周例会", "event_type": "meeting", "start_time": "2027-01-24T17:00", "end_time": null, "location": "学术交流中心A101", "action_required": "签到后入场"}`
+  - 模型输出：`{"is_event": true, "title": "实验室周例会", "event_type": "meeting", "start_time": "2027-01-25T17:00", "end_time": null, "location": "学术交流中心A101", "action_required": "签到后入场"}`
+  - 差异：start_time: '2027-01-25T17:00' ≠ '2027-01-24T17:00'
+
+- **test-d-0027** `date_focus` 基准时间 2026-12-07T15:28 周一
+  - 通知：转发一下～后天上午10点安排了大学英语四级模拟考。温馨提示：带好计算器。谢谢配合
+  - 真值：`{"is_event": true, "title": "大学英语四级模拟考", "event_type": "exam", "start_time": "2026-12-09T10:00", "end_time": null, "location": null, "action_required": "带好计算器"}`
+  - 模型输出：`{"is_event": true, "title": "大学英语四级模拟考", "event_type": "exam", "start_time": "2026-12-10T10:00", "end_time": null, "location": null, "action_required": "带好计算器"}`
+  - 差异：start_time: '2026-12-10T10:00' ≠ '2026-12-09T10:00'
+
+- **test-d-0028** `date_focus` 基准时间 2026-09-15T22:56 周二
+  - 通知：Hi all，后天下午两点到3点安排了辩论赛半决赛。会场设在图书馆三楼报告厅。
+  - 真值：`{"is_event": true, "title": "辩论赛半决赛", "event_type": "activity", "start_time": "2026-09-17T14:00", "end_time": "2026-09-17T15:00", "location": "图书馆三楼报告厅", "action_required": null}`
+  - 模型输出：`{"is_event": true, "title": "辩论赛半决赛", "event_type": "activity", "start_time": "2026-09-18T14:00", "end_time": "2026-09-18T15:00", "location": "图书馆三楼报告厅", "action_required": null}`
+  - 差异：start_time: '2026-09-18T14:00' ≠ '2026-09-17T14:00'；end_time: '2026-09-18T15:00' ≠ '2026-09-17T15:00'
+
+- **test-d-0030** `date_focus` 基准时间 2026-10-29T21:28 周四
+  - 通知：转发一下～后天 晚七点安排了企业宣讲会，时长约半个小时，温馨提示：填写报名表。
+  - 真值：`{"is_event": true, "title": "企业宣讲会", "event_type": "lecture", "start_time": "2026-10-31T19:00", "end_time": "2026-10-31T19:30", "location": null, "action_required": "填写报名表"}`
+  - 模型输出：`{"is_event": true, "title": "企业宣讲会", "event_type": "lecture", "start_time": "2026-11-01T19:00", "end_time": "2026-11-01T19:30", "location": null, "action_required": "填写报名表"}`
+  - 差异：start_time: '2026-11-01T19:00' ≠ '2026-10-31T19:00'；end_time: '2026-11-01T19:30' ≠ '2026-10-31T19:30'
+
+- **test-d-0040** `date_focus` 基准时间 2027-02-08T09:17 周一
+  - 通知：各位老师、同学：定在大后天晚上七点进行就业指导讲座。
+  - 真值：`{"is_event": true, "title": "就业指导讲座", "event_type": "lecture", "start_time": "2027-02-11T19:00", "end_time": null, "location": null, "action_required": null}`
+  - 模型输出：`{"is_event": true, "title": "就业指导讲座", "event_type": "lecture", "start_time": "2027-02-10T19:00", "end_time": null, "location": null, "action_required": null}`
+  - 差异：start_time: '2027-02-10T19:00' ≠ '2027-02-11T19:00'
+
+- **test-d-0041** `date_focus` 基准时间 2026-10-20T08:04 周二
+  - 通知：【重要】大后天下午4点安排了志愿者服务，大家到综合楼502集合，需要提前准备3分钟自我介绍。
+  - 真值：`{"is_event": true, "title": "志愿者服务", "event_type": "activity", "start_time": "2026-10-23T16:00", "end_time": null, "location": "综合楼502", "action_required": "提前准备3分钟自我介绍"}`
+  - 模型输出：`{"is_event": true, "title": "志愿者服务", "event_type": "activity", "start_time": "2026-10-21T16:00", "end_time": null, "location": "综合楼502", "action_required": "提前准备3分钟自我介绍"}`
+  - 差异：start_time: '2026-10-21T16:00' ≠ '2026-10-23T16:00'
+
+- **test-d-0042** `date_focus` 基准时间 2027-02-03T09:31 周三
+  - 通知：期末复习经验分享会将于大后天晚上七点进行，温馨提示：统一穿班服。有疑问请联系班委
+  - 真值：`{"is_event": true, "title": "期末复习经验分享会", "event_type": "lecture", "start_time": "2027-02-06T19:00", "end_time": null, "location": null, "action_required": "统一穿班服"}`
+  - 模型输出：`{"is_event": true, "title": "期末复习经验分享会", "event_type": "lecture", "start_time": "2027-02-05T19:00", "end_time": null, "location": null, "action_required": "统一穿班服"}`
+  - 差异：start_time: '2027-02-05T19:00' ≠ '2027-02-06T19:00'

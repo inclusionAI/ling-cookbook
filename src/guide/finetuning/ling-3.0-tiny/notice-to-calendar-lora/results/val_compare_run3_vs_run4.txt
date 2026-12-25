@@ -1,0 +1,24 @@
+val (n=100)
+指标                                run3      run4         差
+event_f1                         1.000     1.000    +0.000
+negative_rejection_rate          1.000     1.000    +0.000
+time_start_em                    0.894     0.965    +0.071
+time_end_em                      0.941     0.977    +0.035
+time_both_em                     0.871     0.953    +0.082
+no_hallucination_rate            0.978     0.978    +0.000
+overall_field_score              0.972     0.987    +0.015
+exact_match_rate                 0.840     0.920    +0.080
+
+val_dates (n=140)
+指标                                run3      run4         差
+event_f1                         1.000     1.000    +0.000
+time_start_em                    0.793     0.971    +0.178
+time_end_em                      0.921     0.986    +0.064
+time_both_em                     0.793     0.964    +0.171
+no_hallucination_rate            0.988     0.994    +0.006
+overall_field_score              0.952     0.992    +0.040
+exact_match_rate                 0.750     0.936    +0.186
+
+val_dates 的 time_both_em 提升 +0.171（要求 ≥ +0.050）
+val 的 time_both_em 提升 +0.082；明显变差的指标：无
+结论：✅ 采用 run4
