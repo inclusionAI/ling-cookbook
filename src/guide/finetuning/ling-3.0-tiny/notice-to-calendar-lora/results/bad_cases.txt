@@ -3,19 +3,25 @@
 自动挑选：Base 错、微调后对的样本（修复前后对照），以及微调后仍然出错的样本。
 
 
-## test：修复前后对照（Base 3-shot → Fine-tuned）（共 57 条，列出前 8 条）
+## test：修复前后对照（Base 3-shot → Fine-tuned）（共 76 条，列出前 8 条）
 
-- **test-00002** `standard` 基准时间 2027-03-02T20:40 周二
-  - 通知：大家好，有一条关于党支部组织生活会的通知，时间是礼拜六上午十点-十一点30分，请大家提前扫码报名。
-  - 真值：`{"is_event": true, "title": "党支部组织生活会", "event_type": "meeting", "start_time": "2027-03-06T10:00", "end_time": "2027-03-06T11:30", "location": null, "action_required": "提前扫码报名"}`
-  - 模型输出：`{"is_event": true, "title": "党支部组织生活会", "event_type": "meeting", "start_time": "2027-03-05T10:00", "end_time": "2027-03-05T11:30", "location": null, "action_required": "提前扫码报名"}`
-  - 差异：start_time: '2027-03-05T10:00' ≠ '2027-03-06T10:00'；end_time: '2027-03-05T11:30' ≠ '2027-03-06T11:30'
+- **test-00000** `standard` 基准时间 2026-12-12T17:10 周六
+  - 通知：大家好，后天14:30至15:30将召开团支部会议，请大家安排好时间。
+  - 真值：`{"is_event": true, "title": "团支部会议", "event_type": "meeting", "start_time": "2026-12-14T14:30", "end_time": "2026-12-14T15:30", "location": null, "action_required": null}`
+  - 模型输出：`{"is_event": true, "title": "团支部会议", "event_type": "meeting", "start_time": "2026-12-14T14:30", "end_time": "2026-12-15T15:30", "location": null, "action_required": null}`
+  - 差异：end_time: '2026-12-15T15:30' ≠ '2026-12-14T15:30'
+
+- **test-00001** `standard` 基准时间 2026-12-30T22:13 周三
+  - 通知：@全体成员 辩论赛半决赛将在后天11:00-12:00于主楼学术报告厅举行。请假需提前向辅导员说明。谢谢。
+  - 真值：`{"is_event": true, "title": "辩论赛半决赛", "event_type": "activity", "start_time": "2027-01-01T11:00", "end_time": "2027-01-01T12:00", "location": "主楼学术报告厅", "action_required": "请假需提前向辅导员说明"}`
+  - 模型输出：`{"is_event": true, "title": "辩论赛半决赛", "event_type": "activity", "start_time": "2027-01-02T11:00", "end_time": "2027-01-02T12:00", "location": "主楼学术报告厅", "action_required": "请假需提前向辅导员说明"}`
+  - 差异：start_time: '2027-01-02T11:00' ≠ '2027-01-01T11:00'；end_time: '2027-01-02T12:00' ≠ '2027-01-01T12:00'
 
 - **test-00006** `standard` 基准时间 2027-05-07T09:39 周五
   - 通知：实验室安全检查将在礼拜日中午十二点进行。希望大家周末愉快。
   - 真值：`{"is_event": true, "title": "实验室安全检查", "event_type": "other", "start_time": "2027-05-09T12:00", "end_time": null, "location": null, "action_required": null}`
-  - 模型输出：`{"is_event": true, "title": "实验室安全检查", "event_type": "activity", "start_time": "2027-05-07T12:00", "end_time": null, "location": null, "action_required": null}`
-  - 差异：event_type: 'activity' ≠ 'other'；start_time: '2027-05-07T12:00' ≠ '2027-05-09T12:00'
+  - 模型输出：`{"is_event": true, "title": "实验室安全检查", "event_type": "activity", "start_time": "2027-05-09T12:00", "end_time": null, "location": null, "action_required": null}`
+  - 差异：event_type: 'activity' ≠ 'other'
 
 - **test-00007** `standard` 基准时间 2027-03-27T12:03 周六
   - 通知：@全体成员 档案材料核对将在下礼拜五下午3点到五点于学术交流中心A101进行，谢谢。
@@ -29,38 +35,26 @@
   - 模型输出：`{"is_event": true, "title": "社团招新", "event_type": "activity", "start_time": "2027-01-24T12:30", "end_time": null, "location": null, "action_required": null}`
   - 差异：start_time: '2027-01-24T12:30' ≠ '2027-01-23T12:30'
 
+- **test-00009** `standard` 基准时间 2027-04-02T22:53 周五
+  - 通知：操作系统实验考核定于下个星期四13:45-15:45在综合楼502进行。
+  - 真值：`{"is_event": true, "title": "操作系统实验考核", "event_type": "exam", "start_time": "2027-04-08T13:45", "end_time": "2027-04-08T15:45", "location": "综合楼502", "action_required": null}`
+  - 模型输出：`{"is_event": true, "title": "操作系统实验考核", "event_type": "exam", "start_time": "2027-04-09T13:45", "end_time": "2027-04-09T15:45", "location": "综合楼502", "action_required": null}`
+  - 差异：start_time: '2027-04-09T13:45' ≠ '2027-04-08T13:45'；end_time: '2027-04-09T15:45' ≠ '2027-04-08T15:45'
+
 - **test-00010** `standard` 基准时间 2027-02-22T16:13 周一
   - 通知：@全体成员 读书分享活动，后天下午2点，研究生楼602，请填写报名表。谢谢
   - 真值：`{"is_event": true, "title": "读书分享活动", "event_type": "activity", "start_time": "2027-02-24T14:00", "end_time": null, "location": "研究生楼602", "action_required": "填写报名表"}`
   - 模型输出：`{"is_event": true, "title": "读书分享活动", "event_type": "activity", "start_time": "2027-02-24T14:00", "end_time": null, "location": "研究生楼602", "action_required": "请填写报名表"}`
   - 差异：action_required: '请填写报名表' ≠ '填写报名表'
 
-- **test-00014** `standard` 基准时间 2027-01-05T17:22 周二
-  - 通知：通知：@全体成员 社团骨干会议，将于下礼拜二 早上9点在图书馆三楼报告厅举行，请签到后入场。
-  - 真值：`{"is_event": true, "title": "社团骨干会议", "event_type": "meeting", "start_time": "2027-01-12T09:00", "end_time": null, "location": "图书馆三楼报告厅", "action_required": "签到后入场"}`
-  - 模型输出：`{"is_event": true, "title": "社团骨干会议", "event_type": "meeting", "start_time": "2027-01-12T09:00", "end_time": null, "location": "图书馆三楼报告厅", "action_required": "请签到后入场"}`
-  - 差异：action_required: '请签到后入场' ≠ '签到后入场'
-
-- **test-00017** `standard` 基准时间 2027-02-01T20:19 周一
-  - 通知：大家好 @全体成员 趣味运动会 后天15:00 计算机学院一楼大厅 统一穿班服 🎉
-  - 真值：`{"is_event": true, "title": "趣味运动会", "event_type": "activity", "start_time": "2027-02-03T15:00", "end_time": null, "location": "计算机学院一楼大厅", "action_required": "统一穿班服"}`
-  - 模型输出：`{"is_event": true, "title": "趣味运动会", "event_type": "activity", "start_time": "2027-02-02T15:00", "end_time": null, "location": "计算机学院一楼大厅", "action_required": "统一穿班服"}`
-  - 差异：start_time: '2027-02-02T15:00' ≠ '2027-02-03T15:00'
-
-- **test-00018** `standard` 基准时间 2027-01-01T11:35 周五
-  - 通知：各位，本周五 晚八点，课题组组会，地点信息楼A座303。
-  - 真值：`{"is_event": true, "title": "课题组组会", "event_type": "meeting", "start_time": "2027-01-01T20:00", "end_time": null, "location": "信息楼A座303", "action_required": null}`
-  - 模型输出：`{"is_event": true, "title": "课题组组会", "event_type": "meeting", "start_time": "2027-01-01T20:00", "end_time": null, "location": "地点信息楼A座303", "action_required": null}`
-  - 差异：location: '地点信息楼A座303' ≠ '信息楼A座303'
+- **test-00015** `standard` 基准时间 2027-02-13T13:14 周六
+  - 通知：【提醒】下个星期日上午十一点半，实验室安全检查在行政楼410会议室进行。请假需提前向辅导员说明。
+  - 真值：`{"is_event": true, "title": "实验室安全检查", "event_type": "other", "start_time": "2027-02-21T11:30", "end_time": null, "location": "行政楼410会议室", "action_required": "请假需提前向辅导员说明"}`
+  - 模型输出：`{"is_event": true, "title": "实验室安全检查", "event_type": "activity", "start_time": "2027-02-20T11:30", "end_time": null, "location": "行政楼410会议室", "action_required": "请假需提前向辅导员说明"}`
+  - 差异：event_type: 'activity' ≠ 'other'；start_time: '2027-02-20T11:30' ≠ '2027-02-21T11:30'
 
 
-## test：微调后仍然出错（共 37 条，列出前 8 条）
-
-- **test-00001** `standard` 基准时间 2026-12-30T22:13 周三
-  - 通知：@全体成员 辩论赛半决赛将在后天11:00-12:00于主楼学术报告厅举行。请假需提前向辅导员说明。谢谢。
-  - 真值：`{"is_event": true, "title": "辩论赛半决赛", "event_type": "activity", "start_time": "2027-01-01T11:00", "end_time": "2027-01-01T12:00", "location": "主楼学术报告厅", "action_required": "请假需提前向辅导员说明"}`
-  - 模型输出：`{"is_event": true, "title": "辩论赛半决赛", "event_type": "activity", "start_time": "2027-01-02T11:00", "end_time": "2027-01-02T12:00", "location": "主楼学术报告厅", "action_required": "请假需提前向辅导员说明"}`
-  - 差异：start_time: '2027-01-02T11:00' ≠ '2027-01-01T11:00'；end_time: '2027-01-02T12:00' ≠ '2027-01-01T12:00'
+## test：微调后仍然出错（共 10 条，列出前 8 条）
 
 - **test-00003** `standard` 基准时间 2027-01-06T10:38 周三
   - 通知：通知：班会 2月2号 上午九点 研究生楼602 @全体成员
@@ -68,91 +62,107 @@
   - 模型输出：`{"is_event": true, "title": "班会", "event_type": "meeting", "start_time": "2027-02-02T09:00", "end_time": null, "location": "研究生楼602", "action_required": "全体成员"}`
   - 差异：action_required: '全体成员' ≠ None
 
-- **test-00009** `standard` 基准时间 2027-04-02T22:53 周五
-  - 通知：操作系统实验考核定于下个星期四13:45-15:45在综合楼502进行。
-  - 真值：`{"is_event": true, "title": "操作系统实验考核", "event_type": "exam", "start_time": "2027-04-08T13:45", "end_time": "2027-04-08T15:45", "location": "综合楼502", "action_required": null}`
-  - 模型输出：`{"is_event": true, "title": "操作系统实验考核", "event_type": "exam", "start_time": "2027-04-09T13:45", "end_time": "2027-04-09T15:45", "location": "综合楼502", "action_required": null}`
-  - 差异：start_time: '2027-04-09T13:45' ≠ '2027-04-08T13:45'；end_time: '2027-04-09T15:45' ≠ '2027-04-08T15:45'
+- **test-00022** `standard` 基准时间 2026-11-14T20:12 周六
+  - 通知：大家好，概率论期末考试安排在后天 晚上六点到七点30分，地点：主楼学术报告厅，带好身份证和学生证。
+  - 真值：`{"is_event": true, "title": "概率论期末考试", "event_type": "exam", "start_time": "2026-11-16T18:00", "end_time": "2026-11-16T19:30", "location": "主楼学术报告厅", "action_required": "带好身份证和学生证"}`
+  - 模型输出：`{"is_event": true, "title": "概率论期末考试", "event_type": "exam", "start_time": "2026-11-18T18:00", "end_time": "2026-11-18T19:30", "location": "主楼学术报告厅", "action_required": "带好身份证和学生证"}`
+  - 差异：start_time: '2026-11-18T18:00' ≠ '2026-11-16T18:00'；end_time: '2026-11-18T19:30' ≠ '2026-11-16T19:30'
 
-- **test-00012** `standard` 基准时间 2027-06-11T19:04 周五
-  - 通知：同学们，下星期四 下午两点半将举办一场校友分享会，预计时长一小时。活动期间请务必带上学生证，以便核验身份。谢谢。
-  - 真值：`{"is_event": true, "title": "校友分享会", "event_type": "lecture", "start_time": "2027-06-17T14:30", "end_time": "2027-06-17T15:30", "location": null, "action_required": "带上学生证"}`
-  - 模型输出：`{"is_event": true, "title": "校友分享会", "event_type": "lecture", "start_time": "2027-06-18T14:30", "end_time": "2027-06-18T15:30", "location": null, "action_required": "带上学生证"}`
-  - 差异：start_time: '2027-06-18T14:30' ≠ '2027-06-17T14:30'；end_time: '2027-06-18T15:30' ≠ '2027-06-17T15:30'
+- **test-00062** `deadline_date_only` 基准时间 2026-09-29T18:15 周二
+  - 通知：通知：各位同学请尽快提交助学金申请表，截止日期为下星期天截止。请各位按要求完成签字后扫描上传，并发送至群里。
+  - 真值：`{"is_event": true, "title": "助学金申请表", "event_type": "deadline", "start_time": null, "end_time": "2026-10-11", "location": null, "action_required": "签字后扫描上传"}`
+  - 模型输出：`{"is_event": true, "title": "助学金申请表", "event_type": "deadline", "start_time": null, "end_time": "2026-10-11", "location": null, "action_required": "完成签字后扫描上传"}`
+  - 差异：action_required: '完成签字后扫描上传' ≠ '签字后扫描上传'
 
-- **test-00015** `standard` 基准时间 2027-02-13T13:14 周六
-  - 通知：【提醒】下个星期日上午十一点半，实验室安全检查在行政楼410会议室进行。请假需提前向辅导员说明。
-  - 真值：`{"is_event": true, "title": "实验室安全检查", "event_type": "other", "start_time": "2027-02-21T11:30", "end_time": null, "location": "行政楼410会议室", "action_required": "请假需提前向辅导员说明"}`
-  - 模型输出：`{"is_event": true, "title": "实验室安全检查", "event_type": "other", "start_time": "2027-02-20T11:30", "end_time": null, "location": "行政楼410会议室", "action_required": "请假需提前向辅导员说明"}`
-  - 差异：start_time: '2027-02-20T11:30' ≠ '2027-02-21T11:30'
+- **test-00067** `deadline_date_only` 基准时间 2027-05-23T19:35 周日
+  - 通知：大家好，提醒大家一下课程论文的提交安排，论文将在星期一截止，请各位同学把完成的论文交给学委，由学委统一收齐。
+  - 真值：`{"is_event": true, "title": "课程论文", "event_type": "deadline", "start_time": null, "end_time": "2027-05-24", "location": null, "action_required": "由学委统一收齐"}`
+  - 模型输出：`{"is_event": true, "title": "课程论文", "event_type": "deadline", "start_time": null, "end_time": "2027-05-24", "location": null, "action_required": "交给学委"}`
+  - 差异：action_required: '交给学委' ≠ '由学委统一收齐'
 
-- **test-00023** `standard` 基准时间 2026-09-08T09:20 周二
-  - 通知：【提醒】@全体成员 流感疫苗接种大后天12:00在综合楼502进行，请提前准备3分钟自我介绍😊
-  - 真值：`{"is_event": true, "title": "流感疫苗接种", "event_type": "other", "start_time": "2026-09-11T12:00", "end_time": null, "location": "综合楼502", "action_required": "提前准备3分钟自我介绍"}`
-  - 模型输出：`{"is_event": true, "title": "流感疫苗接种", "event_type": "other", "start_time": "2026-09-10T12:00", "end_time": null, "location": "综合楼502", "action_required": "提前准备3分钟自我介绍"}`
-  - 差异：start_time: '2026-09-10T12:00' ≠ '2026-09-11T12:00'
+- **test-00071** `deadline` 基准时间 2026-10-09T18:15 周五
+  - 通知：课程论文的截止时间是下个星期天 晚上九点前，大家需要把纸质版交给班长处。目前还没有提交的同学请尽快处理好相关内容。
+  - 真值：`{"is_event": true, "title": "课程论文", "event_type": "deadline", "start_time": null, "end_time": "2026-10-18T21:00", "location": "班长处", "action_required": null}`
+  - 模型输出：`{"is_event": true, "title": "课程论文", "event_type": "deadline", "start_time": null, "end_time": "2026-10-18T21:00", "location": "班长处", "action_required": "提交纸质版"}`
+  - 差异：action_required: '提交纸质版' ≠ None
 
-- **test-00028** `standard` 基准时间 2026-11-30T18:55 周一
-  - 通知：各位，本周六晚上6点到7点在综合楼502开课题组组会。🌟
-  - 真值：`{"is_event": true, "title": "课题组组会", "event_type": "meeting", "start_time": "2026-12-05T18:00", "end_time": "2026-12-05T19:00", "location": "综合楼502", "action_required": null}`
-  - 模型输出：`{"is_event": true, "title": "课题组组会", "event_type": "meeting", "start_time": "2026-12-04T18:00", "end_time": "2026-12-04T19:00", "location": "综合楼502", "action_required": null}`
-  - 差异：start_time: '2026-12-04T18:00' ≠ '2026-12-05T18:00'；end_time: '2026-12-04T19:00' ≠ '2026-12-05T19:00'
+- **test-00087** `cross_week` 基准时间 2027-04-25T20:22 周日
+  - 通知：各位，本组班会安排在礼拜六下午一点半，地点是逸夫楼报告厅，请提前扫码报名。谢谢。
+  - 真值：`{"is_event": true, "title": "班会", "event_type": "meeting", "start_time": "2027-05-01T13:30", "end_time": null, "location": "逸夫楼报告厅", "action_required": "提前扫码报名"}`
+  - 模型输出：`{"is_event": true, "title": "组班会", "event_type": "meeting", "start_time": "2027-05-01T13:30", "end_time": null, "location": "逸夫楼报告厅", "action_required": "提前扫码报名"}`
+  - 差异：title: '组班会' ≠ '班会'
 
-- **test-00033** `standard` 基准时间 2026-12-11T19:10 周五
-  - 通知：同学们，计算机学院一楼大厅将举办趣味运动会，时间为后天下午一点。期待大家参与，谢谢。
-  - 真值：`{"is_event": true, "title": "趣味运动会", "event_type": "activity", "start_time": "2026-12-13T13:00", "end_time": null, "location": "计算机学院一楼大厅", "action_required": null}`
-  - 模型输出：`{"is_event": true, "title": "趣味运动会", "event_type": "activity", "start_time": "2026-12-14T13:00", "end_time": null, "location": "计算机学院一楼大厅", "action_required": null}`
-  - 差异：start_time: '2026-12-14T13:00' ≠ '2026-12-13T13:00'
+- **test-00090** `change_location` 基准时间 2026-12-19T07:04 周六
+  - 通知：@全体成员 考研经验交流会 1.27 晚上8点 地点由教三楼201 改为 学术交流中心A101
+  - 真值：`{"is_event": true, "title": "考研经验交流会", "event_type": "lecture", "start_time": "2027-01-27T20:00", "end_time": null, "location": "学术交流中心A101", "action_required": null}`
+  - 模型输出：`{"is_event": true, "title": "考研经验交流会", "event_type": "lecture", "start_time": "2026-12-27T20:00", "end_time": null, "location": "学术交流中心A101", "action_required": null}`
+  - 差异：start_time: '2026-12-27T20:00' ≠ '2027-01-27T20:00'
+
+- **test-00096** `cross_year` 基准时间 2026-12-25T08:32 周五
+  - 通知：听说昨晚那部科幻片票房大热，你们看了吗。课题组辩论赛半决赛定在1月19日礼拜二下午1点至两点，地点教一楼305。谢谢
+  - 真值：`{"is_event": true, "title": "辩论赛半决赛", "event_type": "activity", "start_time": "2027-01-19T13:00", "end_time": "2027-01-19T14:00", "location": "教一楼305", "action_required": null}`
+  - 模型输出：`{"is_event": true, "title": "课题组辩论赛半决赛", "event_type": "activity", "start_time": "2027-01-19T13:00", "end_time": "2027-01-19T14:00", "location": "教一楼305", "action_required": null}`
+  - 差异：title: '课题组辩论赛半决赛' ≠ '辩论赛半决赛'
 
 
-## test_real：修复前后对照（Base 3-shot → Fine-tuned）（共 5 条，列出前 5 条）
+## test_real：修复前后对照（Base 3-shot → Fine-tuned）（共 6 条，列出前 6 条）
 
-- **real-011** `lecture` 基准时间 2026-11-13T10:34 周五
-  - 通知：港新读研某校区学长学姐案例专属分享会将于本周五（今天下午 ）18:30–20:30 举办，面向某书院、软件、软国同学，解读港新 IT 名校申请与升学规划，公益免费，含一对一指导，线下专场，扫码报名。
-  - 真值：`{"is_event": true, "title": "港新读研某校区学长学姐案例专属分享会", "event_type": "lecture", "start_time": "2026-11-13T18:30", "end_time": "2026-11-13T20:30", "location": null, "action_required": "扫码报名"}`
-  - 模型输出：`{"is_event": true, "title": "港新读研某校区学长学姐案例专属分享会", "event_type": "lecture", "start_time": "2026-11-13T18:30", "end_time": "2026-11-13T20:30", "location": "线下专场", "action_required": "扫码报名"}`
-  - 差异：location: '线下专场' ≠ None
+- **real-005** `lecture` 基准时间 2026-10-18T09:21 周日
+  - 通知：SAP VT/STAR招聘宣讲
+宣讲时间：2026年10月21日 13：00-15：00
+地点：信息楼三楼计算机广场报告厅
+招聘岗位：业务顾问实习岗，数字化客户互动经理实习岗，技术服务经理实习岗                                  
+职位数：20
+  - 真值：`{"is_event": true, "title": "SAP VT/STAR招聘宣讲", "event_type": "lecture", "start_time": "2026-10-21T13:00", "end_time": "2026-10-21T15:00", "location": "信息楼三楼计算机广场报告厅", "action_required": null}`
+  - 模型输出：`{"is_event": true, "title": "SAP VT/STAR招聘宣讲", "event_type": "activity", "start_time": "2026-10-21T13:00", "end_time": "2026-10-21T15:00", "location": "信息楼三楼计算机广场报告厅", "action_required": null}`
+  - 差异：event_type: 'activity' ≠ 'lecture'
+
+- **real-016** `negative` 基准时间 2026-07-07T10:05 周二
+  - 通知：2025年12月份大学英语四六级证书已下发，请每班班长尽快到信息楼313签字领取。
+  - 真值：`{"is_event": false, "title": null, "event_type": null, "start_time": null, "end_time": null, "location": null, "action_required": null}`
+  - 模型输出：`{"is_event": true, "title": "大学英语四六级证书领取", "event_type": "activity", "start_time": "2025-12-01T00:00", "end_time": null, "location": "信息楼313", "action_required": "每班班长尽快到信息楼313签字领取"}`
+  - 差异：is_event: True ≠ False；title: '大学英语四六级证书领取' ≠ None；event_type: 'activity' ≠ None；start_time: '2025-12-01T00:00' ≠ None；location: '信息楼313' ≠ None；action_required: '每班班长尽快到信息楼313签字领取' ≠ None
 
 - **real-021** `negative` 基准时间 2026-12-10T15:02 周四
   - 通知：内使用自行车的全体师生、服务保障人员：请在 校园APP搜索 “非机动车管理”，点击对应图标进入系统办理登记；服务保障人员需先联系所属二级单位负责老师提交申请。 登记提交后，请前往某校区保卫办办公室，审核通过即可领取自行车专属二维码。
   - 真值：`{"is_event": false, "title": null, "event_type": null, "start_time": null, "end_time": null, "location": null, "action_required": null}`
-  - 模型输出：`{"is_event": true, "title": "非机动车管理", "event_type": "activity", "start_time": "2026-12-10T15:02", "end_time": null, "location": "校园APP搜索“非机动车管理”，点击对应图标进入系统办理登记；服务保障人员需先联系所属二级单位负责老师提交申请。登记提交后，请前往某校区保卫办办公室，审核通过即可领取自行车专属二维码。", "action_required": "请在校园APP搜索“非机动车管理”，点击对应图标进入系统办理登记；服务保障人员需先联系所属二级单位负责老师提交申`
-  - 差异：is_event: True ≠ False；title: '非机动车管理' ≠ None；event_type: 'activity' ≠ None；start_time: '2026-12-10T15:02' ≠ None；location: '校园APP搜索“非机动车管理”，点击对应图标进入系统办理登记；服务保障人员需先联系所属二级单位负责老师提交申请。登记提交后，请前往某校区保卫办办公室，审核通过即可领取自行车专属二维码。' ≠ None；action_required: '请在校园APP搜索“非机动车管理”，点击对应图标进入系统办理登记；服务保障人员需先联系所属二级单位负责老师提交申请。登记提交后，请前往某校区保卫办办公室，审核通过即可领取自行车专属二维码。' ≠ None
+  - 模型输出：`{"is_event": true, "title": "非机动车管理", "event_type": "activity", "start_time": "2026-12-10T00:00", "end_time": null, "location": "校园APP搜索“非机动车管理”，点击对应图标进入系统办理登记；服务保障人员需先联系所属二级单位负责老师提交申请。登记提交后，请前往某校区保卫办办公室，审核通过即可领取自行车专属二维码。", "action_required": "请在校园APP搜索“非机动车管理”，点击对应图标进入系统办理登记；服务保障人员需先联系所属二级单位负责老师提交申`
+  - 差异：is_event: True ≠ False；title: '非机动车管理' ≠ None；event_type: 'activity' ≠ None；start_time: '2026-12-10T00:00' ≠ None；location: '校园APP搜索“非机动车管理”，点击对应图标进入系统办理登记；服务保障人员需先联系所属二级单位负责老师提交申请。登记提交后，请前往某校区保卫办办公室，审核通过即可领取自行车专属二维码。' ≠ None；action_required: '请在校园APP搜索“非机动车管理”，点击对应图标进入系统办理登记；服务保障人员需先联系所属二级单位负责老师提交申请。登记提交后，请前往某校区保卫办办公室，审核通过即可领取自行车专属二维码。' ≠ None
 
 - **real-022** `negative` 基准时间 2026-12-08T10:54 周二
   - 通知：请大家通过校园门户或校园APP消息中心的待办事项完成辅导员年度评价。每个人都需要完成
   - 真值：`{"is_event": false, "title": null, "event_type": null, "start_time": null, "end_time": null, "location": null, "action_required": null}`
-  - 模型输出：`{"is_event": true, "title": "辅导员年度评价", "event_type": "other", "start_time": "2026-12-08T10:54", "end_time": null, "location": null, "action_required": "通过校园门户或校园APP消息中心的待办事项完成"}`
-  - 差异：is_event: True ≠ False；title: '辅导员年度评价' ≠ None；event_type: 'other' ≠ None；start_time: '2026-12-08T10:54' ≠ None；action_required: '通过校园门户或校园APP消息中心的待办事项完成' ≠ None
-
-- **real-023** `negative` 基准时间 2026-12-04T11:01 周五
-  - 通知：本学期的考试周课程，由教学运行保障中心排考，已完成排考并发布，大家可在综合教学管理系统中查询
-  - 真值：`{"is_event": false, "title": null, "event_type": null, "start_time": null, "end_time": null, "location": null, "action_required": null}`
-  - 模型输出：`{"is_event": true, "title": "考试周课程", "event_type": "exam", "start_time": null, "end_time": null, "location": null, "action_required": null}`
-  - 差异：is_event: True ≠ False；title: '考试周课程' ≠ None；event_type: 'exam' ≠ None
+  - 模型输出：`{"is_event": true, "title": "辅导员年度评价", "event_type": "other", "start_time": null, "end_time": null, "location": null, "action_required": "通过校园门户或校园APP消息中心的待办事项完成"}`
+  - 差异：is_event: True ≠ False；title: '辅导员年度评价' ≠ None；event_type: 'other' ≠ None；action_required: '通过校园门户或校园APP消息中心的待办事项完成' ≠ None
 
 - **real-029** `lecture` 基准时间 2026-09-09T22:59 周三
   - 通知：【职点迷津】校友返校·职场与求职经验交流答疑会改为9月10日（周四）下午14:00 生活区七舍多功能厅
   - 真值：`{"is_event": true, "title": "校友返校·职场与求职经验交流答疑会", "event_type": "lecture", "start_time": "2026-09-10T14:00", "end_time": null, "location": "生活区七舍多功能厅", "action_required": null}`
-  - 模型输出：`{"is_event": true, "title": "校友返校·职场与求职经验交流答疑会", "event_type": "meeting", "start_time": "2026-09-10T14:00", "end_time": null, "location": "生活区七舍多功能厅", "action_required": null}`
-  - 差异：event_type: 'meeting' ≠ 'lecture'
+  - 模型输出：`{"is_event": true, "title": "职点迷津", "event_type": "activity", "start_time": "2026-09-10T14:00", "end_time": null, "location": "生活区七舍多功能厅", "action_required": null}`
+  - 差异：title: '职点迷津' ≠ '校友返校·职场与求职经验交流答疑会'；event_type: 'activity' ≠ 'lecture'
+
+- **real-030** `negative` 基准时间 2026-12-03T14:01 周四
+  - 通知：所有同学，两个班的所有同学，明天没有课。最后 1 次课程为答疑，考试前会统一告知大家16次课的时间。
+  - 真值：`{"is_event": false, "title": null, "event_type": null, "start_time": null, "end_time": null, "location": null, "action_required": null}`
+  - 模型输出：`{"is_event": true, "title": "无课", "event_type": "other", "start_time": "2026-12-04T00:00", "end_time": "2026-12-04T23:59", "location": null, "action_required": null}`
+  - 差异：is_event: True ≠ False；title: '无课' ≠ None；event_type: 'other' ≠ None；start_time: '2026-12-04T00:00' ≠ None；end_time: '2026-12-04T23:59' ≠ None
 
 
-## test_real：微调后仍然出错（共 16 条，列出前 8 条）
+## test_real：微调后仍然出错（共 17 条，列出前 8 条）
 
 - **real-001** `activity` 基准时间 2026-12-15T15:24 周二
   - 通知：第六次日本体验LAB将于12月20日（周日）下午举行～  欢迎感兴趣的同学扫码加群参加！
   - 真值：`{"is_event": true, "title": "第六次日本体验LAB", "event_type": "activity", "start_time": "2026-12-20", "end_time": null, "location": null, "action_required": "扫码加群"}`
-  - 模型输出：`{"is_event": true, "title": "第六次日本体验LAB", "event_type": "lecture", "start_time": "2026-12-20T14:00", "end_time": null, "location": null, "action_required": "扫码加群参加"}`
-  - 差异：event_type: 'lecture' ≠ 'activity'；start_time: '2026-12-20T14:00' ≠ '2026-12-20'；action_required: '扫码加群参加' ≠ '扫码加群'
+  - 模型输出：`{"is_event": true, "title": "第六次日本体验LAB", "event_type": "lecture", "start_time": "2026-12-20", "end_time": null, "location": null, "action_required": "扫码加群"}`
+  - 差异：event_type: 'lecture' ≠ 'activity'
 
 - **real-002** `meeting` 基准时间 2026-12-07T12:11 周一
   - 通知：各位同学好，学校将于12月8日下午在学生文化中心剧场召开表彰大会暨“奋斗者的足迹”讲演会,乘车安排如下:
 前往本部：13:30在6舍门前集合登车
 返回校区：17:00在文化中心下车点登车返回至6舍；
   - 真值：`{"is_event": true, "title": "表彰大会暨“奋斗者的足迹”讲演会", "event_type": "meeting", "start_time": "2026-12-08", "end_time": null, "location": "学生文化中心剧场", "action_required": "13:30在6舍门前集合登车"}`
-  - 模型输出：`{"is_event": true, "title": "表彰大会暨“奋斗者的足迹”讲演会", "event_type": "lecture", "start_time": "2026-12-08T13:30", "end_time": null, "location": "学生文化中心剧场", "action_required": "乘车安排：13:30在6舍门前集合登车"}`
-  - 差异：event_type: 'lecture' ≠ 'meeting'；start_time: '2026-12-08T13:30' ≠ '2026-12-08'；action_required: '乘车安排：13:30在6舍门前集合登车' ≠ '13:30在6舍门前集合登车'
+  - 模型输出：`{"is_event": true, "title": "表彰大会暨“奋斗者的足迹”讲演会", "event_type": "lecture", "start_time": "2026-12-08T13:30", "end_time": "2026-12-08T17:00", "location": "学生文化中心剧场", "action_required": "乘车安排"}`
+  - 差异：event_type: 'lecture' ≠ 'meeting'；start_time: '2026-12-08T13:30' ≠ '2026-12-08'；end_time: '2026-12-08T17:00' ≠ None；action_required: '乘车安排' ≠ '13:30在6舍门前集合登车'
 
 - **real-003** `lecture` 基准时间 2026-10-23T15:30 周五
   - 通知：@全体成员 讲座通知：徐老师主讲的《高级人工智能及编译技术》课程与华为鸿蒙合作深度融合，10月24日（本周六）下午14：00-16：00在教学楼B-202邀请华为鸿蒙专家来学院做关于《蜂群智能体技术演进与开源实践》的讲座，现场还有两轮抽奖活动，欢迎感兴趣的同学到场学习交流。
@@ -177,8 +187,8 @@
 - **real-007** `deadline` 基准时间 2026-09-21T16:34 周一
   - 通知：还未完成本学期学籍注册的同学，请务必9月24日（本周四）12点前到信息楼303门口完成线下注册，带好学生证需自助盖章并登记信息。
   - 真值：`{"is_event": true, "title": "本学期学籍注册", "event_type": "deadline", "start_time": null, "end_time": "2026-09-24T12:00", "location": "信息楼303门口", "action_required": "带好学生证"}`
-  - 模型输出：`{"is_event": true, "title": "学籍注册", "event_type": "other", "start_time": "2026-09-24T12:00", "end_time": null, "location": "信息楼303门口", "action_required": "带好学生证需自助盖章并登记信息"}`
-  - 差异：title: '学籍注册' ≠ '本学期学籍注册'；event_type: 'other' ≠ 'deadline'；start_time: '2026-09-24T12:00' ≠ None；end_time: None ≠ '2026-09-24T12:00'；action_required: '带好学生证需自助盖章并登记信息' ≠ '带好学生证'
+  - 模型输出：`{"is_event": true, "title": "学籍注册", "event_type": "deadline", "start_time": null, "end_time": "2026-09-24T12:00", "location": "信息楼303门口", "action_required": "带好学生证需自助盖章并登记信息"}`
+  - 差异：title: '学籍注册' ≠ '本学期学籍注册'；action_required: '带好学生证需自助盖章并登记信息' ≠ '带好学生证'
 
 - **real-008** `lecture` 基准时间 2026-09-09T16:44 周三
   - 通知：【职点迷津】校友返校·职场与求职经验交流答疑会
@@ -210,22 +220,11 @@
 【报名链接】：https://example.com/signup 
 注意：该活动具体集合时间会在群内通知
   - 真值：`{"is_event": true, "title": "考研加油包物资搬运", "event_type": "activity", "start_time": "2026-12-15T18:00", "end_time": "2026-12-15T19:00", "location": "信息楼二楼大厅", "action_required": "通过报名链接报名"}`
-  - 模型输出：`{"is_event": true, "title": "物资搬运", "event_type": "activity", "start_time": "2026-12-15T18:00", "end_time": "2026-12-15T19:00", "location": "信息楼二楼大厅", "action_required": null}`
-  - 差异：title: '物资搬运' ≠ '考研加油包物资搬运'；action_required: None ≠ '通过报名链接报名'
+  - 模型输出：`{"is_event": true, "title": "物资搬运", "event_type": "activity", "start_time": "2026-12-15T18:00", "end_time": "2026-12-15T19:00", "location": "信息楼二楼大厅", "action_required": "20人"}`
+  - 差异：title: '物资搬运' ≠ '考研加油包物资搬运'；action_required: '20人' ≠ '通过报名链接报名'
 
-- **real-012** `meeting` 基准时间 2026-07-23T15:33 周四
-  - 通知：某同学 邀请您参加腾讯会议
-会议主题：某同学预定的会议
-会议时间：2026/07/23 18:00-18:30 (GMT+08:00) 中国标准时间 - 北京
-点击链接入会，或添加至会议列表：
-https://meeting.tencent.com/dm/XXXXXXXX
-#腾讯会议：123-456-789
-手机一键拨号入会
-+86 XXXXXXXXXXX (中国大陆)
-根据您的位置拨号
-+86 XXXXXXXXXXX(中国大陆)
-复制该信息，打开手机腾讯会议即可参与
-@全体成员 今晚六点开一个级队会，预计不超过十五分钟，各位同学按时参会
-  - 真值：`{"is_event": true, "title": "级队会", "event_type": "meeting", "start_time": "2026-07-23T18:00", "end_time": "2026-07-23T18:30", "location": "腾讯会议：123-456-789", "action_required": "按时参会"}`
-  - 模型输出：`{"is_event": true, "title": "级队会", "event_type": "meeting", "start_time": "2026-07-23T18:00", "end_time": "2026-07-23T18:15", "location": "腾讯会议", "action_required": "按时参会"}`
-  - 差异：end_time: '2026-07-23T18:15' ≠ '2026-07-23T18:30'；location: '腾讯会议' ≠ '腾讯会议：123-456-789'
+- **real-011** `lecture` 基准时间 2026-11-13T10:34 周五
+  - 通知：港新读研某校区学长学姐案例专属分享会将于本周五（今天下午 ）18:30–20:30 举办，面向某书院、软件、软国同学，解读港新 IT 名校申请与升学规划，公益免费，含一对一指导，线下专场，扫码报名。
+  - 真值：`{"is_event": true, "title": "港新读研某校区学长学姐案例专属分享会", "event_type": "lecture", "start_time": "2026-11-13T18:30", "end_time": "2026-11-13T20:30", "location": null, "action_required": "扫码报名"}`
+  - 模型输出：`{"is_event": true, "title": "专属分享会", "event_type": "lecture", "start_time": "2026-11-13T18:30", "end_time": "2026-11-13T20:30", "location": null, "action_required": "扫码报名"}`
+  - 差异：title: '专属分享会' ≠ '港新读研某校区学长学姐案例专属分享会'

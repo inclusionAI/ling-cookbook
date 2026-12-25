@@ -24,8 +24,12 @@ SYS_PROMPT = """你是日程信息抽取助手。根据基准时间和通知文�
 # run3 起在输入里附一张“本周 + 下周”的日期对照表，把“周X → 几号”从心算变成查表。
 # run2 分析：LoRA 剩余错误几乎全是相对日期差 ±1 / ±7 天（reference_time 里已经有星期几，错在推算）。
 # 日历由 reference_time 确定性生成，实际应用里程序同样能算出来，不引入额外信息。
-# USE_CALENDAR=False 可完全复现 run2 的输入（eval/run_inference.py --no-calendar）。
-USE_CALENDAR = True
+# CALENDAR_STYLE 决定日历行的写法，必须和 adapter 训练时一致：
+#   none  = 不附日历（run2）
+#   grid  = “本周 一09-01 二09-02(今天) …；下周 …”（run3，v1.0 adapter）
+#   table = 每天一行“说法=完整日期”，如“本周三/周三/明天=2025-09-03”（run4，v1.1 adapter，默认）
+CALENDAR_STYLES = ("none", "grid", "table")
+CALENDAR_STYLE = "table"
 _WD = "一二三四五六日"
 
 
@@ -43,9 +47,36 @@ def build_calendar(reference_time: str) -> str:
     return f"本周 {weeks[0]}；下周 {weeks[1]}"
 
 
+def build_date_table(reference_time: str) -> str:
+    """本周 + 下周共 14 行，每行“说法/说法=YYYY-MM-DD”，规则与 SYS_PROMPT 第 4 条一致。
+
+    run3 的验证集错误多是取到相邻一格，或把“大后天”“这周六”对错行。这里让说法直接对应日期：
+    单说“周X”只挂在当天或之后最近的那一行；日期写完整年份，模型照抄即可。
+    """
+    from datetime import date, timedelta
+    ref = date.fromisoformat(reference_time[:10])
+    monday = ref - timedelta(days=ref.weekday())
+    near = {0: "今天", 1: "明天", 2: "后天", 3: "大后天"}
+    lines = []
+    for i in range(14):
+        d = monday + timedelta(days=i)
+        delta = (d - ref).days
+        names = [("本周" if i < 7 else "下周") + _WD[i % 7]]
+        if 0 <= delta < 7:
+            names.append("周" + _WD[i % 7])
+        if delta in near:
+            names.append(near[delta])
+        lines.append("/".join(names) + "=" + d.isoformat())
+    return "\n".join(lines)
+
+
 def build_user_text(reference_time: str, notice_text: str, calendar=None) -> str:
-    use = USE_CALENDAR if calendar is None else calendar
-    cal = f"calendar: {build_calendar(reference_time)}\n" if use else ""
+    """calendar 取 CALENDAR_STYLES 之一；None 表示用模块默认值 CALENDAR_STYLE。"""
+    style = CALENDAR_STYLE if calendar is None else calendar
+    if style not in CALENDAR_STYLES:
+        raise ValueError(f"unknown calendar style: {style!r}")
+    cal = {"none": lambda: "", "grid": lambda: f"calendar: {build_calendar(reference_time)}\n",
+           "table": lambda: f"calendar:\n{build_date_table(reference_time)}\n"}[style]()
     return f"reference_time: {reference_time}\n{cal}notice_text: {notice_text}"
 
 

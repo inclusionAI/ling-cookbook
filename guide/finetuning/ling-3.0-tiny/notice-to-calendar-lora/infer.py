@@ -102,8 +102,13 @@ def main():
     ap.add_argument("--reference-time", default=None,
                     help="基准时间 YYYY-MM-DDTHH:MM（通知发送时间），默认取当前北京时间")
     ap.add_argument("--merge", action="store_true", help="把 LoRA 合并进底座再推理")
+    ap.add_argument("--calendar", choices=["none", "grid", "table"], default=None,
+                    help="日历行写法，须与 adapter 训练时一致；默认取 common.CALENDAR_STYLE")
     ap.add_argument("--print-prompt", action="store_true", help="只打印用户输入，不加载模型")
     args = ap.parse_args()
+    if args.calendar:
+        import common
+        common.CALENDAR_STYLE = args.calendar
 
     cases = [(args.reference_time or now_shanghai(), args.notice)] if args.notice else DEMOS
     if args.print_prompt:

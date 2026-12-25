@@ -5,23 +5,23 @@
         "n": 150,
         "json_valid_rate": 1.0,
         "json_valid_rate_loose": 1.0,
-        "event_accuracy": 0.98,
-        "event_precision": 0.9769,
+        "event_accuracy": 0.9867,
+        "event_precision": 0.9845,
         "event_recall": 1.0,
-        "event_f1": 0.9883,
-        "negative_rejection_rate": 0.8696,
-        "time_start_em": 0.4409,
-        "time_end_em": 0.2598,
-        "time_both_em": 0.2047,
-        "no_hallucination_rate": 0.5222,
+        "event_f1": 0.9922,
+        "negative_rejection_rate": 0.913,
+        "time_start_em": 0.6299,
+        "time_end_em": 0.3465,
+        "time_both_em": 0.2913,
+        "no_hallucination_rate": 0.5611,
         "no_hallucination_by_field": {
-          "start_time": 0.3667,
-          "end_time": 0.037,
+          "start_time": 0.5,
+          "end_time": 0.0741,
           "location": 1.0,
-          "action_required": 0.7619
+          "action_required": 0.7778
         },
-        "overall_field_score": 0.7649,
-        "exact_match_rate": 0.18,
+        "overall_field_score": 0.8068,
+        "exact_match_rate": 0.2467,
         "missing_predictions": 0,
         "by_category": {
           "standard": {
@@ -33,18 +33,18 @@
             "event_recall": 1.0,
             "event_f1": 1.0,
             "negative_rejection_rate": null,
-            "time_start_em": 0.5333,
-            "time_end_em": 0.2444,
-            "time_both_em": 0.2222,
-            "no_hallucination_rate": 0.5294,
+            "time_start_em": 0.7333,
+            "time_end_em": 0.3333,
+            "time_both_em": 0.3333,
+            "no_hallucination_rate": 0.549,
             "no_hallucination_by_field": {
               "start_time": null,
-              "end_time": 0.0,
+              "end_time": 0.0417,
               "location": 1.0,
               "action_required": 1.0
             },
-            "overall_field_score": 0.7845,
-            "exact_match_rate": 0.1111
+            "overall_field_score": 0.822,
+            "exact_match_rate": 0.1778
           },
           "deadline": {
             "n": 30,
@@ -55,17 +55,17 @@
             "event_recall": 1.0,
             "event_f1": 1.0,
             "negative_rejection_rate": null,
-            "time_start_em": 0.3667,
-            "time_end_em": 0.3,
-            "time_both_em": 0.1333,
-            "no_hallucination_rate": 0.4921,
+            "time_start_em": 0.5,
+            "time_end_em": 0.4,
+            "time_both_em": 0.2,
+            "no_hallucination_rate": 0.5556,
             "no_hallucination_by_field": {
-              "start_time": 0.3667,
+              "start_time": 0.5,
               "end_time": null,
               "location": 1.0,
               "action_required": 0.1875
             },
-            "overall_field_score": 0.676,
+            "overall_field_score": 0.7092,
             "exact_match_rate": 0.0
           },
           "edge": {
@@ -77,28 +77,28 @@
             "event_recall": 1.0,
             "event_f1": 1.0,
             "negative_rejection_rate": null,
-            "time_start_em": 0.4038,
-            "time_end_em": 0.25,
-            "time_both_em": 0.2308,
-            "no_hallucination_rate": 0.5455,
+            "time_start_em": 0.6154,
+            "time_end_em": 0.3269,
+            "time_both_em": 0.3077,
+            "no_hallucination_rate": 0.5758,
             "no_hallucination_by_field": {
               "start_time": null,
-              "end_time": 0.0667,
+              "end_time": 0.1,
               "location": 1.0,
-              "action_required": 0.931
+              "action_required": 0.9655
             },
-            "overall_field_score": 0.7502,
-            "exact_match_rate": 0.0962
+            "overall_field_score": 0.7919,
+            "exact_match_rate": 0.1538
           },
           "negative": {
             "n": 23,
             "json_valid_rate": 1.0,
             "json_valid_rate_loose": 1.0,
-            "event_accuracy": 0.8696,
+            "event_accuracy": 0.913,
             "event_precision": 0.0,
             "event_recall": null,
             "event_f1": 0.0,
-            "negative_rejection_rate": 0.8696,
+            "negative_rejection_rate": 0.913,
             "time_start_em": null,
             "time_end_em": null,
             "time_both_em": null,
@@ -109,8 +109,8 @@
               "location": null,
               "action_required": null
             },
-            "overall_field_score": 0.8758,
-            "exact_match_rate": 0.7391
+            "overall_field_score": 0.9379,
+            "exact_match_rate": 0.913
           }
         }
       },
@@ -118,46 +118,46 @@
         "n": 26,
         "json_valid_rate": 1.0,
         "json_valid_rate_loose": 1.0,
-        "event_accuracy": 0.8077,
-        "event_precision": 0.8182,
-        "event_recall": 0.9474,
-        "event_f1": 0.8781,
-        "negative_rejection_rate": 0.4286,
-        "time_start_em": 0.6316,
+        "event_accuracy": 0.8846,
+        "event_precision": 0.8636,
+        "event_recall": 1.0,
+        "event_f1": 0.9268,
+        "negative_rejection_rate": 0.5714,
+        "time_start_em": 0.5789,
         "time_end_em": 0.4737,
         "time_both_em": 0.3158,
-        "no_hallucination_rate": 0.5926,
+        "no_hallucination_rate": 0.5556,
         "no_hallucination_by_field": {
-          "start_time": 0.3333,
+          "start_time": 0.0,
           "end_time": 0.1111,
           "location": 0.8333,
           "action_required": 1.0
         },
-        "overall_field_score": 0.6727,
-        "exact_match_rate": 0.1538,
+        "overall_field_score": 0.7244,
+        "exact_match_rate": 0.1923,
         "missing_predictions": 0,
         "by_category": {
           "real": {
             "n": 26,
             "json_valid_rate": 1.0,
             "json_valid_rate_loose": 1.0,
-            "event_accuracy": 0.8077,
-            "event_precision": 0.8182,
-            "event_recall": 0.9474,
-            "event_f1": 0.8781,
-            "negative_rejection_rate": 0.4286,
-            "time_start_em": 0.6316,
+            "event_accuracy": 0.8846,
+            "event_precision": 0.8636,
+            "event_recall": 1.0,
+            "event_f1": 0.9268,
+            "negative_rejection_rate": 0.5714,
+            "time_start_em": 0.5789,
             "time_end_em": 0.4737,
             "time_both_em": 0.3158,
-            "no_hallucination_rate": 0.5926,
+            "no_hallucination_rate": 0.5556,
             "no_hallucination_by_field": {
-              "start_time": 0.3333,
+              "start_time": 0.0,
               "end_time": 0.1111,
               "location": 0.8333,
               "action_required": 1.0
             },
-            "overall_field_score": 0.6727,
-            "exact_match_rate": 0.1538
+            "overall_field_score": 0.7244,
+            "exact_match_rate": 0.1923
           }
         }
       }
@@ -167,23 +167,23 @@
         "n": 150,
         "json_valid_rate": 1.0,
         "json_valid_rate_loose": 1.0,
-        "event_accuracy": 0.96,
-        "event_precision": 0.969,
-        "event_recall": 0.9843,
-        "event_f1": 0.9766,
+        "event_accuracy": 0.9667,
+        "event_precision": 0.9692,
+        "event_recall": 0.9921,
+        "event_f1": 0.9805,
         "negative_rejection_rate": 0.8261,
-        "time_start_em": 0.5984,
-        "time_end_em": 0.7008,
-        "time_both_em": 0.4961,
-        "no_hallucination_rate": 0.9111,
+        "time_start_em": 0.685,
+        "time_end_em": 0.7559,
+        "time_both_em": 0.5906,
+        "no_hallucination_rate": 0.8833,
         "no_hallucination_by_field": {
-          "start_time": 0.7667,
+          "start_time": 0.8,
           "end_time": 1.0,
-          "location": 1.0,
-          "action_required": 0.8571
+          "location": 0.9697,
+          "action_required": 0.7778
         },
-        "overall_field_score": 0.8444,
-        "exact_match_rate": 0.3933,
+        "overall_field_score": 0.8555,
+        "exact_match_rate": 0.4333,
         "missing_predictions": 0,
         "by_category": {
           "standard": {
@@ -195,18 +195,18 @@
             "event_recall": 1.0,
             "event_f1": 1.0,
             "negative_rejection_rate": null,
-            "time_start_em": 0.5778,
-            "time_end_em": 0.8222,
-            "time_both_em": 0.5778,
-            "no_hallucination_rate": 0.9804,
+            "time_start_em": 0.6889,
+            "time_end_em": 0.8667,
+            "time_both_em": 0.6667,
+            "no_hallucination_rate": 0.9608,
             "no_hallucination_by_field": {
               "start_time": null,
               "end_time": 1.0,
               "location": 1.0,
-              "action_required": 0.9444
+              "action_required": 0.8889
             },
-            "overall_field_score": 0.8768,
-            "exact_match_rate": 0.3556
+            "overall_field_score": 0.8962,
+            "exact_match_rate": 0.4444
           },
           "deadline": {
             "n": 30,
@@ -217,40 +217,40 @@
             "event_recall": 1.0,
             "event_f1": 1.0,
             "negative_rejection_rate": null,
-            "time_start_em": 0.7667,
-            "time_end_em": 0.3333,
-            "time_both_em": 0.3333,
-            "no_hallucination_rate": 0.8095,
+            "time_start_em": 0.8,
+            "time_end_em": 0.4333,
+            "time_both_em": 0.4333,
+            "no_hallucination_rate": 0.7937,
             "no_hallucination_by_field": {
-              "start_time": 0.7667,
+              "start_time": 0.8,
               "end_time": null,
               "location": 1.0,
-              "action_required": 0.6875
+              "action_required": 0.5625
             },
-            "overall_field_score": 0.779,
-            "exact_match_rate": 0.1333
+            "overall_field_score": 0.7865,
+            "exact_match_rate": 0.1667
           },
           "edge": {
             "n": 52,
             "json_valid_rate": 1.0,
             "json_valid_rate_loose": 1.0,
-            "event_accuracy": 0.9615,
+            "event_accuracy": 0.9808,
             "event_precision": 1.0,
-            "event_recall": 0.9615,
-            "event_f1": 0.9804,
+            "event_recall": 0.9808,
+            "event_f1": 0.9903,
             "negative_rejection_rate": null,
-            "time_start_em": 0.5192,
-            "time_end_em": 0.8077,
-            "time_both_em": 0.5192,
-            "no_hallucination_rate": 0.9545,
+            "time_start_em": 0.6154,
+            "time_end_em": 0.8462,
+            "time_both_em": 0.6154,
+            "no_hallucination_rate": 0.9091,
             "no_hallucination_by_field": {
               "start_time": null,
               "end_time": 1.0,
-              "location": 1.0,
-              "action_required": 0.8966
+              "location": 0.8571,
+              "action_required": 0.8276
             },
-            "overall_field_score": 0.8428,
-            "exact_match_rate": 0.4038
+            "overall_field_score": 0.8538,
+            "exact_match_rate": 0.4231
           },
           "negative": {
             "n": 23,
@@ -280,46 +280,46 @@
         "n": 26,
         "json_valid_rate": 1.0,
         "json_valid_rate_loose": 1.0,
-        "event_accuracy": 0.8846,
-        "event_precision": 0.8636,
+        "event_accuracy": 0.8462,
+        "event_precision": 0.8261,
         "event_recall": 1.0,
-        "event_f1": 0.9268,
-        "negative_rejection_rate": 0.5714,
+        "event_f1": 0.9048,
+        "negative_rejection_rate": 0.4286,
         "time_start_em": 0.5789,
-        "time_end_em": 0.6316,
-        "time_both_em": 0.5263,
-        "no_hallucination_rate": 0.7037,
+        "time_end_em": 0.7368,
+        "time_both_em": 0.5789,
+        "no_hallucination_rate": 0.7407,
         "no_hallucination_by_field": {
           "start_time": 0.0,
           "end_time": 0.7778,
           "location": 0.8333,
-          "action_required": 0.7778
+          "action_required": 0.8889
         },
-        "overall_field_score": 0.7256,
-        "exact_match_rate": 0.1923,
+        "overall_field_score": 0.6843,
+        "exact_match_rate": 0.1154,
         "missing_predictions": 0,
         "by_category": {
           "real": {
             "n": 26,
             "json_valid_rate": 1.0,
             "json_valid_rate_loose": 1.0,
-            "event_accuracy": 0.8846,
-            "event_precision": 0.8636,
+            "event_accuracy": 0.8462,
+            "event_precision": 0.8261,
             "event_recall": 1.0,
-            "event_f1": 0.9268,
-            "negative_rejection_rate": 0.5714,
+            "event_f1": 0.9048,
+            "negative_rejection_rate": 0.4286,
             "time_start_em": 0.5789,
-            "time_end_em": 0.6316,
-            "time_both_em": 0.5263,
-            "no_hallucination_rate": 0.7037,
+            "time_end_em": 0.7368,
+            "time_both_em": 0.5789,
+            "no_hallucination_rate": 0.7407,
             "no_hallucination_by_field": {
               "start_time": 0.0,
               "end_time": 0.7778,
               "location": 0.8333,
-              "action_required": 0.7778
+              "action_required": 0.8889
             },
-            "overall_field_score": 0.7256,
-            "exact_match_rate": 0.1923
+            "overall_field_score": 0.6843,
+            "exact_match_rate": 0.1154
           }
         }
       }
@@ -329,14 +329,14 @@
         "n": 150,
         "json_valid_rate": 1.0,
         "json_valid_rate_loose": 1.0,
-        "event_accuracy": 0.9933,
+        "event_accuracy": 1.0,
         "event_precision": 1.0,
-        "event_recall": 0.9921,
-        "event_f1": 0.996,
+        "event_recall": 1.0,
+        "event_f1": 1.0,
         "negative_rejection_rate": 1.0,
-        "time_start_em": 0.8189,
-        "time_end_em": 0.8425,
-        "time_both_em": 0.7559,
+        "time_start_em": 0.9764,
+        "time_end_em": 0.9764,
+        "time_both_em": 0.9685,
         "no_hallucination_rate": 0.9889,
         "no_hallucination_by_field": {
           "start_time": 1.0,
@@ -344,8 +344,8 @@
           "location": 1.0,
           "action_required": 0.9683
         },
-        "overall_field_score": 0.9503,
-        "exact_match_rate": 0.7533,
+        "overall_field_score": 0.9913,
+        "exact_match_rate": 0.9333,
         "missing_predictions": 0,
         "by_category": {
           "standard": {
@@ -357,9 +357,9 @@
             "event_recall": 1.0,
             "event_f1": 1.0,
             "negative_rejection_rate": null,
-            "time_start_em": 0.8,
-            "time_end_em": 0.8667,
-            "time_both_em": 0.8,
+            "time_start_em": 0.9778,
+            "time_end_em": 0.9778,
+            "time_both_em": 0.9778,
             "no_hallucination_rate": 0.9804,
             "no_hallucination_by_field": {
               "start_time": null,
@@ -367,8 +367,8 @@
               "location": 1.0,
               "action_required": 0.9444
             },
-            "overall_field_score": 0.9492,
-            "exact_match_rate": 0.7778
+            "overall_field_score": 0.9905,
+            "exact_match_rate": 0.9556
           },
           "deadline": {
             "n": 30,
@@ -380,8 +380,8 @@
             "event_f1": 1.0,
             "negative_rejection_rate": null,
             "time_start_em": 1.0,
-            "time_end_em": 0.7667,
-            "time_both_em": 0.7667,
+            "time_end_em": 1.0,
+            "time_both_em": 1.0,
             "no_hallucination_rate": 0.9841,
             "no_hallucination_by_field": {
               "start_time": 1.0,
@@ -389,21 +389,21 @@
               "location": 1.0,
               "action_required": 0.9375
             },
-            "overall_field_score": 0.9535,
-            "exact_match_rate": 0.6333
+            "overall_field_score": 0.9916,
+            "exact_match_rate": 0.9
           },
           "edge": {
             "n": 52,
             "json_valid_rate": 1.0,
             "json_valid_rate_loose": 1.0,
-            "event_accuracy": 0.9808,
+            "event_accuracy": 1.0,
             "event_precision": 1.0,
-            "event_recall": 0.9808,
-            "event_f1": 0.9903,
+            "event_recall": 1.0,
+            "event_f1": 1.0,
             "negative_rejection_rate": null,
-            "time_start_em": 0.7308,
-            "time_end_em": 0.8654,
-            "time_both_em": 0.7115,
+            "time_start_em": 0.9615,
+            "time_end_em": 0.9615,
+            "time_both_em": 0.9423,
             "no_hallucination_rate": 1.0,
             "no_hallucination_by_field": {
               "start_time": null,
@@ -411,8 +411,8 @@
               "location": 1.0,
               "action_required": 1.0
             },
-            "overall_field_score": 0.9275,
-            "exact_match_rate": 0.6923
+            "overall_field_score": 0.9879,
+            "exact_match_rate": 0.9038
           },
           "negative": {
             "n": 23,
@@ -442,46 +442,46 @@
         "n": 26,
         "json_valid_rate": 1.0,
         "json_valid_rate_loose": 1.0,
-        "event_accuracy": 0.9615,
+        "event_accuracy": 1.0,
         "event_precision": 1.0,
-        "event_recall": 0.9474,
-        "event_f1": 0.973,
+        "event_recall": 1.0,
+        "event_f1": 1.0,
         "negative_rejection_rate": 1.0,
-        "time_start_em": 0.7895,
-        "time_end_em": 0.7895,
-        "time_both_em": 0.6842,
-        "no_hallucination_rate": 0.9259,
+        "time_start_em": 0.8947,
+        "time_end_em": 0.8421,
+        "time_both_em": 0.8421,
+        "no_hallucination_rate": 0.8519,
         "no_hallucination_by_field": {
-          "start_time": 0.6667,
-          "end_time": 0.8889,
-          "location": 1.0,
+          "start_time": 1.0,
+          "end_time": 0.7778,
+          "location": 0.6667,
           "action_required": 1.0
         },
-        "overall_field_score": 0.8578,
-        "exact_match_rate": 0.3846,
+        "overall_field_score": 0.8708,
+        "exact_match_rate": 0.3462,
         "missing_predictions": 0,
         "by_category": {
           "real": {
             "n": 26,
             "json_valid_rate": 1.0,
             "json_valid_rate_loose": 1.0,
-            "event_accuracy": 0.9615,
+            "event_accuracy": 1.0,
             "event_precision": 1.0,
-            "event_recall": 0.9474,
-            "event_f1": 0.973,
+            "event_recall": 1.0,
+            "event_f1": 1.0,
             "negative_rejection_rate": 1.0,
-            "time_start_em": 0.7895,
-            "time_end_em": 0.7895,
-            "time_both_em": 0.6842,
-            "no_hallucination_rate": 0.9259,
+            "time_start_em": 0.8947,
+            "time_end_em": 0.8421,
+            "time_both_em": 0.8421,
+            "no_hallucination_rate": 0.8519,
             "no_hallucination_by_field": {
-              "start_time": 0.6667,
-              "end_time": 0.8889,
-              "location": 1.0,
+              "start_time": 1.0,
+              "end_time": 0.7778,
+              "location": 0.6667,
               "action_required": 1.0
             },
-            "overall_field_score": 0.8578,
-            "exact_match_rate": 0.3846
+            "overall_field_score": 0.8708,
+            "exact_match_rate": 0.3462
           }
         }
       }

@@ -62,14 +62,15 @@ The hard part is not producing JSON. It is three things:
 - **Null for missing fields**: if the notice gives no end time, location or requirement, the output must be `null`, never an invented value.
 - **Rejecting non-events**: small talk, cancellations, holiday notices and reminders without a concrete date must all become `is_event: false`.
 
-The recipe fine-tunes [Ling-3.0-tiny](https://huggingface.co/inclusionAI/Ling-3.0-tiny) with **BF16 LoRA** (no quantization) on one Google Colab L4 (22GB); 150 training steps take about 1.6 hours. On a 150-item synthetic test set, the share of events with both start and end time correct rises from 0.496 (Base 3-shot) to 0.756, and the share with all 7 fields correct rises from 0.393 to 0.753. On 26 anonymized real notices, the rejection rate for non-events rises from 0.571 to 1.000.
+The recipe fine-tunes [Ling-3.0-tiny](https://huggingface.co/inclusionAI/Ling-3.0-tiny) with **BF16 LoRA** (no quantization) on one Google Colab L4 (22GB); 195 training steps take about 2.3 hours. On a 150-item synthetic test set, the share of events with both start and end time correct rises from 0.591 (Base 3-shot) to 0.969, and the share with all 7 fields correct rises from 0.433 to 0.933. On 26 anonymized real notices, start + end time correct rises from 0.579 to 0.842 and the rejection rate for non-events from 0.429 to 1.000.
 
 +++
 
 ## 2. Notes
 
 - This is **single-event extraction**: one notice yields one calendar entry. Notices with several events, or notices that only make sense with chat context ("same as above", "time to be announced"), are out of scope.
-- About a quarter of the events still get a wrong date (see Section 7). In a real application, ask the user to confirm, or check the result with rules, before writing it into a calendar.
+- Times can still be wrong: about 3% of the events in the synthetic test set, and 3 of the 19 events in the real notices, get a wrong start or end time (see Section 7). In a real application, ask the user to confirm, or check the result with rules, before writing it into a calendar.
+- **The date-table format in the input must match the one the adapter was trained with.** The current default matches Release `v1.1`; with the older `v1.0`, add `--calendar grid` at inference.
 - The real-notice test set has only 26 items. It checks whether the conclusions from synthetic data hold on real data, and its numbers are noisy (one item is about 4 percentage points).
 - **Load the model with `attn_implementation="eager"`.** The default sdpa path makes the model's MLA attention layers bidirectional, so training peeks at the answer. See Section 8.
 
@@ -84,8 +85,8 @@ The recipe fine-tunes [Ling-3.0-tiny](https://huggingface.co/inclusionAI/Ling-3.
 | Framework | the built-in `Trainer` of `transformers==4.57.6` + `peft==0.22.0` + `flash-linear-attention==0.5.2`; no TRL |
 | Precision | BF16 loading and training, no quantization (about 15.8GB for the base model) |
 | LoRA | `r=16, lora_alpha=32, lora_dropout=0.05` on all projections of both attention types (KDA `q/k/v/o_proj`; MLA `q_a/q_b/kv_a_proj_with_mqa/kv_b_proj/dense`): 102 modules, 5.61M trainable parameters (0.071%); gates and routed experts are not trained |
-| Data and results | [`data/`](data/) (800 train / 100 validation / 150 synthetic test / 26 real test), [`results/`](results/) (metrics, per-item predictions, training log) |
-| Released adapter and data | LoRA adapter: [GitHub Release `v1.0`](https://github.com/123456789532/notice-to-calendar-lora/releases/tag/v1.0) (`notice-to-calendar-lora-adapter.zip`, about 21MB); the datasets and test sets are this directory's [`data/`](data/) |
+| Data and results | [`data/`](data/) (800 + 240 train / 100 + 140 validation / 150 + 140 synthetic test / 26 real test), [`results/`](results/) (metrics, per-item predictions, training log) |
+| Released adapter and data | LoRA adapter: [GitHub Release `v1.1`](https://github.com/123456789532/notice-to-calendar-lora/releases/tag/v1.1) (`notice-to-calendar-lora-adapter.zip`, about 21MB); the datasets and test sets are this directory's [`data/`](data/) |
 
 Why BF16 LoRA instead of 4-bit QLoRA: measured on an L4, BF16 trains about 2x faster than 4-bit (1.99 vs 4.18 s per sample) and generates about 2.3x faster, and training and evaluation share the same unquantized base model, which keeps the comparison clean. If memory is short you can fall back to QLoRA (see Section 8).
 
@@ -95,8 +96,8 @@ Why BF16 LoRA instead of 4-bit QLoRA: measured on an L4, BF16 trains about 2x fa
 
 | Item | Configuration and measured time |
 | :--- | :--- |
-| GPU | Google Colab NVIDIA L4 (22GB). The 4 longest training samples (654 tokens) at bs=4 peaked at 19.5GB |
-| Training | 3 epochs, 150 steps, about 1.6 hours (5910 s, about 39 s per step; the first 1–2 steps include Triton compilation and are slower) |
+| GPU | Google Colab NVIDIA L4 (22GB). The longest training sample has 782 tokens; bs=4 passes the memory test in Step 4 (at least 1.5GB to spare) |
+| Training | 3 epochs, 195 steps, about 2.3 hours (about 43 s per step; the first 1–2 steps include Triton compilation and are slower) |
 | Evaluation | greedy generation one item at a time, about 9 s per item; 3 modes × 176 items take about 1.3 hours |
 | No GPU | all metrics can be recomputed from `results/predictions_*.jsonl` (Section 6, Step 3) |
 | Inference only | after Step 1, jump straight to Step 7, which downloads the released adapter; about 10 minutes |
@@ -109,15 +110,29 @@ Run the notebook top to bottom in Colab with the **L4 GPU** runtime. Every step 
 
 ### Input and output format
 
-The user message has three lines: the reference time with its weekday (when the notice was sent), a "this week + next week" calendar derived deterministically from the reference time, and the notice text:
+The user message has three parts: the reference time with its weekday (when the notice was sent), a "this week + next week" date table derived deterministically from the reference time (one line per day), and the notice text:
 
 ```text
 reference_time: 2027-04-19T11:11 周一
-calendar: 本周 一04-19(今天) 二04-20 三04-21 四04-22 五04-23 六04-24 日04-25；下周 一04-26 二04-27 三04-28 四04-29 五04-30 六05-01 日05-02
+calendar:
+本周一/周一/今天=2027-04-19
+本周二/周二/明天=2027-04-20
+本周三/周三/后天=2027-04-21
+本周四/周四/大后天=2027-04-22
+本周五/周五=2027-04-23
+本周六/周六=2027-04-24
+本周日/周日=2027-04-25
+下周一=2027-04-26
+下周二=2027-04-27
+下周三=2027-04-28
+下周四=2027-04-29
+下周五=2027-04-30
+下周六=2027-05-01
+下周日=2027-05-02
 notice_text: 大家好，通知一下，大模型应用技术沙龙的时间是下礼拜四 20:15，地点由研究生楼602改为综合楼502，请大家注意。
 ```
 
-The calendar line turns "what date is next Thursday" from mental arithmetic into a table lookup. It is computed from `reference_time` alone, so a real application can produce it too and no extra information is added. Dates in another year are written in full (for example `五2027-01-01`). Section 7 compares results with and without this line.
+The date table turns "what date is next Thursday" from mental arithmetic into a lookup: the left side of `=` lists the expressions a notice may use, the right side is the full date, and the model only has to find the expression and copy the date. A bare "周X" appears only on the nearest such day on or after the reference date, consistent with the rules below. The table is computed from `reference_time` alone, so a real application can produce it too and no extra information is added. Section 7 compares the three input formats that were tried.
 
 The output is a single JSON object with 7 keys and no explanation or code fence:
 
@@ -159,12 +174,15 @@ The training, validation and synthetic test sets are built "in reverse": a progr
 3. **Automatic checks** ([`data/checks.py`](data/checks.py), [`data/validate_and_split.py`](data/validate_and_split.py), [`data/audit.py`](data/audit.py)): valid schema; the time expression, location and requirement appear verbatim in the notice; no extra times or places; no time words in negatives; failing items fall back to templates or are dropped.
 4. **Leakage control**: reference dates are 2025-08-25 to 2026-07-15 for train / validation and 2026-08-25 to 2027-07-15 for test. Templates, greetings, chatter material and rewriting styles are split into disjoint groups A and B (A for train / validation, B for test). Training items with 5-gram Jaccard ≥ 0.8 to any validation or test item are removed.
 5. **Human review**: all 150 synthetic test items were reviewed by hand, 150/150 correct ([`data/review_test_result.json`](data/review_test_result.json)).
+6. **Date-focused data** ([`data/build_run4.py`](data/build_run4.py)): after the first rounds of training the remaining errors were mostly dates, so 240 training items were added, balanced over expressions such as "大后天" (in three days), "这周X" (this week's X) and "下周X" (next week's X) and over weekdays, plus contrast pairs of "details to be announced" (still an event) and "time to be announced" (not an event). Two 140-item evaluation sets, `val_dates` and `test_dates`, cover 7 kinds of date expression with 20 items each. These three files are rendered directly from templates, without LLM rewriting and without item-by-item human review; the ground truth comes from the same solver, and the date ranges and template groups A / B are separated in the same way as above.
 
 | Split | Items | Standard | Deadline | Edge cases | Negatives |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | `train.jsonl` | 800 | 360 | 160 | 160 | 120 |
 | `val.jsonl` | 100 | 45 | 20 | 20 | 15 |
 | `test.jsonl` | 150 | 45 | 30 | 52 | 23 |
+| `train_extra.jsonl` | 240 | 180 date-focused, 20 vague periods, 20 details to be announced | | | 20 |
+| `val_dates.jsonl` / `test_dates.jsonl` | 140 each | 7 kinds of date expression, 20 each | | | 0 |
 | `test_real.jsonl` | 26 | 19 events (8 lectures, 3 deadlines, ...) | | | 7 |
 
 Edge cases cover cross-week, cross-year, time changes, place changes, vague periods, durations, absolute weekdays and online meetings. The test set over-weights edge cases and deadlines because the base model already handles simple notices fairly well.
@@ -176,7 +194,7 @@ Edge cases cover cross-week, cross-year, time changes, place changes, vague peri
 ```text
 notice-to-calendar-lora/
 ├── requirements.txt            # pinned dependencies
-├── common.py                   # SYS_PROMPT, input builder (with calendar line), target format, schema check
+├── common.py                   # SYS_PROMPT, input builder (with date table), target format, schema check
 ├── model_utils.py              # eager loading + causality self-check
 ├── infer.py                    # single-notice inference
 ├── data/
@@ -186,6 +204,8 @@ notice-to-calendar-lora/
 │   ├── paraphrase_llm.py       # LLM rewriting (OpenAI-compatible API, standard library only)
 │   ├── checks.py / audit.py    # verbatim checks and semantic consistency scan
 │   ├── validate_and_split.py   # validation, de-duplication, split, writes stats.json
+│   ├── build_run4.py           # generates the date-focused data (the three files below)
+│   ├── train_extra.jsonl / val_dates.jsonl / test_dates.jsonl
 │   ├── train.jsonl / val.jsonl / test.jsonl / test_real.jsonl
 │   ├── stats.json
 │   └── review_test_result.json # human review record of the test set
@@ -201,8 +221,10 @@ notice-to-calendar-lora/
     ├── eval_summary.json       # all metrics
     ├── predictions_*.jsonl     # per-item outputs, 3 modes × 2 test sets
     ├── bad_cases.txt / error_analysis.txt
-    ├── train_log.json / train_config.json / requirements-colab.txt
-    └── val_compare_run2_vs_run3.txt
+    ├── test_dates/             # metrics and per-item outputs of run3 and run4 on the date-focused test set
+    ├── train_log.json / train_config.json
+    ├── requirements-colab.txt  # full dependency versions (recorded for run3; run4 pins the same versions)
+    └── val_compare_run2_vs_run3.txt / val_compare_run3_vs_run4.txt
 ```
 
 The code comments and log messages in the scripts are in Chinese.
@@ -290,6 +312,7 @@ print(to_target(rec["output"]))
 ```{code-cell} ipython3
 sh("python eval/evaluate.py --selftest")
 sh("python eval/evaluate.py --results-dir results")
+sh("python eval/evaluate.py --splits test_dates --results-dir results/test_dates/run4")
 ```
 
 Main metrics:
@@ -319,21 +342,16 @@ sh("python train/check_loss.py")
 sh("python train/train_lora.py --mem-test")
 ```
 
-Measured `--mem-test` output on an L4 (step 1 includes Triton compilation):
+`--mem-test` first runs the causality self-check, then reports peak memory and time per sample. Measured output of the self-check on an L4:
 
 ```text
 因果自检  替换未来: argmax一致率=0.980  平均KL=2.26e-03  最大KL=1.36e-02  ...
           噪声基准: argmax一致率=0.980  平均KL=3.46e-03  最大KL=2.80e-02  ...
 trainable params: 5,609,472 || all params: 7,898,999,328 || trainable%: 0.0710
 LoRA modules: 102
-mem-test: bs=4 seq_len=654 ids=['train-00604', 'train-00781', 'train-00124', 'train-00647']
-  step 1: loss=0.0585  182.9s  (含 Triton 编译)
-  step 2: loss=0.0585  10.4s
-  step 3: loss=0.0585  11.0s
-peak allocated 19.5 / 22.0 GB；2.68 s/条
 ```
 
-If the script warns that less than 1.5GB is left, or you hit OOM, add `--bs 2 --grad-accum 8` to the training command in the next step (same effective batch, about 20% slower).
+If the script warns that less than 1.5GB is left, or you hit OOM, add `--bs 2 --grad-accum 8` to the training command in the next step (same effective batch, about 20% slower). The first training step may print `CUDACachingAllocator ... memory allocation failed with OOM`; this is one failed attempt before the allocator frees cached memory and retries, and can be ignored as long as training continues.
 
 +++
 
@@ -344,7 +362,7 @@ If the script warns that less than 1.5GB is left, or you hit OOM, add `--bs 2 --
 | Hyperparameter | Value |
 | :--- | :--- |
 | Batch | `per_device_train_batch_size=4`, `gradient_accumulation_steps=4` (effective batch 16) |
-| Epochs and steps | 3 epochs, 150 steps; evaluated and saved on the validation set every epoch, the checkpoint with the lowest eval_loss is kept |
+| Epochs and steps | 3 epochs, 195 steps (1040 training items); evaluated and saved on the validation set every epoch, the checkpoint with the lowest eval_loss is kept |
 | Learning rate | `2e-4`, cosine, 5% warmup |
 | Other | gradient checkpointing (`use_reentrant=False`; OOM without it), `group_by_length=True`, no packing, `seed=42` |
 
@@ -362,19 +380,19 @@ for h in log["log_history"]:
 In the author's run ([`results/train_log.json`](results/train_log.json)) the training loss went as follows:
 
 ```text
-{'loss': 0.0906, 'grad_norm': 0.4758, 'learning_rate': 0.0001, 'epoch': 0.1, 'step': 5}
-{'loss': 0.0193, 'grad_norm': 0.1392, 'learning_rate': 0.000162, 'epoch': 1.0, 'step': 50}
-{'loss': 0.0078, 'grad_norm': 0.0863, 'learning_rate': 5.72e-05, 'epoch': 2.0, 'step': 100}
-{'loss': 0.0044, 'grad_norm': 0.0501, 'learning_rate': 2.45e-08, 'epoch': 3.0, 'step': 150}
+{'loss': 0.0634, 'grad_norm': 0.2998, 'learning_rate': 8e-05, 'epoch': 0.08, 'step': 5}
+{'loss': 0.0041, 'grad_norm': 0.0978, 'learning_rate': 0.000161, 'epoch': 1.0, 'step': 65}
+{'loss': 0.0006, 'grad_norm': 0.0196, 'learning_rate': 5.65e-05, 'epoch': 2.0, 'step': 130}
+{'loss': 0.0006, 'grad_norm': 0.0721, 'learning_rate': 1.44e-08, 'epoch': 3.0, 'step': 195}
 ```
 
-The three epochs ended with eval_loss 0.0142, 0.0101 and 0.0086, and the third epoch was kept. The loss starts as low as 0.09 because it is computed only on the JSON, and the base model already predicts most of those tokens (keys, punctuation, copied titles and places); `check_loss.py` prints the target tokens with the highest cross-entropy so you can see where the base model is unsure. **If the loss reaches 0.0000 within a few dozen steps, attention is almost certainly leaking** (see Section 8); do not go on to evaluation.
+The three epochs ended with eval_loss 0.0066, 0.0047 and 0.0041, and the third epoch was kept. The loss starts as low as 0.06 because it is computed only on the JSON, and the base model already predicts most of those tokens (keys, punctuation, copied titles and places); `check_loss.py` prints the target tokens with the highest cross-entropy so you can see where the base model is unsure. **If the loss reaches 0.0000 within a few dozen steps, attention is almost certainly leaking** (see Section 8); do not go on to evaluation.
 
 +++
 
 ### Step 6: Inference and evaluation in three modes
 
-All three modes use the same BF16 base model, the same system prompt and the same calendar-augmented input, with greedy decoding one item at a time and `max_new_tokens=256`:
+All three modes use the same BF16 base model, the same system prompt and the same input with the date table, with greedy decoding one item at a time and `max_new_tokens=256`:
 
 | Mode | Description |
 | :--- | :--- |
@@ -410,12 +428,12 @@ ADAPTER = f"{RUN}/adapter"  # adapter trained in Step 5
 if not os.path.exists(f"{ADAPTER}/adapter_model.safetensors"):
     # not trained yourself: download the author's adapter
     import hashlib
-    ADAPTER_URL = "https://github.com/123456789532/notice-to-calendar-lora/releases/download/v1.0/notice-to-calendar-lora-adapter.zip"
+    ADAPTER_URL = "https://github.com/123456789532/notice-to-calendar-lora/releases/download/v1.1/notice-to-calendar-lora-adapter.zip"
     !wget -q -O /content/adapter.zip {ADAPTER_URL}
     !unzip -q -o /content/adapter.zip -d /content/released
     ADAPTER = "/content/released/adapter"
     sha = hashlib.sha256(open(f"{ADAPTER}/adapter_model.safetensors", "rb").read()).hexdigest()
-    assert sha == "e28227fc996513b54c9571fdbb5f19684fe7a4d779549a2749957d1c11294815", "adapter checksum mismatch, download it again"
+    assert sha == "23cc484f1bdbd81fd334053f5a74d6c9155127d1f06bbc962eafb2fd7faa09ad", "adapter checksum mismatch, download it again"
 print("adapter:", ADAPTER)
 sh(f"python infer.py --adapter {ADAPTER}")
 sh(f'python infer.py --adapter {ADAPTER} --reference-time 2026-12-28T09:00 '
@@ -429,11 +447,11 @@ Measured output on the built-in examples with the author's adapter:
 ```text
 基准时间：2026-12-17T10:30 周四
 通知：@全体成员 下周三下午3点在教三楼201开班会，请大家准时参加。
-输出：{"is_event": true, "title": "班会", "event_type": "meeting", "start_time": "2026-12-23T15:00", "end_time": null, "location": "教三楼201", "action_required": null}
+输出：{"is_event": true, "title": "班会", "event_type": "meeting", "start_time": "2026-12-23T15:00", "end_time": null, "location": "教三楼201", "action_required": "准时参加"}
 
 基准时间：2026-12-17T10:30 周四
 通知：期末课程报告请于本周五中午12点前提交到学习通，逾期不收。
-输出：{"is_event": true, "title": "期末课程报告", "event_type": "deadline", "start_time": null, "end_time": "2026-12-25T12:00", "location": "学习通", "action_required": null}
+输出：{"is_event": true, "title": "期末课程报告", "event_type": "deadline", "start_time": null, "end_time": "2026-12-18T12:00", "location": "学习通", "action_required": null}
 
 基准时间：2026-12-28T09:00 周一
 通知：原定周四的组会改到下周一上午10点，地点不变，还是信息楼A座303。
@@ -452,7 +470,7 @@ Measured output on the built-in examples with the author's adapter:
 输出：{"is_event": false, "title": null, "event_type": null, "start_time": null, "end_time": null, "location": null, "action_required": null}
 ```
 
-Two of the six are wrong, and they are exactly the two kinds of remaining error described in Section 7: "本周五" (this Friday) was resolved to next Friday (it should be 12-18), and the welcome party "后天晚上" (the evening after tomorrow) was classified as a non-event, possibly because "另行通知" (to be announced) resembles the wording of cancellation notices in the training set (it should be `is_event: true` with `start_time` `2026-12-19`). In practice, ask the user to confirm the date.
+One of the six is wrong: the welcome party "后天晚上" (the evening after tomorrow) was classified as a non-event; it should be `is_event: true` with `start_time` `2026-12-19`. A likely reason is that "另行通知" (to be announced) resembles the wording of cancellation notices in the training set. The added data deliberately includes 20 positive items with "details to be announced", which did not fix this one.
 
 +++
 
@@ -460,25 +478,25 @@ Two of the six are wrong, and they are exactly the two kinds of remaining error 
 
 ![Ling-3.0-tiny notice-to-calendar before and after fine-tuning](../../../../resources/assets/notice-to-calendar-lora/comparison.png)
 
-In the chart, Time EM means "start + end time correct". Full numbers (all three modes use the calendar-augmented input):
+In the chart, Time EM means "start + end time correct". Full numbers (all three modes use the input with the date table):
 
 | Metric | test zero-shot | test 3-shot | test LoRA | real zero-shot | real 3-shot | real LoRA |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | JSON valid rate | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
-| Event F1 | 0.988 | 0.977 | **0.996** | 0.878 | 0.927 | **0.973** |
-| Negative rejection rate | 0.870 | 0.826 | **1.000** | 0.429 | 0.571 | **1.000** |
-| Start + end time correct | 0.205 | 0.496 | **0.756** | 0.316 | 0.526 | **0.684** |
-| No-hallucination rate | 0.522 | 0.911 | **0.989** | 0.593 | 0.704 | **0.926** |
-| Overall field score | 0.765 | 0.844 | **0.950** | 0.673 | 0.726 | **0.858** |
-| Exact match rate | 0.180 | 0.393 | **0.753** | 0.154 | 0.192 | **0.385** |
+| Event F1 | 0.992 | 0.981 | **1.000** | 0.927 | 0.905 | **1.000** |
+| Negative rejection rate | 0.913 | 0.826 | **1.000** | 0.571 | 0.429 | **1.000** |
+| Start + end time correct | 0.291 | 0.591 | **0.969** | 0.316 | 0.579 | **0.842** |
+| No-hallucination rate | 0.561 | 0.883 | **0.989** | 0.556 | 0.741 | **0.852** |
+| Overall field score | 0.807 | 0.856 | **0.991** | 0.724 | 0.684 | **0.871** |
+| Exact match rate | 0.247 | 0.433 | **0.933** | 0.192 | 0.115 | **0.346** |
 
 "test" is the 150-item synthetic test set (127 events, 23 negatives); "real" is the 26 real notices (19 events, 7 negatives). "Start + end time correct" on test, by category:
 
 | Category | Items | Zero-shot | 3-shot | LoRA |
 | :--- | ---: | ---: | ---: | ---: |
-| Standard | 45 | 0.222 | 0.578 | **0.800** |
-| Deadline | 30 | 0.133 | 0.333 | **0.767** |
-| Edge cases | 52 | 0.231 | 0.519 | **0.712** |
+| Standard | 45 | 0.333 | 0.667 | **0.978** |
+| Deadline | 30 | 0.200 | 0.433 | **1.000** |
+| Edge cases | 52 | 0.308 | 0.615 | **0.942** |
 
 ### Before and after
 
@@ -486,40 +504,71 @@ In these items Base 3-shot is wrong and the LoRA output matches the ground truth
 
 | Item | Notice (excerpt, translated) | Base 3-shot | LoRA |
 | :--- | :--- | :--- | :--- |
-| test-00138, reference 2027-03-17 Wed | Oral English test next Tuesday 4 pm, moved from Room A101 to the hall of the CS building | `start_time` 03-16 (this week's Tuesday, already past) | 03-23T16:00, new location |
-| test-00104, reference 2026-12-25 Fri | Sports-meet opening ceremony on February 3, 2:00–3:30 pm, Room A101 | 01-04T14:00 – 16:30 | 2027-02-03T14:00 – 15:30 (crosses the year) |
-| test-00100, reference 2026-11-01 Sun | Class meeting next Monday evening, Room 201 | invents a clock time `T19:00` | date only, 2026-11-02 |
+| test-00009, reference 2027-04-02 Fri | Operating-systems lab exam next Thursday 13:45–15:45, Room 502 | 04-09 (off by one day) | 04-08T13:45 – 15:45 |
+| test-00104, reference 2026-12-25 Fri | Sports-meet opening ceremony on February 3, 2:00–3:30 pm, Room A101 | 01-02T14:00 – 14:30 | 2027-02-03T14:00 – 15:30 (crosses the year) |
+| test-00100, reference 2026-11-01 Sun | Class meeting next Monday evening, Room 201 | invents a clock time `T20:00` | date only, 2026-11-02 |
 | test-00060, reference 2026-12-03 Thu | Term paper due before 11:00 next Sunday via the student system | labeled `exam`, deadline put in `start_time` | `deadline`, `end_time` 12-13T11:00 |
-| real-023 (real) | Exam-week schedule has been published, check it in the teaching system | treated as an exam event | `is_event: false` |
-| real-022 (real) | Please complete the annual counselor evaluation in the campus app | uses the send time as the start time | `is_event: false` |
+| real-030 (real) | No class tomorrow ... the time of session 16 will be announced before the exam | an all-day event titled "no class" | `is_event: false` |
+| real-016 (real) | The December 2025 CET-4/6 certificates have arrived, class monitors please collect them soon in Room 313 | uses "December 2025" as the start time | `is_event: false` |
 
 ### Analysis
 
 - **Rejection and no-hallucination improve the most reliably**: LoRA rejects every negative in both test sets, and on test it outputs `null` every time `start_time`, `end_time` or `location` should be `null`. Typical base-model errors, such as using the send time as the start time, adding a clock time to "evening", or filling "offline session" in as a location, are essentially gone.
-- **3-shot helps only partly**: the examples teach the format and the deadline convention and lift the time metrics well above zero-shot, but on the synthetic test set they make the model accept more non-events (rejection 0.826 vs 0.870 for zero-shot), and the prompt grows to about 1,100 tokens.
-- **Remaining errors are almost all dates**: on test, LoRA still gets 22 `start_time` dates wrong, mostly by +1 day (12), then −1 day (6) and −6 / +7 days (3 each). Typically the model picks the neighboring cell of the calendar: with a Friday reference, "下个星期四" (next Thursday) becomes next Friday; "the day after tomorrow" across the new year is also off by one (test-00001). Only one date is wrong on the real notices. See [`results/error_analysis.txt`](results/error_analysis.txt).
-- **Exact match on real notices is only 0.385**, and mostly not because of time: titles and requirements in real notices are phrased freely (for example "港新读研某校区学长学姐案例专属分享会"), so `title` and `action_required` rarely match character for character, and `event_type` gets confused between lecture, other and activity.
+- **3-shot helps only partly**: the examples teach the format and the deadline convention and lift the time metrics well above zero-shot, but they make the model accept more non-events (rejection on the synthetic test set 0.826 vs 0.913 for zero-shot), and the prompt grows to about 1,650 tokens.
+- **The remaining errors are scattered**: 10 of the 150 test items are not an exact match. Four have a wrong time: "后天" (the day after tomorrow) is two days too late (test-00022); `1.27` is read as December 27 (test-00090); "这周六" (this Saturday) in a rescheduling notice becomes next Saturday (test-00113); and the end of a 9:00–10:30 pm slot is one hour early (test-00127). Four more differ in `action_required` and two in the wording of `title`. See [`results/error_analysis.txt`](results/error_analysis.txt).
+- **Exact match on real notices is only 0.346**, and mostly not because of time: titles and requirements in real notices are phrased freely (for example "港新读研某校区学长学姐案例专属分享会"), so `title` and `action_required` rarely match character for character, and `event_type` gets confused between lecture, other and activity. In three real notices the model also invents an end time or a location that the notice does not give (real-002, real-024, real-027).
 
-### Effect of the calendar line
+### Three iterations: effect of the date table and the date-focused data
 
-The calendar line was added after the first training run. The first run (run2) had only `reference_time` and `notice_text` in the input, and its remaining errors were almost all relative dates off by ±1 / ±7 days. Since `reference_time` already contains the weekday, the mistake was in counting from today to day X, so the second run (run3) added the calendar and changed nothing else. To avoid tuning on the test set, an adoption rule on the validation set was fixed in advance ([`eval/compare_runs.py`](eval/compare_runs.py)): `time_both_em` must improve by at least 0.03, and exact match, negative rejection and no-hallucination must not drop by more than 0.02. Only after it passed was the test set run.
+| Run | Input | Training items |
+| :--- | :--- | ---: |
+| run2 | only `reference_time` and `notice_text` | 800 |
+| run3 (Release `v1.0`) | plus a one-line grid calendar: `本周 一04-19(今天) 二04-20 …；下周 …` | 800 |
+| run4 (Release `v1.1`, the results in this document) | a date table with one line per day: `下周四=2027-04-29` | 800 + 240 |
 
-| Metric (LoRA) | val run2 | val run3 | test run2 | test run3 |
-| :--- | ---: | ---: | ---: | ---: |
-| Start + end time correct | 0.800 | **0.871** | 0.661 | **0.756** |
-| Exact match rate | 0.790 | **0.840** | 0.693 | **0.753** |
-| Negative rejection rate | 1.000 | 1.000 | 1.000 | 1.000 |
-| No-hallucination rate | 0.970 | 0.978 | 0.989 | 0.989 |
+The remaining errors of run2 were almost all relative dates off by ±1 / ±7 days. Since `reference_time` already contains the weekday, the mistake was in counting from today to day X, so run3 added a calendar. Most errors left in run3 came from picking the neighboring cell in a line of 14 cells, and "大后天" (in three days) was especially error-prone, with only 26 training items. Run4 therefore maps each expression directly to a full date and adds training items.
 
-Wrong `start_time` dates on test fell from 30 to 22. On real notices the time metric stayed at 0.684, no-hallucination rose from 0.852 to 0.926, and exact match fell from 0.423 to 0.385, a difference of one item. The cost was one synthetic event classified as a non-event (Event F1 on test from 1.000 to 0.996). The base model did not move in a consistent direction between the two inputs (zero-shot rejection actually dropped), so the main table uses the same calendar-augmented input for all three modes. The validation comparison is in [`results/val_compare_run2_vs_run3.txt`](results/val_compare_run2_vs_run3.txt); `--no-calendar` reproduces the run2 input exactly:
+To avoid tuning on the test set, an adoption rule that looks only at validation data was fixed before each round ([`eval/compare_runs.py`](eval/compare_runs.py)), and the test sets were run only after it passed:
+
+- run2 → run3: `time_both_em` on `val` must improve by at least 0.03, and exact match, negative rejection and no-hallucination must not drop by more than 0.02.
+- run3 → run4: `time_both_em` must improve by at least 0.05 on `val_dates` and must not be lower than run3 on `val`; the requirement on the other three metrics is unchanged.
+
+| Metric (LoRA) | val run2 | val run3 | val run4 | test run2 | test run3 | test run4 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Start + end time correct | 0.800 | 0.871 | **0.953** | 0.661 | 0.756 | **0.969** |
+| Exact match rate | 0.790 | 0.840 | **0.920** | 0.693 | 0.753 | **0.933** |
+| Negative rejection rate | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| No-hallucination rate | 0.970 | 0.978 | 0.978 | 0.989 | 0.989 | 0.989 |
+
+Wrong `start_time` dates on test fell from 30 (run2) to 22 (run3) to 3 (run4). However, run3's error analysis on test had already been read when run4 was designed, so a never-used set, `test_dates`, was prepared and run once, only after adoption was decided:
+
+| Metric (LoRA) | val_dates run3 | val_dates run4 | test_dates run3 | test_dates run4 | real run3 | real run4 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Start + end time correct | 0.793 | **0.964** | 0.743 | **0.979** | 0.684 | **0.842** |
+| Exact match rate | 0.750 | **0.936** | 0.679 | **0.950** | **0.385** | 0.346 |
+| No-hallucination rate | 0.988 | **0.994** | 0.943 | **0.994** | **0.926** | 0.852 |
+
+On `test_dates`, items with a wrong time fell from 36 to 3; for "大后天" they fell from 15 of 20 to 1. Some caveats:
+
+- **Two metrics got worse on the real notices**: exact match lost one item, and among the 27 fields that should be `null`, wrongly filled ones went from 2 to 4. The set is too small to tell noise from a side effect of the added template data.
+- **The two changes were trained together** without an ablation, so the contributions of the date table and of the added data cannot be separated.
+- `val_dates`, `test_dates` and the added training items come from the same template generator (with different template groups and date ranges). They are easier than real notices, so their numbers are optimistic.
+
+The validation comparisons are in [`results/val_compare_run2_vs_run3.txt`](results/val_compare_run2_vs_run3.txt) and [`results/val_compare_run3_vs_run4.txt`](results/val_compare_run3_vs_run4.txt), and the per-item outputs on the date-focused test set are in [`results/test_dates/`](results/test_dates/). `--calendar` and `--extra-train` reproduce the setup of each run (`--extra-train` with no file name adds no data):
 
 ```bash
-python train/train_lora.py --out-dir <run2 dir> --no-calendar
-python eval/run_inference.py --mode lora --adapter <run2 dir>/adapter --splits val --no-calendar --out-dir <val_run2>
-python eval/run_inference.py --mode lora --adapter <run3 dir>/adapter --splits val --out-dir <val_run3>
-python eval/evaluate.py --splits val --results-dir <val_run2>
-python eval/evaluate.py --splits val --results-dir <val_run3>
-python eval/compare_runs.py <val_run2> <val_run3> --names run2 run3
+# run2: no calendar, 800 training items
+python train/train_lora.py --out-dir <run2> --calendar none --extra-train
+# run3: one-line grid calendar, 800 training items
+python train/train_lora.py --out-dir <run3> --calendar grid --extra-train
+# run4 (default): one line per day, 800 + 240 training items
+python train/train_lora.py --out-dir <run4>
+
+python eval/run_inference.py --mode lora --adapter <run3>/adapter --splits val val_dates --calendar grid --out-dir <val_run3>
+python eval/run_inference.py --mode lora --adapter <run4>/adapter --splits val val_dates --out-dir <val_run4>
+python eval/evaluate.py --splits val val_dates --results-dir <val_run3>
+python eval/evaluate.py --splits val val_dates --results-dir <val_run4>
+python eval/compare_runs.py <val_run3> <val_run4> --date-split val_dates --names run3 run4
 ```
 
 +++
@@ -562,7 +611,8 @@ In the author's first training run the loss hit 0.0000 at step 25 and eval_loss 
 
 ### Next steps
 
-- **Fix the remaining date errors**: they cluster on phrasings such as "下个星期X" and "礼拜X" and on "the day after tomorrow" across the new year. Add training samples for these expressions, or validate dates with calendar rules in post-processing.
+- **Improve results on real notices**: the remaining gap is mostly in the wording of titles and requirements and in a few invented fields. Add training samples closer to how real notices are written, and validate dates once more with calendar rules in post-processing.
+- **Separate the two changes in run4**: train once with only the date table and once with only the added data to see what each contributes.
 - **Ablations**: add `shared_experts.(gate|up|down)_proj` to the LoRA target modules, or raise the rank to 32 / 48, and see whether date resolution improves.
 - **Deployment**: `infer.py --merge` merges the LoRA into the base model, which can then be exported to vLLM or another inference engine (check first that its results match per-item HF inference).
 

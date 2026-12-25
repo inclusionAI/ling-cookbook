@@ -1,0 +1,54 @@
+{
+  "modes": {
+    "lora": {
+      "test_dates": {
+        "n": 140,
+        "json_valid_rate": 1.0,
+        "json_valid_rate_loose": 1.0,
+        "event_accuracy": 1.0,
+        "event_precision": 1.0,
+        "event_recall": 1.0,
+        "event_f1": 1.0,
+        "negative_rejection_rate": null,
+        "time_start_em": 0.7571,
+        "time_end_em": 0.9071,
+        "time_both_em": 0.7429,
+        "no_hallucination_rate": 0.943,
+        "no_hallucination_by_field": {
+          "start_time": null,
+          "end_time": 1.0,
+          "location": 1.0,
+          "action_required": 0.85
+        },
+        "overall_field_score": 0.9418,
+        "exact_match_rate": 0.6786,
+        "missing_predictions": 0,
+        "by_category": {
+          "edge": {
+            "n": 140,
+            "json_valid_rate": 1.0,
+            "json_valid_rate_loose": 1.0,
+            "event_accuracy": 1.0,
+            "event_precision": 1.0,
+            "event_recall": 1.0,
+            "event_f1": 1.0,
+            "negative_rejection_rate": null,
+            "time_start_em": 0.7571,
+            "time_end_em": 0.9071,
+            "time_both_em": 0.7429,
+            "no_hallucination_rate": 0.943,
+            "no_hallucination_by_field": {
+              "start_time": null,
+              "end_time": 1.0,
+              "location": 1.0,
+              "action_required": 0.85
+            },
+            "overall_field_score": 0.9418,
+            "exact_match_rate": 0.6786
+          }
+        }
+      }
+    }
+  },
+  "notes": "time/no-hallucination 只在真值 is_event=true 的样本上计算；JSON 无效的样本所有字段记 0 分"
+}

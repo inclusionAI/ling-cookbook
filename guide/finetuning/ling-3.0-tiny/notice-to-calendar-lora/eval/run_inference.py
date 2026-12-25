@@ -59,13 +59,17 @@ def main():
     ap.add_argument("--out-dir", default=str(ROOT / "results"))
     ap.add_argument("--max-new-tokens", type=int, default=256)
     ap.add_argument("--limit", type=int, default=None)
-    ap.add_argument("--no-calendar", action="store_true", help="不附日历行（复现 run2 的输入）")
+    ap.add_argument("--calendar", choices=["none", "grid", "table"], default=None,
+                    help="日历行写法，须与 adapter 训练时一致：none=run2，grid=run3，table=run4；默认取 common.CALENDAR_STYLE")
+    ap.add_argument("--no-calendar", action="store_true", help="等价于 --calendar none（复现 run2）")
     args = ap.parse_args()
     if args.mode == "lora" and not args.adapter:
         ap.error("--mode lora 需要 --adapter")
     import common
-    common.USE_CALENDAR = not args.no_calendar
-    print(f"calendar 行: {'开' if common.USE_CALENDAR else '关'}")
+    if args.no_calendar and args.calendar not in (None, "none"):
+        ap.error("--no-calendar 与 --calendar 冲突")
+    common.CALENDAR_STYLE = "none" if args.no_calendar else (args.calendar or common.CALENDAR_STYLE)
+    print(f"calendar 写法: {common.CALENDAR_STYLE}")
 
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer

@@ -62,14 +62,15 @@ limitations under the License.
 - **缺失字段输出 null**：通知没写结束时间、地点或要求时必须输出 `null`，不能编造。
 - **拒识非日程消息**：闲聊、取消通知、放假通知、没有具体日期的事务提醒都要判为 `is_event: false`。
 
-本教程在一张 Google Colab L4（22GB）上用 **BF16 LoRA**（不量化）微调 [Ling-3.0-tiny](https://huggingface.co/inclusionAI/Ling-3.0-tiny)，150 步训练约 1.6 小时。在 150 条合成测试集上，“开始和结束时间都对”的比例从 Base 3-shot 的 0.496 提升到 0.756，7 个字段全对的比例从 0.393 提升到 0.753；在 26 条脱敏后的真实通知上，非日程消息拒识率从 0.571 提升到 1.000。
+本教程在一张 Google Colab L4（22GB）上用 **BF16 LoRA**（不量化）微调 [Ling-3.0-tiny](https://huggingface.co/inclusionAI/Ling-3.0-tiny)，195 步训练约 2.3 小时。在 150 条合成测试集上，“开始和结束时间都对”的比例从 Base 3-shot 的 0.591 提升到 0.969，7 个字段全对的比例从 0.433 提升到 0.933；在 26 条脱敏后的真实通知上，“开始和结束时间都对”从 0.579 提升到 0.842，非日程消息拒识率从 0.429 提升到 1.000。
 
 +++
 
 ## 2. 注意事项
 
 - 这是一个**单事件抽取**任务：一条通知只输出一个日程。一条通知里包含多个事件，或者需要结合上下文才能理解的通知（比如“同上”“时间另行通知”），都不在范围内。
-- 模型输出的日期仍有约 1/4 的事件会算错（见第 7 节）。实际写入日历前，应当让用户确认，或者用规则校验结果。
+- 时间仍会算错：合成测试集上约 3% 的日程、真实通知上 19 条里有 3 条的开始或结束时间不对（见第 7 节）。实际写入日历前，应当让用户确认，或者用规则校验结果。
+- **输入里的日期表写法必须和 adapter 训练时一致**。当前代码默认的写法对应 Release `v1.1`；如果使用旧的 `v1.0`，推理时要加 `--calendar grid`。
 - 真实通知测试集只有 26 条，用来验证合成数据上的结论在真实分布上是否成立，数字的波动较大（1 条约等于 4 个百分点）。
 - **加载模型时必须使用 `attn_implementation="eager"`**。默认的 sdpa 会让模型中的 MLA 注意力层变成双向的，训练时会偷看答案，详见第 8 节。
 
@@ -84,8 +85,8 @@ limitations under the License.
 | 微调框架 | `transformers==4.57.6` 自带的 `Trainer` + `peft==0.22.0` + `flash-linear-attention==0.5.2`，不使用 TRL |
 | 精度 | BF16 加载与训练，不量化（底座显存约 15.8GB） |
 | LoRA 配置 | `r=16, lora_alpha=32, lora_dropout=0.05`，挂在两种注意力的全部投影上（KDA 的 `q/k/v/o_proj`，MLA 的 `q_a/q_b/kv_a_proj_with_mqa/kv_b_proj/dense`），共 102 个模块、561 万可训练参数（0.071%）；不训练门控和路由专家 |
-| 数据与结果 | [`data/`](data/)（训练 800 / 验证 100 / 合成测试 150 / 真实测试 26）、[`results/`](results/)（指标、逐条预测与训练日志） |
-| 发布的 adapter 与数据集 | LoRA adapter：[GitHub Release `v1.0`](https://github.com/123456789532/notice-to-calendar-lora/releases/tag/v1.0)（`notice-to-calendar-lora-adapter.zip`，约 21MB）；数据集与评测集就是本目录的 [`data/`](data/) |
+| 数据与结果 | [`data/`](data/)（训练 800 + 240 / 验证 100 + 140 / 合成测试 150 + 140 / 真实测试 26）、[`results/`](results/)（指标、逐条预测与训练日志） |
+| 发布的 adapter 与数据集 | LoRA adapter：[GitHub Release `v1.1`](https://github.com/123456789532/notice-to-calendar-lora/releases/tag/v1.1)（`notice-to-calendar-lora-adapter.zip`，约 21MB）；数据集与评测集就是本目录的 [`data/`](data/) |
 
 为什么用 BF16 LoRA 而不是 4-bit QLoRA：在 L4 上实测，BF16 训练比 4-bit 快约 2 倍（1.99 vs 4.18 s/条），生成快约 2.3 倍；而且训练和评测用的是同一个未量化的底座，对比更干净。显存不足时可以退回 QLoRA（见第 8 节）。
 
@@ -95,8 +96,8 @@ limitations under the License.
 
 | 项目 | 配置与实测耗时 |
 | :--- | :--- |
-| GPU | Google Colab NVIDIA L4（22GB）。用最长的 4 条训练样本（654 token）实测，bs=4 峰值显存 19.5GB |
-| 训练 | 3 个 epoch、150 步，约 1.6 小时（5910 s，约 39 s/步；前 1–2 步包含 Triton 编译，会更慢） |
+| GPU | Google Colab NVIDIA L4（22GB）。最长的训练样本为 782 token，bs=4 能通过步骤 4 的显存测试（余量不少于 1.5GB） |
+| 训练 | 3 个 epoch、195 步，约 2.3 小时（约 43 s/步；前 1–2 步包含 Triton 编译，会更慢） |
 | 评测 | 逐条贪心生成，约 9 s/条；三种模式 × 176 条共约 1.3 小时 |
 | 无 GPU | 可以直接用 `results/predictions_*.jsonl` 复算全部指标（第 6 节步骤 3） |
 | 只想体验推理 | 跑完步骤 1 后直接跳到步骤 7，会自动下载作者发布的 adapter，约 10 分钟 |
@@ -109,15 +110,29 @@ limitations under the License.
 
 ### 输入与输出格式
 
-模型的用户输入由三行组成：带星期几的基准时间（通知发送时间）、由基准时间确定性生成的“本周 + 下周”日历，以及通知原文：
+模型的用户输入由三部分组成：带星期几的基准时间（通知发送时间）、由基准时间确定性生成的“本周 + 下周”日期表（每天一行），以及通知原文：
 
 ```text
 reference_time: 2027-04-19T11:11 周一
-calendar: 本周 一04-19(今天) 二04-20 三04-21 四04-22 五04-23 六04-24 日04-25；下周 一04-26 二04-27 三04-28 四04-29 五04-30 六05-01 日05-02
+calendar:
+本周一/周一/今天=2027-04-19
+本周二/周二/明天=2027-04-20
+本周三/周三/后天=2027-04-21
+本周四/周四/大后天=2027-04-22
+本周五/周五=2027-04-23
+本周六/周六=2027-04-24
+本周日/周日=2027-04-25
+下周一=2027-04-26
+下周二=2027-04-27
+下周三=2027-04-28
+下周四=2027-04-29
+下周五=2027-04-30
+下周六=2027-05-01
+下周日=2027-05-02
 notice_text: 大家好，通知一下，大模型应用技术沙龙的时间是下礼拜四 20:15，地点由研究生楼602改为综合楼502，请大家注意。
 ```
 
-日历行把“下周四是几号”从心算变成了查表。它完全由 `reference_time` 推出，实际应用里程序同样能算出来，没有引入额外信息；跨年的日期会写完整年份（例如 `五2027-01-01`）。第 7 节有加这一行前后的对比。
+日期表把“下周四是几号”从心算变成了查表：等号左边是通知里可能出现的说法，右边是完整日期，模型找到说法后照抄即可。“周X”只挂在当天或之后最近的那一行，和下面的消歧约定一致。它完全由 `reference_time` 推出，实际应用里程序同样能算出来，没有引入额外信息。第 7 节有三种输入写法的对比。
 
 输出是 7 个键的单个 JSON 对象，不带解释和代码块：
 
@@ -159,12 +174,15 @@ notice_text: 大家好，通知一下，大模型应用技术沙龙的时间是�
 3. **自动校验**（[`data/checks.py`](data/checks.py)、[`data/validate_and_split.py`](data/validate_and_split.py)、[`data/audit.py`](data/audit.py)）：schema 合法；时间表达、地点、要求必须原样出现在通知里；不能多出别的时间或地点；负样本不能含时间词；不通过的样本回退或丢弃。
 4. **防泄漏**：训练/验证的基准日期在 2025-08-25 ~ 2026-07-15，测试集在 2026-08-25 ~ 2027-07-15；模板、寒暄语、闲聊素材和改写风格分成互不重叠的 A、B 两组，训练/验证用 A 组，测试用 B 组；训练集中与验证/测试集 5-gram Jaccard ≥ 0.8 的样本被删除。
 5. **人工复核**：150 条合成测试集逐条人工复核，150/150 无误（[`data/review_test_result.json`](data/review_test_result.json)）。
+6. **日期专项数据**（[`data/build_run4.py`](data/build_run4.py)）：前两轮训练后剩余的错误集中在日期上，因此追加 240 条训练样本，按“大后天”“这周X”“下周X”等说法和星期几做均衡，并加入“具体流程另行通知”（仍是日程）与“时间另行通知”（不是日程）的对照；另建两个各 140 条的评测集 `val_dates` 和 `test_dates`，7 种日期说法各 20 条。这三个文件直接由模板渲染，不经过大模型改写，也没有逐条人工复核；真值同样由求解器给出，日期区间和 A/B 组的隔离方式与上面相同。
 
 | 划分 | 条数 | 标准 | 截止 | 边界场景 | 负样本 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | `train.jsonl` | 800 | 360 | 160 | 160 | 120 |
 | `val.jsonl` | 100 | 45 | 20 | 20 | 15 |
 | `test.jsonl` | 150 | 45 | 30 | 52 | 23 |
+| `train_extra.jsonl` | 240 | 日期专项 180、模糊时段 20、细节待定 20 | | | 20 |
+| `val_dates.jsonl` / `test_dates.jsonl` | 各 140 | 7 种日期说法各 20 | | | 0 |
 | `test_real.jsonl` | 26 | 19 条日程（讲座 8、截止 3 等） | | | 7 |
 
 “边界场景”包括跨周、跨年、改时间、改地点、模糊时段、给出时长、绝对星期、线上会议等子类型。测试集特意加重了边界场景和截止类的比例，因为 Base 在简单通知上已经不差。
@@ -176,7 +194,7 @@ notice_text: 大家好，通知一下，大模型应用技术沙龙的时间是�
 ```text
 notice-to-calendar-lora/
 ├── requirements.txt            # 锁定版本的依赖
-├── common.py                   # SYS_PROMPT、输入拼接（含日历行）、目标格式、schema 校验
+├── common.py                   # SYS_PROMPT、输入拼接（含日期表）、目标格式、schema 校验
 ├── model_utils.py              # eager 加载 + 因果性自检
 ├── infer.py                    # 单条推理脚本
 ├── data/
@@ -186,6 +204,8 @@ notice-to-calendar-lora/
 │   ├── paraphrase_llm.py       # 大模型改写（OpenAI 兼容接口，只用标准库）
 │   ├── checks.py / audit.py    # 逐字校验与语义一致性扫描
 │   ├── validate_and_split.py   # 校验、去重、切分，输出 stats.json
+│   ├── build_run4.py           # 生成日期专项数据（下面三个文件）
+│   ├── train_extra.jsonl / val_dates.jsonl / test_dates.jsonl
 │   ├── train.jsonl / val.jsonl / test.jsonl / test_real.jsonl
 │   ├── stats.json
 │   └── review_test_result.json # 测试集人工复核记录
@@ -201,8 +221,10 @@ notice-to-calendar-lora/
     ├── eval_summary.json       # 全部指标
     ├── predictions_*.jsonl     # 三种模式 × 两个测试集的逐条输出
     ├── bad_cases.txt / error_analysis.txt
-    ├── train_log.json / train_config.json / requirements-colab.txt
-    └── val_compare_run2_vs_run3.txt
+    ├── test_dates/             # run3 与 run4 在日期专项测试集上的指标和逐条输出
+    ├── train_log.json / train_config.json
+    ├── requirements-colab.txt  # 完整依赖版本（run3 时记录，run4 锁定的依赖版本相同）
+    └── val_compare_run2_vs_run3.txt / val_compare_run3_vs_run4.txt
 ```
 
 +++
@@ -288,6 +310,7 @@ print(to_target(rec["output"]))
 ```{code-cell} ipython3
 sh("python eval/evaluate.py --selftest")
 sh("python eval/evaluate.py --results-dir results")
+sh("python eval/evaluate.py --splits test_dates --results-dir results/test_dates/run4")
 ```
 
 主要指标的定义：
@@ -317,21 +340,16 @@ sh("python train/check_loss.py")
 sh("python train/train_lora.py --mem-test")
 ```
 
-`--mem-test` 在 L4 上的实测输出（第 1 步包含 Triton 编译）：
+`--mem-test` 会先做因果自检，再报告峰值显存和每条样本的耗时。L4 上自检部分的实测输出：
 
 ```text
 因果自检  替换未来: argmax一致率=0.980  平均KL=2.26e-03  最大KL=1.36e-02  ...
           噪声基准: argmax一致率=0.980  平均KL=3.46e-03  最大KL=2.80e-02  ...
 trainable params: 5,609,472 || all params: 7,898,999,328 || trainable%: 0.0710
 LoRA modules: 102
-mem-test: bs=4 seq_len=654 ids=['train-00604', 'train-00781', 'train-00124', 'train-00647']
-  step 1: loss=0.0585  182.9s  (含 Triton 编译)
-  step 2: loss=0.0585  10.4s
-  step 3: loss=0.0585  11.0s
-peak allocated 19.5 / 22.0 GB；2.68 s/条
 ```
 
-如果脚本提示显存余量不足 1.5GB 或报 OOM，就在下一步的训练命令后加上 `--bs 2 --grad-accum 8`（有效 batch 不变，慢约 20%）。
+如果脚本提示显存余量不足 1.5GB 或报 OOM，就在下一步的训练命令后加上 `--bs 2 --grad-accum 8`（有效 batch 不变，慢约 20%）。训练第一步可能打印一条 `CUDACachingAllocator ... memory allocation failed with OOM`，这是分配器释放缓存并重试之前的一次失败尝试，只要训练继续就可以忽略。
 
 +++
 
@@ -342,7 +360,7 @@ peak allocated 19.5 / 22.0 GB；2.68 s/条
 | 超参数 | 取值 |
 | :--- | :--- |
 | 批次 | `per_device_train_batch_size=4`，`gradient_accumulation_steps=4`（有效 batch 16） |
-| 轮数与步数 | 3 个 epoch，共 150 步，每个 epoch 在验证集上评估并保存，取 eval_loss 最低的 checkpoint |
+| 轮数与步数 | 3 个 epoch，共 195 步（1040 条训练样本），每个 epoch 在验证集上评估并保存，取 eval_loss 最低的 checkpoint |
 | 学习率 | `2e-4`，cosine，warmup 5% |
 | 其他 | 梯度检查点（`use_reentrant=False`，不开会 OOM）、`group_by_length=True`、不打包、`seed=42` |
 
@@ -360,19 +378,19 @@ for h in log["log_history"]:
 作者的一次训练（[`results/train_log.json`](results/train_log.json)）中，训练 loss 的变化如下：
 
 ```text
-{'loss': 0.0906, 'grad_norm': 0.4758, 'learning_rate': 0.0001, 'epoch': 0.1, 'step': 5}
-{'loss': 0.0193, 'grad_norm': 0.1392, 'learning_rate': 0.000162, 'epoch': 1.0, 'step': 50}
-{'loss': 0.0078, 'grad_norm': 0.0863, 'learning_rate': 5.72e-05, 'epoch': 2.0, 'step': 100}
-{'loss': 0.0044, 'grad_norm': 0.0501, 'learning_rate': 2.45e-08, 'epoch': 3.0, 'step': 150}
+{'loss': 0.0634, 'grad_norm': 0.2998, 'learning_rate': 8e-05, 'epoch': 0.08, 'step': 5}
+{'loss': 0.0041, 'grad_norm': 0.0978, 'learning_rate': 0.000161, 'epoch': 1.0, 'step': 65}
+{'loss': 0.0006, 'grad_norm': 0.0196, 'learning_rate': 5.65e-05, 'epoch': 2.0, 'step': 130}
+{'loss': 0.0006, 'grad_norm': 0.0721, 'learning_rate': 1.44e-08, 'epoch': 3.0, 'step': 195}
 ```
 
-三个 epoch 的 eval_loss 依次为 0.0142、0.0101、0.0086，取第 3 个 epoch。起点只有 0.09，是因为 loss 只算在 JSON 上，其中大部分 token（键名、标点、照抄的标题和地点）Base 本来就能预测对；`check_loss.py` 会打印目标里交叉熵最高的几个 token，可以看到 Base 在哪些位置拿不准。**如果几十步内 loss 就降到 0.0000，基本可以断定注意力泄漏了**（见第 8 节），这时不要继续评测。
+三个 epoch 的 eval_loss 依次为 0.0066、0.0047、0.0041，取第 3 个 epoch。起点只有 0.06，是因为 loss 只算在 JSON 上，其中大部分 token（键名、标点、照抄的标题和地点）Base 本来就能预测对；`check_loss.py` 会打印目标里交叉熵最高的几个 token，可以看到 Base 在哪些位置拿不准。**如果几十步内 loss 就降到 0.0000，基本可以断定注意力泄漏了**（见第 8 节），这时不要继续评测。
 
 +++
 
 ### 步骤 6：三种模式推理与评测
 
-三种模式使用同一个 BF16 底座、同一个 system prompt 和同样带日历的输入，都是逐条贪心生成，`max_new_tokens=256`：
+三种模式使用同一个 BF16 底座、同一个 system prompt 和同样带日期表的输入，都是逐条贪心生成，`max_new_tokens=256`：
 
 | 模式 | 说明 |
 | :--- | :--- |
@@ -408,12 +426,12 @@ ADAPTER = f"{RUN}/adapter"  # 步骤 5 训练得到的 adapter
 if not os.path.exists(f"{ADAPTER}/adapter_model.safetensors"):
     # 没有自己训练时，下载作者发布的 adapter
     import hashlib
-    ADAPTER_URL = "https://github.com/123456789532/notice-to-calendar-lora/releases/download/v1.0/notice-to-calendar-lora-adapter.zip"
+    ADAPTER_URL = "https://github.com/123456789532/notice-to-calendar-lora/releases/download/v1.1/notice-to-calendar-lora-adapter.zip"
     !wget -q -O /content/adapter.zip {ADAPTER_URL}
     !unzip -q -o /content/adapter.zip -d /content/released
     ADAPTER = "/content/released/adapter"
     sha = hashlib.sha256(open(f"{ADAPTER}/adapter_model.safetensors", "rb").read()).hexdigest()
-    assert sha == "e28227fc996513b54c9571fdbb5f19684fe7a4d779549a2749957d1c11294815", "adapter 文件校验失败，请重新下载"
+    assert sha == "23cc484f1bdbd81fd334053f5a74d6c9155127d1f06bbc962eafb2fd7faa09ad", "adapter 文件校验失败，请重新下载"
 print("adapter:", ADAPTER)
 sh(f"python infer.py --adapter {ADAPTER}")
 sh(f'python infer.py --adapter {ADAPTER} --reference-time 2026-12-28T09:00 '
@@ -427,11 +445,11 @@ sh(f'python infer.py --adapter {ADAPTER} --reference-time 2026-12-28T09:00 '
 ```text
 基准时间：2026-12-17T10:30 周四
 通知：@全体成员 下周三下午3点在教三楼201开班会，请大家准时参加。
-输出：{"is_event": true, "title": "班会", "event_type": "meeting", "start_time": "2026-12-23T15:00", "end_time": null, "location": "教三楼201", "action_required": null}
+输出：{"is_event": true, "title": "班会", "event_type": "meeting", "start_time": "2026-12-23T15:00", "end_time": null, "location": "教三楼201", "action_required": "准时参加"}
 
 基准时间：2026-12-17T10:30 周四
 通知：期末课程报告请于本周五中午12点前提交到学习通，逾期不收。
-输出：{"is_event": true, "title": "期末课程报告", "event_type": "deadline", "start_time": null, "end_time": "2026-12-25T12:00", "location": "学习通", "action_required": null}
+输出：{"is_event": true, "title": "期末课程报告", "event_type": "deadline", "start_time": null, "end_time": "2026-12-18T12:00", "location": "学习通", "action_required": null}
 
 基准时间：2026-12-28T09:00 周一
 通知：原定周四的组会改到下周一上午10点，地点不变，还是信息楼A座303。
@@ -450,7 +468,7 @@ sh(f'python infer.py --adapter {ADAPTER} --reference-time 2026-12-28T09:00 '
 输出：{"is_event": false, "title": null, "event_type": null, "start_time": null, "end_time": null, "location": null, "action_required": null}
 ```
 
-6 条里错了 2 条，正好是第 7 节说的两类剩余错误：“本周五”被算成了下周五（应为 12-18）；“后天晚上”的迎新晚会被判成了非日程，可能是“另行通知”和训练集里取消通知的说法相近（应为 `is_event: true`，`start_time` 为 `2026-12-19`）。实际使用时建议让用户确认日期。
+6 条里错了 1 条：“后天晚上”的迎新晚会被判成了非日程，应为 `is_event: true`、`start_time` 为 `2026-12-19`。可能是“另行通知”和训练集里取消通知的说法相近；追加数据里特意加了 20 条“具体流程另行通知”的正样本，仍没有解决这一条。
 
 +++
 
@@ -458,25 +476,25 @@ sh(f'python infer.py --adapter {ADAPTER} --reference-time 2026-12-28T09:00 '
 
 ![Ling-3.0-tiny 通知转日程微调前后对比](../../../../resources/assets/notice-to-calendar-lora/comparison.png)
 
-图中 Time EM 指“开始+结束时间都对”。完整数字如下（三种模式都使用带日历的输入）：
+图中 Time EM 指“开始+结束时间都对”。完整数字如下（三种模式都使用带日期表的输入）：
 
 | 指标 | test 零样本 | test 3-shot | test LoRA | real 零样本 | real 3-shot | real LoRA |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | JSON 合法率 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
-| Event F1 | 0.988 | 0.977 | **0.996** | 0.878 | 0.927 | **0.973** |
-| 负样本拒识率 | 0.870 | 0.826 | **1.000** | 0.429 | 0.571 | **1.000** |
-| 开始+结束时间都对 | 0.205 | 0.496 | **0.756** | 0.316 | 0.526 | **0.684** |
-| 无编造率 | 0.522 | 0.911 | **0.989** | 0.593 | 0.704 | **0.926** |
-| 字段综合分 | 0.765 | 0.844 | **0.950** | 0.673 | 0.726 | **0.858** |
-| 完全匹配率 | 0.180 | 0.393 | **0.753** | 0.154 | 0.192 | **0.385** |
+| Event F1 | 0.992 | 0.981 | **1.000** | 0.927 | 0.905 | **1.000** |
+| 负样本拒识率 | 0.913 | 0.826 | **1.000** | 0.571 | 0.429 | **1.000** |
+| 开始+结束时间都对 | 0.291 | 0.591 | **0.969** | 0.316 | 0.579 | **0.842** |
+| 无编造率 | 0.561 | 0.883 | **0.989** | 0.556 | 0.741 | **0.852** |
+| 字段综合分 | 0.807 | 0.856 | **0.991** | 0.724 | 0.684 | **0.871** |
+| 完全匹配率 | 0.247 | 0.433 | **0.933** | 0.192 | 0.115 | **0.346** |
 
 test 为 150 条合成测试集（127 条日程、23 条负样本），real 为 26 条真实通知（19 条日程、7 条负样本）。按类别拆分 test 上的“开始+结束时间都对”：
 
 | 类别 | 条数 | 零样本 | 3-shot | LoRA |
 | :--- | ---: | ---: | ---: | ---: |
-| 标准通知 | 45 | 0.222 | 0.578 | **0.800** |
-| 截止类 | 30 | 0.133 | 0.333 | **0.767** |
-| 边界场景 | 52 | 0.231 | 0.519 | **0.712** |
+| 标准通知 | 45 | 0.333 | 0.667 | **0.978** |
+| 截止类 | 30 | 0.200 | 0.433 | **1.000** |
+| 边界场景 | 52 | 0.308 | 0.615 | **0.942** |
 
 ### 修复前后对照
 
@@ -484,40 +502,71 @@ test 为 150 条合成测试集（127 条日程、23 条负样本），real 为 
 
 | 样本 | 通知（节选） | Base 3-shot | LoRA |
 | :--- | :--- | :--- | :--- |
-| test-00138，基准日 2027-03-17 周三 | 英语口语测试，时间是下周二下午4点，地点由学术交流中心A101换到计算机学院一楼大厅 | `start_time` 为 03-16（本周二，已经过去） | 03-23T16:00，地点取变更后的值 |
-| test-00104，基准日 2026-12-25 周五 | 兹定于2月3日下午2点至3点30在学术交流中心A101举行运动会开幕式 | 01-04T14:00 – 16:30 | 2027-02-03T14:00 – 15:30（跨年） |
-| test-00100，基准日 2026-11-01 周日 | 班会，时间是下礼拜一 晚上，地点在教三楼201 | 编造了钟点 `T19:00` | 只输出日期 2026-11-02 |
+| test-00009，基准日 2027-04-02 周五 | 操作系统实验考核定于下个星期四13:45-15:45在综合楼502进行 | 04-09（差一天） | 04-08T13:45 – 15:45 |
+| test-00104，基准日 2026-12-25 周五 | 兹定于2月3日下午2点至3点30在学术交流中心A101举行运动会开幕式 | 01-02T14:00 – 14:30 | 2027-02-03T14:00 – 15:30（跨年） |
+| test-00100，基准日 2026-11-01 周日 | 班会，时间是下礼拜一 晚上，地点在教三楼201 | 编造了钟点 `T20:00` | 只输出日期 2026-11-02 |
 | test-00060，基准日 2026-12-03 周四 | 课程论文需在下周日 11:00前提交至学工系统 | 判为 `exam`，截止时间写进 `start_time` | `deadline`，`end_time` 为 12-13T11:00 |
-| real-023（真实） | 考试周课程已完成排考并发布，大家可在综合教学管理系统中查询 | 判为考试日程 | `is_event: false` |
-| real-022（真实） | 请大家通过校园门户或校园APP完成辅导员年度评价 | 用发送时间当作开始时间 | `is_event: false` |
+| real-030（真实） | 明天没有课……考试前会统一告知大家16次课的时间 | 判为全天日程“无课” | `is_event: false` |
+| real-016（真实） | 2025年12月份大学英语四六级证书已下发，请每班班长尽快到信息楼313签字领取 | 把“2025年12月”当作开始时间 | `is_event: false` |
 
 ### 结果分析
 
 - **拒识和不编造的提升最稳定**：两组测试集上 LoRA 的负样本拒识率都是 1.000，test 上 `start_time`、`end_time`、`location` 该为 `null` 时全部输出了 `null`。Base 的典型错误，比如用通知的发送时间当开始时间、给“晚上”补一个钟点、把“线下专场”填成地点，微调后基本消失。
-- **3-shot 帮助有限**：示例能教会格式和截止类的写法，时间指标比零样本高不少；但在合成测试集上会把更多非日程消息当成日程（拒识率 0.826，低于零样本的 0.870），而且 prompt 长度增加到约 1,100 token。
-- **剩余错误几乎都是日期**：test 上 LoRA 还有 22 条 `start_time` 日期错，偏差以 +1 天为主（12 条），其次是 −1 天（6 条）和 −6 / +7 天（各 3 条），典型情况是在日历上取到了相邻的一格。比如基准日是周五时，“下个星期四”给成了下周五；“后天”跨年时也错了一天（test-00001）。真实通知上只剩 1 条日期错。逐条分析见 [`results/error_analysis.txt`](results/error_analysis.txt)。
-- **真实通知上的完全匹配率只有 0.385**，主要原因不是时间：真实通知的标题和要求写法更自由，比如“港新读研某校区学长学姐案例专属分享会”，在 `title` 和 `action_required` 上很难逐字一致；`event_type` 在 lecture / other / activity 之间也有混淆。
+- **3-shot 帮助有限**：示例能教会格式和截止类的写法，时间指标比零样本高不少；但会把更多非日程消息当成日程（合成测试集上拒识率 0.826，低于零样本的 0.913），而且 prompt 长度增加到约 1,650 token。
+- **剩余错误已经分散**：test 上 150 条里有 10 条不完全匹配。其中 4 条是时间错：“后天”多算了两天（test-00022）；`1.27` 被读成 12 月 27 日（test-00090）；改期通知里的“这周六”给成了下周六（test-00113）；晚上 9 点到十点半的结束时间少了一小时（test-00127）。另外 4 条是 `action_required`，2 条是 `title` 的措辞。逐条分析见 [`results/error_analysis.txt`](results/error_analysis.txt)。
+- **真实通知上的完全匹配率只有 0.346**，主要原因不是时间：真实通知的标题和要求写法更自由，比如“港新读研某校区学长学姐案例专属分享会”，在 `title` 和 `action_required` 上很难逐字一致；`event_type` 在 lecture / other / activity 之间也有混淆。真实通知上还有 3 条编造了原文没有的结束时间或地点（real-002、real-024、real-027）。
 
-### 输入里加日历行的效果
+### 三轮迭代：日期表和日期专项数据的效果
 
-日历行是在第一版训练之后加的。第一版（run2）的输入只有 `reference_time` 和 `notice_text`，剩余错误几乎都是相对日期差 ±1 / ±7 天；而 `reference_time` 本来就带星期几，说明错在“从今天数到周X”的推算上，所以第二版（run3）在输入里加了日历，数据和超参数都不变。为了避免照着测试集调参，事先定好了只看验证集的采用规则（[`eval/compare_runs.py`](eval/compare_runs.py)）：`time_both_em` 至少提升 0.03，且完全匹配率、负样本拒识率、无编造率都不下降超过 0.02。通过之后才跑测试集。
+| 轮次 | 输入 | 训练数据 |
+| :--- | :--- | ---: |
+| run2 | 只有 `reference_time` 和 `notice_text` | 800 |
+| run3（Release `v1.0`） | 加一行网格式日历：`本周 一04-19(今天) 二04-20 …；下周 …` | 800 |
+| run4（Release `v1.1`，本文的结果） | 每天一行的日期表：`下周四=2027-04-29` | 800 + 240 |
 
-| 指标（LoRA） | val run2 | val run3 | test run2 | test run3 |
-| :--- | ---: | ---: | ---: | ---: |
-| 开始+结束时间都对 | 0.800 | **0.871** | 0.661 | **0.756** |
-| 完全匹配率 | 0.790 | **0.840** | 0.693 | **0.753** |
-| 负样本拒识率 | 1.000 | 1.000 | 1.000 | 1.000 |
-| 无编造率 | 0.970 | 0.978 | 0.989 | 0.989 |
+run2 的剩余错误几乎都是相对日期差 ±1 / ±7 天；而 `reference_time` 本来就带星期几，说明错在“从今天数到周X”的推算上，所以 run3 加了日历。run3 剩下的错误多是在一行 14 格里取到了相邻的一格，“大后天”尤其容易错（训练集里只有 26 条），所以 run4 改成说法直接对应完整日期，并补了训练样本。
 
-test 上 `start_time` 日期错从 30 条降到 22 条。真实通知上时间指标持平（0.684），无编造率从 0.852 升到 0.926，完全匹配率从 0.423 降到 0.385，相差 1 条样本。代价是有 1 条合成事件被判成了非事件（test 上 Event F1 从 1.000 降到 0.996）。Base 在两种输入下的变化方向不一致，零样本的拒识率反而下降了，所以上面的主表让三种模式都用同样的带日历输入。run2 的验证集对比见 [`results/val_compare_run2_vs_run3.txt`](results/val_compare_run2_vs_run3.txt)；用 `--no-calendar` 可以完全复现 run2 的输入：
+为了避免照着测试集调参，每一轮都事先定好只看验证集的采用规则（[`eval/compare_runs.py`](eval/compare_runs.py)），通过之后才跑测试集：
+
+- run2 → run3：`val` 上 `time_both_em` 至少提升 0.03，且完全匹配率、负样本拒识率、无编造率都不下降超过 0.02。
+- run3 → run4：`val_dates` 上 `time_both_em` 至少提升 0.05，`val` 上不低于 run3，另外三项的要求不变。
+
+| 指标（LoRA） | val run2 | val run3 | val run4 | test run2 | test run3 | test run4 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 开始+结束时间都对 | 0.800 | 0.871 | **0.953** | 0.661 | 0.756 | **0.969** |
+| 完全匹配率 | 0.790 | 0.840 | **0.920** | 0.693 | 0.753 | **0.933** |
+| 负样本拒识率 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| 无编造率 | 0.970 | 0.978 | 0.978 | 0.989 | 0.989 | 0.989 |
+
+test 上 `start_time` 日期错从 run2 的 30 条降到 run3 的 22 条，再到 run4 的 3 条。不过设计 run4 之前已经看过 run3 在 test 上的错误分析，所以另外准备了从未使用过的 `test_dates`，只在判定采用之后跑一次：
+
+| 指标（LoRA） | val_dates run3 | val_dates run4 | test_dates run3 | test_dates run4 | real run3 | real run4 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 开始+结束时间都对 | 0.793 | **0.964** | 0.743 | **0.979** | 0.684 | **0.842** |
+| 完全匹配率 | 0.750 | **0.936** | 0.679 | **0.950** | **0.385** | 0.346 |
+| 无编造率 | 0.988 | **0.994** | 0.943 | **0.994** | **0.926** | 0.852 |
+
+`test_dates` 上时间出错的样本从 36 条降到 3 条，其中“大后天”从 20 条错 15 条降到错 1 条。需要说明的是：
+
+- **真实通知上有两项变差**：完全匹配率少了 1 条样本，无编造率从 27 个空字段错 2 个变成错 4 个。样本太少，无法判断是波动还是追加的模板数据带来的副作用。
+- **两处改动是一起训练的**，没有做消融，不能区分日期表和追加数据各自的贡献。
+- `val_dates`、`test_dates` 和追加的训练样本出自同一个模板生成器（模板分组和日期区间不同），比真实通知简单，数字偏乐观。
+
+各轮的验证集对比见 [`results/val_compare_run2_vs_run3.txt`](results/val_compare_run2_vs_run3.txt) 和 [`results/val_compare_run3_vs_run4.txt`](results/val_compare_run3_vs_run4.txt)，日期专项测试的逐条输出在 [`results/test_dates/`](results/test_dates/)。用 `--calendar` 和 `--extra-train` 可以复现每一轮的设置（`--extra-train` 后面不跟文件名表示不追加数据）：
 
 ```bash
-python train/train_lora.py --out-dir <run2 目录> --no-calendar
-python eval/run_inference.py --mode lora --adapter <run2 目录>/adapter --splits val --no-calendar --out-dir <val_run2>
-python eval/run_inference.py --mode lora --adapter <run3 目录>/adapter --splits val --out-dir <val_run3>
-python eval/evaluate.py --splits val --results-dir <val_run2>
-python eval/evaluate.py --splits val --results-dir <val_run3>
-python eval/compare_runs.py <val_run2> <val_run3> --names run2 run3
+# run2：不附日历，800 条训练数据
+python train/train_lora.py --out-dir <run2> --calendar none --extra-train
+# run3：一行网格式日历，800 条训练数据
+python train/train_lora.py --out-dir <run3> --calendar grid --extra-train
+# run4（默认）：每天一行的日期表，800 + 240 条训练数据
+python train/train_lora.py --out-dir <run4>
+
+python eval/run_inference.py --mode lora --adapter <run3>/adapter --splits val val_dates --calendar grid --out-dir <val_run3>
+python eval/run_inference.py --mode lora --adapter <run4>/adapter --splits val val_dates --out-dir <val_run4>
+python eval/evaluate.py --splits val val_dates --results-dir <val_run3>
+python eval/evaluate.py --splits val val_dates --results-dir <val_run4>
+python eval/compare_runs.py <val_run3> <val_run4> --date-split val_dates --names run3 run4
 ```
 
 +++
@@ -560,7 +609,8 @@ python eval/compare_runs.py <val_run2> <val_run3> --names run2 run3
 
 ### 进阶方向
 
-- **修补剩余的日期错误**：错误集中在“下个星期X”“礼拜X”这类说法和跨年的“后天”上，可以针对这些表达补充训练样本，或者在后处理中用日历规则校验。
+- **提升真实通知上的表现**：剩余的差距主要在标题、要求的措辞和少量编造的字段上，可以补充更接近真实写法的训练样本；日期可以在后处理中用日历规则再校验一次。
+- **拆分 run4 的两处改动**：分别只用日期表、只加追加数据各训练一次，看各自的贡献。
 - **消融实验**：在 LoRA 目标模块中加入 `shared_experts.(gate|up|down)_proj`，或者把 rank 提高到 32 / 48，看对日期推算是否有帮助。
 - **部署**：`infer.py --merge` 会把 LoRA 合并进底座，之后可以导出给 vLLM 等推理框架使用（需先验证其结果与逐条 HF 推理一致）。
 

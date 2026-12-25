@@ -1,7 +1,7 @@
 """Ling-3.0-tiny BF16 LoRA 微调（Colab L4）。
 
     python train/train_lora.py --mem-test                         # 用最长的样本测峰值显存与速度，不训练
-    python train/train_lora.py --out-dir /content/drive/MyDrive/notice-to-calendar-lora/run3
+    python train/train_lora.py --out-dir /content/drive/MyDrive/notice-to-calendar-lora/run4
     python train/train_lora.py --out-dir ... --resume             # 断线后从最近的 checkpoint 续训
 
 设计要点（详见 recipe 文档的「常见问题」一节）：
@@ -137,7 +137,7 @@ def mem_test(args, tok, train_items):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", default=str(ROOT / "data"))
-    ap.add_argument("--out-dir", default="/content/drive/MyDrive/notice-to-calendar-lora/run3")
+    ap.add_argument("--out-dir", default="/content/drive/MyDrive/notice-to-calendar-lora/run4")
     ap.add_argument("--epochs", type=float, default=3)
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--bs", type=int, default=4)
@@ -149,15 +149,26 @@ def main():
     ap.add_argument("--max-steps", type=int, default=-1, help="冒烟测试用，例如 5")
     ap.add_argument("--mem-test", action="store_true")
     ap.add_argument("--resume", action="store_true")
-    ap.add_argument("--no-calendar", action="store_true", help="不附日历行（复现 run2）")
+    ap.add_argument("--extra-train", nargs="*", default=["train_extra.jsonl"],
+                    help="追加的训练文件（相对 data-dir）；复现 run2 / run3 时写 --extra-train 且后面不跟文件名")
+    ap.add_argument("--calendar", choices=["none", "grid", "table"], default=None,
+                    help="日历行写法，须与 adapter 训练时一致：none=run2，grid=run3，table=run4；默认取 common.CALENDAR_STYLE")
+    ap.add_argument("--no-calendar", action="store_true", help="等价于 --calendar none（复现 run2）")
     args = ap.parse_args()
     import common
-    common.USE_CALENDAR = not args.no_calendar
-    print(f"calendar 行: {'开' if common.USE_CALENDAR else '关'}")
+    if args.no_calendar and args.calendar not in (None, "none"):
+        ap.error("--no-calendar 与 --calendar 冲突")
+    common.CALENDAR_STYLE = "none" if args.no_calendar else (args.calendar or common.CALENDAR_STYLE)
+    print(f"calendar 写法: {common.CALENDAR_STYLE}")
 
     tok = load_tokenizer()
     data = Path(args.data_dir)
     train_items = [encode(r, tok) for r in load_jsonl(data / "train.jsonl")]
+    n_base = len(train_items)
+    for name in args.extra_train:
+        train_items += [encode(r, tok) for r in load_jsonl(data / name)]
+    if args.extra_train:
+        print(f"追加训练样本 {len(train_items) - n_base} 条：{args.extra_train}")
     val_items = [encode(r, tok) for r in load_jsonl(data / "val.jsonl")]
     lens = sorted(len(f["input_ids"]) for f in train_items)
     print(f"train {len(train_items)}  val {len(val_items)}  train tokens p50={lens[len(lens) // 2]} max={lens[-1]}")
@@ -171,7 +182,7 @@ def main():
     model = load_model(args)
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    json.dump(vars(args) | {"model": MODEL_ID, "revision": REVISION, "target_modules": ATTN, "attn_implementation": "eager", "calendar": not args.no_calendar},
+    json.dump(vars(args) | {"model": MODEL_ID, "revision": REVISION, "target_modules": ATTN, "attn_implementation": "eager", "calendar": common.CALENDAR_STYLE},
               open(out / "train_config.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
     targs = TrainingArguments(
