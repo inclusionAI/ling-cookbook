@@ -1,0 +1,61 @@
+# Stage 2: Single-GPU Dual-Adapter Recall-RLVR GRPO Configuration for Ling-Compress
+model:
+  base_model_id: inclusionAI/Ling-3.0-tiny
+  init_sft_adapter: outputs/runs/<stage1_sft_run>/adapter
+  dtype: bfloat16
+  attn_implementation: eager
+  enable_thinking: false
+  dual_adapter_ref_anchor: true  # 'default' trainable + 'ref' frozen on shared base weights
+  disable_lora_dropout_during_rl: true
+  freeze_moe_routers: true
+  hybrid_cache_batched_decode: true  # 1x prompt prefill + G-way batched LingHybridCache decode
+
+reward:
+  profile: recall_rlvr
+  components:
+    format_max: 0.15
+    state_max: 0.15
+    overclaim_penalty: -0.20
+    recall_linear_max: 0.30
+    all_hop_exact_bonus: 0.25
+    compression_max: 0.15
+    anti_cheating_keep_frac_cliff: 0.45
+
+data:
+  grpo_prompts_total: 380
+  grpo_prompts_kept_under_9k: 347
+  sources:
+    2wikimqa_train: 59
+    musique_train: 60
+    hotpotqa_long_train: 54
+    multihop_chain_long: 67
+    code_log_3state_anchors: 70
+    json_api_3state_anchors: 70
+  max_prompt_length: 9216
+  zero_leakage_excluded:
+    - data/benchmarks/longbench_qa.jsonl
+    - data/benchmarks/longbench_qa_16k.jsonl
+    - data/benchmarks/ruler_v2_4k8k.jsonl
+    - data/benchmarks/unseen_tool_ood.jsonl
+    - data/processed/splits_v5/test.jsonl
+
+training:
+  hardware: "1x NVIDIA A100-40GB (BF16 native, peak 37.65 GB VRAM)"
+  num_generations: 4
+  max_new_tokens: 96
+  temperature: 0.75
+  top_p: 0.95
+  grad_accum: 2  # 8 rollouts / optimizer step
+  max_steps: 65  # 130 prompts / 520 rollouts
+  learning_rate: 1.5e-5
+  kl_beta: 0.04  # Non-negative Schulman KL vs frozen Stage-1 SFT ref adapter
+  max_grad_norm: 1.0
+  exact_completion_deduplication: true
+  seed: 2029
+  runtime_minutes: 52.4
+  metrics:
+    mean_reward_first15_to_last15: "0.8783 -> 0.9217"
+    mean_recall_first15_to_last15: "0.4610 -> 0.4877"
+    avg_kl: 0.00260
+    max_kl: 0.01676
+    reload_parity_exact_match: true
