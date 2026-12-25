@@ -388,6 +388,8 @@ In the author's run ([`results/train_log.json`](results/train_log.json)) the tra
 
 The three epochs ended with eval_loss 0.0066, 0.0047 and 0.0041, and the third epoch was kept. The loss starts as low as 0.06 because it is computed only on the JSON, and the base model already predicts most of those tokens (keys, punctuation, copied titles and places); `check_loss.py` prints the target tokens with the highest cross-entropy so you can see where the base model is unsure. **If the loss reaches 0.0000 within a few dozen steps, attention is almost certainly leaking** (see Section 8); do not go on to evaluation.
 
+This run was interrupted once after the first epoch and continued with `--resume` from the checkpoint at step 65, so `train_runtime` in the log (5605 s) covers only the last 130 steps; at about 43 s per step, 195 steps take about 2.3 hours.
+
 +++
 
 ### Step 6: Inference and evaluation in three modes
