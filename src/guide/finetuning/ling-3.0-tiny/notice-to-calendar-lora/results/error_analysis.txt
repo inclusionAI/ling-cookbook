@@ -1,0 +1,114 @@
+
+######## base_zeroshot / test
+   50  end_time:编造(应为null)   e.g. ['test-00003', 'test-00004', 'test-00006', 'test-00008']
+   25  start_time:日期错   e.g. ['test-00001', 'test-00006', 'test-00009', 'test-00011']
+   24  end_time:日期错   e.g. ['test-00001', 'test-00009', 'test-00012', 'test-00022']
+   15  start_time:编造(应为null)   e.g. ['test-00052', 'test-00056', 'test-00060', 'test-00065']
+   14  action_required:编造   e.g. ['test-00053', 'test-00055', 'test-00056', 'test-00061']
+    9  location:漏掉   e.g. []
+    8  end_time:日期对、钟点/精度错   e.g. ['test-00032', 'test-00053', 'test-00069', 'test-00072']
+    7  start_time:日期对、钟点/精度错   e.g. ['test-00032', 'test-00097', 'test-00100', 'test-00108']
+    6  action_required:漏掉   e.g. []
+    2  neg→event   e.g. ['test-00150', 'test-00172']
+    1  end_time:漏掉   e.g. ['test-00070']
+  event_type 混淆: [(('other', 'activity'), 8), (('lecture', 'meeting'), 8), (('exam', 'activity'), 3), (('other', 'meeting'), 2), (('lecture', 'activity'), 1), (('activity', 'meeting'), 1)]
+  日期偏差(天, 预测-真值): [(1, 9), (-7, 6), (-1, 6), (-3, 4), (-6, 4), (-2, 2), (-31, 2), (4, 1)]
+  gen_tokens max: 98
+  按子类型:
+    standard         {'end_time:编造(应为null)': 23, 'start_time:日期错': 11, 'end_time:日期错': 6, 'action_required:漏掉': 2}
+    deadline         {'start_time:编造(应为null)': 13, 'action_required:编造': 9, 'end_time:日期错': 8, 'location:漏掉': 7}
+    deadline_date_only {'end_time:日期对、钟点/精度错': 5, 'action_required:编造': 4, 'end_time:日期错': 3, 'start_time:编造(应为null)': 2}
+    fuzzy_period     {'end_time:编造(应为null)': 5, 'start_time:日期对、钟点/精度错': 3, 'start_time:日期错': 2, 'action_required:漏掉': 1}
+    duration         {'start_time:日期错': 4, 'end_time:日期错': 4, 'start_time:日期对、钟点/精度错': 1, 'end_time:日期对、钟点/精度错': 1}
+    cross_week       {'start_time:日期错': 4, 'end_time:编造(应为null)': 3, 'end_time:日期错': 2, 'action_required:漏掉': 1}
+    change_location  {'end_time:编造(应为null)': 7, 'start_time:日期错': 1}
+    cross_year       {'end_time:编造(应为null)': 3, 'start_time:日期错': 2, 'end_time:日期错': 1}
+    online           {'end_time:编造(应为null)': 4, 'action_required:编造': 1, 'start_time:日期错': 1}
+    change_time      {'end_time:编造(应为null)': 4, 'start_time:日期对、钟点/精度错': 1}
+    abs_weekday      {'action_required:漏掉': 1, 'end_time:编造(应为null)': 1, 'start_time:日期对、钟点/精度错': 1}
+    news             {'neg→event': 1}
+    chitchat         {'neg→event': 1}
+
+######## base_fewshot / test
+   29  start_time:日期错   e.g. ['test-00001', 'test-00003', 'test-00008', 'test-00009']
+   20  end_time:日期错   e.g. ['test-00000', 'test-00001', 'test-00009', 'test-00028']
+   14  action_required:编造   e.g. ['test-00003', 'test-00044', 'test-00055', 'test-00061']
+    7  location:漏掉   e.g. []
+    6  start_time:编造(应为null)   e.g. ['test-00056', 'test-00060', 'test-00070', 'test-00076']
+    6  end_time:漏掉   e.g. ['test-00056', 'test-00060', 'test-00070', 'test-00076']
+    5  end_time:日期对、钟点/精度错   e.g. ['test-00053', 'test-00062', 'test-00069', 'test-00072']
+    4  start_time:日期对、钟点/精度错   e.g. ['test-00049', 'test-00100', 'test-00108', 'test-00124']
+    4  neg→event   e.g. ['test-00152', 'test-00172', 'test-x0001', 'test-x0002']
+    1  location:编造   e.g. ['test-00126']
+    1  event→neg   e.g. ['test-00140']
+  event_type 混淆: [(('other', 'activity'), 12), (('lecture', 'activity'), 6), (('exam', 'activity'), 4), (('deadline', 'activity'), 3), (('deadline', 'exam'), 1), (('deadline', 'other'), 1)]
+  日期偏差(天, 预测-真值): [(1, 15), (-1, 6), (-7, 3), (-6, 2), (7, 2), (-15, 2), (-27, 1), (-23, 1)]
+  gen_tokens max: 90
+  按子类型:
+    deadline         {'action_required:编造': 7, 'location:漏掉': 7, 'start_time:编造(应为null)': 6, 'end_time:漏掉': 6}
+    standard         {'start_time:日期错': 13, 'end_time:日期错': 6, 'action_required:编造': 2, 'start_time:日期对、钟点/精度错': 1}
+    deadline_date_only {'end_time:日期对、钟点/精度错': 5, 'end_time:日期错': 3}
+    cross_year       {'start_time:日期错': 3, 'action_required:编造': 2, 'end_time:日期错': 2}
+    cross_week       {'start_time:日期错': 3, 'end_time:日期错': 2}
+    fuzzy_period     {'start_time:日期对、钟点/精度错': 3, 'start_time:日期错': 1, 'event→neg': 1}
+    abs_weekday      {'start_time:日期错': 2, 'end_time:日期错': 1, 'location:编造': 1, 'action_required:编造': 1}
+    duration         {'start_time:日期错': 2, 'end_time:日期错': 2}
+    change_time      {'start_time:日期错': 2, 'end_time:日期错': 1, 'action_required:编造': 1}
+    change_location  {'start_time:日期错': 2}
+    online           {'action_required:编造': 1, 'start_time:日期错': 1}
+    chitchat         {'neg→event': 2}
+    no_date          {'neg→event': 2}
+
+######## lora / test
+    3  start_time:日期错   e.g. ['test-00022', 'test-00090', 'test-00113']
+    2  action_required:编造   e.g. ['test-00003', 'test-00071']
+    2  end_time:日期错   e.g. ['test-00022', 'test-00113']
+    1  end_time:日期对、钟点/精度错   e.g. ['test-00127']
+  event_type 混淆: []
+  日期偏差(天, 预测-真值): [(2, 1), (-31, 1), (7, 1)]
+  gen_tokens max: 90
+  按子类型:
+    standard         {'action_required:编造': 1, 'start_time:日期错': 1, 'end_time:日期错': 1}
+    change_time      {'start_time:日期错': 1, 'end_time:日期错': 1}
+    deadline         {'action_required:编造': 1}
+    change_location  {'start_time:日期错': 1}
+    cross_week       {'end_time:日期对、钟点/精度错': 1}
+
+######## base_zeroshot / test_real
+    8  end_time:编造(应为null)   e.g. ['real-001', 'real-002', 'real-008', 'real-013']
+    4  start_time:日期对、钟点/精度错   e.g. ['real-001', 'real-002', 'real-017', 'real-025']
+    3  start_time:编造(应为null)   e.g. ['real-007', 'real-026', 'real-027']
+    3  neg→event   e.g. ['real-022', 'real-023', 'real-030']
+    2  action_required:漏掉   e.g. []
+    2  end_time:日期对、钟点/精度错   e.g. ['real-025', 'real-027']
+    1  location:编造   e.g. ['real-011']
+    1  start_time:日期错   e.g. ['real-024']
+  event_type 混淆: [(('lecture', 'meeting'), 3), (('deadline', 'activity'), 1), (('other', 'meeting'), 1), (('other', 'lecture'), 1), (('other', 'activity'), 1), (('deadline', 'other'), 1)]
+  日期偏差(天, 预测-真值): [(-2, 1)]
+  gen_tokens max: 122
+
+######## base_fewshot / test_real
+    4  start_time:日期对、钟点/精度错   e.g. ['real-001', 'real-002', 'real-017', 'real-025']
+    4  neg→event   e.g. ['real-016', 'real-021', 'real-022', 'real-030']
+    3  start_time:编造(应为null)   e.g. ['real-007', 'real-026', 'real-027']
+    2  end_time:编造(应为null)   e.g. ['real-002', 'real-024']
+    2  end_time:日期对、钟点/精度错   e.g. ['real-025', 'real-027']
+    1  action_required:编造   e.g. ['real-003']
+    1  end_time:漏掉   e.g. ['real-007']
+    1  location:编造   e.g. ['real-011']
+    1  start_time:日期错   e.g. ['real-024']
+  event_type 混淆: [(('lecture', 'activity'), 5), (('deadline', 'activity'), 2), (('other', 'activity'), 2), (('meeting', 'activity'), 1), (('lecture', 'meeting'), 1), (('other', 'lecture'), 1)]
+  日期偏差(天, 预测-真值): [(-2, 1)]
+  gen_tokens max: 189
+
+######## lora / test_real
+    2  end_time:编造(应为null)   e.g. ['real-002', 'real-024']
+    2  action_required:漏掉   e.g. []
+    2  location:编造   e.g. ['real-024', 'real-027']
+    1  start_time:日期对、钟点/精度错   e.g. ['real-002']
+    1  end_time:日期对、钟点/精度错   e.g. ['real-012']
+    1  start_time:日期错   e.g. ['real-024']
+    1  location:漏掉   e.g. []
+  event_type 混淆: [(('other', 'lecture'), 2), (('activity', 'lecture'), 1), (('meeting', 'lecture'), 1), (('lecture', 'activity'), 1), (('other', 'meeting'), 1)]
+  日期偏差(天, 预测-真值): [(-2, 1)]
+  gen_tokens max: 94

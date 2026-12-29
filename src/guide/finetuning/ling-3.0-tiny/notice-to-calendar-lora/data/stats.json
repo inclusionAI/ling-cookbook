@@ -1,0 +1,165 @@
+{
+  "length_mode": "estimate(2.2 chars/token)",
+  "max_tokens": 512,
+  "splits": {
+    "test": {
+      "count": 150,
+      "category": {
+        "standard": 45,
+        "deadline": 30,
+        "edge": 52,
+        "negative": 23
+      },
+      "subtype": {
+        "standard": 45,
+        "deadline": 22,
+        "deadline_date_only": 8,
+        "cross_week": 8,
+        "cross_year": 7,
+        "change_time": 7,
+        "change_location": 8,
+        "fuzzy_period": 5,
+        "duration": 7,
+        "abs_weekday": 5,
+        "online": 5,
+        "past_recap": 2,
+        "news": 2,
+        "chitchat": 8,
+        "cancel": 5,
+        "no_date": 3,
+        "holiday": 3
+      },
+      "event_type": {
+        "meeting": 23,
+        "activity": 26,
+        "other": 13,
+        "exam": 16,
+        "lecture": 19,
+        "deadline": 30,
+        "None": 23
+      },
+      "source": {
+        "llm": 150
+      },
+      "dropped": {},
+      "shortage": {},
+      "tokens": {
+        "min": 401,
+        "p50": 429,
+        "p95": 449,
+        "max": 456
+      },
+      "reference_date_range": [
+        "2026-08-25",
+        "2027-07-14"
+      ]
+    },
+    "val": {
+      "count": 100,
+      "category": {
+        "standard": 45,
+        "deadline": 20,
+        "edge": 20,
+        "negative": 15
+      },
+      "subtype": {
+        "standard": 45,
+        "deadline": 17,
+        "deadline_date_only": 3,
+        "cross_week": 3,
+        "change_time": 3,
+        "change_location": 2,
+        "online": 3,
+        "fuzzy_period": 3,
+        "abs_weekday": 2,
+        "cross_year": 2,
+        "duration": 2,
+        "chitchat": 3,
+        "cancel": 6,
+        "news": 1,
+        "past_recap": 1,
+        "no_date": 2,
+        "holiday": 2
+      },
+      "event_type": {
+        "other": 10,
+        "meeting": 18,
+        "lecture": 15,
+        "activity": 16,
+        "exam": 6,
+        "deadline": 20,
+        "None": 15
+      },
+      "source": {
+        "llm": 98,
+        "template": 2
+      },
+      "dropped": {},
+      "shortage": {},
+      "tokens": {
+        "min": 402,
+        "p50": 425,
+        "p95": 447,
+        "max": 465
+      },
+      "reference_date_range": [
+        "2025-09-02",
+        "2026-07-15"
+      ]
+    },
+    "train": {
+      "count": 800,
+      "category": {
+        "standard": 360,
+        "deadline": 160,
+        "edge": 160,
+        "negative": 120
+      },
+      "subtype": {
+        "standard": 360,
+        "deadline": 118,
+        "deadline_date_only": 42,
+        "cross_week": 19,
+        "change_time": 22,
+        "change_location": 22,
+        "duration": 22,
+        "abs_weekday": 18,
+        "cross_year": 21,
+        "fuzzy_period": 17,
+        "online": 19,
+        "cancel": 18,
+        "news": 16,
+        "chitchat": 34,
+        "past_recap": 22,
+        "no_date": 15,
+        "holiday": 15
+      },
+      "event_type": {
+        "meeting": 156,
+        "other": 54,
+        "activity": 117,
+        "lecture": 118,
+        "exam": 75,
+        "deadline": 160,
+        "None": 120
+      },
+      "source": {
+        "llm": 800
+      },
+      "dropped": {
+        "check_failed": 2
+      },
+      "shortage": {},
+      "tokens": {
+        "min": 401,
+        "p50": 428,
+        "p95": 446,
+        "max": 493
+      },
+      "reference_date_range": [
+        "2025-08-25",
+        "2026-07-15"
+      ]
+    }
+  }
+}

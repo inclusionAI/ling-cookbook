@@ -1,0 +1,6 @@
+torch==2.14.1+cu130
+transformers==4.57.6
+flash-linear-attention==0.5.2
+peft==0.22.0
+accelerate==1.16.0
+triton==3.8.0
