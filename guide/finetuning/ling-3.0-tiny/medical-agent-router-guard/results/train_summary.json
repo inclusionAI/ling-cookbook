@@ -1,0 +1,22 @@
+{
+  "training_status": "complete",
+  "model_id": "/mnt/workspace/models/Ling-3.0-tiny",
+  "precision": "native_bf16_fused_moe_masked_lm_head",
+  "optim": "adamw_torch_fused",
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_modules": 234,
+  "trainable_params": 10825728,
+  "train_samples": 986,
+  "val_samples": 159,
+  "epochs": 4.0,
+  "lr": 0.00015,
+  "effective_batch_size": 16,
+  "global_steps": 248,
+  "train_loss": 0.0164,
+  "best_metric_val_loss": 0.0096,
+  "best_model_checkpoint": "outputs/ling3_router_guard_lora/checkpoints/checkpoint-140",
+  "elapsed_sec": 1470.6,
+  "peak_vram_gb": 15.87,
+  "adapter_dir": "outputs/ling3_router_guard_lora/adapter"
+}

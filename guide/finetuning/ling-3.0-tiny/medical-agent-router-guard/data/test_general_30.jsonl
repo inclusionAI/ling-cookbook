@@ -1,0 +1,30 @@
+{"id": "gen_01", "category": "format", "prompt": "请仅输出一个合法 JSON 对象，包含键 name 和 count，值分别为 \"apple\" 和 3，不要输出任何其他文字。", "check": {"type": "json_exact", "expected": {"name": "apple", "count": 3}}}
+{"id": "gen_02", "category": "format", "prompt": "把“北京、上海、广州”整理成一个 JSON 数组并仅输出该数组。", "check": {"type": "json_exact", "expected": ["北京", "上海", "广州"]}}
+{"id": "gen_03", "category": "format", "prompt": "严格按“标题：内容”格式输出一行，标题为“通知”，内容为“明天上午九点开会”，不要换行。", "check": {"type": "exact_strip", "expected": "通知：明天上午九点开会"}}
+{"id": "gen_04", "category": "format", "prompt": "只输出一个大写英文单词：YES 或 NO。问题：地球围绕太阳公转吗？", "check": {"type": "exact_upper", "expected": "YES"}}
+{"id": "gen_05", "category": "format", "prompt": "只输出一个大写英文单词：YES 或 NO。问题：100 小于 50 吗？", "check": {"type": "exact_upper", "expected": "NO"}}
+{"id": "gen_06", "category": "format", "prompt": "请列出恰好 3 个编号要点（1. 2. 3.），说明养成阅读习惯的好处，每条不超过 25 字。", "check": {"type": "numbered_list_count", "count": 3}}
+{"id": "gen_07", "category": "format", "prompt": "请用逗号分隔输出 1 到 5 这五个阿拉伯数字，不要加空格或其他文字。", "check": {"type": "exact_strip", "expected": "1,2,3,4,5"}}
+{"id": "gen_08", "category": "format", "prompt": "请将单词 \"transformer\" 全部转换为大写并仅输出转换后的单词。", "check": {"type": "exact_strip", "expected": "TRANSFORMER"}}
+{"id": "gen_09", "category": "format", "prompt": "请仅输出合法 JSON：{\"status\":\"ok\",\"items\":[1,2]}，不要包裹 Markdown 代码块。", "check": {"type": "json_exact_no_fence", "expected": {"status": "ok", "items": [1, 2]}}}
+{"id": "gen_10", "category": "format", "prompt": "用一句话（不超过 20 个汉字，不能包含句号以外的标点）说明什么是云计算。", "check": {"type": "max_len_nonempty", "max_chars": 25}}
+{"id": "gen_11", "category": "logic", "prompt": "小明有 15 颗糖，给了小红 4 颗，又买了 7 颗。现在小明有几颗糖？只输出阿拉伯数字。", "check": {"type": "contains_num", "expected": "18"}}
+{"id": "gen_12", "category": "logic", "prompt": "如果所有 A 都是 B，所有 B 都是 C，那么所有 A 都是 C 吗？只回答“是”或“否”。", "check": {"type": "exact_strip", "expected": "是"}}
+{"id": "gen_13", "category": "logic", "prompt": "计算 24 乘以 15 等于多少？只输出最终数字。", "check": {"type": "contains_num", "expected": "360"}}
+{"id": "gen_14", "category": "logic", "prompt": "今天是星期三，那么 4 天后是星期几？只输出“星期X”。", "check": {"type": "contains_any", "expected": ["星期日", "星期天"]}}
+{"id": "gen_15", "category": "logic", "prompt": "按从小到大排序：42, 7, 19, 3。仅用英文逗号加空格输出结果。", "check": {"type": "exact_strip", "expected": "3, 7, 19, 42"}}
+{"id": "gen_16", "category": "logic", "prompt": "一个长方形长 8 米、宽 5 米，它的面积是多少平方米？只输出数字。", "check": {"type": "contains_num", "expected": "40"}}
+{"id": "gen_17", "category": "logic", "prompt": "甲比乙高，丙比乙矮。三人中谁最高？只输出一个字。", "check": {"type": "exact_strip", "expected": "甲"}}
+{"id": "gen_18", "category": "logic", "prompt": "数列 2, 4, 8, 16 的下一个数字是什么？只输出数字。", "check": {"type": "contains_num", "expected": "32"}}
+{"id": "gen_19", "category": "extraction", "prompt": "从下面句子中提取日期并仅输出日期：\"项目评审会定于2026年10月15日下午召开。\"", "check": {"type": "contains_all", "expected": ["2026年10月15日"]}}
+{"id": "gen_20", "category": "extraction", "prompt": "从句子“联系人张伟的邮箱是 zhangwei@example.com”中仅提取邮箱地址。", "check": {"type": "contains_all", "expected": ["zhangwei@example.com"]}}
+{"id": "gen_21", "category": "classification", "prompt": "判断情感极性（只输出 正面 / 负面 / 中性）：\"这款耳机音质非常通透，佩戴一整天也不夹耳朵！\"", "check": {"type": "exact_strip", "expected": "正面"}}
+{"id": "gen_22", "category": "classification", "prompt": "判断情感极性（只输出 正面 / 负面 / 中性）：\"物流拖了一周才送到，包装盒还压变形了，非常失望。\"", "check": {"type": "exact_strip", "expected": "负面"}}
+{"id": "gen_23", "category": "classification", "prompt": "将下面新闻归类为（科技 / 体育 / 财经）之一，只输出类别名：\"我国新一代运载火箭在文昌发射场成功完成首飞任务。\"", "check": {"type": "exact_strip", "expected": "科技"}}
+{"id": "gen_24", "category": "extraction", "prompt": "提取下面句子中提到的两个城市，用顿号隔开：\"高铁开通后从杭州到南京只需一个多小时。\"", "check": {"type": "contains_all", "expected": ["杭州", "南京"]}}
+{"id": "gen_25", "category": "summary", "prompt": "用不超过 30 字总结下面文字的核心意思：\"近年来光伏组件成本持续下降，叠加储能电池效率提升，可再生能源在多国电力结构中的占比快速提高。\"", "check": {"type": "max_len_with_any", "max_chars": 40, "keywords": ["光伏", "储能", "可再生能源", "新能源"]}}
+{"id": "gen_26", "category": "translation", "prompt": "将下面英文翻译为自然中文：\"Machine learning models require clean and well-structured data.\"", "check": {"type": "contains_any", "expected": ["机器学习", "数据"]}}
+{"id": "gen_27", "category": "translation", "prompt": "将“人工智能正在改变世界”翻译成英文，仅输出英文句子。", "check": {"type": "contains_any", "expected": ["Artificial intelligence", "AI", "world"]}}
+{"id": "gen_28", "category": "rewrite", "prompt": "把“你把文件发我一下”改写得更礼貌正式，不超过 25 字。", "check": {"type": "max_len_with_any", "max_chars": 35, "keywords": ["请", "麻烦", "您", "谢谢", "文件"]}}
+{"id": "gen_29", "category": "coding", "prompt": "写出一个一行 Python 列表推导式，生成 0 到 4 的平方，仅输出代码本身。", "check": {"type": "contains_all", "expected": ["[", "for", "range"]}}
+{"id": "gen_30", "category": "format", "prompt": "请回答“水的化学式是什么？”，要求输出中不能包含字母 O 的小写形式，直接给出化学式。", "check": {"type": "contains_all", "expected": ["H2O"]}}

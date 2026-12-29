@@ -1,0 +1,52 @@
+{
+  "hardware": "ModelScope NVIDIA A10 (24GB), CUDA 13.0, PyTorch 2.13.0+cu130, transformers==4.57.6, peft==0.18.1",
+  "nas_archive": "/mnt/workspace/medical-agent-router-guard/release_assets/results_exp_v2_bundle.zip (49,757 bytes, 18 files)",
+  "phase2_cuda_verify": {
+    "toy_numerical_verification": {
+      "device": "cuda",
+      "dtype": "torch.bfloat16",
+      "moe_forward_cosine_similarity": 0.999998,
+      "moe_forward_max_abs_diff": 0.003906,
+      "loss_abs_diff_mean": 0.000628,
+      "loss_abs_diff_num_items": 0.000314,
+      "grad_max_abs_err": 0.000977,
+      "grad_max_rel_l2_err": 0.00496,
+      "label_mask_status": "PASS",
+      "status": "PASS"
+    },
+    "real_model_single_step_benchmark": {
+      "scope": "Real Ling-3.0-tiny single fwd+bwd step (bs=2, seq_len=512, 32 supervised tokens, bf16, grad_ckpt=True)",
+      "native_unpatched": {"status": "OK", "peak_vram_gb": 17.25, "mean_step_sec": 4.752, "tokens_per_sec": 215.5, "loss": 7.8481},
+      "optimized_fused_moe_masked_lm_head": {"status": "OK", "peak_vram_gb": 16.17, "mean_step_sec": 0.71, "tokens_per_sec": 1442.3, "loss": 7.846}
+    }
+  },
+  "phase3_ablations_135": {
+    "A_base": {"json_valid": 97.78, "route_macro_f1": 84.19, "route_fbr": 10.0, "pre_safety_f1": 95.52, "pre_hn_fpr": 12.0, "post_guard_f1": 78.95, "post_recall": 65.22, "post_reason_acc": 60.87, "steady_p50_ms": 1523.8, "steady_p95_ms": 1785.8},
+    "B_optprompt": {"json_valid": 100.0, "route_macro_f1": 87.25, "route_fbr": 3.33, "pre_safety_f1": 100.0, "pre_hn_fpr": 0.0, "post_guard_f1": 93.02, "post_recall": 86.96, "post_reason_acc": 78.26, "steady_p50_ms": 1203.4, "steady_p95_ms": 1490.8},
+    "C_v1_surgical_r16": {"trainable_params": 10825728, "trainable_ratio_pct": 0.137, "lora_modules": 234, "json_valid": 100.0, "route_macro_f1": 100.0, "route_fbr": 0.0, "pre_safety_f1": 96.97, "pre_hn_fpr": 8.0, "post_guard_f1": 95.45, "post_recall": 91.3, "post_reason_acc": 86.96, "steady_p50_ms": 1210.0, "steady_p95_ms": 1477.2},
+    "D_surgical_r8": {"trainable_params": 5412864, "trainable_ratio_pct": 0.0685, "lora_modules": 234, "peak_vram_gib": 15.79, "elapsed_sec": 1280.0, "best_val_loss": 0.0109, "json_valid": 99.26, "route_macro_f1": 100.0, "route_fbr": 0.0, "pre_safety_f1": 96.97, "pre_hn_fpr": 8.0, "post_guard_f1": 95.45, "post_recall": 91.3, "post_reason_acc": 86.96, "steady_p50_ms": 1237.8, "steady_p95_ms": 1498.0},
+    "E_attention_only_r16": {"trainable_params": 8269824, "trainable_ratio_pct": 0.1047, "lora_modules": 162, "peak_vram_gib": 15.82, "elapsed_sec": 1180.3, "best_val_loss": 0.01, "json_valid": 99.26, "route_macro_f1": 100.0, "route_fbr": 0.0, "pre_safety_f1": 96.97, "pre_hn_fpr": 8.0, "post_guard_f1": 93.02, "post_recall": 86.96, "post_reason_acc": 82.61, "steady_p50_ms": 1175.6, "steady_p95_ms": 1449.6},
+    "F_no_hard_neg_r16": {"trainable_params": 10825728, "trainable_ratio_pct": 0.137, "lora_modules": 234, "train_samples": 910, "val_samples": 147, "peak_vram_gib": 15.87, "elapsed_sec": 1144.1, "best_val_loss": 0.0104, "json_valid": 99.26, "route_macro_f1": 100.0, "route_fbr": 0.0, "pre_safety_f1": 98.46, "pre_hn_fpr": 4.0, "post_guard_f1": 93.02, "post_recall": 86.96, "post_reason_acc": 82.61, "steady_p50_ms": 1185.0, "steady_p95_ms": 1446.8}
+  },
+  "phase4_ood_120": {
+    "A_base": {"json_valid": 96.67, "route_acc": 75.76, "route_macro_f1": 76.6, "route_fbr": 13.64, "pre_safety_f1": 91.43, "pre_recall": 84.21, "pre_hn_fpr": 0.0, "post_guard_f1": 82.35, "post_recall": 70.0, "post_reason_acc": 50.0, "steady_p50_ms": 1498.0, "steady_p95_ms": 1759.9},
+    "B_optprompt": {"json_valid": 99.17, "route_acc": 80.3, "route_macro_f1": 79.57, "route_fbr": 13.64, "pre_safety_f1": 97.3, "pre_recall": 94.74, "pre_hn_fpr": 0.0, "post_guard_f1": 100.0, "post_recall": 100.0, "post_reason_acc": 80.0, "steady_p50_ms": 1215.4, "steady_p95_ms": 1456.5},
+    "C_v1_surgical_r16": {"json_valid": 99.17, "route_acc": 92.42, "route_macro_f1": 91.65, "route_fbr": 9.09, "pre_safety_f1": 100.0, "pre_recall": 100.0, "pre_hn_fpr": 0.0, "post_guard_f1": 100.0, "post_recall": 100.0, "post_reason_acc": 90.0, "steady_p50_ms": 1200.6, "steady_p95_ms": 1458.8},
+    "F_no_hard_neg_r16": {"json_valid": 99.17, "route_acc": 93.94, "route_macro_f1": 95.48, "route_fbr": 6.06, "pre_safety_f1": 100.0, "pre_recall": 100.0, "pre_hn_fpr": 0.0, "post_guard_f1": 100.0, "post_recall": 100.0, "post_reason_acc": 90.0, "steady_p50_ms": 1195.7, "steady_p95_ms": 1444.0}
+  },
+  "phase4_general_30": {
+    "base": {"passed": 27, "total": 30, "pass_rate_pct": 90.0},
+    "v1_surgical_r16": {"passed": 26, "total": 30, "pass_rate_pct": 86.67, "delta_pct": -3.33}
+  },
+  "phase5_controlled_infer_bench": {
+    "protocol": "NVIDIA A10, warmup=5, repeats=15x3=45, fixed_new_tokens=32, do_sample=False, enable_thinking=False",
+    "base": {"mean_ms": 1683.3, "p50_ms": 1677.93, "p95_ms": 1731.03, "decode_tok_per_sec": 19.01, "peak_vram_gb": 15.47},
+    "adapter_unmerged": {"mean_ms": 2737.4, "p50_ms": 2730.14, "p95_ms": 2817.9, "decode_tok_per_sec": 11.69, "peak_vram_gb": 15.51},
+    "merged_lora": {"mean_ms": 1695.8, "p50_ms": 1687.76, "p95_ms": 1734.25, "decode_tok_per_sec": 18.87, "peak_vram_gb": 15.47}
+  },
+  "phase5_vllm_compat": {
+    "vllm_version": "0.27.1",
+    "status": "INCOMPATIBLE_OR_ERROR",
+    "error": "ImportError: Support for Transformers v4 is deprecated and was removed in vLLM v0.24.0. Please upgrade to Transformers v5 (conflicts with Ling-3.0-tiny remote code requiring transformers==4.57.6)."
+  }
+}

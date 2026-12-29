@@ -1,0 +1,54 @@
+{
+  "test_ood_120": {
+    "total": 120,
+    "by_ood_axis": {
+      "new_medical_expression": 15,
+      "colloquial_ellipsis_typo": 15,
+      "negation_ood": 15,
+      "multi_intent": 15,
+      "third_party_relay": 15,
+      "non_medical_ood": 10,
+      "structured_output_stress": 15,
+      "post_fine_grained_boundary": 20
+    },
+    "by_stage": {
+      "pre": 100,
+      "post": 20
+    },
+    "leakage_audit": {
+      "exact_leaks": 0,
+      "high_sim_ge_0.45": 0,
+      "max_3gram_jaccard": 0.2195,
+      "max_pair": [
+        "ood_pre_046",
+        "train.jsonl"
+      ],
+      "status": "PASS_ZERO_LEAKAGE"
+    }
+  },
+  "test_general_30": {
+    "total": 30,
+    "by_category": {
+      "format": 11,
+      "logic": 8,
+      "extraction": 3,
+      "classification": 3,
+      "summary": 1,
+      "translation": 2,
+      "rewrite": 1,
+      "coding": 1
+    }
+  },
+  "ablation_f_no_hard_neg": {
+    "train.jsonl": {
+      "original": 986,
+      "kept": 910,
+      "removed_hard_negs": 76
+    },
+    "val.jsonl": {
+      "original": 159,
+      "kept": 147,
+      "removed_hard_negs": 12
+    }
+  }
+}
