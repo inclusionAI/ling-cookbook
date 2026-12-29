@@ -1,0 +1,56 @@
+# 4-bit NF4 QLoRA configuration for inclusionAI/Ling-3.0-tiny on Kaggle NVIDIA T4 (16GB)
+# Designed to keep peak VRAM <= 10-12 GB on a single T4 (SM75) GPU.
+
+model:
+  base_model_id: inclusionAI/Ling-3.0-tiny
+  enable_thinking: false
+  fast_lm_head_patch: true
+  compute_dtype: auto            # auto -> float16 on T4 (SM75), bfloat16 on Ampere/Ada+ (SM80+)
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_use_double_quant: true
+
+lora:
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  bias: none
+  # Surgical attention-only LoRA across all 24 layers (18 KDA + 6 MLA):
+  # strictly 0 routed experts (128x) and 0 router gates to preserve MoE routing stability.
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - q_a_proj
+    - q_b_proj
+    - kv_a_proj_with_mqa
+    - kv_b_proj
+    - dense
+
+data:
+  train_file: data/train.jsonl
+  val_file: data/val.jsonl
+  max_seq_len: 768
+  completion_only_loss: true
+
+training:
+  output_dir: runs/ling3-traceback2fix-qlora
+  num_train_epochs: 3
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 8   # effective batch size = 16
+  learning_rate: 2.0e-4
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.06
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  optim: paged_adamw_8bit
+  gradient_checkpointing: true
+  logging_steps: 5
+  eval_strategy: epoch
+  save_strategy: epoch
+  save_total_limit: 2
+  load_best_model_at_end: true
+  metric_for_best_model: eval_loss
+  seed: 42
