@@ -1,0 +1,120 @@
+{
+  "seed": 42,
+  "splits": {
+    "train": {
+      "rows": 1200,
+      "intent": {
+        "退货": 150,
+        "换货": 150,
+        "物流查询": 150,
+        "退款": 150,
+        "咨询": 150,
+        "账户": 150,
+        "投诉": 150,
+        "发票": 150
+      },
+      "urgency": {
+        "高": 400,
+        "低": 400,
+        "中": 400
+      },
+      "category": {
+        "服饰": 192,
+        "其他": 168,
+        "数码": 168,
+        "家居": 168,
+        "家电": 168,
+        "食品": 168,
+        "美妆": 168
+      },
+      "need_human": {
+        "True": 662,
+        "False": 538
+      },
+      "order_present": {
+        "True": 1015,
+        "False": 185
+      }
+    },
+    "validation": {
+      "rows": 150,
+      "intent": {
+        "账户": 19,
+        "物流查询": 19,
+        "咨询": 18,
+        "退货": 19,
+        "换货": 19,
+        "退款": 19,
+        "投诉": 18,
+        "发票": 19
+      },
+      "urgency": {
+        "低": 54,
+        "中": 48,
+        "高": 48
+      },
+      "category": {
+        "服饰": 24,
+        "食品": 24,
+        "家居": 24,
+        "美妆": 24,
+        "其他": 6,
+        "数码": 24,
+        "家电": 24
+      },
+      "need_human": {
+        "False": 81,
+        "True": 69
+      },
+      "order_present": {
+        "True": 134,
+        "False": 16
+      }
+    },
+    "test": {
+      "rows": 150,
+      "intent": {
+        "投诉": 18,
+        "咨询": 18,
+        "退款": 19,
+        "换货": 19,
+        "物流查询": 19,
+        "账户": 19,
+        "退货": 19,
+        "发票": 19
+      },
+      "urgency": {
+        "中": 48,
+        "高": 48,
+        "低": 54
+      },
+      "category": {
+        "美妆": 24,
+        "服饰": 24,
+        "家居": 24,
+        "食品": 24,
+        "数码": 24,
+        "家电": 24,
+        "其他": 6
+      },
+      "need_human": {
+        "True": 79,
+        "False": 71
+      },
+      "order_present": {
+        "True": 126,
+        "False": 24
+      }
+    }
+  },
+  "files_sha256": {
+    "train.jsonl": "c2bdf251ba87b81208767b92033e3ce10d9de7a5d3270d04a19ca43565422e57",
+    "validation.jsonl": "ffd19710710abd5ded8db7a045fbc4f72c7fd8a94be084f39208c03c1e2b6d43",
+    "test.jsonl": "6ca14f84038df5fb7d129060f3671dbdc4755a6b237ebcd076c3554635b56a4c"
+  },
+  "design": {
+    "wording_templates_disjoint_across_splits": true,
+    "product_vocabularies_disjoint_across_splits": true,
+    "synthetic": true
+  }
+}
