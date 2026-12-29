@@ -1,0 +1,53 @@
+{
+  "tuned": {
+    "adapter_sha": "9b4db6151438147c169662374f1e64393e6d6ee7485a727636b0882cc258ad66",
+    "adapter_config_sha": "a5c6eb42e83f4d7a84560690fdc5e1d21234851712fb40da5a98a3a59e7330bb",
+    "config_sha": "b62f31d5a21c0d3b115f2c9b67af95316444bcac17018b7065b3f4e7b74bc530",
+    "selection": {
+      "epoch": 4,
+      "step": 1316,
+      "n": 290,
+      "tp": 713,
+      "fp": 166,
+      "fn": 161,
+      "precision": 0.811149,
+      "recall": 0.8157895,
+      "f1": 0.8134626,
+      "pv_f1": 0.7951807
+    }
+  },
+  "random_drop": {
+    "adapter_sha": "817bc53810050bebc1bd7b08afc3fa3ca71b7b9970aaf2030e4cbe9b61340b9b",
+    "adapter_config_sha": "a5c6eb42e83f4d7a84560690fdc5e1d21234851712fb40da5a98a3a59e7330bb",
+    "config_sha": "cc34ed459a0d51dfad18e730a5c2b5dd53fe760e4f8a7d20d50c607e735cdd39",
+    "selection": {
+      "epoch": 5,
+      "step": 1265,
+      "n": 290,
+      "tp": 675,
+      "fp": 204,
+      "fn": 199,
+      "precision": 0.7679181,
+      "recall": 0.7723112,
+      "f1": 0.7701084,
+      "pv_f1": 0.7563739
+    }
+  },
+  "no_competitors": {
+    "adapter_sha": "678d3422ca1a5e944b9b1119bac5bd5ba550fa6aea89f4145e0d97974fa04e02",
+    "adapter_config_sha": "a5c6eb42e83f4d7a84560690fdc5e1d21234851712fb40da5a98a3a59e7330bb",
+    "config_sha": "9d79416f5dd259eefc1720643de48149c6374965869412c5408af759c606a145",
+    "selection": {
+      "epoch": 4,
+      "step": 1012,
+      "n": 290,
+      "tp": 714,
+      "fp": 266,
+      "fn": 160,
+      "precision": 0.7285714,
+      "recall": 0.8169336,
+      "f1": 0.7702265,
+      "pv_f1": 0.7402423
+    }
+  }
+}

@@ -1,0 +1,1078 @@
+{
+  "methods": {
+    "base": {
+      "provenance": {
+        "decisions": 1795,
+        "accepted": 734,
+        "verified_endpoints": 3590,
+        "verified_accepted_endpoints": 1468
+      },
+      "counts": {
+        "possible_path_sentences": 145,
+        "annotated_path_sentences": 112,
+        "path_exact_with_gold": 14,
+        "fp_competing_property": 15,
+        "fp_role_condition_as_result": 101,
+        "missed_conditionProperty": 85,
+        "fp_role_result_as_condition": 113,
+        "missed_non_nearest_pv": 18,
+        "missed_propertyValue": 97,
+        "ownerless_values": 125,
+        "ownerless_given_link": 26,
+        "fp_value_no_gold_owner": 30,
+        "missed_measuresProperty": 36,
+        "fp_unlinked_event_pair": 49,
+        "multiple_gold_owners": 2,
+        "multiple_gold_owners_exact": 0
+      },
+      "negative_pv": {
+        "competing_property": {
+          "candidates": 313,
+          "false_links": 15,
+          "fp_rate": 0.0479233
+        },
+        "other_unlinked": {
+          "candidates": 252,
+          "false_links": 24,
+          "fp_rate": 0.0952381
+        },
+        "overlapping_value_same_property": {
+          "candidates": 20,
+          "false_links": 6,
+          "fp_rate": 0.3
+        }
+      },
+      "paths": {
+        "tp": 82,
+        "fp": 154,
+        "fn": 116,
+        "precision": 0.3474576,
+        "recall": 0.4141414,
+        "f1": 0.3778802
+      },
+      "paths_by_role": {
+        "conditionProperty": {
+          "tp": 24,
+          "fp": 68,
+          "fn": 70,
+          "precision": 0.2608696,
+          "recall": 0.2553191,
+          "f1": 0.2580645
+        },
+        "measuresProperty": {
+          "tp": 58,
+          "fp": 86,
+          "fn": 46,
+          "precision": 0.4027778,
+          "recall": 0.5576923,
+          "f1": 0.4677419
+        }
+      },
+      "exact_path_sentences_with_gold": 0.125,
+      "non_nearest_edges_only": {
+        "tp": 10,
+        "fp": 18,
+        "fn": 18,
+        "precision": 0.3571429,
+        "recall": 0.3571429,
+        "f1": 0.3571429
+      },
+      "kept_after_numeric_mask": 241,
+      "numeric_mask_disjoint": {
+        "n": 241,
+        "tp": 426,
+        "fp": 308,
+        "fn": 218,
+        "precision": 0.5803815,
+        "recall": 0.6614907,
+        "f1": 0.6182874
+      },
+      "unique_text_only": {
+        "n": 238,
+        "tp": 423,
+        "fp": 307,
+        "fn": 206,
+        "precision": 0.5794521,
+        "recall": 0.672496,
+        "f1": 0.6225166
+      }
+    },
+    "calibrated": {
+      "provenance": {
+        "decisions": 1795,
+        "accepted": 1099,
+        "verified_endpoints": 3590,
+        "verified_accepted_endpoints": 2198
+      },
+      "counts": {
+        "fp_role_result_as_condition": 242,
+        "possible_path_sentences": 145,
+        "annotated_path_sentences": 112,
+        "path_exact_with_gold": 0,
+        "fp_competing_property": 30,
+        "fp_role_condition_as_result": 127,
+        "missed_non_nearest_pv": 11,
+        "missed_propertyValue": 62,
+        "missed_conditionProperty": 13,
+        "ownerless_values": 125,
+        "ownerless_given_link": 42,
+        "fp_value_no_gold_owner": 51,
+        "fp_unlinked_event_pair": 91,
+        "missed_measuresProperty": 11,
+        "multiple_gold_owners": 2,
+        "multiple_gold_owners_exact": 0
+      },
+      "negative_pv": {
+        "competing_property": {
+          "candidates": 313,
+          "false_links": 30,
+          "fp_rate": 0.0958466
+        },
+        "other_unlinked": {
+          "candidates": 252,
+          "false_links": 42,
+          "fp_rate": 0.1666667
+        },
+        "overlapping_value_same_property": {
+          "candidates": 20,
+          "false_links": 9,
+          "fp_rate": 0.45
+        }
+      },
+      "paths": {
+        "tp": 136,
+        "fp": 325,
+        "fn": 62,
+        "precision": 0.2950108,
+        "recall": 0.6868687,
+        "f1": 0.4127466
+      },
+      "paths_by_role": {
+        "conditionProperty": {
+          "tp": 60,
+          "fp": 166,
+          "fn": 34,
+          "precision": 0.2654867,
+          "recall": 0.6382979,
+          "f1": 0.375
+        },
+        "measuresProperty": {
+          "tp": 76,
+          "fp": 159,
+          "fn": 28,
+          "precision": 0.3234043,
+          "recall": 0.7307692,
+          "f1": 0.4483776
+        }
+      },
+      "exact_path_sentences_with_gold": 0.0,
+      "non_nearest_edges_only": {
+        "tp": 17,
+        "fp": 37,
+        "fn": 11,
+        "precision": 0.3148148,
+        "recall": 0.6071429,
+        "f1": 0.4146341
+      },
+      "kept_after_numeric_mask": 241,
+      "numeric_mask_disjoint": {
+        "n": 241,
+        "tp": 558,
+        "fp": 541,
+        "fn": 86,
+        "precision": 0.5077343,
+        "recall": 0.8664596,
+        "f1": 0.6402754
+      },
+      "unique_text_only": {
+        "n": 238,
+        "tp": 551,
+        "fp": 536,
+        "fn": 78,
+        "precision": 0.5068997,
+        "recall": 0.8759936,
+        "f1": 0.6421911
+      }
+    },
+    "logit": {
+      "provenance": {
+        "decisions": 1795,
+        "accepted": 656,
+        "verified_endpoints": 3590,
+        "verified_accepted_endpoints": 1312
+      },
+      "counts": {
+        "possible_path_sentences": 145,
+        "annotated_path_sentences": 112,
+        "path_exact_with_gold": 39,
+        "missed_conditionProperty": 62,
+        "fp_role_condition_as_result": 50,
+        "fp_role_result_as_condition": 45,
+        "missed_non_nearest_pv": 14,
+        "missed_propertyValue": 47,
+        "missed_measuresProperty": 59,
+        "ownerless_values": 125,
+        "ownerless_given_link": 27,
+        "fp_unlinked_event_pair": 46,
+        "fp_value_no_gold_owner": 27,
+        "fp_competing_property": 12,
+        "multiple_gold_owners": 2,
+        "multiple_gold_owners_exact": 1
+      },
+      "negative_pv": {
+        "competing_property": {
+          "candidates": 313,
+          "false_links": 12,
+          "fp_rate": 0.0383387
+        },
+        "other_unlinked": {
+          "candidates": 252,
+          "false_links": 16,
+          "fp_rate": 0.0634921
+        },
+        "overlapping_value_same_property": {
+          "candidates": 20,
+          "false_links": 11,
+          "fp_rate": 0.55
+        }
+      },
+      "paths": {
+        "tp": 104,
+        "fp": 91,
+        "fn": 94,
+        "precision": 0.5333333,
+        "recall": 0.5252525,
+        "f1": 0.5292621
+      },
+      "paths_by_role": {
+        "conditionProperty": {
+          "tp": 52,
+          "fp": 42,
+          "fn": 42,
+          "precision": 0.5531915,
+          "recall": 0.5531915,
+          "f1": 0.5531915
+        },
+        "measuresProperty": {
+          "tp": 52,
+          "fp": 49,
+          "fn": 52,
+          "precision": 0.5148515,
+          "recall": 0.5,
+          "f1": 0.5073171
+        }
+      },
+      "exact_path_sentences_with_gold": 0.3482143,
+      "non_nearest_edges_only": {
+        "tp": 14,
+        "fp": 6,
+        "fn": 14,
+        "precision": 0.7,
+        "recall": 0.5,
+        "f1": 0.5833333
+      },
+      "kept_after_numeric_mask": 241,
+      "numeric_mask_disjoint": {
+        "n": 241,
+        "tp": 476,
+        "fp": 180,
+        "fn": 168,
+        "precision": 0.7256098,
+        "recall": 0.7391304,
+        "f1": 0.7323077
+      },
+      "unique_text_only": {
+        "n": 238,
+        "tp": 466,
+        "fp": 176,
+        "fn": 163,
+        "precision": 0.7258567,
+        "recall": 0.7408585,
+        "f1": 0.7332809
+      }
+    },
+    "tuned": {
+      "provenance": {
+        "decisions": 1795,
+        "accepted": 684,
+        "verified_endpoints": 3590,
+        "verified_accepted_endpoints": 1368
+      },
+      "counts": {
+        "possible_path_sentences": 145,
+        "annotated_path_sentences": 112,
+        "path_exact_with_gold": 45,
+        "fp_role_condition_as_result": 31,
+        "missed_conditionProperty": 26,
+        "missed_propertyValue": 63,
+        "ownerless_values": 125,
+        "ownerless_given_link": 15,
+        "fp_value_no_gold_owner": 15,
+        "fp_competing_property": 7,
+        "fp_role_result_as_condition": 44,
+        "missed_non_nearest_pv": 15,
+        "fp_unlinked_event_pair": 60,
+        "missed_measuresProperty": 28,
+        "multiple_gold_owners": 2,
+        "multiple_gold_owners_exact": 0
+      },
+      "negative_pv": {
+        "competing_property": {
+          "candidates": 313,
+          "false_links": 7,
+          "fp_rate": 0.0223642
+        },
+        "other_unlinked": {
+          "candidates": 252,
+          "false_links": 7,
+          "fp_rate": 0.0277778
+        },
+        "overlapping_value_same_property": {
+          "candidates": 20,
+          "false_links": 8,
+          "fp_rate": 0.4
+        }
+      },
+      "paths": {
+        "tp": 119,
+        "fp": 86,
+        "fn": 79,
+        "precision": 0.5804878,
+        "recall": 0.6010101,
+        "f1": 0.5905707
+      },
+      "paths_by_role": {
+        "conditionProperty": {
+          "tp": 62,
+          "fp": 51,
+          "fn": 32,
+          "precision": 0.5486726,
+          "recall": 0.6595745,
+          "f1": 0.5990338
+        },
+        "measuresProperty": {
+          "tp": 57,
+          "fp": 35,
+          "fn": 47,
+          "precision": 0.6195652,
+          "recall": 0.5480769,
+          "f1": 0.5816327
+        }
+      },
+      "exact_path_sentences_with_gold": 0.4017857,
+      "non_nearest_edges_only": {
+        "tp": 13,
+        "fp": 5,
+        "fn": 15,
+        "precision": 0.7222222,
+        "recall": 0.4642857,
+        "f1": 0.5652174
+      },
+      "kept_after_numeric_mask": 241,
+      "numeric_mask_disjoint": {
+        "n": 241,
+        "tp": 527,
+        "fp": 157,
+        "fn": 117,
+        "precision": 0.7704678,
+        "recall": 0.818323,
+        "f1": 0.7936747
+      },
+      "unique_text_only": {
+        "n": 238,
+        "tp": 519,
+        "fp": 155,
+        "fn": 110,
+        "precision": 0.7700297,
+        "recall": 0.8251192,
+        "f1": 0.7966232
+      }
+    },
+    "random_drop": {
+      "provenance": {
+        "decisions": 1795,
+        "accepted": 680,
+        "verified_endpoints": 3590,
+        "verified_accepted_endpoints": 1360
+      },
+      "counts": {
+        "possible_path_sentences": 145,
+        "annotated_path_sentences": 112,
+        "path_exact_with_gold": 41,
+        "fp_competing_property": 31,
+        "fp_role_condition_as_result": 14,
+        "missed_conditionProperty": 41,
+        "missed_propertyValue": 38,
+        "ownerless_values": 125,
+        "ownerless_given_link": 40,
+        "fp_value_no_gold_owner": 42,
+        "fp_role_result_as_condition": 23,
+        "missed_measuresProperty": 48,
+        "fp_unlinked_event_pair": 53,
+        "missed_non_nearest_pv": 12,
+        "multiple_gold_owners": 2,
+        "multiple_gold_owners_exact": 0
+      },
+      "negative_pv": {
+        "competing_property": {
+          "candidates": 313,
+          "false_links": 31,
+          "fp_rate": 0.0990415
+        },
+        "other_unlinked": {
+          "candidates": 252,
+          "false_links": 32,
+          "fp_rate": 0.1269841
+        },
+        "overlapping_value_same_property": {
+          "candidates": 20,
+          "false_links": 10,
+          "fp_rate": 0.5
+        }
+      },
+      "paths": {
+        "tp": 117,
+        "fp": 118,
+        "fn": 81,
+        "precision": 0.4978723,
+        "recall": 0.5909091,
+        "f1": 0.5404157
+      },
+      "paths_by_role": {
+        "conditionProperty": {
+          "tp": 62,
+          "fp": 48,
+          "fn": 32,
+          "precision": 0.5636364,
+          "recall": 0.6595745,
+          "f1": 0.6078431
+        },
+        "measuresProperty": {
+          "tp": 55,
+          "fp": 70,
+          "fn": 49,
+          "precision": 0.44,
+          "recall": 0.5288462,
+          "f1": 0.4803493
+        }
+      },
+      "exact_path_sentences_with_gold": 0.3660714,
+      "non_nearest_edges_only": {
+        "tp": 16,
+        "fp": 29,
+        "fn": 12,
+        "precision": 0.3555556,
+        "recall": 0.5714286,
+        "f1": 0.4383562
+      },
+      "kept_after_numeric_mask": 241,
+      "numeric_mask_disjoint": {
+        "n": 241,
+        "tp": 517,
+        "fp": 163,
+        "fn": 127,
+        "precision": 0.7602941,
+        "recall": 0.802795,
+        "f1": 0.7809668
+      },
+      "unique_text_only": {
+        "n": 238,
+        "tp": 504,
+        "fp": 161,
+        "fn": 125,
+        "precision": 0.7578947,
+        "recall": 0.8012719,
+        "f1": 0.7789799
+      }
+    },
+    "no_competitors": {
+      "provenance": {
+        "decisions": 1795,
+        "accepted": 707,
+        "verified_endpoints": 3590,
+        "verified_accepted_endpoints": 1414
+      },
+      "counts": {
+        "possible_path_sentences": 145,
+        "annotated_path_sentences": 112,
+        "path_exact_with_gold": 42,
+        "fp_competing_property": 36,
+        "fp_role_condition_as_result": 17,
+        "missed_conditionProperty": 42,
+        "missed_propertyValue": 37,
+        "ownerless_values": 125,
+        "ownerless_given_link": 25,
+        "fp_role_result_as_condition": 29,
+        "missed_non_nearest_pv": 10,
+        "fp_unlinked_event_pair": 61,
+        "missed_measuresProperty": 31,
+        "fp_value_no_gold_owner": 30,
+        "multiple_gold_owners": 2,
+        "multiple_gold_owners_exact": 0
+      },
+      "negative_pv": {
+        "competing_property": {
+          "candidates": 313,
+          "false_links": 36,
+          "fp_rate": 0.115016
+        },
+        "other_unlinked": {
+          "candidates": 252,
+          "false_links": 23,
+          "fp_rate": 0.0912698
+        },
+        "overlapping_value_same_property": {
+          "candidates": 20,
+          "false_links": 7,
+          "fp_rate": 0.35
+        }
+      },
+      "paths": {
+        "tp": 130,
+        "fp": 125,
+        "fn": 68,
+        "precision": 0.5098039,
+        "recall": 0.6565657,
+        "f1": 0.5739514
+      },
+      "paths_by_role": {
+        "conditionProperty": {
+          "tp": 62,
+          "fp": 56,
+          "fn": 32,
+          "precision": 0.5254237,
+          "recall": 0.6595745,
+          "f1": 0.5849057
+        },
+        "measuresProperty": {
+          "tp": 68,
+          "fp": 69,
+          "fn": 36,
+          "precision": 0.4963504,
+          "recall": 0.6538462,
+          "f1": 0.5643154
+        }
+      },
+      "exact_path_sentences_with_gold": 0.375,
+      "non_nearest_edges_only": {
+        "tp": 18,
+        "fp": 36,
+        "fn": 10,
+        "precision": 0.3333333,
+        "recall": 0.6428571,
+        "f1": 0.4390244
+      },
+      "kept_after_numeric_mask": 241,
+      "numeric_mask_disjoint": {
+        "n": 241,
+        "tp": 534,
+        "fp": 173,
+        "fn": 110,
+        "precision": 0.7553041,
+        "recall": 0.8291925,
+        "f1": 0.7905255
+      },
+      "unique_text_only": {
+        "n": 238,
+        "tp": 520,
+        "fp": 167,
+        "fn": 109,
+        "precision": 0.7569141,
+        "recall": 0.8267091,
+        "f1": 0.7902736
+      }
+    },
+    "lodo": {
+      "provenance": {
+        "decisions": 1795,
+        "accepted": 640,
+        "verified_endpoints": 3590,
+        "verified_accepted_endpoints": 1280
+      },
+      "counts": {
+        "possible_path_sentences": 145,
+        "annotated_path_sentences": 112,
+        "path_exact_with_gold": 44,
+        "fp_role_condition_as_result": 23,
+        "missed_conditionProperty": 38,
+        "missed_propertyValue": 64,
+        "ownerless_values": 125,
+        "ownerless_given_link": 20,
+        "fp_role_result_as_condition": 28,
+        "fp_value_no_gold_owner": 21,
+        "fp_competing_property": 8,
+        "missed_non_nearest_pv": 13,
+        "fp_unlinked_event_pair": 58,
+        "missed_measuresProperty": 40,
+        "multiple_gold_owners": 2,
+        "multiple_gold_owners_exact": 0
+      },
+      "negative_pv": {
+        "competing_property": {
+          "candidates": 313,
+          "false_links": 8,
+          "fp_rate": 0.0255591
+        },
+        "other_unlinked": {
+          "candidates": 252,
+          "false_links": 13,
+          "fp_rate": 0.0515873
+        },
+        "overlapping_value_same_property": {
+          "candidates": 20,
+          "false_links": 8,
+          "fp_rate": 0.4
+        }
+      },
+      "paths": {
+        "tp": 112,
+        "fp": 77,
+        "fn": 86,
+        "precision": 0.5925926,
+        "recall": 0.5656566,
+        "f1": 0.5788114
+      },
+      "paths_by_role": {
+        "conditionProperty": {
+          "tp": 60,
+          "fp": 41,
+          "fn": 34,
+          "precision": 0.5940594,
+          "recall": 0.6382979,
+          "f1": 0.6153846
+        },
+        "measuresProperty": {
+          "tp": 52,
+          "fp": 36,
+          "fn": 52,
+          "precision": 0.5909091,
+          "recall": 0.5,
+          "f1": 0.5416667
+        }
+      },
+      "exact_path_sentences_with_gold": 0.3928571,
+      "non_nearest_edges_only": {
+        "tp": 15,
+        "fp": 7,
+        "fn": 13,
+        "precision": 0.6818182,
+        "recall": 0.5357143,
+        "f1": 0.6
+      },
+      "kept_after_numeric_mask": 241,
+      "numeric_mask_disjoint": {
+        "n": 241,
+        "tp": 502,
+        "fp": 138,
+        "fn": 142,
+        "precision": 0.784375,
+        "recall": 0.7795031,
+        "f1": 0.7819315
+      },
+      "unique_text_only": {
+        "n": 238,
+        "tp": 495,
+        "fp": 136,
+        "fn": 134,
+        "precision": 0.7844691,
+        "recall": 0.7869634,
+        "f1": 0.7857143
+      }
+    },
+    "lodo_logit": {
+      "provenance": {
+        "decisions": 1795,
+        "accepted": 656,
+        "verified_endpoints": 3590,
+        "verified_accepted_endpoints": 1312
+      },
+      "counts": {
+        "possible_path_sentences": 145,
+        "annotated_path_sentences": 112,
+        "path_exact_with_gold": 41,
+        "missed_conditionProperty": 69,
+        "fp_role_condition_as_result": 53,
+        "missed_non_nearest_pv": 12,
+        "missed_propertyValue": 42,
+        "ownerless_values": 125,
+        "ownerless_given_link": 30,
+        "fp_role_result_as_condition": 39,
+        "missed_measuresProperty": 58,
+        "fp_unlinked_event_pair": 48,
+        "fp_value_no_gold_owner": 30,
+        "fp_competing_property": 11,
+        "multiple_gold_owners": 2,
+        "multiple_gold_owners_exact": 2
+      },
+      "negative_pv": {
+        "competing_property": {
+          "candidates": 313,
+          "false_links": 11,
+          "fp_rate": 0.0351438
+        },
+        "other_unlinked": {
+          "candidates": 252,
+          "false_links": 19,
+          "fp_rate": 0.0753968
+        },
+        "overlapping_value_same_property": {
+          "candidates": 20,
+          "false_links": 11,
+          "fp_rate": 0.55
+        }
+      },
+      "paths": {
+        "tp": 100,
+        "fp": 92,
+        "fn": 98,
+        "precision": 0.5208333,
+        "recall": 0.5050505,
+        "f1": 0.5128205
+      },
+      "paths_by_role": {
+        "conditionProperty": {
+          "tp": 47,
+          "fp": 39,
+          "fn": 47,
+          "precision": 0.5465116,
+          "recall": 0.5,
+          "f1": 0.5222222
+        },
+        "measuresProperty": {
+          "tp": 53,
+          "fp": 53,
+          "fn": 51,
+          "precision": 0.5,
+          "recall": 0.5096154,
+          "f1": 0.5047619
+        }
+      },
+      "exact_path_sentences_with_gold": 0.3660714,
+      "non_nearest_edges_only": {
+        "tp": 16,
+        "fp": 6,
+        "fn": 12,
+        "precision": 0.7272727,
+        "recall": 0.5714286,
+        "f1": 0.64
+      },
+      "kept_after_numeric_mask": 241,
+      "numeric_mask_disjoint": {
+        "n": 241,
+        "tp": 475,
+        "fp": 181,
+        "fn": 169,
+        "precision": 0.7240854,
+        "recall": 0.7375776,
+        "f1": 0.7307692
+      },
+      "unique_text_only": {
+        "n": 238,
+        "tp": 465,
+        "fp": 177,
+        "fn": 164,
+        "precision": 0.7242991,
+        "recall": 0.7392687,
+        "f1": 0.7317073
+      }
+    }
+  },
+  "contrasts": {
+    "base_to_tuned": {
+      "counts": {
+        "both_correct": 388,
+        "gained": 139,
+        "lost": 38,
+        "both_missed": 79,
+        "removed_fp": 211,
+        "new_fp": 60,
+        "shared_fp": 97
+      },
+      "paired_document_delta_interval": [
+        0.1259608254008089,
+        0.20370678125013886
+      ],
+      "resamples": 5000,
+      "documents": 7,
+      "seed": 42,
+      "micro_f1_delta": 0.1753873,
+      "by_doc_delta": {
+        "electrolysis_02": 0.2313915,
+        "graphene_02": 0.2089337,
+        "pemfc_03": 0.2091294,
+        "poly_09": 0.1666667,
+        "semi_08": 0.0303881,
+        "sofc_01": 0.1124061,
+        "steel_04": 0.1571429
+      },
+      "leave_one_paper_out_delta": {
+        "electrolysis_02": 0.1691176,
+        "graphene_02": 0.1703072,
+        "pemfc_03": 0.1589461,
+        "poly_09": 0.1763622,
+        "semi_08": 0.1858146,
+        "sofc_01": 0.1829716,
+        "steel_04": 0.1800386
+      }
+    },
+    "calibrated_to_tuned": {
+      "counts": {
+        "both_correct": 496,
+        "gained": 31,
+        "lost": 62,
+        "both_missed": 55,
+        "removed_fp": 406,
+        "new_fp": 22,
+        "shared_fp": 135
+      },
+      "paired_document_delta_interval": [
+        0.10879983685122863,
+        0.18166883774786502
+      ],
+      "resamples": 5000,
+      "documents": 7,
+      "seed": 42,
+      "micro_f1_delta": 0.1533993,
+      "by_doc_delta": {
+        "electrolysis_02": 0.2243727,
+        "graphene_02": 0.1601813,
+        "pemfc_03": 0.1852816,
+        "poly_09": -0.0133333,
+        "semi_08": 0.0650251,
+        "sofc_01": 0.15605,
+        "steel_04": 0.1121387
+      },
+      "leave_one_paper_out_delta": {
+        "electrolysis_02": 0.1453735,
+        "graphene_02": 0.152459,
+        "pemfc_03": 0.1375363,
+        "poly_09": 0.1587205,
+        "semi_08": 0.1593603,
+        "sofc_01": 0.153108,
+        "steel_04": 0.1635709
+      }
+    },
+    "logit_to_tuned": {
+      "counts": {
+        "both_correct": 427,
+        "gained": 100,
+        "lost": 49,
+        "both_missed": 68,
+        "removed_fp": 97,
+        "new_fp": 74,
+        "shared_fp": 83
+      },
+      "paired_document_delta_interval": [
+        0.033142671566794554,
+        0.07905553106862184
+      ],
+      "resamples": 5000,
+      "documents": 7,
+      "seed": 42,
+      "micro_f1_delta": 0.061367,
+      "by_doc_delta": {
+        "electrolysis_02": 0.1007463,
+        "graphene_02": 0.0327181,
+        "pemfc_03": 0.0762088,
+        "poly_09": 0.0512821,
+        "semi_08": 0.0568562,
+        "sofc_01": -0.002547,
+        "steel_04": 0.0784314
+      },
+      "leave_one_paper_out_delta": {
+        "electrolysis_02": 0.0568943,
+        "graphene_02": 0.067104,
+        "pemfc_03": 0.054299,
+        "poly_09": 0.0618988,
+        "semi_08": 0.0617336,
+        "sofc_01": 0.0686886,
+        "steel_04": 0.0571323
+      }
+    },
+    "random_drop_to_tuned": {
+      "counts": {
+        "both_correct": 489,
+        "gained": 38,
+        "lost": 28,
+        "both_missed": 89,
+        "removed_fp": 62,
+        "new_fp": 56,
+        "shared_fp": 101
+      },
+      "paired_document_delta_interval": [
+        -0.011217948717948678,
+        0.030092456224495925
+      ],
+      "resamples": 5000,
+      "documents": 7,
+      "seed": 42,
+      "micro_f1_delta": 0.0127079,
+      "by_doc_delta": {
+        "electrolysis_02": 0.0272169,
+        "graphene_02": 0.0053597,
+        "pemfc_03": 0.0396632,
+        "poly_09": -0.051282,
+        "semi_08": 0.021209,
+        "sofc_01": -0.0274725,
+        "steel_04": -0.0060837
+      },
+      "leave_one_paper_out_delta": {
+        "electrolysis_02": 0.0111754,
+        "graphene_02": 0.0134203,
+        "pemfc_03": 0.0,
+        "poly_09": 0.0149433,
+        "semi_08": 0.011874,
+        "sofc_01": 0.0174103,
+        "steel_04": 0.0173197
+      }
+    },
+    "no_competitors_to_tuned": {
+      "counts": {
+        "both_correct": 494,
+        "gained": 33,
+        "lost": 40,
+        "both_missed": 77,
+        "removed_fp": 67,
+        "new_fp": 51,
+        "shared_fp": 106
+      },
+      "paired_document_delta_interval": [
+        -0.01587053333805069,
+        0.018166764815370384
+      ],
+      "resamples": 5000,
+      "documents": 7,
+      "seed": 42,
+      "micro_f1_delta": 0.0031492,
+      "by_doc_delta": {
+        "electrolysis_02": 0.0063019,
+        "graphene_02": -0.0219819,
+        "pemfc_03": 0.0270658,
+        "poly_09": -0.036036,
+        "semi_08": 0.0170982,
+        "sofc_01": -0.0165797,
+        "steel_04": -0.002974
+      },
+      "leave_one_paper_out_delta": {
+        "electrolysis_02": 0.0027302,
+        "graphene_02": 0.0080292,
+        "pemfc_03": -0.0080821,
+        "poly_09": 0.0048242,
+        "semi_08": 0.0020386,
+        "sofc_01": 0.0055581,
+        "steel_04": 0.0046298
+      }
+    },
+    "lodo_to_tuned": {
+      "counts": {
+        "both_correct": 491,
+        "gained": 36,
+        "lost": 11,
+        "both_missed": 106,
+        "removed_fp": 17,
+        "new_fp": 36,
+        "shared_fp": 121
+      },
+      "paired_document_delta_interval": [
+        -0.002793930910747598,
+        0.021023378349012356
+      ],
+      "resamples": 5000,
+      "documents": 7,
+      "seed": 42,
+      "micro_f1_delta": 0.0117432,
+      "by_doc_delta": {
+        "electrolysis_02": 0.0063019,
+        "graphene_02": 0.0326021,
+        "pemfc_03": 0.0200784,
+        "poly_09": -0.0175438,
+        "semi_08": -0.0172865,
+        "sofc_01": 0.0032967,
+        "steel_04": 0.0030651
+      },
+      "leave_one_paper_out_delta": {
+        "electrolysis_02": 0.0126831,
+        "graphene_02": 0.0071563,
+        "pemfc_03": 0.0078062,
+        "poly_09": 0.012911,
+        "semi_08": 0.0135768,
+        "sofc_01": 0.0128845,
+        "steel_04": 0.0139569
+      }
+    },
+    "lodo_logit_to_tuned": {
+      "counts": {
+        "both_correct": 420,
+        "gained": 107,
+        "lost": 55,
+        "both_missed": 62,
+        "removed_fp": 98,
+        "new_fp": 74,
+        "shared_fp": 83
+      },
+      "paired_document_delta_interval": [
+        0.027054673232809856,
+        0.08868832928043358
+      ],
+      "resamples": 5000,
+      "documents": 7,
+      "seed": 42,
+      "micro_f1_delta": 0.0629055,
+      "by_doc_delta": {
+        "electrolysis_02": 0.0755525,
+        "graphene_02": 0.0197158,
+        "pemfc_03": 0.1025327,
+        "poly_09": 0.1025641,
+        "semi_08": 0.0395701,
+        "sofc_01": -0.002547,
+        "steel_04": 0.065625
+      },
+      "leave_one_paper_out_delta": {
+        "electrolysis_02": 0.0613944,
+        "graphene_02": 0.0718721,
+        "pemfc_03": 0.043986,
+        "poly_09": 0.0618988,
+        "semi_08": 0.0645899,
+        "sofc_01": 0.0703965,
+        "steel_04": 0.0621754
+      }
+    },
+    "no_competitors_to_random_drop": {
+      "counts": {
+        "both_correct": 497,
+        "gained": 20,
+        "lost": 37,
+        "both_missed": 90,
+        "removed_fp": 55,
+        "new_fp": 45,
+        "shared_fp": 118
+      },
+      "paired_document_delta_interval": [
+        -0.018924695672537177,
+        0.0019402032737906305
+      ],
+      "resamples": 5000,
+      "documents": 7,
+      "seed": 42,
+      "micro_f1_delta": -0.0095587,
+      "by_doc_delta": {
+        "electrolysis_02": -0.020915,
+        "graphene_02": -0.0273416,
+        "pemfc_03": -0.0125974,
+        "poly_09": 0.015246,
+        "semi_08": -0.0041108,
+        "sofc_01": 0.0108928,
+        "steel_04": 0.0031097
+      },
+      "leave_one_paper_out_delta": {
+        "electrolysis_02": -0.0084452,
+        "graphene_02": -0.0053911,
+        "pemfc_03": -0.0080821,
+        "poly_09": -0.0101191,
+        "semi_08": -0.0098354,
+        "sofc_01": -0.0118522,
+        "steel_04": -0.0126899
+      }
+    }
+  }
+}

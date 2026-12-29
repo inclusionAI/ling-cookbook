@@ -349,6 +349,7 @@ def main() -> int:
         dtype=torch.bfloat16,
         device_map="cuda",
         trust_remote_code=True,
+        attn_implementation="eager",
     )
     patch_ling3_fast_all(model)
 

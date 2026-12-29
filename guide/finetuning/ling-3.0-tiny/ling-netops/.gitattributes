@@ -1,6 +1,0 @@
-# Recorded source digests and shell scripts require LF on all checkouts.
-*.py text eol=lf
-*.json text eol=lf
-*.jsonl text eol=lf
-*.sh text eol=lf
-*.txt text eol=lf

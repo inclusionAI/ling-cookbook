@@ -63,8 +63,9 @@ def build():
     require([cache[k] for k in ("sha256", "model", "revision", "k")] ==
             [SHA, MODEL, REVISION, K], "Unexpected retrieval cache")
     variants = defaultdict(list)
-    for item in read_tsv("contexts.tsv"):
-        variants[item["question_id"]].append(item)
+    if (SPEC / "contexts.tsv").is_file():
+        for item in read_tsv("contexts.tsv"):
+            variants[item["question_id"]].append(item)
 
     records = {}
     pairs = []

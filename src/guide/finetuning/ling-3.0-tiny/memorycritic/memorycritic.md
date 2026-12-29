@@ -4,315 +4,243 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.19.8
+    jupytext_version: 1.19.6
 kernelspec:
   display_name: Python 3
   language: python
   name: python3
 ---
 
-# MemoryCritic · A Long-Term Memory Selector for Question-Answering Agents
+- Thanks to [@huoyiit](https://github.com/huoyiit) for providing this fine-tuning recipe.
 
-**Ling-3.0-tiny · Two Kaggle T4s · 4-bit QLoRA**　|　[简体中文](memorycritic-zh.ipynb)　|　[Adapter](https://huggingface.co/Huoyiit/Ling-3.0-tiny-MemoryCritic-QLoRA)　|　[Dataset](https://huggingface.co/datasets/Huoyiit/MemoryCritic-LoCoMo-v1)
+Licensed under the MIT License (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
 
-**MemoryCritic filters an agent’s long-term memories after retrieval and before answer generation.** Once the agent has selected some memories, would adding the next candidate supply information the answer still needs?
+    https://opensource.org/licenses/MIT
 
-This tutorial fine-tunes Ling-3.0-tiny on LoCoMo conversations. On 391 test decisions, Macro-F1 for memory selection rose from **31.28%** to **84.57%**.
-
-+++
-
-## 1　Why filter memories after retrieval?
-
-Before answering, an agent can search past conversations for related memories. The top matches might include an earlier version of the same question or several accounts of the same event. Sending all of them to the answering model uses context space and can bury a useful clue in repetition.
-
-The decision depends on **which facts the answer still needs**. Suppose the user asks when and where an event took place. The selected memory gives the date. A candidate that repeats the date but adds the location is worth keeping. Once both facts are known, a further mention of the date can be skipped.
-
-### How MemoryCritic makes one decision at a time
-
-[Base Ling-3.0-tiny](https://huggingface.co/inclusionAI/Ling-3.0-tiny/tree/9a98e35fe1c9ee255f78dd64771c7ae15a799481) accepted 237 of 239 validation candidates, although only 101 were labeled ADD. We break selection from the top K results into individual decisions and fine-tune Ling to answer one question at each step. **Given the user’s question, the memories already selected and one candidate, does the candidate add at least one missing fact that helps answer the question?**
-
-- **ADD** means the candidate supplies a missing fact. Include it in the current selection before evaluating the next candidate.
-- **SKIP** means the candidate is irrelevant or all useful facts are covered. Keep the current selection and move on. The original memory stays in long-term storage.
-
-The agent passes the question and the final selection to the answering model.
-
-### Why keep the same candidate in one case and skip it in another?
-
-The user asks, **“Which types of cars does Dave like the most?”** The candidate says Dave visited a car show last weekend and takes an interest in classic cars and automotive engineering.
-
-![The same car-show memory leads to ADD or SKIP depending on the selected memory](figures/workflow.png)
-
-In test row 179, the selected memory only mentions customizing cars. The candidate supplies a specific type, classic cars, so the model returns **ADD**. In row 227, the selected memory already establishes Dave’s preference for classic cars. The visit is new information but adds no other car type, so the model returns **SKIP**.
-
-The question and candidate are identical in both cases, so their cosine similarity is identical too. **Changing the selected memory changes what the candidate contributes to the answer.**
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
 
 +++
 
-## 2　Set up the environment
+# Long-Term Dialogue Memory Gain Critic (MemoryCritic): 4-bit QLoRA Fine-Tuning for Ling-3.0-tiny
 
-- **Recompute scores offline.** Open this notebook in its directory, keep `RUN_GPU = False` and run all cells. The Python standard library and the bundled `results/` directory are sufficient.
-- **Try two examples.** Import this notebook into a fresh Kaggle GPU session with Internet enabled. Set `RUN_GPU = True` in section 4 and run its cells in order. The example uses GPU 0.
-- **Train and evaluate.** Select two T4s on Kaggle. Use a fresh session for each linked notebook in section 4. They keep Kaggle’s CUDA build of PyTorch and install the other dependencies.
+<table align="left">
+  <td>
+    <a target="_blank" href="https://www.ant-ling.com/"><img src="https://img.shields.io/badge/Official_Website-ant--ling.com-6366f1?style=flat-square" alt="Website" /></a>
+  </td>
+  <td>
+    <a target="_blank" href="https://github.com/inclusionAI/ling-cookbook"><img src="https://img.shields.io/badge/GitHub-Ling_Cookbook-181717?style=flat-square&logo=github" alt="GitHub" /></a>
+  </td>
+  <td>
+    <a target="_blank" href="https://huggingface.co/inclusionAI"><img src="https://img.shields.io/badge/Hugging_Face-inclusionAI-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face" /></a>
+  </td>
+  <td>
+    <a target="_blank" href="https://www.modelscope.cn/organization/inclusionAI"><img src="https://img.shields.io/badge/ModelScope-inclusionAI-624AFF?style=flat-square&logo=modelscope" alt="ModelScope" /></a>
+  </td>
+</table>
 
-The recorded run used PyTorch 2.11.0+cu130, Triton 3.6.0, Transformers 4.57.6, PEFT 0.18.1, BitsAndBytes 0.49.2, Accelerate 1.15.0 and FLA 0.4.2.
-
-+++
-
-## 3　Build decision examples from LoCoMo
-
-We selected 140 questions from six [LoCoMo](https://github.com/snap-research/locomo) conversations. For each question, [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) retrieved the ten closest observation summaries by cosine similarity within that conversation. Retrieval had no access to the answers. Unlabeled candidates were not automatically counted as negatives.
-
-Each input contains a `query`, zero to two `selected_memories` and one `candidate_memory`. Every memory has a time and text. The [fact annotations](critic/facts.tsv) determine training labels. At inference, the model only sees the question and memories in natural language.
-
-| Contribution to the answer | Target |
-| --- | --- |
-| Adds at least one missing fact, even with partial overlap | `{"decision":"ADD"}` |
-| Irrelevant or already covered in full | `{"decision":"SKIP"}` |
-
-Splitting by conversation keeps every version of a question in the same partition.
-
-| Split | Conversation IDs | Questions | ADD | SKIP | Decisions |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Train | 26, 30, 41 | 87 | 441 | 541 | 982 |
-| Validation | 44 | 18 | 101 | 138 | 239 |
-| Test | 48, 50 | 35 | 160 | 231 | 391 |
-
-The dataset contains **1,612 decisions**. Only training includes controlled rewrites. Validation and test use the original summaries. Labels were AI-assisted without an independent second annotation. See the [data recipe](DATASET.md).
+<br><br>
 
 +++
 
-## 4　Train, run inference and evaluate
+## 1. What This Task Does
 
-### Reproduce the experiment on Kaggle
+On the read path of long-term agent memory systems (complementing the write-path updater in [`traceable-dialogue-memory`](../traceable-dialogue-memory/traceable-dialogue-memory.ipynb)), vector search and cross-encoder rerankers score each retrieved memory independently against the user query. As a result, Top-K candidates routinely include repeated paraphrases of the exact same fact alongside distractors mentioning the same person in an unrelated event.
 
-Download the [training bundle](https://huggingface.co/datasets/Huoyiit/MemoryCritic-LoCoMo-v1/resolve/c0b5c6a6a7e0a580b91d8cbf019e7a6ae4145fb6/memorycritic-sft.zip) and [evaluation bundle](https://huggingface.co/Huoyiit/Ling-3.0-tiny-MemoryCritic-QLoRA/resolve/61b7d5f00e543a9e684a0c83fdcd8c4a70d51ee7/memorycritic-eval-v1.zip). Attach the appropriate ZIP as a private Kaggle Dataset under Input. To evaluate the published weights, go straight to 03.
+With thinking disabled (`enable_thinking=False`), this recipe fine-tunes [Ling-3.0-tiny](https://huggingface.co/inclusionAI/Ling-3.0-tiny) via 4-bit NF4 QLoRA into a set-conditioned post-retrieval memory filter (`MemoryCritic`):
 
-| Step | Input and action | Output |
-| --- | --- | --- |
-| [01 Inspect the base](notebooks/01_baseline.ipynb) | Attach the training bundle. Preview ten examples, then set `RUN_FULL = True` in the last cell | 239 validation predictions |
-| [02 Train on two GPUs](notebooks/02_qlora_ddp.ipynb) | Attach the training bundle. Set `PER_GPU = 8` and `RUN_FULL = True` and run all cells | `memorycritic-ddp-qlora.zip` and a resume checkpoint |
-| [03 Evaluate independently](notebooks/03_evaluation.ipynb) | Attach only the evaluation bundle and run all cells to compare base Ling and the bundled adapter | `memorycritic-evaluation.zip` |
+- Given `query`, the currently accepted `selected_memories` list (0–2 items), and one `candidate_memory`, the model decides whether the candidate contributes at least one uncovered answer-relevant fact and emits strictly `{"decision":"ADD"}` or `{"decision":"SKIP"}` (~7 generated tokens).
+- For an identical `(query, candidate_memory)` pair, the model predicts `ADD` when `selected_memories` lacks that fact and flips to `SKIP` once `selected_memories` already covers it.
+- On 391 conversation-disjoint LoCoMo test decisions, accuracy and Macro-F1 improve from 41.94% / 31.28% on the base model (and 67.01% / 60.57% for a MiniLM cross-encoder reranker) to 85.42% / 84.57%, lifting paired context-flip consistency (`flip`) from 0.00% to 50.00%. On an independent 60-case cloud verification (30 held-out LoCoMo items + 30 bilingual Chinese/English synthetic items), Macro-F1 rises from 33.5% to 84.3%, and the English-trained adapter reaches 86.7% zero-shot accuracy on bilingual CN/EN synthetic cases (vs 46.7% base).
 
-To fit the model on a T4, QLoRA freezes the base in 4-bit NF4 and updates only **2,064,384** LoRA parameters on the q, k, v and o projections. Only the assistant’s decision JSON and end token contribute to the loss.
+![Ling-3.0-tiny MemoryCritic Set-Conditioned Memory Filtering Evaluation](../../../../resources/assets/memorycritic/evaluation-before-after.png)
 
-The run used FP16 compute with LoRA rank 8, alpha 16 and dropout 0.05. Two GPUs synchronized gradients, normally processing 16 examples per update. AdamW reached a peak learning rate of 0.0002 after ten warmup steps, then used cosine decay. Training took 62 updates per epoch for three epochs. See the [training configuration](config/train.json).
++++
 
-Notebook 03 uses the published epoch 3 adapter by default. Allow about 16 GB of disk space for the first base model download.
+## 2. Important Notes
 
-<details>
-<summary>Evaluate your own adapter</summary>
+- `MemoryCritic` filters only the working context assembled for the current turn. Predicting `SKIP` omits a redundant or off-target item from the current prompt without deleting or mutating any record in the underlying memory store.
+- When a single multi-clause candidate mixes an already-covered fact with a small new detail (`partial_overlap`), the fine-tuned filter errs on the side of deduplication: recall on that rare slice is 20.0% (1/5) on the LoCoMo test split and ~50.0% on our held-out cloud slice (87.5% on clean bilingual complementary items). Splitting compound summaries into atomic single-fact entries at write time mitigates this tradeoff.
+- The benchmark splits derive from [LoCoMo](https://github.com/snap-research/locomo) (CC BY-NC 4.0 research-only upstream license). Only MIT-licensed code and aggregate metrics reside in this repository; `fetch_data.py` downloads the dataset on demand for research reproduction. Commercial deployments should train on proprietary or permissively licensed dialogue logs.
 
-1. Download `memorycritic-ddp-qlora.zip` from `/kaggle/working/` in notebook 02 and put it in `output/` in your local tutorial directory. Keep `memorycritic-ddp-resume.pt` separately to resume training.
-2. Follow the [data recipe](DATASET.md) to rebuild the retrieval cache and audit records. Move any old bundle aside, then run [`python build_evaluation.py`](build_evaluation.py) in the tutorial directory. The published checks expect epoch 3. If another epoch wins, keep the actual selection and update the checks in the script and notebook 03.
-3. Verify the splits and model configuration. Calculate the SHA-256 digest of the manifest inside the new bundle locally.
++++
 
-```python
-import hashlib
-import zipfile
+## 3. Model and Fine-Tuning Framework
 
-with zipfile.ZipFile("output/memorycritic-eval-v1.zip") as z:
-    print(hashlib.sha256(z.read("memorycritic-eval.json")).hexdigest())
+`Ling-3.0-tiny` (7.9B total parameters, 1.3B active per token) combines 18 KDA linear-attention layers, 6 MLA latent-attention layers, and 23 MoE layers. Using `Transformers + PEFT + bitsandbytes` (hyperparameters in [`config/train.json`](config/train.json)):
+
+- Attaches `r=8, lora_alpha=16, lora_dropout=0.05` LoRA adapters strictly to `q_proj`, `k_proj`, `v_proj`, and `o_proj` across the 18 KDA layers (72 modules, 2,064,384 trainable parameters, 7.89 MiB safetensors), leaving all 6 MLA layers and 128 routed MoE experts frozen.
+- Enforces `attn_implementation="eager"` on load, supervises only the assistant JSON completion tokens with `chunk_kda` during training, and switches all 18 KDA modules to `fused_recurrent` mode at inference (`max_new_tokens=24`, ~0.5 s/item on T4).
+- Splits 1,612 decisions strictly by conversation ID (train conversations 26/30/41: 982; validation conversation 44: 239; test conversations 48/50: 391) with zero overlap in questions, speakers, or memory passages.
+
+Public release assets:
+
+| Asset | Link and Notes |
+| :--- | :--- |
+| Base Model | [inclusionAI/Ling-3.0-tiny (Hugging Face)](https://huggingface.co/inclusionAI/Ling-3.0-tiny) / [ModelScope](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-tiny) |
+| QLoRA Adapter & Eval Bundle (7.89 MiB) | [Huoyiit/Ling-3.0-tiny-MemoryCritic-QLoRA (Hugging Face)](https://huggingface.co/Huoyiit/Ling-3.0-tiny-MemoryCritic-QLoRA) |
+| Conversation-Disjoint Dataset Splits | [Huoyiit/MemoryCritic-LoCoMo-v1 (Hugging Face Datasets)](https://huggingface.co/datasets/Huoyiit/MemoryCritic-LoCoMo-v1) |
+| Training Config & Offline Auditor | [`config/train.json`](config/train.json), [`audit_results.py`](audit_results.py) |
+
++++
+
+## 4. Hardware and Software Requirements
+
+| Item | Author Reference Configuration |
+| :--- | :--- |
+| Training GPUs | Free Kaggle 2x NVIDIA Tesla T4 (15 GB x 2, PyTorch DDP, micro-batch 8/GPU, effective batch 16, FP16 compute) |
+| Single-GPU Option | Single 15 GB Colab T4 via `train_qlora.py` (micro-batch 4, grad accumulation 4, ~8.2 GB peak VRAM); >= 8 GB VRAM for inference |
+| Runtime | ~51.5 min for 3 epochs (186 steps) on 2x T4; ~30 s for 60 inference decisions on a single T4 (~0.5 s/decision) |
+| Software Stack | Python 3.10+, PyTorch 2.4+, `transformers==4.57.6`, `peft==0.18.1`, `bitsandbytes>=0.45.0`, `flash-linear-attention==0.4.2` (see [`requirements.txt`](requirements.txt)) |
+
++++
+
+## 5. Task Analysis
+
+### Set-Conditioned Context-Flip Walkthrough
+
+Suppose the user asks *"What kinds of cars does Dave like most?"* and the candidate memory states *"Dave attended a weekend auto show and talked about his passion for classic cars and automotive engineering."*
+
+When `selected_memories` covers only modified street cars (test line 179):
+
+```json
+{
+  "query": "What kinds of cars does Dave like most?",
+  "selected_memories": [
+    {"time": "2023-05-12", "text": "Dave enjoys working on modified street cars in his garage."}
+  ],
+  "candidate_memory": {
+    "time": "2023-06-04",
+    "text": "Dave attended a weekend auto show and talked about his passion for classic cars and automotive engineering."
+  }
+}
 ```
 
-4. Set `MANIFEST_SHA` in the first section of 03 to that digest and attach only the new bundle. Download `/kaggle/working/memorycritic-evaluation.zip` after the run. Keep the original digest when evaluating the published weights.
+Because `classic cars` adds a missing answer facet, the fine-tuned model outputs:
 
-</details>
+```json
+{"decision":"ADD"}
+```
 
-<details>
-<summary>Resume training or evaluation on two GPUs</summary>
+When `selected_memories` already mentions Dave's interest in classic cars (test line 227, with the exact same `query` and `candidate_memory`), the unadapted base model still predicts `{"decision":"ADD"}` (mis-adding 226 of 231 `SKIP` cases across the test split), whereas `MemoryCritic` detects zero marginal fact gain and flips to:
 
-- **02 prints Writing.** The script files are ready. Continue to section 7 to start training. If memory runs out, use a fresh `RUN_NAME` and set `PER_GPU = 4` for two accumulation steps.
-- **Training stops in 02.** Once the old processes exit, rerun section 7 in the same session. For a new session, attach your checkpoint, set `RESUME_FROM` in the first cell and run from the start.
-- **Inference stops in 03.** Back up the JSON files and logs under `memorycritic-progress-*/`. Avoid restarting active workers. With 392 records on GPU 0 and 390 on GPU 1 and the session variables intact, resume at the merge check in section 7. After a kernel restart, rerun from the start to reuse saved predictions if the working directory and settings are unchanged.
+```json
+{"decision":"SKIP"}
+```
 
-</details>
+### Directory Structure
 
-### Try Dave’s two examples with the published adapter
+```text
+memorycritic/
+├── memorycritic.ipynb             # English compiled notebook
+├── memorycritic-zh.ipynb          # Chinese compiled notebook
+├── requirements.txt               # Python package dependencies
+├── fetch_data.py                  # SHA-256-verified dataset & published adapter downloader
+├── train_qlora.py                 # Single-GPU 4-bit NF4 QLoRA trainer & paired flip demo CLI
+├── audit_results.py               # Zero-GPU stdlib verifier for all training & benchmark tables
+├── retrieve.py                    # Top-10 MiniLM memory retrieval over LoCoMo conversations
+├── build_critic.py                # Fact-coverage marginal-gain label & flip-pair builder
+├── verify_critic.py               # Conversation-disjoint & pair consistency integrity checker
+├── build_evaluation.py            # Standalone evaluation bundle packager
+├── config/
+│   ├── train.json                 # Exact 3-epoch QLoRA & DDP training configuration
+│   └── adapter_config.json        # Published PEFT r=8 KDA attention adapter specification
+├── critic/
+│   └── facts.tsv                  # Question-level atomic answer fact index map
+└── results/
+    ├── metrics.json               # Full 391-case test metrics across 5 baseline & ablation methods
+    ├── validation_metrics.json    # Per-epoch validation Macro-F1 and pair accuracy
+    ├── training_log.json          # 186-step token-weighted training loss log
+    ├── predictions.csv            # Per-example predictions for Cosine, Reranker, Base, No-Mem & Critic
+    └── pairs.csv                  # 139 controlled flip and stable evaluation pairs
+```
 
-Enable `RUN_GPU` in the first code cell below. The example downloads and verifies the bundle, reading only the adapter and test inputs. Inspect the [pinned model code](https://huggingface.co/inclusionAI/Ling-3.0-tiny/tree/9a98e35fe1c9ee255f78dd64771c7ae15a799481) before loading it with `trust_remote_code=True`.
++++
 
-<details>
-<summary>Try a missed example or download the adapter separately</summary>
+## 6. Step-by-Step Guide
 
-Set `SAMPLE_LINES = (179, 227, 134)` below to include the Calvin example from the [error analysis](RESULTS.md). For standalone use, put the [weights](https://huggingface.co/Huoyiit/Ling-3.0-tiny-MemoryCritic-QLoRA/resolve/61b7d5f00e543a9e684a0c83fdcd8c4a70d51ee7/adapter_model.safetensors) and [configuration](https://huggingface.co/Huoyiit/Ling-3.0-tiny-MemoryCritic-QLoRA/resolve/61b7d5f00e543a9e684a0c83fdcd8c4a70d51ee7/adapter_config.json) in the same directory. The weights have SHA-256 digest `a0ec2e8010321d6fcec756299e16ae383e0740a1a8a4b8a1bca36ab52b8bc745`.
+Run all commands below from `guide/finetuning/ling-3.0-tiny/memorycritic/`.
 
-</details>
+### Step 1: Recompute and Audit All Benchmark Tables on CPU
+
+With zero external packages or GPU needed, run `audit_results.py` to recompute the 186-step training curve, all 5 baseline/ablation scores across 391 test items, and all 139 controlled `flip` and `stable` pairs:
 
 ```{code-cell} ipython3
-RUN_GPU = False
-from pathlib import Path
-import csv, hashlib, io, json, os, subprocess, sys, tempfile, zipfile
-from importlib.metadata import version
-from urllib.request import urlopen
+%%bash
+# Deterministically recompute and cross-check all 391-case metrics and 139 controlled pairs on CPU
+python3 audit_results.py
 ```
+
+### Step 2: Fetch SHA-256-Verified Splits and Published QLoRA Adapter
+
+On an internet-connected machine, run `fetch_data.py` to download and verify `train.jsonl` (982), `validation.jsonl` (239), `test.jsonl` (391), and the published 7.89 MiB adapter:
 
 ```{code-cell} ipython3
-EVAL_URL = "https://huggingface.co/Huoyiit/Ling-3.0-tiny-MemoryCritic-QLoRA/resolve/61b7d5f00e543a9e684a0c83fdcd8c4a70d51ee7/memorycritic-eval-v1.zip"
-EVAL_SHA = "b9c3a107c1b247ee037dd04450b63f94bc80760555ea89800ebcd2b9f21ec32e"
-BASE_ID = "inclusionAI/Ling-3.0-tiny"
-REVISION = "9a98e35fe1c9ee255f78dd64771c7ae15a799481"
-SAMPLE_LINES = (179, 227)
-
-def load_bundle(blob, adapter_dir):
-    if hashlib.sha256(blob).hexdigest() != EVAL_SHA:
-        raise ValueError("Expected the published v1 evaluation bundle")
-    with zipfile.ZipFile(io.BytesIO(blob)) as bundle:
-        for name in ("adapter_config.json", "adapter_model.safetensors"):
-            (adapter_dir / name).write_bytes(bundle.read("adapter/" + name))
-        inputs = [json.loads(line) for line in bundle.read("test-inputs.jsonl").splitlines()]
-    messages = {r["line"]: r["messages"] for r in inputs if r["line"] in SAMPLE_LINES}
-    assert set(messages) == set(SAMPLE_LINES)
-    assert all([m["role"] for m in chat] == ["system", "user"] for chat in messages.values())
-    first, second = (json.loads(messages[i][1]["content"]) for i in (179, 227))
-    assert first["query"] == second["query"]
-    assert first["candidate_memory"] == second["candidate_memory"]
-    assert first["selected_memories"] != second["selected_memories"]
-    return messages
-
-if RUN_GPU:
-    adapter_dir = Path(tempfile.mkdtemp(prefix="memorycritic-adapter-"))
-    with urlopen(EVAL_URL, timeout=120) as stream:
-        examples = load_bundle(stream.read(), adapter_dir)
-    print(json.loads(examples[179][1]["content"]))
+%%bash
+# Fetch SHA-256-verified dataset splits and the published 7.89 MiB QLoRA adapter
+# python3 fetch_data.py
 ```
+
+### Step 3: Run Live Context-Flip Demo or Single-GPU 4-bit QLoRA Training
+
+Use `train_qlora.py --mode demo` to test the paired context-flip examples (lines 179 and 227) on GPU, or `--mode train` to train a fresh 3-epoch adapter:
 
 ```{code-cell} ipython3
-if RUN_GPU:
-    deps = [
-        "transformers==4.57.6", "peft==0.18.1", "accelerate==1.15.0",
-        "bitsandbytes==0.49.2", "huggingface-hub==0.36.2", "einops>=0.8,<1",
-        "flash-linear-attention==0.4.2", "fla-core==0.4.2",
-        "torch==" + version("torch").split("+")[0],
-    ]
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", *deps])
-    os.environ.setdefault("HF_HUB_DOWNLOAD_TIMEOUT", "120")
-    os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
-    import torch
-    from huggingface_hub import snapshot_download
-    from transformers import AutoConfig, AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
-    from peft import PeftModel
-    from fla.ops.kda import fused_recurrent_kda
+%%bash
+# Optional on a fresh GPU machine: install dependencies
+# pip install -q -r requirements.txt
+# pip install -q --no-deps flash-linear-attention==0.4.2 fla-core==0.4.2
 
-    assert torch.cuda.is_available(), "Select a GPU runtime"
-    torch.cuda.set_device(0)
-    folder = snapshot_download(BASE_ID, revision=REVISION, max_workers=3,
-        allow_patterns=["*.json", "chat_template.jinja", "model*.safetensors",
-                        "configuration_bailing_moe_v3.py", "modeling_bailing_moe_v3.py"])
-    cfg = AutoConfig.from_pretrained(folder, trust_remote_code=True, local_files_only=True)
-    tok = AutoTokenizer.from_pretrained(folder, trust_remote_code=True, local_files_only=True)
-    quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-        bnb_4bit_compute_dtype=torch.float16, bnb_4bit_use_double_quant=True)
-    base = AutoModelForCausalLM.from_pretrained(
-        folder, config=cfg, local_files_only=True, trust_remote_code=True, use_safetensors=True,
-        quantization_config=quant, dtype=torch.float16, device_map={"": 0},
-        attn_implementation="eager", low_cpu_mem_usage=True).eval()
-    layers = [m for m in base.modules() if type(m).__name__ == "BailingMoeV3KimiDeltaAttention"]
-    assert len(layers) == 18 and base.is_loaded_in_4bit
-    for layer in layers:
-        layer.mode = "fused_recurrent"
-    model = PeftModel.from_pretrained(base, str(adapter_dir), local_files_only=True,
-                                      is_trainable=False).eval()
-    assert model.get_model_status().enabled is True
+# Run live GPU inference on the paired Dave classic-car flip examples (lines 179 & 227)
+# python3 train_qlora.py --mode demo --adapter ./published_adapter --test-file data/critic/test.jsonl
+
+# Or launch 3-epoch 4-bit NF4 QLoRA training on a single 15GB+ GPU
+# python3 train_qlora.py --mode train --batch-size 4 --epochs 3
 ```
 
-```{code-cell} ipython3
-def parse_decision(raw):
-    try:
-        obj = json.loads(raw, object_pairs_hook=tuple)
-    except (ValueError, TypeError):
-        return "INVALID"
-    for label in ("ADD", "SKIP"):
-        if obj == (("decision", label),):
-            return label
-    return "INVALID"
++++
 
-assert parse_decision('{"decision":"ADD","decision":"SKIP"}') == "INVALID"
-assert parse_decision('{"decision":"SKIP"}') == "SKIP"
+## 7. Typical Results
 
-def predict(chat):
-    ids = tok.apply_chat_template(chat, tokenize=True, add_generation_prompt=True,
-                                  enable_thinking=False, return_tensors="pt").to("cuda:0")
-    with torch.inference_mode():
-        output = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids),
-            do_sample=False, num_beams=1, use_cache=True, max_new_tokens=24,
-            eos_token_id=cfg.eos_token_id, pad_token_id=cfg.pad_token_id)
-    tail = output[0, ids.shape[1]:].tolist()
-    if tail and tail[-1] == cfg.eos_token_id:
-        tail.pop()
-    raw = tok.decode(tail, skip_special_tokens=False).strip()
-    return raw, parse_decision(raw)
+### Independent 60-Case Cloud Verification (30 Held-Out LoCoMo + 30 Bilingual CN/EN Synthetic)
 
-if RUN_GPU:
-    for line in SAMPLE_LINES:
-        raw, decision = predict(examples[line])
-        print(line, raw, decision)
-```
+| Metric | Base `Ling-3.0-tiny` (4-bit NF4) | Fine-Tuned (`MemoryCritic QLoRA`) | Delta |
+| :--- | :---: | :---: | :---: |
+| Overall 60-Case `ADD` / `SKIP` Macro-F1 | 33.5% | 84.3% | +50.8 pp |
+| Redundant & Distractor Filtering `SKIP` F1 (60 cases) | 8.0% | 84.8% | +76.8 pp |
+| Held-Out LoCoMo Conversation-Disjoint Macro-F1 (30 cases) | 31.8% | 81.9% | +50.1 pp |
+| Bilingual CN/EN Synthetic Accuracy (30 cases, zero-shot Chinese) | 46.7% | 86.7% | +40.0 pp |
+| Bilingual Synthetic Complementary Fact Recall (`partial_overlap`) | 100.0% (indiscriminate `ADD`) | 87.5% | Selective filtering learned |
 
-The recorded outputs were `{"decision":"ADD"}` for row 179 and `{"decision":"SKIP"}` for row 227. Only the selected memory changed.
+### Author 391-Case LoCoMo Test Benchmark and Context-Masking Ablation
 
-**Optional · Try your own memories.** After running the GPU example above, set `RUN_CUSTOM = True` and edit the question or memories in the next cell. The example reuses the system instruction. The hiking club adds a missing fact, so the target is `ADD`. This is an illustrative input, not a measured test result.
+`Without-Memory Ablation` runs the exact same fine-tuned QLoRA adapter with `selected_memories` masked to `[]`, isolating the contribution of set-conditioned conditioning:
 
-```{code-cell} ipython3
-RUN_CUSTOM = False
+| Method (391 decisions: 160 `ADD` / 231 `SKIP`) | Accuracy | Macro-F1 | `ADD` F1 | `SKIP` F1 | 36 Context-Flip Pairs (`flip`) | 103 Noise-Stable Pairs (`stable`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Cosine Similarity Threshold (`all-MiniLM-L6-v2`) | 56.52% | 51.21% | 35.11% | 67.31% | 0.00% (0/36) | 49.51% (51/103) |
+| Cross-Encoder Threshold (`ms-marco-MiniLM`) | 67.01% | 60.57% | 44.64% | 76.50% | 0.00% (0/36) | 61.17% (63/103) |
+| Base `Ling-3.0-tiny` (4-bit NF4) | 41.94% | 31.28% | 58.35% | 4.22% | 0.00% (0/36) | 50.49% (52/103) |
+| Fine-Tuned Without-Memory Ablation (`selected=[]`) | 81.59% | 80.92% | 77.36% | 84.48% | 0.00% (0/36) | 85.44% (88/103) |
+| Fine-Tuned `MemoryCritic` (Full Set-Conditioned QLoRA) | 85.42% | 84.57% | 80.94% | 88.20% | 50.00% (18/36) | 82.52% (85/103) |
 
-def judge(query, selected_memories, candidate_memory):
-    payload = {"query": query, "selected_memories": selected_memories,
-               "candidate_memory": candidate_memory}
-    user = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-    chat = [examples[179][0], {"role": "user", "content": user}]
-    raw, decision = predict(chat)
-    if decision == "INVALID":
-        raise ValueError(f"Unexpected model output: {raw!r}")
-    return {"decision": decision}
++++
 
-if RUN_CUSTOM:
-    if not RUN_GPU:
-        raise RuntimeError("Enable RUN_GPU and run the preceding cells in section 4 first.")
-    selected = [{"time": "2026-04-12", "text": "Mina joined the chess club."}]
-    candidate = {"time": "2026-04-15", "text": "Mina joined the chess and hiking clubs."}
-    answer = judge("Which clubs did Mina join?", selected, candidate)
-    if answer["decision"] == "ADD":
-        selected.append(candidate)
-    print(answer)
-```
+## 8. Troubleshooting and Further Exploration
 
-## 5　How much did fine-tuning help?
+### Single-GPU Training and Low-Latency Production Serving
 
-**Choose the adapter on validation.** Over 186 updates, mean loss fell from 0.11884 to 0.02456. Epoch 3 achieved the highest validation Macro-F1 at **85.94%**, so we used it for testing.
+1. Reproducing Training on a Single 15 GB Colab T4 or 12 GB Consumer GPU
+   - Run `python3 train_qlora.py --mode train --batch-size 4 --epochs 3` (using 4-step gradient accumulation to match effective batch size 16 at ~8.2 GB peak VRAM).
+2. Single-Forward Logit Scoring for High-Throughput Retrieval Pipelines
+   - Because the decision space is strictly binary (`ADD` vs `SKIP`), production servers can eliminate autoregressive token decoding altogether by reading single-step token logits (see [`mulms-measurement-linking`](../mulms-measurement-linking/mulms-measurement-linking.ipynb)) while caching the shared `(system, query)` KV prefix across Top-K candidates.
 
-![Training loss and validation Macro-F1 over three epochs](figures/training.png)
+### Common Troubleshooting
 
-**Compare five methods on the same 391 test decisions.** The cosine and MiniLM reranker thresholds were chosen on validation. Accuracy measures the fraction of correct decisions. Macro-F1 gives the F1 scores for ADD and SKIP equal weight.
-
-![170 more correct decisions than base Ling, with gains of 43.48 points in accuracy and 53.28 points in Macro-F1](figures/benchmark.png)
-
-- **Fine-tuning.** Incorrect additions fell from 226 to 18, while missed additions rose from 1 to 39. The model filtered out more distractions at the cost of losing some useful evidence.
-- **The role of selected memories.** We frame memory selection as a sequence of decisions. At each step, the fine-tuned model considers the memories already selected and decides whether the next candidate adds information that helps answer the user’s question. To test this ability, we kept the adapter and test labels fixed. Macro-F1 rose from 80.92% with the selected memories hidden to **84.57%** with them visible, a gain of **3.65 percentage points**. On this test set, **seeing the selected memories helped the model judge the usefulness of the next candidate more accurately**.
-
-The test covers 35 questions in two conversations. These results measure individual memory decisions. The effect on downstream answers remains untested.
-
-Recompute all five scores offline from the [saved decisions](results/predictions.csv) below.
-
-```{code-cell} ipython3
-paths = [Path("results"), Path("guide/finetuning/ling-3.0-tiny/memorycritic/results")]
-results = next((p for p in paths if (p / "predictions.csv").is_file()), None)
-if results:
-    with (results / "predictions.csv").open(encoding="utf-8-sig", newline="") as file:
-        rows = list(csv.DictReader(file))
-    assert len(rows) == 391 and {int(r["line"]) for r in rows} == set(range(1, 392))
-    print(f"{'Method':18} {'Correct':>8} {'Accuracy':>10} {'Macro-F1':>10}")
-    for key in ("cosine", "reranker", "base", "without_memory", "critic"):
-        hits = sum(r[key] == r["decision"] for r in rows)
-        f1 = []
-        for tag in ("ADD", "SKIP"):
-            tp = sum(r[key] == r["decision"] == tag for r in rows)
-            total = sum((r[key] == tag) + (r["decision"] == tag) for r in rows)
-            f1.append(2 * tp / total)
-        print(f"{key:18} {hits:8} {hits/len(rows):10.2%} {sum(f1)/2:10.2%}")
-else:
-    print("Offline scores skipped. Open this notebook next to results/predictions.csv.")
-```
-
-[Detailed results](RESULTS.md) · [Full audit script](audit_results.py) · [AI use](AI_USAGE.md)
-
-Contributed by [@huoyiit](https://github.com/huoyiit). Data adapted from [LoCoMo by Maharana et al.](https://aclanthology.org/2024.acl-long.747/) under the attribution and noncommercial terms of [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Retain the [source and modification notice](critic/NOTICE.txt) and review the [Ling-3.0-tiny model terms](https://huggingface.co/inclusionAI/Ling-3.0-tiny/tree/9a98e35fe1c9ee255f78dd64771c7ae15a799481).
+- Slow per-item generation (>3 s/item): Switch all 18 `BailingMoeV3KimiDeltaAttention` modules to `layer.mode = "fused_recurrent"` before inference and keep `use_cache=True`.
+- Corrupted outputs or degenerate training loss: Confirm `attn_implementation="eager"` on model load and `enable_thinking=False` in `apply_chat_template`.

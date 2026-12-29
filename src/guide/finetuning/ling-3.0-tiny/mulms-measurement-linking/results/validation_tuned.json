@@ -1,0 +1,179 @@
+{
+  "metrics": {
+    "all": {
+      "n": 291,
+      "tp": 713,
+      "fp": 167,
+      "fn": 162,
+      "precision": 0.8102273,
+      "recall": 0.8148571,
+      "f1": 0.8125356
+    },
+    "unseen_property": {
+      "n": 249,
+      "tp": 532,
+      "fp": 130,
+      "fn": 128,
+      "precision": 0.8036254,
+      "recall": 0.8060606,
+      "f1": 0.8048411
+    },
+    "measuresProperty": {
+      "n": 291,
+      "tp": 287,
+      "fp": 74,
+      "fn": 29,
+      "precision": 0.7950139,
+      "recall": 0.9082278,
+      "f1": 0.8478582
+    },
+    "conditionProperty": {
+      "n": 291,
+      "tp": 195,
+      "fp": 55,
+      "fn": 52,
+      "precision": 0.78,
+      "recall": 0.7894737,
+      "f1": 0.7847082
+    },
+    "propertyValue": {
+      "n": 291,
+      "tp": 231,
+      "fp": 38,
+      "fn": 81,
+      "precision": 0.8587361,
+      "recall": 0.7403846,
+      "f1": 0.7951807
+    },
+    "multi:pv": {
+      "n": 82,
+      "tp": 155,
+      "fp": 26,
+      "fn": 63,
+      "precision": 0.8563536,
+      "recall": 0.7110092,
+      "f1": 0.7769424
+    },
+    "not_nearest": {
+      "n": 32,
+      "tp": 64,
+      "fp": 13,
+      "fn": 50,
+      "precision": 0.8311688,
+      "recall": 0.5614035,
+      "f1": 0.6701571
+    },
+    "both_roles": {
+      "n": 113,
+      "tp": 381,
+      "fp": 107,
+      "fn": 111,
+      "precision": 0.7807377,
+      "recall": 0.7743902,
+      "f1": 0.777551
+    },
+    "repeat": {
+      "n": 14,
+      "tp": 67,
+      "fp": 27,
+      "fn": 16,
+      "precision": 0.712766,
+      "recall": 0.8072289,
+      "f1": 0.7570621
+    }
+  },
+  "macro_f1": 0.809249,
+  "exact_sentence": 0.4948454,
+  "unlinked_fp": 0.0706402,
+  "competing_owner_fp": 0.0448718,
+  "ambiguous_owner_exact": 0.6382979,
+  "multi_pv_exact": 0.4878049,
+  "counters": {
+    "multi_exact": 40,
+    "role_swap": 102,
+    "unlinked": 906,
+    "spurious": 64,
+    "wrong_property_options": 468,
+    "wrong_property_links": 21,
+    "ambiguous_values": 235,
+    "exact_owner": 150,
+    "exact": 144,
+    "empty": 3,
+    "empty_fp": 2
+  },
+  "by_doc": {
+    "electrolysis_04": {
+      "n": 32,
+      "tp": 77,
+      "fp": 17,
+      "fn": 11,
+      "precision": 0.8191489,
+      "recall": 0.875,
+      "f1": 0.8461538
+    },
+    "oastm_09": {
+      "n": 27,
+      "tp": 72,
+      "fp": 11,
+      "fn": 11,
+      "precision": 0.8674699,
+      "recall": 0.8674699,
+      "f1": 0.8674699
+    },
+    "pemfc_13": {
+      "n": 48,
+      "tp": 104,
+      "fp": 24,
+      "fn": 29,
+      "precision": 0.8125,
+      "recall": 0.7819549,
+      "f1": 0.7969349
+    },
+    "poly_11": {
+      "n": 40,
+      "tp": 100,
+      "fp": 15,
+      "fn": 23,
+      "precision": 0.8695652,
+      "recall": 0.8130081,
+      "f1": 0.8403361
+    },
+    "semi_04": {
+      "n": 30,
+      "tp": 72,
+      "fp": 15,
+      "fn": 16,
+      "precision": 0.8275862,
+      "recall": 0.8181818,
+      "f1": 0.8228571
+    },
+    "sofc_04": {
+      "n": 57,
+      "tp": 129,
+      "fp": 33,
+      "fn": 20,
+      "precision": 0.7962963,
+      "recall": 0.8657718,
+      "f1": 0.829582
+    },
+    "steel_07": {
+      "n": 57,
+      "tp": 159,
+      "fp": 52,
+      "fn": 52,
+      "precision": 0.7535545,
+      "recall": 0.7535545,
+      "f1": 0.7535545
+    }
+  },
+  "selection": {
+    "n": 290,
+    "tp": 713,
+    "fp": 166,
+    "fn": 161,
+    "precision": 0.811149,
+    "recall": 0.8157895,
+    "f1": 0.8134626
+  },
+  "classification_accuracy": 0.8611814345991561
+}

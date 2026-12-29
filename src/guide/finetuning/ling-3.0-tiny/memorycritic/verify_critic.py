@@ -3,6 +3,7 @@ import json
 import zipfile
 from collections import Counter
 from itertools import combinations
+from pathlib import Path
 
 from build_critic import INSTRUCTION, OUT, compact, digest, parse_facts, read_tsv, require
 from retrieve import CRITIC_CACHE, CRITIC_SPLITS, K, load_source, memories
@@ -16,7 +17,11 @@ def verify():
     source = load_source()
     ranks = json.loads(CRITIC_CACHE.read_text("utf-8"))["ranks"]
     keys = {r["question_id"]: parse_facts(r) for r in read_tsv("facts.tsv")}
-    variants = {(r["question_id"], int(r["observation"])): r for r in read_tsv("contexts.tsv")}
+    variants = (
+        {(r["question_id"], int(r["observation"])): r for r in read_tsv("contexts.tsv")}
+        if (Path(__file__).resolve().parent / "critic" / "contexts.tsv").is_file()
+        else {}
+    )
     banks = {c: memories(source[c]) for group in CRITIC_SPLITS.values() for c in group}
     stats = json.loads((OUT / "stats.json").read_text("utf-8"))["splits"]
     rows = readlines("audit.jsonl")

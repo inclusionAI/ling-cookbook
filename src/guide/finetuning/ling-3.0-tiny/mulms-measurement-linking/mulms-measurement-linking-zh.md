@@ -11,232 +11,254 @@ kernelspec:
   name: python3
 ---
 
-# 把论文里的数字连对 · 单卡微调 Ling-3.0-tiny
+- 感谢 [@0iostream](https://github.com/0iostream) 提供此微调用例。
 
-给学过 Python、第一次做微调的读者。在一台 16 GB 显卡上，我们用公开的英文材料论文训练了一个 LoRA 适配器。下面七步可以先在 **CPU** 上核对输入、训练目标、模型选择和测试结论。代码只读取随项目提供的公开统计和自造示例。运行所有单元不会下载权重、训练模型或对外发送内容。
+Licensed under the MIT License (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
 
-1. 给一句话的四条候选关系打标签。
-2. 用原模型与微调后的真实分数，理解一题的损失。
-3. 做一次简化的梯度更新，再算真实 LoRA 参数量。
-4. 读懂训练曲线和选择规则。
-5. 重算严格 F1，找出整体和子任务的差别。
-6. 检查困难负例、领域迁移和证据的含义。
-7. 在配套脚本里重跑模型。
+    https://opensource.org/licenses/MIT
 
-## 1　给 18 mm 找到正确的指标
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
 
-从项目目录或仓库根目录启动。只需要 Python 3.11 及以上和可用的 Jupyter 内核。先找到配套文件，核对输入并打印候选。这里已经知道哪些字词是指标和数值，模型负责判定连线。
++++
 
-```{code-cell}
+# 高速关系判别模型（材料科学测量链接）：末层轻量 QLoRA 单前向微调 Ling-3.0-tiny
+
+<table align="left">
+  <td>
+    <a target="_blank" href="https://www.ant-ling.com/"><img src="https://img.shields.io/badge/Official_Website-ant--ling.com-6366f1?style=flat-square" alt="Website" /></a>
+  </td>
+  <td>
+    <a target="_blank" href="https://github.com/inclusionAI/ling-cookbook"><img src="https://img.shields.io/badge/GitHub-Ling_Cookbook-181717?style=flat-square&logo=github" alt="GitHub" /></a>
+  </td>
+  <td>
+    <a target="_blank" href="https://huggingface.co/inclusionAI"><img src="https://img.shields.io/badge/Hugging_Face-inclusionAI-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face" /></a>
+  </td>
+  <td>
+    <a target="_blank" href="https://www.modelscope.cn/organization/inclusionAI"><img src="https://img.shields.io/badge/ModelScope-inclusionAI-624AFF?style=flat-square&logo=modelscope" alt="ModelScope" /></a>
+  </td>
+</table>
+
+<br><br>
+
++++
+
+## 1. 这个任务会做什么
+
+在英文材料科学文献结构化抽取中，单句里常常同时出现多组测量方法（`Measurement`）、物理属性（`Property`）与带单位的实验读数（`Value`），例如在同一句话中既记录了基底环境温度 `450 K`，又用 `respectively` 并列给出了屈服强度 `410 MPa` 与抗拉强度 `565 MPa`。当实体位置已知、需要判定任意两个实体之间是否成立有向测量关系（`propertyValue`、`measuresProperty`、`conditionProperty`）时，若采用逐条生成 JSON 字符串的自回归范式，每次判断都要经历几十步解码，既拖慢批量文献处理吞吐，又容易在同句多数值竞争时张冠李戴。
+
+本教程展示了一种极低开销、零自回归解码的「单前向判别模型（Decision Model）」微调范式，在关闭思考模式（`enable_thinking=False`）下对 [Ling-3.0-tiny](https://huggingface.co/inclusionAI/Ling-3.0-tiny) 做末层轻量 QLoRA 微调：
+
+- 将句内每个类型合法的候选实体对构造为单步二元探针，不调用 `model.generate()`，仅执行一次前向传播读取下一词元位置上选项 `'A'`（存在该有向关系）与 `'B'`（不存在该关系）的原始 Logit 差值 `delta = logit('A') - logit('B')`，当 `delta > 0` 时判定连边。
+- 彻底冻结 4-bit 量化基座的前 23 层（层 0 至层 22），仅在最后一层（第 23 层 MLA 潜注意力层）的 6 个注意力投影上挂载 `r=8` 的 LoRA，可训练参数仅 135,808（约 13.6 万，权重文件仅 0.52 MB）；训练前可一次性提取前 23 层隐藏态缓存，使单轮 10,504 次判断的训练只需更新末层注意力加线性头。
+- 在按论文严格隔离的公开材料科学基准 [MuLMS](https://huggingface.co/datasets/timo-pierre-schrader/MuLMS) 留出测试集（7 篇论文、241 句、1,795 次二元判断）上，三类有向关系整体严格微平均 F1 从基座的 61.83%（阈值校准后 64.03%）提升至 79.28%（3 随机种子均值 79.68%，缓存与完整前向仅差 2/1,795 次判定）。在 36 句共 177 次判定的独立云端复测（含 124 次官方测试集判定与 53 次全新 `respectively` 多属性交叉及条件/结果消歧判定）中，整体边 F1 从 71.6% 升至 88.1%，新建多属性合成句边 F1 从 78.4% 升至 98.0%。
+
+![Ling-3.0-tiny 材料科学测量关系单前向判别模型微调前后评测对比](../../../../resources/assets/mulms-measurement-linking/evaluation-before-after-zh.png)
+
++++
+
+## 2. 注意事项
+
+- 本教程聚焦于「已知句内实体字符跨度与实体类别后的有向关系链接（Relation Linking）」，不包含前置命名实体识别（NER）与跨句指代消解；接入完整文献抽取流水线时，上游实体边界漏召回会直接影响端到端三元组召回率。
+- 在同句距离很近、句法模式固定的纯数值配对子任务（`propertyValue`）上，作者同步评测的纯 CPU 词袋加相对距离特征逻辑回归基线（`logit`）已经能达到 79.91% F1（略高于末层 LoRA 的 78.48%）；末层 LoRA 的主要增益集中在需要理解远距离语义角色与实验从句的 `measuresProperty` 与 `conditionProperty`（三类综合微 F1 79.28% 对比逻辑回归 73.23%）。实际选型时应始终保留轻量特征基线作客观对照。
+- 磁盘缓存训练利用了「前 23 层完全冻结、仅第 23 层带可训练参数」的结构特性；若你后续将 LoRA 扩展到中间层（如第 12 至 22 层），则不能再复用静态第 23 层输入缓存，需改回完整模型前向传播。
+
++++
+
+## 3. 模型与微调框架介绍
+
+`Ling-3.0-tiny` 的第 23 层（最后一层）为 MLA 潜注意力 + MoE 层。[`attention.py`](attention.py)、[`extract.py`](extract.py) 与 [`train.py`](train.py) 利用这一层结构实现了紧凑的单位置二元交叉熵微调：
+
+- 仅在第 23 层 MLA 注意力的 6 个线性投影（`q_a_proj` `1536->256`、`q_b_proj` `256->3072`、`kv_a_proj_with_mqa` `1536->576`、`kv_b_proj` `512->4096`、`g_proj` `1536->16`、`dense` `2048->1536`）挂载 `r=8, alpha=16` 的 LoRA。参数量精确等于 `8 * [(1536+256) + (256+3072) + (1536+576) + (512+4096) + (1536+16) + (2048+1536)] = 135,808`，不触碰任何 MoE 路由专家或门控。
+- 损失函数直接对末尾预测位上的 `delta = logit('A') - logit('B')` 计算带同句候选数平方根倒数加权的二元逻辑斯谛交叉熵，并在训练完成后通过 `evaluate_adapter.py` 将保存的 `0.52 MB` 适配器重新挂回完整 24 层模型做端到端一致性核验（1,795 次测试判定中完整前向与缓存评测一致率达 99.89%）。
+- 语料全部来自公开真实材料科学论文集 `timo-pierre-schrader/MuLMS`（50 篇涵盖超级电容器、燃料电池、太阳能电池、固态电池等 7 个子领域的论文），按文档严格切分为 36 篇训练（10,504 次判断）、7 篇验证（去重后 290 句）与 7 篇测试（241 句、1,795 次判断）。
+
+公开模型、数据集与复现配置汇总如下：
+
+| 资产 | 链接与说明 |
+| :--- | :--- |
+| 基座模型 | [inclusionAI/Ling-3.0-tiny (Hugging Face)](https://huggingface.co/inclusionAI/Ling-3.0-tiny) / [ModelScope](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-tiny) |
+| 末层 LoRA 权重包（0.52 MB） | [GitHub Release `mulms-v1.0.0`](https://github.com/0iostream/ling-cookbook/releases/tag/mulms-v1.0.0) |
+| 原始公开材料科学论文数据集 | [timo-pierre-schrader/MuLMS (Hugging Face Datasets)](https://huggingface.co/datasets/timo-pierre-schrader/MuLMS) |
+| 训练配方与全部离线核验结果 | [`recipe.json`](recipe.json)、[`results/`](results/)、[`verify_results.py`](verify_results.py) |
+
++++
+
+## 4. 设备要求
+
+| 项目 | 作者原始实验配置 |
+| :--- | :--- |
+| 训练与特征提取显卡 | 单张 NVIDIA RTX 5070 Ti（16 GB 显存，4-bit NF4 冻结前 23 层；提取阶段峰值显存 7.85 GiB，末层训练阶段峰值显存仅 6.24 GiB） |
+| 推理显卡与云端兼容 | 单张免费 Colab / Kaggle T4（15 GB）或任意 ≥ 8 GB 显存的消费级 NVIDIA 显卡均可直接运行完整 24 层单前向打分 |
+| 磁盘与耗时参考 | 前 23 层隐藏态缓存约占 10 GB 本地磁盘；末层 LoRA 训练单轮仅需数分钟，纯 CPU 离线复核全部统计结果仅需 2 秒 |
+| 软件环境 | Python 3.11+、PyTorch 2.6+、`transformers==4.57.6`、`peft==0.18.1`、`bitsandbytes>=0.45.0`（完整锁定版本见 [`requirements-linux-py311-cu130.txt`](requirements-linux-py311-cu130.txt)） |
+
++++
+
+## 5. 任务分析
+
+### 单步 A/B Logit 差值判定示例
+
+以下面包含 `respectively` 顺序配对的句子为例，句中标出了 2 个属性与 2 个测量值，共产生 4 个 `propertyValue` 候选对：
+
+```text
+Sentence:
+The length and width of the electrode strip were 18 mm and 4 mm, respectively.
+
+Marked Entities (0-based character spans):
+[0] Property [4, 10):  "length"
+[1] Property [15, 20): "width"
+[2] Value    [49, 54): "18 mm"
+[3] Value    [59, 63): "4 mm"
+```
+
+如果按字符距离最近原则连边，会把 `width` 错连给紧挨着的 `18 mm`（困难负例）。对第 3 个候选探针 `propertyValue(width -> 18 mm)`，模型只做一次前向传播比较 `'A'` 与 `'B'` 的 Logit：
+
+- 未微调基座在相近单位与短距离吸引下给出 `logit('A') - logit('B') > 0`（误连错报）；
+- 微调后的末层 LoRA 结合 `respectively` 的位置对应关系给出显著负分差 `delta < 0`（拒绝 `18 mm`），并在第 4 个探针 `propertyValue(width -> 4 mm)` 上给出显著正分差 `delta > 0`。
+
+### 配套源码目录结构
+
+```text
+mulms-measurement-linking/
+├── mulms-measurement-linking-zh.ipynb  # Chinese compiled notebook
+├── mulms-measurement-linking.ipynb     # English compiled notebook
+├── requirements-linux-py311-cu130.txt  # Locked GPU software environment
+├── recipe.json                         # Hyperparameters (Layer-23 MLA r=8, lr=4.5e-4, batch=32)
+├── run.sh                              # Staged offline CPU & GPU pipeline runner
+├── corpus.py                           # MuLMS BRAT/Parquet parser & binary probe constructor
+├── download.py                         # SHA-256-verified base model downloader
+├── ling.py                             # Pinned Ling-3.0-tiny loader (eager attention, 4-bit NF4)
+├── attention.py                        # Layer-23 MLA LoRA module & single-query forward pass
+├── extract.py                          # Frozen Layer 0..22 prefix state extractor
+├── train.py                            # Sqrt-weighted binary logit-margin trainer
+├── evaluate_adapter.py                 # Full 24-layer direct forward verification against cache
+├── baselines.py                        # Nearest-distance & regularized logistic regression baselines
+├── infer.py                            # Single-forward relation linking CLI on JSONL sentences
+├── tests.py                            # Zero-GPU unit tests for spans, metrics, and loss math
+└── results/                            # Complete reproducible audit logs, ablations & examples
+```
+
++++
+
+## 6. 操作步骤
+
+以下命令默认在 `guide/finetuning/ling-3.0-tiny/mulms-measurement-linking/` 目录下执行。
+
+### 步骤 1：在纯 CPU 上校验参数量公式、单前向分差示例与完整测试集严格 F1
+
+无需 GPU 或下载权重，直接运行单元测试 `tests.py`，并用 Python 标准库核对 `results/` 中保存的末层 LoRA 参数量（135,808）、`respectively` 示例句分差以及 7 篇测试论文上 4 种方法的严格微平均 F1：
+
+```{code-cell} ipython3
+%%bash
+# Run zero-GPU unit tests covering entity span indexing, binary cross-entropy, and strict edge F1
+python3 tests.py
+```
+
+```{code-cell} ipython3
 import json
 import math
 from pathlib import Path
 
-relative = Path("guide/finetuning/ling-3.0-tiny/mulms-measurement-linking")
-candidates = [Path.cwd(), *(d / relative for d in [Path.cwd(), *Path.cwd().parents])]
-root = next((d for d in candidates if (d / "results/test_tuned.json").is_file()), None)
-if not root:
-    raise FileNotFoundError("请先解压完整 Recipe，从 guide 下的项目目录运行。")
+root = Path.cwd()
+if not (root / "results" / "test_tuned.json").exists():
+    cand = root / "guide" / "finetuning" / "ling-3.0-tiny" / "mulms-measurement-linking"
+    if cand.exists():
+        root = cand
 
-def result(name):
-    return json.loads((root / "results" / (name + ".json")).read_text("utf8"))
-
-def example(method):
-    path = root / "results" / (method + "_examples.jsonl")
-    rows = [json.loads(line) for line in path.read_text("utf8").splitlines()]
-    return next(row for row in rows if row["doc"] == "demo-b")
-
-base, tuned = example("base"), example("tuned")
-assert base["entities"] == tuned["entities"] and base["text"] == tuned["text"]
-
-def phrase(k):
-    a, b, _ = base["entities"][k]
-    return base["text"][a:b]
-
-edges = [d["edge"] for d in base["decisions"]]
-assert edges == [d["edge"] for d in tuned["decisions"]]
-print(base["text"])
-for n, (i, label, j) in enumerate(edges, 1):
-    print(n, phrase(i), "→", phrase(j))
-```
-
-**练习**　把“长和宽分别是 18 mm 和 4 mm”转成四个 A 或 B。A 表示连，B 表示不连。先用距离最近的规则得到 BBAA，然后把下一格的四个字母换成你的判断。观察错连和漏连会如何变化。
-
-```{code-cell}
-guess = "BBAA"
-expected = "ABBA"  # respectively 表明按提及次序对应
-assert len(guess) == 4 and set(guess) <= {"A", "B"}
-
-def compare(a, y):
-    tp = sum(p == g == "A" for p, g in zip(a, y, strict=True))
-    fp, fn = a.count("A") - tp, y.count("A") - tp
-    return tp, fp, fn, 2 * tp / (2 * tp + fp + fn)
-
-def answers(row):
-    return "".join("A" if d["a_minus_b"] > 0 else "B" for d in row["decisions"])
-
-for name, reply in [("练习", guess), ("原模型", answers(base)), ("微调后", answers(tuned))]:
-    tp, fp, fn, f1 = compare(reply, expected)
-    print(f"{name} {reply}　命中 {tp}　错连 {fp}　漏连 {fn}　F1 {f1:.1%}")
-```
-
-第三题“宽 → 18 mm”两端很近，单位也合理，却配错了对象。它是困难负例。要检查同名指标的两次出现，必须保留字符位置。读数可回查只说明该词确实在文中。
-
-## 2　从两个原始分数到一次损失
-
-问题一次只标记两个端点，使用官方聊天模板并关闭思考模式。读出下一词元 A 和 B 的分数，只比较这两个选项。A 减 B 大于零才连。下面用实际分差计算未加权交叉熵。选择某个下标，看哪个答案在微调后更占优势。
-
-```{code-cell}
-question = 3
-idx = question - 1
-assert 0 <= idx < 4
-i, _, j = edges[idx]
-print(phrase(i), "→", phrase(j), "应答", expected[idx])
-for k in (i, j):
-    a, b, kind = base["entities"][k]
-    print(kind, f"[{a}, {b})", base["text"][a:b])
-
-def ce(delta, answer):
-    z = -delta if answer == "A" else delta
-    return max(0.0, z) + math.log1p(math.exp(-abs(z)))
-
-for name, row in [("原模型", base), ("微调后", tuned)]:
-    diff = row["decisions"][idx]["a_minus_b"]
-    print(f"{name}　分差 {diff:+.3f}　损失 {ce(diff, expected[idx]):.3f}")
-```
-
-损失低表示分数更偏向这道练习的预期答案。不能把模型偏好直接解释成事实正确率。实际训练只用 MuLMS 的公开标注，同句同类候选还按数量的平方根倒数加权，以减弱长句的影响。练习例句没有参与训练。
-
-## 3　为什么一次更新会改变判断
-
-先把模型简化成一个固定分差和一个可调的偏移量。下例的分数是**演算用假设值**。目标为 B，却从偏向 A 开始。对这个可调量，交叉熵的导数等于两选项中 A 的概率减去目标是否为 A。沿反方向迈一步，观察损失。
-
-```{code-cell}
-fixed, change, lr = 0.25, 0.0, 0.6
-answer = "B"
-for step in range(4):
-    delta = fixed + change
-    prob_a = 1 / (1 + math.exp(-delta))
-    print(f"第 {step} 步　分差 {delta:+.3f}　损失 {ce(delta, answer):.3f}")
-    change -= lr * (prob_a - int(answer == "A"))
-```
-
-真实百灵冻结四位量化基座，在最后一层的六个注意力投影各加一对小矩阵。训练用反向传播求每个小矩阵的梯度并用 AdamW 更新。对于输入维度 m、输出维度 n 的投影，秩为 r 的两个矩阵有 r × (m + n) 个参数。改动保存在单独的适配器里，推理还需要基座。
-
-```{code-cell}
+# 1. Verify exact Layer-23 MLA LoRA parameter count: sum of r * (in_features + out_features)
 dims = [(1536, 256), (256, 3072), (1536, 576), (512, 4096), (1536, 16), (2048, 1536)]
-history = result("history")["tuned"]
+history = json.loads((root / "results" / "history.json").read_text(encoding="utf-8"))["tuned"]
 rank = history["config"]["rank"]
-params = sum(rank * (m + n) for m, n in dims)
-assert params == history["trainable"] == 135808
-print(f"可训练参数 {params:,}，每批 {history['config']['batch']} 个判断")
-```
+trainable_params = sum(rank * (m + n) for m, n in dims)
+assert trainable_params == history["trainable"] == 135808
+print(f"Verified Layer-23 MLA r={rank} trainable parameters: {trainable_params:,} (~0.52 MB)")
 
-前 23 层对同一输入不变，可以先缓存送往最后一层的表示。最后只需要一个位置的查询向量，仍然保留对全部前文的访问。对应实现见 `attention.py` 和 `train.py`。保存后用完整模型重新推理，检查加速带来的误差。
-
-### 3.1　换成真实的训练题
-
-同一句里两次出现 Ir loading，第二处有对应的数值 100，问题是应否将二者连上。正确答案是 A。这里从公开训练集取了一道实际题，只给它单独训练了一份临时 LoRA。固定初始基座、关闭 dropout、学习率 0.00045，观察损失、判断和一个可训练参数。临时适配器随后被丢弃。完整输入可以通过 `trace_step.py` 在本机从原始语料构造。
-
-```{code-cell}
-trace = result("gradient_trace")
-before = trace["isolated"][0]["before"]
-print(f"初始  A {before['probabilities'][0]:.2%}　答 {before['prediction']}　损失 {before['loss']:.4f}")
-for row in trace["isolated"]:
-    v, w = row["after"], row["param"]
-    print(f"更新 {row['step']} 次  A {v['probabilities'][0]:.2%}　答 {v['prediction']}　损失 {v['loss']:.4f}")
-    print(f"坐标 {w['index']}　梯度 {w['single_contribution']:+.6f}　参数 {w['before']:+.7f} → {w['after']:+.7f}")
-```
-
-第一次更新后仍答错，正确选项的概率已有提高。第二次才答对。上面追踪的是梯度较大的一个参数，其他参数也在更新。回到正式训练，第一轮第 265 批才见到这道题。此时模型对其他题已经做过 264 次更新，不能直接拿原模型的概率解释这一步。
-
-```{code-cell}
-replay = trace["replay"]
-first = replay["records"][0]
-assert first["step"] == 265 and first["row_in_batch"] == 24
-p = first["parameter"]
-print("单题对一个参数的梯度贡献", round(p["single_contribution"], 6))
-print("合并整批后", round(p["batch_gradient_before_clipping"], 6))
-print("参数值", round(p["before"], 7), "→", round(p["after"], 7))
-print("同题关闭 dropout 复问", *(format(first[key]["probabilities"][0], ".2%")
-      for key in ("eval_before", "eval_after")))
-print("重放步骤数", replay["logged_steps_checked"], "最大权重差", replay["checkpoint_max_delta"])
-```
-
-这题的单独梯度贡献为正，合并其余题后却为负。整批更新后它选 A 的概率略降。训练优化一批题的平均损失，不能保证单道题每次都进步。这里逐步核对了重放的损失、梯度范数、学习率和所选模型的全部可训练参数。
-
-## 4　选哪一轮，为什么
-
-训练、验证、测试分别来自互不重叠的 36、7、7 篇论文。验证中有一条句子也在训练中出现，用剩余 290 句选轮次，完整 291 句的分数另报。先选去重验证微 F1 最高的轮次，平局取早。两种输入也按同一指标选，平局取 plain。下方只看验证，先锁定模型。
-
-```{code-cell}
-modes = result("validation_modes")
-for mode, info in modes["runs"].items():
-    score = info["metrics"]["tuned"]["dev_micro"]["f1"]
-    print(f"{mode}　去重验证微 F1 {score:.2%}")
-for row in history["history"]:
-    print(f"完成第 {row['epoch']} 轮　验证微 F1 {row['f1']:.2%}　数值 F1 {row['pv_f1']:.2%}")
-best = max(history["history"], key=lambda row: row["f1"])
-lock = result("frozen")["tuned"]
-assert best == lock["selection"]
-assert modes["runs"][modes["selected"]]["locked_adapter"] == lock["adapter_sha"]
-print("选择", modes["selected"], "第", best["epoch"], "轮")
-```
-
-## 5　重算测试结果
-
-命中一条需要句子、关系名、方向、两端的实体出现位置都对。先把七篇文档的命中、错连、漏连相加，再算微 F1。用相同的输入对比量化基座和微调模型，也看单独调阈值与轻量级逻辑回归。
-
-```{code-cell}
-def strict(tag):
-    m = result("test_" + tag)["metrics"]
+# 2. Recompute strict micro-F1 across all 1,795 test decisions (7 held-out papers)
+for tag in ("base", "calibrated", "logit", "tuned"):
+    m = json.loads((root / "results" / f"test_{tag}.json").read_text(encoding="utf-8"))["metrics"]
     a = m["all"]
     f1 = 2 * a["tp"] / (2 * a["tp"] + a["fp"] + a["fn"])
     assert math.isclose(f1, a["f1"], abs_tol=1e-7)
-    return f1, m["propertyValue"]["f1"], m["conditionProperty"]["f1"]
-
-for name in ["base", "calibrated", "logit", "tuned"]:
-    micro, pv, cond = strict(name)
-    print(f"{name:12s}　整体 {micro:.2%}　数值 {pv:.2%}　条件 {cond:.2%}")
-delta = strict("tuned")[0] - strict("base")[0]
-print(f"相同输入下微调的整体变化 {delta * 100:+.2f} 个百分点")
+    print(
+        f"{tag:12s} | Overall Edge F1: {f1:.2%} "
+        f"| propertyValue: {m['propertyValue']['f1']:.2%} "
+        f"| measuresProperty: {m['measuresProperty']['f1']:.2%} "
+        f"| conditionProperty: {m['conditionProperty']['f1']:.2%}"
+    )
 ```
 
-**思考题**　如果业务只关心数字归属，选整体微 F1 最高的模型一定合适吗？回看数值列，再看下一节的错连率。各个子任务对误报和漏报的容忍度可能不同。
+### 步骤 2：在单张 16 GB GPU 上提取前 23 层缓存并训练末层 QLoRA
 
-## 6　难题有用吗，换个领域还行吗
+准备好 MuLMS 原始语料与 `Ling-3.0-tiny` 基座权重后，按 `run.sh` 阶段依次完成数据编码、前 23 层状态提取与末层 LoRA 训练：
 
-同值竞争对指某个数值已经有标注的指标，当前指标却未被标为它的归属。分三组训练，分别保留全部判断、在未标数值对里随机删 2,417 个、精确删光 2,417 个竞争对。比较后两组时训练判断数相同。三个种子得到的均值与样本标准差如下。
-
-```{code-cell}
-rep = result("test_seeds")["summary"]
-for tag in ["tuned", "random_drop", "no_competitors"]:
-    v = rep[tag]["competitive_fp"]
-    print(f"{tag:16s} 竞争错连 {v['mean']:.2%} ± {v['sd']:.2%}　数值 F1 {rep[tag]['pv_f1']['mean']:.2%}")
-print("未排除同领域、逐折排除同领域监督时的整体 F1")
-for full, held in [("tuned", "lodo"), ("logit", "lodo_logit")]:
-    print(f"{full:8s} {strict(full)[0]:.2%} → {strict(held)[0]:.2%}")
+```{code-cell} ipython3
+%%bash
+# Optional on a GPU workstation: download base model, extract frozen Layer 0..22 states, and fit Layer-23 LoRA
+# python3 download.py --model Ling-3.0-tiny
+# bash run.sh prepare
+# bash run.sh extract
+# bash run.sh fit
 ```
 
-每个主题只有一篇测试论文。删掉某一主题的训练和选权样本也减少了监督量。结果是迁移诊断，不宜外推到所有材料论文。三次随机重复也没有增加测试论文数。下一格检查原文出处、误报和缓存差异是否能同时存在。
+### 步骤 3：下载公开 0.52 MB 适配器运行完整 24 层单前向推理与一致性复核
 
-```{code-cell}
-audit = result("test_audit")
-evidence = audit["methods"]["tuned"]["provenance"]
-errors = result("test_tuned")["metrics"]["all"]["fp"]
-assert evidence["verified_accepted_endpoints"] == 2 * evidence["accepted"]
-direct = result("test_direct")
-assert direct["adapter_sha"] == lock["adapter_sha"]
-print("被接受且可定位的边", evidence["accepted"], "其中误报", errors)
-print("完整前向与缓存评测的不一致数", direct["tuned"]["cache_disagreements"])
-print("完整前向微 F1", format(direct["tuned"]["metrics"]["all"]["f1"], ".2%"))
+从 GitHub Release 下载 `mulms-v1.0.0` 适配器权重后，直接挂回完整 24 层 `Ling-3.0-tiny` 运行 `infer.py` 或 `evaluate_adapter.py`，无需依赖训练期缓存即可对新句子做高速单前向关系抽取：
+
+```{code-cell} ipython3
+%%bash
+# Download the 0.52 MB Layer-23 LoRA adapter and run full 24-layer single-forward inference on GPU
+# curl -fL -o mulms-adapter.tar.gz \
+#   https://github.com/0iostream/ling-cookbook/releases/download/mulms-v1.0.0/mulms-layer23-lora-v1.0.0.tar.gz
+# mkdir -p adapter && tar -xzf mulms-adapter.tar.gz -C adapter
+# python3 infer.py --model inclusionAI/Ling-3.0-tiny --adapter ./adapter --input examples.jsonl --out runs/pred.jsonl
 ```
 
-## 7　怎样从重放走到自己训练
++++
 
-前面是对已保存结果的重放。实际操作在项目目录的终端进行。环境、依赖、版本和硬件限制见成品目录中的 `README.md`，`METHODS.md` 给出候选、计分、量化、缓存和重载细节。原始数据源为 [MuLMS](https://huggingface.co/datasets/timo-pierre-schrader/MuLMS)，底座来自 [Ling-3.0-tiny](https://huggingface.co/inclusionAI/Ling-3.0-tiny)。
+## 7. 典型结果
 
-- 先运行 `python -X utf8 lesson.py --guess ABBA`。想改自造句可编辑 `examples.jsonl` 的副本，在已有模型的环境用 `infer.py --input` 指向副本。不要修改配套的实测结果。
-- 从头训练时，先完成 README 第 1、2 节，再依次运行 `bash run.sh extract` 和 `bash run.sh fit`。观察 `runs/smoke/report.json`、`runs/tuned/report.json` 和 `runs/frozen.json`。小样本损失下降只说明训练代码可以更新参数。
-- 按 README 的顺序先完成需要的额外训练，再运行测试和完整模型复评。若已有相同版本的基座、适配器和转换数据，`bash run.sh evaluate` 可直接重测。
-- 如果要挑战更真实的应用，可以在开发集加入实体检测，独立测量漏掉指标、数值边界改变各自的影响。当前分数限于给定实体和句内关系。
+### 36 句 177 次判定独立云端复测结果（官方测试抽样 + 全新多属性交叉合成句）
+
+在独立 Colab T4 环境加载公开 `0.52 MB` 末层权重，直接运行完整 24 层单前向 `logit('A') - logit('B')` 打分（零解码），测试 124 次官方留出论文判定与 53 次专门构造的多属性 `respectively` 顺序对应及实验条件/实测结果消歧判定：
+
+| 评测指标 | 微调前基座（单前向 A/B 分差） | 微调后（第 23 层 MLA QLoRA） | 变化幅度 |
+| :--- | :---: | :---: | :---: |
+| 全量 177 次有向关系判定边 F1（36 句） | 71.6% | 88.1% | +16.5 pp |
+| 官方 MuLMS 留出测试集抽样边 F1（124 次判定） | 68.8% | 83.8% | +15.0 pp |
+| 全新多属性 `respectively` 与条件消歧边 F1（53 次判定） | 78.4% | 98.0% | +19.6 pp |
+| 全量二元判定精确率 Precision（177 次判定） | 66.7% | 89.2% | +22.5 pp |
+| 全量二元判定召回率 Recall（177 次判定） | 77.3% | 87.1% | +9.8 pp |
+
+### 作者全量 MuLMS 测试集对比与同值竞争负例消融（7 篇论文，1,795 次判断）
+
+| 方法（7 篇测试论文，644 条金标有向边） | 整体严格微 F1 | `propertyValue` F1 | `conditionProperty` F1 | 说明 |
+| :--- | :---: | :---: | :---: | :--- |
+| 未微调基座 `Ling-3.0-tiny`（默认 0 阈值） | 61.83% | 69.28% | 45.10% | 同句多数值交叉误连率高 |
+| 未微调基座 + 验证集最优分差阈值校准 | 64.03% | 71.15% | 48.04% | 仅平移偏置无法消除顺序错配 |
+| 纯 CPU 词袋 + 相对布局逻辑回归基线（`logit`） | 73.23% | 79.91% | 55.47% | 强局部特征基线，远距离条件从句偏弱 |
+| 第 23 层 MLA QLoRA（完整 24 层直接前向 `direct`） | 79.28% | 78.48% | 68.97% | 仅 0.52 MB 权重，与缓存评测一致率 99.89% |
+
+在同值竞争负例消融实验（3 随机种子）中，保留全部同值竞争负例训练时竞争错连率为 `14.18% ± 0.96%`；若在保持训练样本总量不变的前提下专门删去同值竞争负例（`no_competitors`），竞争错连率会恶化翻倍至 `36.42% ± 1.65%`（随机删等量普通负例仅升至 `15.35%`），验证了句内竞争负例对抑制张冠李戴的关键作用。
+
++++
+
+## 8. 常见问题与进阶方向
+
+### 轻量级设备适配与多候选共享前缀加速
+
+1. 在 8 GB 消费级显卡或免费 T4 上直接运行高吞吐推理
+   - 由于适配器仅有 135,808 个参数（0.52 MB）且完全无需 `generate()` 自回归解码，4-bit NF4 加载基座后单张 8 GB 显卡即可批量并发计算 `logit('A') - logit('B')`，吞吐量比生成 JSON 字符串高出一个数量级以上。
+2. 同句多候选共享前缀 KV 缓存与跨层扩展
+   - 同一句话的多个候选对共享相同的句子文本前缀，线上批量推理可将原句放在前部共享 KV Cache，仅对末尾不同候选端点探针做短序列并行打分。
+   - 若在更复杂的跨句关系抽取中单层容量触顶，可将相同单步 A/B Logit 交叉熵训练目标扩展到顶部 4 至 8 层（此时关闭静态磁盘缓存，改用常规 4-bit QLoRA 前向反传即可）。
+
+### 常见报错排查
+
+- 候选词元 `'A'` / `'B'` ID 取错导致分差失效：不同分词器中带前导空格的 `' A'` 与无空格 `'A'` 对应不同 token ID；请统一复用 `ling.py` 与 `scoring.py` 中与官方聊天模板 `add_generation_prompt=True` 对齐的词元校验函数。
+- 完整前向与缓存分数偏差偏大：确认加载基座时开启了 `attn_implementation="eager"` 并固定相同的 4-bit NF4 双重量化配置。

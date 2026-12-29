@@ -205,6 +205,7 @@ def main() -> None:
         device_map={"": 0},
         trust_remote_code=True,
         low_cpu_mem_usage=True,
+        attn_implementation="eager",
     )
     base_model.config.use_cache = False
 

@@ -384,6 +384,7 @@ def load_4bit_model(model_id: str, adapter_path: str | None = None):
         device_map={"": 0},
         trust_remote_code=True,
         low_cpu_mem_usage=True,
+        attn_implementation="eager",
     )
     patch_ling3_fast_lm_head(model)
     if adapter_path:

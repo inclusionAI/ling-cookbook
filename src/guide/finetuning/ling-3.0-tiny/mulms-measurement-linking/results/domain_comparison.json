@@ -1,0 +1,195 @@
+{
+  "details": {
+    "electrolysis": {
+      "train_queries": 9850,
+      "selection_sentences": 258,
+      "full": {
+        "n": 33,
+        "tp": 57,
+        "fp": 14,
+        "fn": 6,
+        "precision": 0.8028169,
+        "recall": 0.9047619,
+        "f1": 0.8507463
+      },
+      "held_out": {
+        "n": 33,
+        "tp": 57,
+        "fp": 15,
+        "fn": 6,
+        "precision": 0.7916667,
+        "recall": 0.9047619,
+        "f1": 0.8444444
+      }
+    },
+    "graphene": {
+      "train_queries": 10056,
+      "selection_sentences": 290,
+      "full": {
+        "n": 34,
+        "tp": 85,
+        "fp": 23,
+        "fn": 30,
+        "precision": 0.787037,
+        "recall": 0.7391304,
+        "f1": 0.7623318
+      },
+      "held_out": {
+        "n": 34,
+        "tp": 81,
+        "fp": 26,
+        "fn": 34,
+        "precision": 0.7570093,
+        "recall": 0.7043478,
+        "f1": 0.7297297
+      }
+    },
+    "pemfc": {
+      "train_queries": 8577,
+      "selection_sentences": 243,
+      "full": {
+        "n": 64,
+        "tp": 172,
+        "fp": 50,
+        "fn": 33,
+        "precision": 0.7747748,
+        "recall": 0.8390244,
+        "f1": 0.8056206
+      },
+      "held_out": {
+        "n": 64,
+        "tp": 163,
+        "fp": 47,
+        "fn": 42,
+        "precision": 0.7761905,
+        "recall": 0.795122,
+        "f1": 0.7855422
+      }
+    },
+    "poly": {
+      "train_queries": 7681,
+      "selection_sentences": 250,
+      "full": {
+        "n": 10,
+        "tp": 14,
+        "fp": 7,
+        "fn": 7,
+        "precision": 0.6666667,
+        "recall": 0.6666667,
+        "f1": 0.6666667
+      },
+      "held_out": {
+        "n": 10,
+        "tp": 13,
+        "fp": 4,
+        "fn": 8,
+        "precision": 0.7647059,
+        "recall": 0.6190476,
+        "f1": 0.6842105
+      }
+    },
+    "semi": {
+      "train_queries": 8085,
+      "selection_sentences": 260,
+      "full": {
+        "n": 20,
+        "tp": 38,
+        "fp": 10,
+        "fn": 6,
+        "precision": 0.7916667,
+        "recall": 0.8636364,
+        "f1": 0.826087
+      },
+      "held_out": {
+        "n": 20,
+        "tp": 35,
+        "fp": 4,
+        "fn": 9,
+        "precision": 0.8974359,
+        "recall": 0.7954545,
+        "f1": 0.8433735
+      }
+    },
+    "sofc": {
+      "train_queries": 9877,
+      "selection_sentences": 233,
+      "full": {
+        "n": 30,
+        "tp": 53,
+        "fp": 26,
+        "fn": 8,
+        "precision": 0.6708861,
+        "recall": 0.8688525,
+        "f1": 0.7571429
+      },
+      "held_out": {
+        "n": 30,
+        "tp": 49,
+        "fp": 20,
+        "fn": 12,
+        "precision": 0.7101449,
+        "recall": 0.8032787,
+        "f1": 0.7538462
+      }
+    },
+    "steel": {
+      "train_queries": 8898,
+      "selection_sentences": 206,
+      "full": {
+        "n": 50,
+        "tp": 108,
+        "fp": 27,
+        "fn": 27,
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8
+      },
+      "held_out": {
+        "n": 50,
+        "tp": 104,
+        "fp": 22,
+        "fn": 31,
+        "precision": 0.8253968,
+        "recall": 0.7703704,
+        "f1": 0.7969349
+      }
+    }
+  },
+  "full_to_held_out": {
+    "counts": {
+      "both_correct": 491,
+      "gained": 11,
+      "lost": 36,
+      "both_missed": 106,
+      "removed_fp": 36,
+      "new_fp": 17,
+      "shared_fp": 121
+    },
+    "paired_document_delta_interval": [
+      -0.021023378349012356,
+      0.002793930910747533
+    ],
+    "resamples": 5000,
+    "documents": 7,
+    "seed": 42,
+    "micro_f1_delta": -0.0117432,
+    "by_doc_delta": {
+      "electrolysis_02": -0.0063019,
+      "graphene_02": -0.0326021,
+      "pemfc_03": -0.0200784,
+      "poly_09": 0.0175438,
+      "semi_08": 0.0172865,
+      "sofc_01": -0.0032967,
+      "steel_04": -0.0030651
+    },
+    "leave_one_paper_out_delta": {
+      "electrolysis_02": -0.0126831,
+      "graphene_02": -0.0071563,
+      "pemfc_03": -0.0078062,
+      "poly_09": -0.012911,
+      "semi_08": -0.0135768,
+      "sofc_01": -0.0128845,
+      "steel_04": -0.0139569
+    }
+  }
+}

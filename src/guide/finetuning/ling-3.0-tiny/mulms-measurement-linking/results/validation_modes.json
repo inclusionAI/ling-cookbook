@@ -1,0 +1,313 @@
+{
+  "criteria": "Maximum overlap-filtered validation micro F1 for full training; plain wins ties",
+  "selected": "context",
+  "common": {
+    "seed": 42,
+    "selected": 10504,
+    "batch": 32,
+    "rank": 8,
+    "lr": 0.00045,
+    "epochs": 5,
+    "dropout": 0.05,
+    "training_gold_sha": "d47261b29617fa748e190c70190f6a08676e6bc381a09fc2675419e7bb692ee5",
+    "selection_n": 290,
+    "target": [
+      "model.layers.23.attention.q_a_proj",
+      "model.layers.23.attention.q_b_proj",
+      "model.layers.23.attention.kv_a_proj_with_mqa",
+      "model.layers.23.attention.kv_b_proj",
+      "model.layers.23.attention.g_proj",
+      "model.layers.23.attention.dense"
+    ]
+  },
+  "runs": {
+    "plain": {
+      "metrics": {
+        "base": {
+          "full_micro": {
+            "n": 291,
+            "tp": 579,
+            "fp": 623,
+            "fn": 296,
+            "precision": 0.4816972,
+            "recall": 0.6617143,
+            "f1": 0.5575349
+          },
+          "pv_f1": 0.3504425,
+          "exact_owner": 0.1021277,
+          "competitor_fp": 0.2115385,
+          "dev_micro": {
+            "n": 290,
+            "tp": 578,
+            "fp": 622,
+            "fn": 296,
+            "precision": 0.4816667,
+            "recall": 0.6613272,
+            "f1": 0.557377
+          }
+        },
+        "calibrated": {
+          "full_micro": {
+            "n": 291,
+            "tp": 693,
+            "fp": 833,
+            "fn": 182,
+            "precision": 0.4541284,
+            "recall": 0.792,
+            "f1": 0.5772595
+          },
+          "pv_f1": 0.4269082,
+          "exact_owner": 0.1021277,
+          "competitor_fp": 0.4017094,
+          "dev_micro": {
+            "n": 290,
+            "tp": 692,
+            "fp": 832,
+            "fn": 182,
+            "precision": 0.4540682,
+            "recall": 0.791762,
+            "f1": 0.5771476
+          }
+        },
+        "dense_control": {
+          "full_micro": {
+            "n": 291,
+            "tp": 566,
+            "fp": 462,
+            "fn": 309,
+            "precision": 0.5505837,
+            "recall": 0.6468571,
+            "f1": 0.5948502
+          },
+          "pv_f1": 0.5180534,
+          "exact_owner": 0.1531915,
+          "competitor_fp": 0.2307692,
+          "dev_micro": {
+            "n": 290,
+            "tp": 565,
+            "fp": 461,
+            "fn": 309,
+            "precision": 0.5506823,
+            "recall": 0.6464531,
+            "f1": 0.5947368
+          }
+        },
+        "tuned": {
+          "full_micro": {
+            "n": 291,
+            "tp": 682,
+            "fp": 423,
+            "fn": 193,
+            "precision": 0.6171946,
+            "recall": 0.7794286,
+            "f1": 0.6888889
+          },
+          "pv_f1": 0.6236882,
+          "exact_owner": 0.2723404,
+          "competitor_fp": 0.258547,
+          "dev_micro": {
+            "n": 290,
+            "tp": 682,
+            "fp": 422,
+            "fn": 192,
+            "precision": 0.6177536,
+            "recall": 0.7803204,
+            "f1": 0.6895854
+          }
+        },
+        "random_drop": {
+          "full_micro": {
+            "n": 291,
+            "tp": 595,
+            "fp": 471,
+            "fn": 280,
+            "precision": 0.5581614,
+            "recall": 0.68,
+            "f1": 0.613086
+          },
+          "pv_f1": 0.5634675,
+          "exact_owner": 0.1319149,
+          "competitor_fp": 0.6004274,
+          "dev_micro": {
+            "n": 290,
+            "tp": 595,
+            "fp": 470,
+            "fn": 279,
+            "precision": 0.5586854,
+            "recall": 0.680778,
+            "f1": 0.6137184
+          }
+        },
+        "no_competitors": {
+          "full_micro": {
+            "n": 291,
+            "tp": 727,
+            "fp": 761,
+            "fn": 148,
+            "precision": 0.4885753,
+            "recall": 0.8308571,
+            "f1": 0.6153195
+          },
+          "pv_f1": 0.52,
+          "exact_owner": 0.0595745,
+          "competitor_fp": 0.7884615,
+          "dev_micro": {
+            "n": 290,
+            "tp": 727,
+            "fp": 760,
+            "fn": 147,
+            "precision": 0.4889038,
+            "recall": 0.8318078,
+            "f1": 0.6158407
+          }
+        }
+      },
+      "locked_adapter": "802a8ea24533d6e73a81472544d095ad3f22cf23bdbfaa8a072e7bb520a26c71",
+      "prompt_sha": "4b226bf28f08d8a7aac2b3099b2939d13ed52557c5261d15a5e17d7bfa100c47"
+    },
+    "context": {
+      "metrics": {
+        "base": {
+          "full_micro": {
+            "n": 291,
+            "tp": 556,
+            "fp": 355,
+            "fn": 319,
+            "precision": 0.6103183,
+            "recall": 0.6354286,
+            "f1": 0.6226204
+          },
+          "pv_f1": 0.6457565,
+          "exact_owner": 0.4468085,
+          "competitor_fp": 0.042735,
+          "dev_micro": {
+            "n": 290,
+            "tp": 555,
+            "fp": 354,
+            "fn": 319,
+            "precision": 0.6105611,
+            "recall": 0.6350114,
+            "f1": 0.6225463
+          }
+        },
+        "calibrated": {
+          "full_micro": {
+            "n": 291,
+            "tp": 741,
+            "fp": 625,
+            "fn": 134,
+            "precision": 0.5424597,
+            "recall": 0.8468571,
+            "f1": 0.6613119
+          },
+          "pv_f1": 0.6887836,
+          "exact_owner": 0.5106383,
+          "competitor_fp": 0.1004274,
+          "dev_micro": {
+            "n": 290,
+            "tp": 740,
+            "fp": 624,
+            "fn": 134,
+            "precision": 0.542522,
+            "recall": 0.8466819,
+            "f1": 0.6613047
+          }
+        },
+        "dense_control": {
+          "full_micro": {
+            "n": 291,
+            "tp": 575,
+            "fp": 184,
+            "fn": 300,
+            "precision": 0.7575758,
+            "recall": 0.6571429,
+            "f1": 0.7037944
+          },
+          "pv_f1": 0.765391,
+          "exact_owner": 0.6255319,
+          "competitor_fp": 0.0576923,
+          "dev_micro": {
+            "n": 290,
+            "tp": 575,
+            "fp": 183,
+            "fn": 299,
+            "precision": 0.7585752,
+            "recall": 0.6578947,
+            "f1": 0.7046569
+          }
+        },
+        "tuned": {
+          "full_micro": {
+            "n": 291,
+            "tp": 713,
+            "fp": 167,
+            "fn": 162,
+            "precision": 0.8102273,
+            "recall": 0.8148571,
+            "f1": 0.8125356
+          },
+          "pv_f1": 0.7951807,
+          "exact_owner": 0.6382979,
+          "competitor_fp": 0.0448718,
+          "dev_micro": {
+            "n": 290,
+            "tp": 713,
+            "fp": 166,
+            "fn": 161,
+            "precision": 0.811149,
+            "recall": 0.8157895,
+            "f1": 0.8134626
+          }
+        },
+        "random_drop": {
+          "full_micro": {
+            "n": 291,
+            "tp": 675,
+            "fp": 205,
+            "fn": 200,
+            "precision": 0.7670455,
+            "recall": 0.7714286,
+            "f1": 0.7692308
+          },
+          "pv_f1": 0.7563739,
+          "exact_owner": 0.587234,
+          "competitor_fp": 0.1495726,
+          "dev_micro": {
+            "n": 290,
+            "tp": 675,
+            "fp": 204,
+            "fn": 199,
+            "precision": 0.7679181,
+            "recall": 0.7723112,
+            "f1": 0.7701084
+          }
+        },
+        "no_competitors": {
+          "full_micro": {
+            "n": 291,
+            "tp": 715,
+            "fp": 267,
+            "fn": 160,
+            "precision": 0.7281059,
+            "recall": 0.8171429,
+            "f1": 0.7700592
+          },
+          "pv_f1": 0.7402423,
+          "exact_owner": 0.5574468,
+          "competitor_fp": 0.232906,
+          "dev_micro": {
+            "n": 290,
+            "tp": 714,
+            "fp": 266,
+            "fn": 160,
+            "precision": 0.7285714,
+            "recall": 0.8169336,
+            "f1": 0.7702265
+          }
+        }
+      },
+      "locked_adapter": "9b4db6151438147c169662374f1e64393e6d6ee7485a727636b0882cc258ad66",
+      "prompt_sha": "eaf8248958e4abf602b0f613789f2ec036417afff68032450910cf3d058e61b9"
+    }
+  }
+}

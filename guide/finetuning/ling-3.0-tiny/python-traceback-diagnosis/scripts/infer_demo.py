@@ -104,6 +104,7 @@ def load_local_8gb_runtime(model_id: str, adapter_path: str | None, max_gpu_mib:
         max_memory={0: f"{max_gpu_mib}MiB", "cpu": "16GiB"},
         trust_remote_code=True,
         low_cpu_mem_usage=True,
+        attn_implementation="eager",
     )
     patch_ling3_fast_lm_head(model)
 

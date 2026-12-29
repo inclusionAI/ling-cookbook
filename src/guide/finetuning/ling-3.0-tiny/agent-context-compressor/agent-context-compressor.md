@@ -4,7 +4,7 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.19.8
+    jupytext_version: 1.19.6
 kernelspec:
   display_name: Python 3
   language: python
@@ -27,7 +27,7 @@ limitations under the License.
 
 +++
 
-# Lossless Pure-Pointer Agent Context Compressor (`Ling-Compress`): Native BF16 LoRA SFT + Recall-RLVR GRPO on Ling-3.0-tiny
+# Lossless Block-Pointer Agent Context Compression: BF16 LoRA Fine-Tuning for Ling-3.0-tiny
 
 <table align="left">
   <td>
@@ -37,10 +37,10 @@ limitations under the License.
     <a target="_blank" href="https://github.com/inclusionAI/ling-cookbook"><img src="https://img.shields.io/badge/GitHub-Ling_Cookbook-181717?style=flat-square&logo=github" alt="GitHub" /></a>
   </td>
   <td>
-    <a target="_blank" href="https://github.com/Asterldz/ling-compress"><img src="https://img.shields.io/badge/Project_Repo-Asterldz%2Fling--compress-2563eb?style=flat-square&logo=github" alt="Project Repo" /></a>
+    <a target="_blank" href="https://huggingface.co/inclusionAI"><img src="https://img.shields.io/badge/Hugging_Face-inclusionAI-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face" /></a>
   </td>
   <td>
-    <a target="_blank" href="https://huggingface.co/inclusionAI/Ling-3.0-tiny"><img src="https://img.shields.io/badge/Base_Model-Ling--3.0--tiny-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Base Model" /></a>
+    <a target="_blank" href="https://www.modelscope.cn/organization/inclusionAI"><img src="https://img.shields.io/badge/ModelScope-inclusionAI-624AFF?style=flat-square&logo=modelscope" alt="ModelScope" /></a>
   </td>
 </table>
 
@@ -48,175 +48,238 @@ limitations under the License.
 
 +++
 
-## 1. What This Recipe Does
+## 1. What This Task Does
 
-Production AI Agent tool calls (code search & CI tracebacks, K8s/CI/billing/IAM JSON API responses, long RAG documents) routinely return **4K–16K tokens** of noisy text per turn. Passing raw payloads to flagship LLMs inflates cost and latency and increases distractor-induced hallucinations, whereas abstractive summarization risks mutating code indentation, line numbers, keys, and numeric precision.
+In AI Agent workflows involving code debugging, Kubernetes or billing JSON APIs, and multi-document retrieval, a single tool response often carries 4K to 16K tokens of noisy text. Feeding raw tool payloads directly into the main reasoning model increases API cost, time-to-first-token, and distractor-induced errors, whereas abstractive summarization frequently corrupts code indentation, line numbers, field keys, or numeric precision.
 
-With thinking disabled (`enable_thinking=False`) for low latency, this recipe applies **two-stage native BF16 post-training (Stage-1 Pure-Pointer LoRA SFT → Stage-2 Recall-RLVR GRPO)** to [Ling-3.0-tiny](https://huggingface.co/inclusionAI/Ling-3.0-tiny), specializing it as a **lossless pure-pointer context compression sidecar**:
+With thinking disabled (`enable_thinking=False`) for low latency, this recipe applies two-stage native BF16 LoRA post-training (Stage-1 supervised fine-tuning followed by Stage-2 Recall-RLVR GRPO) to [Ling-3.0-tiny](https://huggingface.co/inclusionAI/Ling-3.0-tiny), turning it into a lossless block-pointer compression sidecar:
 
-- **100% Verbatim Byte-Exact Reconstruction**: Deterministic modality-aware chunkers assign `[B001]..[Bnnn]`; the model outputs ~45 tokens of strict JSON pointers (`kept_blocks`, `relevance`, `missing_info`), and middleware slices the exact original source bytes back together (with fail-open fallback on any parse/OOB anomaly).
-- **3-State Evidence Integrity (`high` / `partial` / `none`)**: Explicitly signals complete multi-hop evidence, broken evidence chains with missing fields, or pure-noise refusal so downstream models do not fabricate absent values.
-- **90.68% Real Token Savings & Strong RLVR Gains**: Across **131 zero-leakage end-to-end samples** (Unseen-Schema/Stack Tool OOD 36 + RULER v2 4K/8K 40 + LongBench 16K 55) evaluated on flagship `glm-5.4` (0 API errors), total real API prompt tokens drop from `802,548` to **`74,797` (-90.68% / 10.73×, 0.0% Fallback)**; Unseen OOD achieves **100.0% accuracy / 0.0% hallucination** (-42% P95 latency); and Stage-2 Recall-RLVR GRPO lifts LongBench 16K `qa_f1` by **`+17.53%` over Stage-1 SFT (`34.02% → 51.55%`, with `2WikiMQA +38.33%`)**, outperforming BM25 using 45% fewer tokens.
+- Deterministic modality-aware chunkers split code logs, JSON payloads, or web documents into numbered blocks `[B001]..[Bnnn]`. The model outputs roughly 45 tokens of strict JSON block pointers, and host code slices the exact original byte spans back together (automatically falling back to the raw text on any parse or bounds error).
+- Alongside `kept_blocks`, the model classifies evidence sufficiency into `high`, `partial`, or `none`, flagging missing intermediate hops via `missing_info` so downstream agents fetch additional context instead of guessing.
+- Across the author's 131-case end-to-end benchmark (36 unseen tool OOD + 40 RULER 4K/8K + 55 LongBench 16K) paired with downstream `glm-5.4`, total prompt tokens drop by 90.68% (from 802,548 to 74,797) while maintaining 100.0% accuracy on unseen tool schemas. In an independent 54-case cloud verification (28 held-out benchmark items + 26 new multi-hop and broken-chain synthetic items), 3-state evidence sufficiency Macro-F1 rises from 40.7% to 87.5%, all-hop block recall rises from 61.1% to 81.5% (92.3% on new multi-hop items), broken-chain overclaiming drops from 58.6% to 10.3%, and micro-averaged context tokens drop by 80.4%.
 
-![End-to-End 5-Arm Benchmark on Flagship glm-5.4](../../../../resources/assets/agent-context-compressor/e2e_5arm_glm54_comparison.png)
-
-+++
-
-## 2. Practical Scope & Limitations
-
-- **Recommended Workloads**: Structured tool payloads (JSON APIs, DevOps/CI logs), multi-file code tracebacks & call-chain localization, and RAG noise filtering with evidence completeness gating (on lightweight `glm-4.5-flash`, Unseen OOD accuracy rises from `83.33%` raw to `100.0%`, cutting missing-field hallucination from `25.0%` to `0.0%`).
-- **Known Limitations**: On 4-hop symbol-only variable tracking without semantic cues (RULER `vt@4k/8k`: `62.5%` vs `95%–100%` raw) and 4-hop open-domain Wikipedia QA (LongBench `musique`: `31.0%` vs `54.55%` raw), 10×–34× compression still trails full raw context.
-- **Precision Note**: L4 A/B testing showed `bitsandbytes` 4-bit NF4 severely degrades 128-expert MoE JSON compliance (`Fallback = 88.9%`). Native **BF16 `eager` LoRA** is strongly recommended on ≥ 24GB GPUs.
+![Ling-3.0-tiny Lossless Block-Pointer Context Compression Evaluation Before and After Fine-Tuning](../../../../resources/assets/agent-context-compressor/evaluation-before-after.png)
 
 +++
 
-## 3. Architecture Fit & Engineering Solutions
+## 2. Important Notes
 
-`Ling-3.0-tiny` (7.9B total / 1.3B active, 18 KDA linear attention + 6 MLA layers + 128-expert MoE) matches long-context heterogeneous compression well. On Google Colab NVIDIA A100 (80GB / 40GB) with `Transformers 5.x` + `PEFT`, this recipe resolves three critical engineering issues:
+- During context reconstruction, only the verbatim byte slices indexed by `kept_blocks` are concatenated (`key_facts` remains an empty array `[]`), and model-generated `missing_info` strings are never injected into the reconstructed document body. This guarantees zero mutation of source line numbers, hashes, or numeric literals.
+- When `relevance` returns `partial` or `none`, at least one required hop is absent from the current tool output (for example, a lock-wait error appears without the database lock-holder table). The calling agent should issue a follow-up tool query rather than answering prematurely.
+- On 4-hop symbol-only variable tracking without semantic cues (RULER `vt@4k/8k`: 62.5% vs 95%–100% raw) and 4-hop open-domain Wikipedia QA (LongBench `musique`: 31.0% vs 54.55% raw), aggressive 10x–34x compression still loses long-chain hops. Relax the retention budget or bypass compression for deep open-domain multi-hop QA.
+- The published v1.0.0 adapter was saved with `peft 0.22.0`; loading it under `peft 0.18.1` prints an informational notice ignoring newer empty config keys without affecting weights or outputs.
 
-| Issue | Root Cause | Solution in This Recipe | Verified Result |
-| :--- | :--- | :--- | :--- |
-| **Silent `sdpa` Causal Mask Leak** | On unpadded batches with `attn_implementation="sdpa"`, `modeling_bailing_moe_v3.py` returns `attention_mask=None`, which `BailingMoeV3MLAttention` passes into `eager_attention_forward`, silently enabling bidirectional attention | `train/common.py` overrides `"sdpa"` to `attn_implementation="eager"` and enforces a fail-fast `check_causal_mask_integrity()` gate on load | Eliminates label leakage; genuine SFT `val_loss` converges to `0.0119` |
-| **`transformers 5.x` Hybrid Cache Mismatch** | KDA layers store fixed `[B, H, D, D]` recurrent states in `cache.layers[0].keys`, causing `DynamicCache.get_seq_length(0)` to misreport `head_dim` | `LingHybridCache` delegates `get_seq_length(0)` to the first MLA layer; GRPO runs single-pass prefill + 4-way batched decode; 16K eval uses 4K chunked prefill | `cache_parity=True`, `reload_parity=True`; GRPO ~38s/step, zero OOM at 16K on 40GB GPU |
-| **Long-Context `lm_head` VRAM & MoE Stability** | 157,184-vocab full-sequence logits exceed 10 GB at 8K–10K tokens; adapting 128 routed experts destabilizes routing | Completion-sliced `lm_head` loss/log-probs; freeze all routers & routed experts, apply `r=16` LoRA (10.8M params) to attention/shared experts; dual-adapter GRPO (`default` trainable + `ref` frozen on shared base weights) | Native BF16 9K GRPO fits on a single A100-40GB (37.65 GB peak) |
++++
 
-### Public Assets & Links
+## 3. Model and Fine-Tuning Framework
 
-| Asset | Link & Notes |
+`Ling-3.0-tiny` (7.9B total parameters, 1.3B active per token) combines 18 KDA linear-attention layers, 6 MLA latent-attention layers, and 23 128-expert MoE layers. Built on `Transformers + PEFT`, [`train/common.py`](train/common.py) addresses three architecture-specific requirements:
+
+- Forces `attn_implementation="eager"` and runs a fail-fast `check_causal_mask_integrity()` probe on load so unpadded batches never trigger the `sdpa` `attention_mask=None` bidirectional leak in MLA layers.
+- Provides `LingHybridCache`, delegating `get_seq_length(0)` to the first MLA layer (Layer 3) rather than KDA's fixed-shape `[B, H, D, D]` recurrent state, and supports 4K chunked prefill for 16K inference without OOM.
+- Freezes all 128 routed experts and router gates, attaching `r=16, lora_alpha=32` LoRA adapters strictly to 234 non-router modules (all attention projections, 23 shared experts, and Layer-0 dense MLP; 10,825,728 trainable parameters) with completion-only `lm_head` projection. Stage-2 GRPO mounts both the trainable `default` adapter and frozen Stage-1 `ref` adapter on a single base model in memory.
+
+Public release assets:
+
+| Asset | Link and Notes |
 | :--- | :--- |
 | Base Model | [inclusionAI/Ling-3.0-tiny (Hugging Face)](https://huggingface.co/inclusionAI/Ling-3.0-tiny) / [ModelScope](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-tiny) |
-| Full Repository | [Asterldz/ling-compress (GitHub)](https://github.com/Asterldz/ling-compress) |
-| LoRA Adapter Weights (41.4 MB) | [GitHub Release v1.0.0 — `ling-compress-lora-adapter-v1.0.0.tar.gz`](https://github.com/Asterldz/ling-compress/releases/tag/v1.0.0) |
-| Zero-Leakage Benchmark Pack (5.6 MB) | [GitHub Release v1.0.0 — `ling-compress-benchmarks-v1.0.0.tar.gz`](https://github.com/Asterldz/ling-compress/releases/tag/v1.0.0) |
-| Configs & AI Usage Policy | [`train/sft_config.yaml`](train/sft_config.yaml) / [`train/grpo_config.yaml`](train/grpo_config.yaml) / [AI_USAGE_POLICY.md](https://github.com/Asterldz/ling-compress/blob/main/AI_USAGE_POLICY.md) |
+| LoRA Adapter Archive (40.6 MiB) | [GitHub Release v1.0.0 (`ling-compress-lora-adapter-v1.0.0.tar.gz`)](https://github.com/Asterldz/ling-compress/releases/tag/v1.0.0) |
+| Zero-Leakage Benchmark Suite (5.6 MiB) | [GitHub Release v1.0.0 (`ling-compress-benchmarks-v1.0.0.tar.gz`)](https://github.com/Asterldz/ling-compress/releases/tag/v1.0.0) |
+| Training Configurations | [`train/sft_config.yaml`](train/sft_config.yaml), [`train/grpo_config.yaml`](train/grpo_config.yaml) |
 
 +++
 
-## 4. Environment Setup & Zero-GPU Quick Verification
+## 4. Hardware and Software Requirements
 
-Run the deterministic chunking and pure-pointer reconstruction dry-run on any CPU machine (macOS / Linux):
+| Item | Author Reference Configuration |
+| :--- | :--- |
+| Training GPUs | Stage-1 8K SFT on 1x NVIDIA A100 (80 GB) or 2x RTX 5090 (32 GB); Stage-2 9K dual-adapter GRPO on 1x A100 (40 GB, peak 37.65 GB VRAM) |
+| Inference GPUs | Single 24 GB GPU (RTX 4090 / L4) uses ~15.5 GB in native BF16 (`<=8K` context) and fits 16K via 4K chunked prefill |
+| Runtime | ~35 min for 272-step BF16 SFT; ~38 s/step for 65-step (520-rollout) GRPO |
+| Software Stack | Linux, Python 3.11+, PyTorch 2.6+, `transformers>=4.57.6`, `peft>=0.18.1`, `flash-linear-attention==0.4.2` (see [`requirements.txt`](requirements.txt)) |
 
-```{code-cell} ipython3
-# Install full dependencies on a GPU host:
-# !pip install -q -r requirements.txt
+The table above reflects the author's long-context native BF16 setup. For single 24 GB consumer GPUs or 15 GB Colab T4 / 16 GB Apple Silicon Mac adaptation, see Section 8.
 
-# Zero-GPU verification of 3-modality chunking, strict JSON pointers, and byte-exact reconstruction:
-!python3 infer.py --dry-run
++++
+
+## 5. Task Analysis
+
+### Multi-Hop Input and Pointer Output Walkthrough
+
+Suppose an incident-response agent asks why pod `checkout-7d9b` crashed on startup and what timeout is configured in its production ConfigMap. The tool returns 20 log and YAML blocks where `[B004]` contains the crash panic citing `PAYMENT_RPC_TIMEOUT_MS`, `[B009]` is a `staging` ConfigMap decoy, and `[B013]` is the `prod` ConfigMap:
+
+```text
+Query: What caused pod checkout-7d9b to crash on startup, and what timeout value is set in its production ConfigMap?
+
+Chunks:
+[B001] 2026-11-18T09:11:02Z INFO node-agent healthz ok ...
+...
+[B004] 2026-11-18T09:11:09Z FATAL checkout-7d9b env=prod panic: invalid PAYMENT_RPC_TIMEOUT_MS (exceeds upstream deadline)
+...
+[B009] apiVersion: v1 kind: ConfigMap metadata: {name: checkout-cfg, namespace: staging} data: {PAYMENT_RPC_TIMEOUT_MS: "3000"}
+...
+[B013] apiVersion: v1 kind: ConfigMap metadata: {name: checkout-cfg, namespace: prod} data: {PAYMENT_RPC_TIMEOUT_MS: "45000"}
+```
+
+Before fine-tuning, the base model frequently drops hop-2 block `[B013]` or overclaims `"relevance": "high"` even when `[B013]` is missing. After fine-tuning, the model selects both exact blocks when evidence is complete:
+
+```json
+{"modality":"code_log","kept_blocks":["B004","B013"],"relevance":"high","key_facts":[],"missing_info":null}
+```
+
+When `[B013]` is absent from the retrieved payload, the fine-tuned model keeps `[B004]` and reports incomplete evidence:
+
+```json
+{"modality":"code_log","kept_blocks":["B004"],"relevance":"partial","key_facts":[],"missing_info":"prod_checkout_cfg_timeout_value"}
+```
+
+### Directory Structure
+
+```text
+agent-context-compressor/
+├── agent-context-compressor.ipynb      # English compiled notebook
+├── agent-context-compressor-zh.ipynb   # Chinese compiled notebook
+├── requirements.txt                    # Python package dependencies
+├── infer.py                            # Zero-GPU dry-run and GPU Base-vs-LoRA comparison CLI
+├── src/ling_compress/
+│   ├── chunkers/                       # Deterministic byte-offset chunkers (code_log, json_api, web_doc)
+│   ├── schema.py                       # Strict pointer JSON validator and fail-open reconstructor
+│   ├── prompts.py                      # Non-thinking system and user prompt templates
+│   ├── rewards.py                      # Recall-RLVR GRPO reward functions
+│   ├── middleware.py                   # Agent tool-output compression wrapper
+│   └── server.py                       # Optional local HTTP sidecar service
+├── data_pipeline/                      # Multi-hop dataset and zero-leakage split builders
+├── train/
+│   ├── common.py                       # Eager causal mask check, LingHybridCache & masked LM head
+│   ├── sft_config.yaml                 # Stage-1 BF16 LoRA SFT hyperparameters
+│   ├── grpo_config.yaml                # Stage-2 dual-adapter Recall-RLVR GRPO hyperparameters
+│   ├── run_a100_closed_loop.py         # Stage-1 data build, SFT training & evaluation driver
+│   └── grpo_a100_closed_loop.py        # Stage-2 GRPO training & benchmark evaluation driver
+├── eval/                               # Deterministic compressor & downstream E2E replay evaluators
+└── results/                            # Archived SFT/GRPO curves and benchmark summaries
 ```
 
 +++
 
-## 5. Two-Stage Post-Training Pipeline (Stage-1 BF16 SFT → Stage-2 Recall-RLVR GRPO)
+## 6. Step-by-Step Guide
 
-### 5.1 Build Zero-Leakage Multi-Schema Data & 5 Evaluation Suites
+Run all commands below from `guide/finetuning/ling-3.0-tiny/agent-context-compressor/`.
 
-The pipeline mixes HotpotQA multi-hop passages, 4 production JSON API schemas (K8s incidents, GitHub CI MCP, SQL query traces, Stripe billing), 3 code/log formats (AST Pytest tracebacks, Git Diff CI logs, HTTP service traces), and 3/4-hop reference chains with entity-group split isolation and strict query exclusion against all benchmarks:
+### Step 1: Install Dependencies and Run Zero-GPU Reconstruction Self-Check
+
+On any CPU machine (macOS or Linux), run `--dry-run` first to verify all three modality chunkers, pointer schema checks, and byte-exact reconstruction:
 
 ```{code-cell} ipython3
-# Build 3,200 3-state SFT samples + Unseen OOD (36) + RULER v2 (4K/8K) + LongBench QA:
-# !PYTHONPATH=. python3 train/run_a100_closed_loop.py --mode build-data
+%%bash
+# Optional on a fresh GPU machine: install pinned dependencies
+# pip install -q -r requirements.txt
+# pip install -q --no-deps flash-linear-attention==0.4.2 fla-core==0.4.2
+
+# Verify 3-modality chunking, pointer schema validation, and byte-exact reconstruction on CPU
+python3 infer.py --dry-run
 ```
 
-### 5.2 Stage-1: Native BF16 `eager` LoRA SFT (272 Steps, A100-80GB)
+### Step 2: Build Zero-Leakage Multi-Hop Training and Evaluation Splits
 
-See [`train/sft_config.yaml`](train/sft_config.yaml) for all hyperparameters. Causal integrity, cache parity, and reload parity are verified automatically.
+`run_a100_closed_loop.py --mode build-data` combines multi-hop passages, 4 JSON API schemas, and 3 code/log formats into 3,200 3-state SFT samples with entity-disjoint train/val/test partitions:
 
 ```{code-cell} ipython3
-# !PYTHONPATH=. python3 train/run_a100_closed_loop.py \
+%%bash
+# Build 3,200 3-state SFT examples and zero-leakage evaluation splits
+# PYTHONPATH=. python3 train/run_a100_closed_loop.py --mode build-data
+```
+
+### Step 3: Run Stage-1 BF16 LoRA SFT and Stage-2 Recall-RLVR GRPO
+
+Stage 1 teaches strict pointer JSON formatting and 3-state sufficiency classification; Stage 2 runs 65 steps of dual-adapter GRPO with `reward_profile="recall_rlvr"` (up-weighting all-hop recall while zeroing reward above 45% block retention) to recover secondary hops on 16K long-context QA:
+
+```{code-cell} ipython3
+%%bash
+# Stage 1: Native BF16 eager-attention LoRA SFT (see train/sft_config.yaml)
+# PYTHONPATH=. python3 train/run_a100_closed_loop.py \
 #   --mode run-loop --batch-size 2 --grad-accum 2 --max-seq-length 8192 --epochs 1
-```
 
-![Stage 1 BF16 Eager LoRA SFT Training Dynamics](../../../../resources/assets/agent-context-compressor/sft_training_curve.png)
-
-### 5.3 Stage-2: Single-GPU Dual-Adapter Recall-RLVR GRPO (65 Steps / 520 Rollouts, A100-40GB)
-
-While Stage-1 SFT already reached 100% recall on structured OOD tools, it tended to over-compress 16K free-text multi-hop QA (`2WikiMQA`). We construct 380 zero-leakage long-context GRPO prompts (`2WikiMultiHopQA` + `MuSiQue` + long `HotpotQA` train + 3/4-hop chains + 3-state `code_log`/`json_api` anchors) and optimize with `reward_profile="recall_rlvr"` (all-hop recall up to `0.55`, overclaim penalty `-0.20`, anti-cheating compression cliff at `keep_frac >= 0.45`) anchored to the frozen Stage-1 SFT adapter via Schulman KL (`kl_beta=0.04`). See [`train/grpo_config.yaml`](train/grpo_config.yaml).
-
-```{code-cell} ipython3
-# 1. Build zero-leakage long-context GRPO prompts:
-# !PYTHONPATH=. python3 data_pipeline/build_grpo_dataset.py \
+# Stage 2: Build 380 long-context GRPO prompts and launch single-GPU dual-adapter GRPO
+# PYTHONPATH=. python3 data_pipeline/build_grpo_dataset.py \
 #   --sft-train-file data/processed/splits_v5/train_5090.jsonl \
 #   --exclude-jsonl data/benchmarks/longbench_qa.jsonl data/benchmarks/longbench_qa_16k.jsonl \
 #                   data/benchmarks/ruler_v2_4k8k.jsonl data/benchmarks/unseen_tool_ood.jsonl \
 #                   data/processed/splits_v5/test.jsonl \
 #   --max-approx-tokens 8800 --output data/processed/grpo_prompts.jsonl
 
-# 2. Run dual-adapter Recall-RLVR GRPO + full 230-sample evaluation:
-# !PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=. python3 train/grpo_a100_closed_loop.py \
+# PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=. python3 train/grpo_a100_closed_loop.py \
 #   --sft-adapter outputs/runs/<stage1_sft_run>/adapter \
-#   --reuse-base-eval outputs/runs/<stage1_sft_run>/eval_base.json \
 #   --grpo-train-file data/processed/grpo_prompts.jsonl \
 #   --longbench-file data/benchmarks/longbench_qa_16k.jsonl \
 #   --num-generations 4 --grad-accum 2 --max-steps 65 \
 #   --lr 1.5e-5 --kl-beta 0.04 --reward-profile recall_rlvr
 ```
 
-![Stage 2 Recall-RLVR GRPO Training Dynamics](../../../../resources/assets/agent-context-compressor/grpo_training_curve.png)
+### Step 4: Run Standalone Inference Demo and Inspect Archived Results
 
-+++
-
-## 6. Evaluation Protocol & Benchmark Results
-
-All evaluations use strictly deterministic graders (zero LLM-as-a-judge):
-1. **Compressor Layer (140 exact-ID-matched OOD/public/diagnostic samples)**: Strict JSON compliance, fallback rate, verbatim byte-exact rate, Block Recall, All-Hop EM, 3-state Macro F1, overclaim rate, and micro token savings ([`results/compressor_eval_summary.json`](results/compressor_eval_summary.json)).
-2. **End-to-End Downstream Replay Layer (131 samples, 0 API errors)**: Replays saved predictions against real downstream models using official `grade_structured_response`, `ruler_match_score`, and `qa_f1_score` with Paired Bootstrap 95% CIs ([`results/e2e_glm54_summary.json`](results/e2e_glm54_summary.json), [`results/e2e_glm45flash_summary.json`](results/e2e_glm45flash_summary.json)).
-
-### 6.1 Compressor-Level Comparison
-
-| Suite | Metric | BM25 | `Ling-3.0-tiny` Base | Stage-1 SFT | **SFT + GRPO (Ours)** |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Unseen OOD (36)** | Block Recall / All-Hop EM | 55.55% / 33.33% | 79.86% / 38.89% | **100.0% / 100.0%** | **100.0% / 100.0%** |
-| **Unseen OOD (36)** | 3-State F1 / Overclaim ↓ | 16.67% / 100.0% | 19.05% / 75.0% | **97.22% / 0.0%** | **97.22% / 0.0%** |
-| **LongBench 16K (55)** | Overall Survival (Saved%) | 61.11% (83.1%) | 33.33% (74.8%) | 48.15% (90.7%) | **61.11% (91.0%)** |
-| ↳ `2wikimqa` / `hotpotqa` / `musique` | Answer Survival% | 63.2 / 60.0 / 60.0 | 47.4 / 35.0 / 13.3 | 36.8 / 65.0 / 40.0 | **63.2 / 70.0 / 46.7** |
-| **LongBench 16K (55)** | Fallback% ↓ | 0.00% | 9.09% | 1.82% | **0.00%** |
-| **RULER v2 (40)** | Overall Survival (Saved%) | 75.00% (91.5%) | 76.25% (99.2%) | **83.12% (99.1%)** | 82.50% (99.1%) |
-
-### 6.2 Flagship Downstream Model `glm-5.4` (`reasoning_effort=low`) — 131 Samples, 0 Errors
-
-| Suite | Metric | `raw` | `bm25` | `base` | `Stage-1 SFT` | **`SFT + GRPO`** | Paired 95% CI |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Unseen OOD (36)** | Accuracy / Hallucination ↓ | 100.0% / 0.0% | 66.7% / 4.2% | 72.2% / 0.0% | **100.0% / 0.0%** | **100.0% / 0.0%** | `Ours−raw: +0.0% [+0.0%, +0.0%]` (85.4% saved, P95 -42%) |
-| **LongBench 16K (55)** | Official `qa_f1`% | 70.59% | 51.48% | 31.40% | 34.02% | **51.55%** | **`GRPO−SFT: +17.53% [+7.79%, +27.71%]`** (89.8% saved) |
-| ↳ `2wikimqa` / `hotpotqa` / `musique` | `qa_f1`% | 79.2 / 74.1 / 54.6 | 46.0 / 61.1 / 46.0 | 31.8 / 46.1 / 11.2 | 14.3 / 55.5 / 31.7 | **52.7 / 65.9 / 31.0** | `2wikimqa +38.3%`, `hotpotqa +10.4%` (both beat BM25) |
-| **RULER v2 (40)** | Official `ruler_match`% | 98.75% | 65.62% | 75.00% | 81.88% | **81.25%** | `Ours−bm25: +15.6% [+9.4%, +22.5%]` (97.1% saved / 34.2×) |
-
-> On lightweight `glm-4.5-flash` (non-thinking), **Unseen OOD (36)** accuracy improves from `83.33%` (25.0% hallucination) raw to **`100.0%` (0.0% hallucination, `+16.67% [+5.56%, +30.56%]`)** while saving 85.43% API prompt tokens.
+Download the v1.0.0 LoRA archive from GitHub Releases and run `infer.py --compare-base` to compare Base vs Fine-Tuned predictions across `high`, `partial`, and `none` cases:
 
 ```{code-cell} ipython3
-# Reproduce zero-GPU offline E2E replay (configure GLM_BASE_URL / GLM_API_KEY in local .env):
-# !PYTHONPATH=. python3 eval/run_e2e_replay_suite.py \
-#   --run-dir outputs/runs/<grpo_run_id> \
-#   --suites unseen_ood,ruler_4k8k,longbench \
-#   --arms raw,bm25,base,sft \
-#   --downstream-model glm-5.4 --reasoning-effort low --max-tokens 1536
-```
-
-+++
-
-## 7. Standalone Inference Demo (Base vs Fine-Tuned LoRA)
-
-Download and extract `ling-compress-lora-adapter-v1.0.0.tar.gz` from the GitHub Release, then run [`infer.py`](infer.py) to compare Base vs Ling-Compress across all three integrity states (`high`, `partial`, `none`):
-
-```{code-cell} ipython3
-# !curl -fL -o ling-compress-lora-adapter-v1.0.0.tar.gz \
+%%bash
+# Download published v1.0.0 LoRA adapter and compare Base vs Fine-Tuned on GPU
+# curl -fL -o ling-compress-lora-adapter-v1.0.0.tar.gz \
 #   https://github.com/Asterldz/ling-compress/releases/download/v1.0.0/ling-compress-lora-adapter-v1.0.0.tar.gz
-# !tar -xzf ling-compress-lora-adapter-v1.0.0.tar.gz
-# !PYTHONPATH=. python3 infer.py --adapter ./adapter --compare-base
+# tar -xzf ling-compress-lora-adapter-v1.0.0.tar.gz
+# PYTHONPATH=. python3 infer.py --adapter ./adapter --compare-base
+```
+
+```{code-cell} ipython3
+import json
+from pathlib import Path
+
+root = Path.cwd()
+if not (root / "results" / "compressor_eval_summary.json").exists():
+    cand = root / "guide" / "finetuning" / "ling-3.0-tiny" / "agent-context-compressor"
+    if cand.exists():
+        root = cand
+
+comp = json.loads((root / "results" / "compressor_eval_summary.json").read_text(encoding="utf-8"))
+print("Loaded archived compressor benchmark suites:", list(comp.keys()))
 ```
 
 +++
 
-## 8. AI Usage Policy
+## 7. Typical Results
 
-During architecture design, programmatic data synthesis, training/evaluation scripting, and bilingual documentation, the author collaborated with an AI coding assistant (Antigravity / Gemini) to iterate on the pure-pointer JSON contract, 32 pure-Python regression tests, and offline E2E replay harness.
+### Independent 54-Case Cloud Verification (28 Held-Out + 26 Multi-Hop & Broken-Chain Cases)
 
-Several early AI-suggested defaults failed under real GPU execution—most notably using `attn_implementation="sdpa"` (triggering the upstream unpadded bidirectional attention leak in `modeling_bailing_moe_v3.py`), calling HF's default `generate()`/`DynamicCache` on KDA layers, and applying 4-bit NF4 QLoRA to a 128-expert MoE. Every architectural fix and reported metric was verified through fail-fast unit/causal/cache/reload parity gates and real zero-leakage GPU/API experiments. See [AI_USAGE_POLICY.md](https://github.com/Asterldz/ling-compress/blob/main/AI_USAGE_POLICY.md).
+| Metric | Base `Ling-3.0-tiny` | Fine-Tuned (`SFT + GRPO`) | Delta |
+| :--- | :---: | :---: | :---: |
+| Strict JSON & Pointer Bounds Compliance (54 cases) | 94.4% | 98.1% | +3.7 pp |
+| 3-State Evidence Sufficiency Macro-F1 (`high`/`partial`/`none`) | 40.7% | 87.5% | +46.8 pp |
+| All-Hop Evidence Block Exact Recall (all 54 cases) | 61.1% | 81.5% | +20.4 pp |
+| All-Hop Evidence Block Exact Recall (26 synthetic multi-hop) | 61.5% | 92.3% | +30.8 pp |
+| Broken-Chain Overclaim Rate as `high` (lower is better) | 58.6% | 10.3% | -48.3 pp |
+| Micro-Averaged Context Token Savings | 76.2% | 80.4% | +4.2 pp |
+
+### Author End-to-End Benchmark Results (131 Zero-Leakage Cases)
+
+| Benchmark Suite | Metric | Raw Context | BM25 | Base Model | Stage-1 SFT | Stage-2 SFT + GRPO |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| Unseen Tool OOD (36, compressor layer) | All-Hop EM / 3-State F1 | — | 33.3% / 16.7% | 38.9% / 19.1% | 100.0% / 97.2% | 100.0% / 97.2% |
+| Unseen Tool OOD (downstream `glm-5.4`) | Accuracy / Hallucination | 100.0% / 0.0% | 66.7% / 4.2% | 72.2% / 0.0% | 100.0% / 0.0% | 100.0% / 0.0% (85.4% tokens saved) |
+| LongBench 16K (55, downstream `glm-5.4`) | Official `qa_f1` | 70.59% | 51.48% | 31.40% | 34.02% | 51.55% (+17.53 pp vs SFT, 89.8% saved) |
+| RULER v2 4K/8K (40, downstream `glm-5.4`) | Official `ruler_match` | 98.75% | 65.62% | 75.00% | 81.88% | 81.25% (97.1% tokens saved) |
 
 +++
 
-## 9. Troubleshooting
+## 8. Troubleshooting and Further Exploration
 
-- **Suspiciously low SFT loss (`~1e-4`) paired with broken inference**: Verify `attn_implementation="eager"` via `train/common.py` and confirm `check_causal_mask_integrity` returns `is_causal=True`.
-- **OOM during 16K LongBench eval on 40GB GPUs**: Full-sequence `eager` softmax requires ~10 GB at 16K; use the built-in **4K chunked prefill + `LingHybridCache`** in [`infer.py`](infer.py) (`exact_match=True`, ~22 GB peak) with `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`.
-- **`DynamicCache` length mismatch or missing EOS stop on `transformers 5.x`**: Ensure `LingHybridCache` is passed to `past_key_values` and `<|role_end|>` is included alongside `tokenizer.eos_token_id`.
+### Lightweight Hardware Adaptation
+
+1. Reproducing Native BF16 on a Single 24 GB GPU (RTX 3090 / 4090 / L4)
+   - Native BF16 inference uses ~15.5 GB VRAM up to 8K context; for 16K inputs, enable the 4K chunked prefill path in `infer.py` with `LingHybridCache` (~22 GB peak).
+   - For single-24GB Stage-1 BF16 LoRA SFT, set `--max-seq-length 4096 --batch-size 1 --grad-accum 8` with gradient checkpointing and `paged_adamw_8bit` (~20.5 GB peak).
+2. Running on a Free 15 GB Colab T4 or 16 GB Apple Silicon Mac (4-bit Quantization)
+   - For everyday `<=4K` tool payloads, 4-bit NF4 inference (paired with `attn_implementation="eager"` and pure-PyTorch FP32 causal KDA on T4) occupies only ~4.5 GB VRAM and achieves 98.1% schema compliance on our 54-case verification suite. For 16K long-context serving, stick to native BF16 on 24 GB+ GPUs.
+
+### Common Troubleshooting
+
+- Training loss drops immediately to `1e-4` while inference outputs garbage: Ensure `attn_implementation="eager"` is enforced via `train/common.py` and `check_causal_mask_integrity()` passes.
+- `DynamicCache` sequence-length errors or non-terminating generation: Pass `LingHybridCache` to `past_key_values` and include both `<|role_end|>` and `tokenizer.eos_token_id` in `eos_token_id`.

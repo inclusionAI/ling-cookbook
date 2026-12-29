@@ -152,6 +152,7 @@ def main() -> int:
         dtype=torch.bfloat16,
         device_map="cuda",
         trust_remote_code=True,
+        attn_implementation="eager",
     )
     model.config.use_cache = False
 

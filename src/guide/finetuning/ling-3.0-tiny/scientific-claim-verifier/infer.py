@@ -43,6 +43,7 @@ def load_verifier(
         dtype=torch.bfloat16,
         device_map="cuda" if torch.cuda.is_available() else "auto",
         trust_remote_code=True,
+        attn_implementation="eager",
     )
     patch_ling3_fast_all(model)
 
