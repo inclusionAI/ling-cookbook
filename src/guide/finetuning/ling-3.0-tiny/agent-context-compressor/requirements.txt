@@ -1,0 +1,14 @@
+# Core package & deterministic evaluation (CPU-only compatible)
+pydantic>=2.7.0
+rank-bm25>=0.2.2
+openai>=1.30.0
+pyyaml>=6.0
+
+# GPU training & inference (tested on Colab NVIDIA A100 40GB/80GB, Python 3.12/3.13, PyTorch 2.13+/CUDA 13.0)
+transformers>=4.57.0
+peft>=0.18.0
+accelerate>=1.10.0
+datasets>=3.0.0
+einops>=0.8.0
+huggingface_hub>=0.25.0
+flash-linear-attention

@@ -1,0 +1,68 @@
+# Stage 1: Native BF16 Eager LoRA SFT Configuration for Ling-Compress
+model:
+  base_model_id: inclusionAI/Ling-3.0-tiny
+  dtype: bfloat16
+  attn_implementation: eager  # Avoids silent SDPA causal mask leak on unpadded batches
+  enable_thinking: false
+  causal_mask_integrity_gate: true
+  cache_parity_gate: true
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: none
+  freeze_moe_routers: true
+  trainable_params: 10825728  # 18 module patterns: KDA/MLA attention + shared experts + layer-0 dense MLP (0 routed experts, 0 router gates)
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - f_proj
+    - b_proj
+    - g_proj
+    - q_a_proj
+    - q_b_proj
+    - kv_a_proj_with_mqa
+    - kv_b_proj
+    - dense
+    - shared_experts.gate_proj
+    - shared_experts.up_proj
+    - shared_experts.down_proj
+    - mlp.gate_proj
+    - mlp.up_proj
+    - mlp.down_proj
+
+data:
+  total_samples: 3200
+  train_samples: 2494
+  val_samples: 259
+  test_samples: 447
+  modalities: [code_log, json_api, web_doc]
+  states: [high, partial, none]
+  prompt_mode: pure_pointer
+  zero_leakage_group_split: true
+  exclude_benchmarks:
+    - data/benchmarks/longbench_qa.jsonl
+    - data/benchmarks/ruler_v2_4k8k.jsonl
+    - data/benchmarks/unseen_tool_ood.jsonl
+
+training:
+  hardware: "1x NVIDIA A100-80GB (BF16 native, peak 56.5 GB VRAM)"
+  max_seq_length: 8192
+  assistant_only_loss: true
+  sliced_lm_head_loss: true
+  gradient_checkpointing: true
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 2
+  effective_batch_size: 4
+  global_steps: 272
+  learning_rate: 1.0e-4
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  seed: 42
+  final_val_loss: 0.0119
+  runtime_minutes: 95.7
