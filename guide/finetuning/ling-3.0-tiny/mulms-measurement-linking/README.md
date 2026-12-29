@@ -74,7 +74,7 @@ python -X utf8 lesson.py --guess BBAA --question 3
 
 这项额外检查暴露了一个局限。虽然前者与后者类中的两次都答对次数增加，角色类的配对判断反而下降。两种百灵和逻辑回归都没有整对全对的例子。真实测试中，微调模型数值精确率为 87.57%，召回率为 71.10%。逻辑回归分别为 81.43%、78.44%，纯数值 F1 仍较高。模型选择应结合错连与漏连的业务成本。
 
-**示例与资产**　[基座输出](results/base_examples.jsonl) 与 [微调输出](results/tuned_examples.jsonl) 是完整前向的自造句结果。配套适配器单独打包为 Ling-MuLMS-Adapter.zip，主权重 SHA-256 为 `9b4db6151438147c169662374f1e64393e6d6ee7485a727636b0882cc258ad66`。公开托管链接需在发布后补入，当前交付没有上传。
+**示例与资产**　[基座输出](results/base_examples.jsonl) 与 [微调输出](results/tuned_examples.jsonl) 是完整前向的自造句结果。配套适配器单独打包为 Ling-MuLMS-Adapter.zip，主权重 SHA-256 为 `9b4db6151438147c169662374f1e64393e6d6ee7485a727636b0882cc258ad66`。[下载适配器](https://github.com/0iostream/ling-cookbook/releases/download/mulms-v1.0.0/Ling-MuLMS-Adapter.zip)，解压与校验见第 3 节。
 
 <details>
 <summary>查看 291 条完整验证句的结果</summary>
@@ -134,6 +134,10 @@ python replay.py --uid electrolysis_02:1487:1664
 将适配器目录设为 `ADAPTER`，其中应有 `adapter_config.json` 和 `adapter_model.safetensors`。默认目录为 `adapter/`。准备好模型即可跑合成示例。完整测试另需第二节生成的数据，无需训练或内部特征缓存。
 
 ```bash
+curl -fL 'https://github.com/0iostream/ling-cookbook/releases/download/mulms-v1.0.0/Ling-MuLMS-Adapter.zip' -o Ling-MuLMS-Adapter.zip
+echo 'b594e12d20168e4fed897042c59ac65c09722b38c1b63db7164d4fd101e6d93d  Ling-MuLMS-Adapter.zip' | sha256sum -c -
+python -m zipfile -e Ling-MuLMS-Adapter.zip .
+(cd adapter && sha256sum -c SHA256SUMS)
 export ADAPTER=adapter
 bash run.sh demo
 bash run.sh evaluate
