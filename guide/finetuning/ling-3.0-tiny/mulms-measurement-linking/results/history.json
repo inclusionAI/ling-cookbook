@@ -1,0 +1,1479 @@
+{
+  "tuned": {
+    "history": [
+      {
+        "epoch": 1,
+        "step": 329,
+        "n": 290,
+        "tp": 539,
+        "fp": 271,
+        "fn": 335,
+        "precision": 0.6654321,
+        "recall": 0.6167048,
+        "f1": 0.6401425,
+        "pv_f1": 0.6938053
+      },
+      {
+        "epoch": 2,
+        "step": 658,
+        "n": 290,
+        "tp": 558,
+        "fp": 132,
+        "fn": 316,
+        "precision": 0.8086957,
+        "recall": 0.6384439,
+        "f1": 0.713555,
+        "pv_f1": 0.704501
+      },
+      {
+        "epoch": 3,
+        "step": 987,
+        "n": 290,
+        "tp": 647,
+        "fp": 151,
+        "fn": 227,
+        "precision": 0.8107769,
+        "recall": 0.7402746,
+        "f1": 0.7739234,
+        "pv_f1": 0.7508772
+      },
+      {
+        "epoch": 4,
+        "step": 1316,
+        "n": 290,
+        "tp": 713,
+        "fp": 166,
+        "fn": 161,
+        "precision": 0.811149,
+        "recall": 0.8157895,
+        "f1": 0.8134626,
+        "pv_f1": 0.7951807
+      },
+      {
+        "epoch": 5,
+        "step": 1645,
+        "n": 290,
+        "tp": 693,
+        "fp": 162,
+        "fn": 181,
+        "precision": 0.8105263,
+        "recall": 0.7929062,
+        "f1": 0.8016194,
+        "pv_f1": 0.7850163
+      }
+    ],
+    "initial_cache_error": 0.046779632568359375,
+    "wall_s": 85.85,
+    "trainable": 135808,
+    "peak_allocated_GiB": 5.5623,
+    "peak_reserved_GiB": 6.2012,
+    "config": {
+      "seed": 42,
+      "batch": 32,
+      "lr": 0.00045,
+      "epochs": 5,
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "variant": "tuned",
+      "selected": 10504,
+      "possible_competitor_negatives": 2417,
+      "objective": "A/B cross entropy, per-sentence per-relation inverse sqrt frequency",
+      "validation_selection": "strict micro F1, removing exact train-text collisions, earliest tie",
+      "training_gold_sha": "d47261b29617fa748e190c70190f6a08676e6bc381a09fc2675419e7bb692ee5",
+      "train_prompt": "eaf8248958e4abf602b0f613789f2ec036417afff68032450910cf3d058e61b9",
+      "selection_n": 290,
+      "excluded_domain": null,
+      "training_domains": [
+        "electrolysis",
+        "graphene",
+        "pemfc",
+        "poly",
+        "semi",
+        "sofc",
+        "steel"
+      ],
+      "selection_domains": [
+        "electrolysis",
+        "pemfc",
+        "poly",
+        "semi",
+        "sofc",
+        "steel"
+      ],
+      "revision": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
+      "classes": [
+        "A",
+        "B"
+      ],
+      "quantization": "NF4-double-bf16",
+      "target": [
+        "model.layers.23.attention.q_a_proj",
+        "model.layers.23.attention.q_b_proj",
+        "model.layers.23.attention.kv_a_proj_with_mqa",
+        "model.layers.23.attention.kv_b_proj",
+        "model.layers.23.attention.g_proj",
+        "model.layers.23.attention.dense"
+      ],
+      "versions": {
+        "torch": "2.13.0",
+        "triton": "3.7.1",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.49.2",
+        "peft": "0.18.1",
+        "accelerate": "1.12.0",
+        "fla-core": "0.4.2",
+        "flash-linear-attention": "0.4.2"
+      },
+      "mode": "mla",
+      "prompt_mode": "context",
+      "train_script_sha": "3355dff56add9f96a9b84248b028439cb62abf5f8bbafdfcd5867835f967c868",
+      "attention_sha": "314c0413af1d6c4d730c24cc12f55efe011ce8736a9a5846aedd8f107e2f5ffc"
+    },
+    "selection": {
+      "epoch": 4,
+      "step": 1316,
+      "n": 290,
+      "tp": 713,
+      "fp": 166,
+      "fn": 161,
+      "precision": 0.811149,
+      "recall": 0.8157895,
+      "f1": 0.8134626,
+      "pv_f1": 0.7951807
+    },
+    "validation_check": {
+      "reload_max_delta": 0.0,
+      "reload_decision_disagreements": 0,
+      "n": 41,
+      "full_vs_cache_max_delta": 0.11137104034423828,
+      "decision_disagreements": 0
+    },
+    "test_check": {
+      "n": 35,
+      "full_vs_cache_max_delta": 0.1056509017944336,
+      "decision_disagreements": 0
+    }
+  },
+  "random_drop": {
+    "history": [
+      {
+        "epoch": 1,
+        "step": 253,
+        "n": 290,
+        "tp": 418,
+        "fp": 173,
+        "fn": 456,
+        "precision": 0.7072758,
+        "recall": 0.4782609,
+        "f1": 0.5706485,
+        "pv_f1": 0.6763754
+      },
+      {
+        "epoch": 2,
+        "step": 506,
+        "n": 290,
+        "tp": 637,
+        "fp": 246,
+        "fn": 237,
+        "precision": 0.7214043,
+        "recall": 0.728833,
+        "f1": 0.7250996,
+        "pv_f1": 0.7286585
+      },
+      {
+        "epoch": 3,
+        "step": 759,
+        "n": 290,
+        "tp": 586,
+        "fp": 139,
+        "fn": 288,
+        "precision": 0.8082759,
+        "recall": 0.6704805,
+        "f1": 0.7329581,
+        "pv_f1": 0.7800963
+      },
+      {
+        "epoch": 4,
+        "step": 1012,
+        "n": 290,
+        "tp": 681,
+        "fp": 230,
+        "fn": 193,
+        "precision": 0.7475302,
+        "recall": 0.7791762,
+        "f1": 0.7630252,
+        "pv_f1": 0.7362637
+      },
+      {
+        "epoch": 5,
+        "step": 1265,
+        "n": 290,
+        "tp": 675,
+        "fp": 204,
+        "fn": 199,
+        "precision": 0.7679181,
+        "recall": 0.7723112,
+        "f1": 0.7701084,
+        "pv_f1": 0.7563739
+      }
+    ],
+    "initial_cache_error": 0.06373405456542969,
+    "wall_s": 49.97,
+    "trainable": 135808,
+    "peak_allocated_GiB": 5.5623,
+    "peak_reserved_GiB": 6.2441,
+    "config": {
+      "seed": 42,
+      "batch": 32,
+      "lr": 0.00045,
+      "epochs": 5,
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "variant": "random_drop",
+      "selected": 8087,
+      "possible_competitor_negatives": 2417,
+      "objective": "A/B cross entropy, per-sentence per-relation inverse sqrt frequency",
+      "validation_selection": "strict micro F1, removing exact train-text collisions, earliest tie",
+      "training_gold_sha": "d47261b29617fa748e190c70190f6a08676e6bc381a09fc2675419e7bb692ee5",
+      "train_prompt": "eaf8248958e4abf602b0f613789f2ec036417afff68032450910cf3d058e61b9",
+      "selection_n": 290,
+      "excluded_domain": null,
+      "training_domains": [
+        "electrolysis",
+        "graphene",
+        "pemfc",
+        "poly",
+        "semi",
+        "sofc",
+        "steel"
+      ],
+      "selection_domains": [
+        "electrolysis",
+        "pemfc",
+        "poly",
+        "semi",
+        "sofc",
+        "steel"
+      ],
+      "revision": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
+      "classes": [
+        "A",
+        "B"
+      ],
+      "quantization": "NF4-double-bf16",
+      "target": [
+        "model.layers.23.attention.q_a_proj",
+        "model.layers.23.attention.q_b_proj",
+        "model.layers.23.attention.kv_a_proj_with_mqa",
+        "model.layers.23.attention.kv_b_proj",
+        "model.layers.23.attention.g_proj",
+        "model.layers.23.attention.dense"
+      ],
+      "versions": {
+        "torch": "2.13.0",
+        "triton": "3.7.1",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.49.2",
+        "peft": "0.18.1",
+        "accelerate": "1.12.0",
+        "fla-core": "0.4.2",
+        "flash-linear-attention": "0.4.2"
+      },
+      "mode": "mla",
+      "prompt_mode": "context",
+      "train_script_sha": "3355dff56add9f96a9b84248b028439cb62abf5f8bbafdfcd5867835f967c868",
+      "attention_sha": "314c0413af1d6c4d730c24cc12f55efe011ce8736a9a5846aedd8f107e2f5ffc"
+    },
+    "selection": {
+      "epoch": 5,
+      "step": 1265,
+      "n": 290,
+      "tp": 675,
+      "fp": 204,
+      "fn": 199,
+      "precision": 0.7679181,
+      "recall": 0.7723112,
+      "f1": 0.7701084,
+      "pv_f1": 0.7563739
+    },
+    "validation_check": {
+      "reload_max_delta": 0.0,
+      "reload_decision_disagreements": 0
+    },
+    "test_check": {}
+  },
+  "no_competitors": {
+    "history": [
+      {
+        "epoch": 1,
+        "step": 253,
+        "n": 290,
+        "tp": 558,
+        "fp": 339,
+        "fn": 316,
+        "precision": 0.6220736,
+        "recall": 0.6384439,
+        "f1": 0.6301525,
+        "pv_f1": 0.681458
+      },
+      {
+        "epoch": 2,
+        "step": 506,
+        "n": 290,
+        "tp": 469,
+        "fp": 105,
+        "fn": 405,
+        "precision": 0.8170732,
+        "recall": 0.5366133,
+        "f1": 0.6477901,
+        "pv_f1": 0.7553366
+      },
+      {
+        "epoch": 3,
+        "step": 759,
+        "n": 290,
+        "tp": 738,
+        "fp": 344,
+        "fn": 136,
+        "precision": 0.6820702,
+        "recall": 0.8443936,
+        "f1": 0.7546012,
+        "pv_f1": 0.7150259
+      },
+      {
+        "epoch": 4,
+        "step": 1012,
+        "n": 290,
+        "tp": 714,
+        "fp": 266,
+        "fn": 160,
+        "precision": 0.7285714,
+        "recall": 0.8169336,
+        "f1": 0.7702265,
+        "pv_f1": 0.7402423
+      },
+      {
+        "epoch": 5,
+        "step": 1265,
+        "n": 290,
+        "tp": 727,
+        "fp": 337,
+        "fn": 147,
+        "precision": 0.6832707,
+        "recall": 0.8318078,
+        "f1": 0.750258,
+        "pv_f1": 0.7014563
+      }
+    ],
+    "initial_cache_error": 0.06373405456542969,
+    "wall_s": 51.15,
+    "trainable": 135808,
+    "peak_allocated_GiB": 5.5623,
+    "peak_reserved_GiB": 6.2441,
+    "config": {
+      "seed": 42,
+      "batch": 32,
+      "lr": 0.00045,
+      "epochs": 5,
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "variant": "no_competitors",
+      "selected": 8087,
+      "possible_competitor_negatives": 2417,
+      "objective": "A/B cross entropy, per-sentence per-relation inverse sqrt frequency",
+      "validation_selection": "strict micro F1, removing exact train-text collisions, earliest tie",
+      "training_gold_sha": "d47261b29617fa748e190c70190f6a08676e6bc381a09fc2675419e7bb692ee5",
+      "train_prompt": "eaf8248958e4abf602b0f613789f2ec036417afff68032450910cf3d058e61b9",
+      "selection_n": 290,
+      "excluded_domain": null,
+      "training_domains": [
+        "electrolysis",
+        "graphene",
+        "pemfc",
+        "poly",
+        "semi",
+        "sofc",
+        "steel"
+      ],
+      "selection_domains": [
+        "electrolysis",
+        "pemfc",
+        "poly",
+        "semi",
+        "sofc",
+        "steel"
+      ],
+      "revision": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
+      "classes": [
+        "A",
+        "B"
+      ],
+      "quantization": "NF4-double-bf16",
+      "target": [
+        "model.layers.23.attention.q_a_proj",
+        "model.layers.23.attention.q_b_proj",
+        "model.layers.23.attention.kv_a_proj_with_mqa",
+        "model.layers.23.attention.kv_b_proj",
+        "model.layers.23.attention.g_proj",
+        "model.layers.23.attention.dense"
+      ],
+      "versions": {
+        "torch": "2.13.0",
+        "triton": "3.7.1",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.49.2",
+        "peft": "0.18.1",
+        "accelerate": "1.12.0",
+        "fla-core": "0.4.2",
+        "flash-linear-attention": "0.4.2"
+      },
+      "mode": "mla",
+      "prompt_mode": "context",
+      "train_script_sha": "3355dff56add9f96a9b84248b028439cb62abf5f8bbafdfcd5867835f967c868",
+      "attention_sha": "314c0413af1d6c4d730c24cc12f55efe011ce8736a9a5846aedd8f107e2f5ffc"
+    },
+    "selection": {
+      "epoch": 4,
+      "step": 1012,
+      "n": 290,
+      "tp": 714,
+      "fp": 266,
+      "fn": 160,
+      "precision": 0.7285714,
+      "recall": 0.8169336,
+      "f1": 0.7702265,
+      "pv_f1": 0.7402423
+    },
+    "validation_check": {
+      "reload_max_delta": 0.0,
+      "reload_decision_disagreements": 0
+    },
+    "test_check": {}
+  },
+  "without_electrolysis": {
+    "history": [
+      {
+        "epoch": 1,
+        "step": 308,
+        "n": 258,
+        "tp": 444,
+        "fp": 205,
+        "fn": 342,
+        "precision": 0.6841294,
+        "recall": 0.5648855,
+        "f1": 0.6188153,
+        "pv_f1": 0.6512605
+      },
+      {
+        "epoch": 2,
+        "step": 616,
+        "n": 258,
+        "tp": 453,
+        "fp": 102,
+        "fn": 333,
+        "precision": 0.8162162,
+        "recall": 0.5763359,
+        "f1": 0.6756152,
+        "pv_f1": 0.7318982
+      },
+      {
+        "epoch": 3,
+        "step": 924,
+        "n": 258,
+        "tp": 633,
+        "fp": 193,
+        "fn": 153,
+        "precision": 0.7663438,
+        "recall": 0.8053435,
+        "f1": 0.7853598,
+        "pv_f1": 0.7658802
+      },
+      {
+        "epoch": 4,
+        "step": 1232,
+        "n": 258,
+        "tp": 629,
+        "fp": 176,
+        "fn": 157,
+        "precision": 0.7813665,
+        "recall": 0.8002545,
+        "f1": 0.7906977,
+        "pv_f1": 0.7626168
+      },
+      {
+        "epoch": 5,
+        "step": 1540,
+        "n": 258,
+        "tp": 627,
+        "fp": 169,
+        "fn": 159,
+        "precision": 0.7876884,
+        "recall": 0.7977099,
+        "f1": 0.7926675,
+        "pv_f1": 0.7781955
+      }
+    ],
+    "initial_cache_error": 0.07699012756347656,
+    "wall_s": 82.98,
+    "trainable": 135808,
+    "peak_allocated_GiB": 5.5624,
+    "peak_reserved_GiB": 7.1523,
+    "config": {
+      "seed": 42,
+      "batch": 32,
+      "lr": 0.00045,
+      "epochs": 5,
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "variant": "without_electrolysis",
+      "selected": 9850,
+      "possible_competitor_negatives": 2315,
+      "objective": "A/B cross entropy, per-sentence per-relation inverse sqrt frequency",
+      "validation_selection": "strict micro F1, removing exact train-text collisions, earliest tie",
+      "training_gold_sha": "d47261b29617fa748e190c70190f6a08676e6bc381a09fc2675419e7bb692ee5",
+      "train_prompt": "eaf8248958e4abf602b0f613789f2ec036417afff68032450910cf3d058e61b9",
+      "selection_n": 258,
+      "excluded_domain": "electrolysis",
+      "training_domains": [
+        "graphene",
+        "pemfc",
+        "poly",
+        "semi",
+        "sofc",
+        "steel"
+      ],
+      "selection_domains": [
+        "pemfc",
+        "poly",
+        "semi",
+        "sofc",
+        "steel"
+      ],
+      "revision": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
+      "classes": [
+        "A",
+        "B"
+      ],
+      "quantization": "NF4-double-bf16",
+      "target": [
+        "model.layers.23.attention.q_a_proj",
+        "model.layers.23.attention.q_b_proj",
+        "model.layers.23.attention.kv_a_proj_with_mqa",
+        "model.layers.23.attention.kv_b_proj",
+        "model.layers.23.attention.g_proj",
+        "model.layers.23.attention.dense"
+      ],
+      "versions": {
+        "torch": "2.13.0",
+        "triton": "3.7.1",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.49.2",
+        "peft": "0.18.1",
+        "accelerate": "1.12.0",
+        "fla-core": "0.4.2",
+        "flash-linear-attention": "0.4.2"
+      },
+      "mode": "mla",
+      "prompt_mode": "context",
+      "train_script_sha": "3355dff56add9f96a9b84248b028439cb62abf5f8bbafdfcd5867835f967c868",
+      "attention_sha": "314c0413af1d6c4d730c24cc12f55efe011ce8736a9a5846aedd8f107e2f5ffc"
+    },
+    "selection": {
+      "epoch": 5,
+      "step": 1540,
+      "n": 258,
+      "tp": 627,
+      "fp": 169,
+      "fn": 159,
+      "precision": 0.7876884,
+      "recall": 0.7977099,
+      "f1": 0.7926675,
+      "pv_f1": 0.7781955
+    },
+    "validation_check": {
+      "reload_max_delta": 0.0,
+      "reload_decision_disagreements": 0
+    }
+  },
+  "without_graphene": {
+    "history": [
+      {
+        "epoch": 1,
+        "step": 315,
+        "n": 290,
+        "tp": 371,
+        "fp": 108,
+        "fn": 503,
+        "precision": 0.7745303,
+        "recall": 0.4244851,
+        "f1": 0.5484109,
+        "pv_f1": 0.6480447
+      },
+      {
+        "epoch": 2,
+        "step": 630,
+        "n": 290,
+        "tp": 630,
+        "fp": 180,
+        "fn": 244,
+        "precision": 0.7777778,
+        "recall": 0.7208238,
+        "f1": 0.7482185,
+        "pv_f1": 0.7477314
+      },
+      {
+        "epoch": 3,
+        "step": 945,
+        "n": 290,
+        "tp": 567,
+        "fp": 113,
+        "fn": 307,
+        "precision": 0.8338235,
+        "recall": 0.6487414,
+        "f1": 0.7297297,
+        "pv_f1": 0.6708075
+      },
+      {
+        "epoch": 4,
+        "step": 1260,
+        "n": 290,
+        "tp": 669,
+        "fp": 140,
+        "fn": 205,
+        "precision": 0.8269468,
+        "recall": 0.7654462,
+        "f1": 0.7950089,
+        "pv_f1": 0.8013582
+      },
+      {
+        "epoch": 5,
+        "step": 1575,
+        "n": 290,
+        "tp": 693,
+        "fp": 145,
+        "fn": 181,
+        "precision": 0.826969,
+        "recall": 0.7929062,
+        "f1": 0.8095794,
+        "pv_f1": 0.8108108
+      }
+    ],
+    "initial_cache_error": 0.046779632568359375,
+    "wall_s": 68.2,
+    "trainable": 135808,
+    "peak_allocated_GiB": 5.5624,
+    "peak_reserved_GiB": 7.1523,
+    "config": {
+      "seed": 42,
+      "batch": 32,
+      "lr": 0.00045,
+      "epochs": 5,
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "variant": "without_graphene",
+      "selected": 10056,
+      "possible_competitor_negatives": 2362,
+      "objective": "A/B cross entropy, per-sentence per-relation inverse sqrt frequency",
+      "validation_selection": "strict micro F1, removing exact train-text collisions, earliest tie",
+      "training_gold_sha": "d47261b29617fa748e190c70190f6a08676e6bc381a09fc2675419e7bb692ee5",
+      "train_prompt": "eaf8248958e4abf602b0f613789f2ec036417afff68032450910cf3d058e61b9",
+      "selection_n": 290,
+      "excluded_domain": "graphene",
+      "training_domains": [
+        "electrolysis",
+        "pemfc",
+        "poly",
+        "semi",
+        "sofc",
+        "steel"
+      ],
+      "selection_domains": [
+        "electrolysis",
+        "pemfc",
+        "poly",
+        "semi",
+        "sofc",
+        "steel"
+      ],
+      "revision": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
+      "classes": [
+        "A",
+        "B"
+      ],
+      "quantization": "NF4-double-bf16",
+      "target": [
+        "model.layers.23.attention.q_a_proj",
+        "model.layers.23.attention.q_b_proj",
+        "model.layers.23.attention.kv_a_proj_with_mqa",
+        "model.layers.23.attention.kv_b_proj",
+        "model.layers.23.attention.g_proj",
+        "model.layers.23.attention.dense"
+      ],
+      "versions": {
+        "torch": "2.13.0",
+        "triton": "3.7.1",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.49.2",
+        "peft": "0.18.1",
+        "accelerate": "1.12.0",
+        "fla-core": "0.4.2",
+        "flash-linear-attention": "0.4.2"
+      },
+      "mode": "mla",
+      "prompt_mode": "context",
+      "train_script_sha": "3355dff56add9f96a9b84248b028439cb62abf5f8bbafdfcd5867835f967c868",
+      "attention_sha": "314c0413af1d6c4d730c24cc12f55efe011ce8736a9a5846aedd8f107e2f5ffc"
+    },
+    "selection": {
+      "epoch": 5,
+      "step": 1575,
+      "n": 290,
+      "tp": 693,
+      "fp": 145,
+      "fn": 181,
+      "precision": 0.826969,
+      "recall": 0.7929062,
+      "f1": 0.8095794,
+      "pv_f1": 0.8108108
+    },
+    "validation_check": {
+      "reload_max_delta": 0.0,
+      "reload_decision_disagreements": 0
+    }
+  },
+  "without_pemfc": {
+    "history": [
+      {
+        "epoch": 1,
+        "step": 269,
+        "n": 243,
+        "tp": 489,
+        "fp": 269,
+        "fn": 253,
+        "precision": 0.6451187,
+        "recall": 0.6590296,
+        "f1": 0.652,
+        "pv_f1": 0.7201493
+      },
+      {
+        "epoch": 2,
+        "step": 538,
+        "n": 243,
+        "tp": 360,
+        "fp": 54,
+        "fn": 382,
+        "precision": 0.8695652,
+        "recall": 0.4851752,
+        "f1": 0.6228374,
+        "pv_f1": 0.7105263
+      },
+      {
+        "epoch": 3,
+        "step": 807,
+        "n": 243,
+        "tp": 571,
+        "fp": 166,
+        "fn": 171,
+        "precision": 0.7747626,
+        "recall": 0.7695418,
+        "f1": 0.7721433,
+        "pv_f1": 0.7894737
+      },
+      {
+        "epoch": 4,
+        "step": 1076,
+        "n": 243,
+        "tp": 533,
+        "fp": 115,
+        "fn": 209,
+        "precision": 0.8225309,
+        "recall": 0.7183288,
+        "f1": 0.7669065,
+        "pv_f1": 0.7567568
+      },
+      {
+        "epoch": 5,
+        "step": 1345,
+        "n": 243,
+        "tp": 566,
+        "fp": 141,
+        "fn": 176,
+        "precision": 0.8005658,
+        "recall": 0.7628032,
+        "f1": 0.7812284,
+        "pv_f1": 0.7913669
+      }
+    ],
+    "initial_cache_error": 0.046779632568359375,
+    "wall_s": 58.56,
+    "trainable": 135808,
+    "peak_allocated_GiB": 5.5624,
+    "peak_reserved_GiB": 7.1523,
+    "config": {
+      "seed": 42,
+      "batch": 32,
+      "lr": 0.00045,
+      "epochs": 5,
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "variant": "without_pemfc",
+      "selected": 8577,
+      "possible_competitor_negatives": 2085,
+      "objective": "A/B cross entropy, per-sentence per-relation inverse sqrt frequency",
+      "validation_selection": "strict micro F1, removing exact train-text collisions, earliest tie",
+      "training_gold_sha": "d47261b29617fa748e190c70190f6a08676e6bc381a09fc2675419e7bb692ee5",
+      "train_prompt": "eaf8248958e4abf602b0f613789f2ec036417afff68032450910cf3d058e61b9",
+      "selection_n": 243,
+      "excluded_domain": "pemfc",
+      "training_domains": [
+        "electrolysis",
+        "graphene",
+        "poly",
+        "semi",
+        "sofc",
+        "steel"
+      ],
+      "selection_domains": [
+        "electrolysis",
+        "poly",
+        "semi",
+        "sofc",
+        "steel"
+      ],
+      "revision": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
+      "classes": [
+        "A",
+        "B"
+      ],
+      "quantization": "NF4-double-bf16",
+      "target": [
+        "model.layers.23.attention.q_a_proj",
+        "model.layers.23.attention.q_b_proj",
+        "model.layers.23.attention.kv_a_proj_with_mqa",
+        "model.layers.23.attention.kv_b_proj",
+        "model.layers.23.attention.g_proj",
+        "model.layers.23.attention.dense"
+      ],
+      "versions": {
+        "torch": "2.13.0",
+        "triton": "3.7.1",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.49.2",
+        "peft": "0.18.1",
+        "accelerate": "1.12.0",
+        "fla-core": "0.4.2",
+        "flash-linear-attention": "0.4.2"
+      },
+      "mode": "mla",
+      "prompt_mode": "context",
+      "train_script_sha": "3355dff56add9f96a9b84248b028439cb62abf5f8bbafdfcd5867835f967c868",
+      "attention_sha": "314c0413af1d6c4d730c24cc12f55efe011ce8736a9a5846aedd8f107e2f5ffc"
+    },
+    "selection": {
+      "epoch": 5,
+      "step": 1345,
+      "n": 243,
+      "tp": 566,
+      "fp": 141,
+      "fn": 176,
+      "precision": 0.8005658,
+      "recall": 0.7628032,
+      "f1": 0.7812284,
+      "pv_f1": 0.7913669
+    },
+    "validation_check": {
+      "reload_max_delta": 0.0,
+      "reload_decision_disagreements": 0
+    }
+  },
+  "without_poly": {
+    "history": [
+      {
+        "epoch": 1,
+        "step": 241,
+        "n": 250,
+        "tp": 468,
+        "fp": 257,
+        "fn": 283,
+        "precision": 0.6455172,
+        "recall": 0.6231691,
+        "f1": 0.6341463,
+        "pv_f1": 0.6966732
+      },
+      {
+        "epoch": 2,
+        "step": 482,
+        "n": 250,
+        "tp": 618,
+        "fp": 311,
+        "fn": 133,
+        "precision": 0.6652314,
+        "recall": 0.8229028,
+        "f1": 0.7357143,
+        "pv_f1": 0.755102
+      },
+      {
+        "epoch": 3,
+        "step": 723,
+        "n": 250,
+        "tp": 541,
+        "fp": 145,
+        "fn": 210,
+        "precision": 0.7886297,
+        "recall": 0.7203728,
+        "f1": 0.7529576,
+        "pv_f1": 0.7494737
+      },
+      {
+        "epoch": 4,
+        "step": 964,
+        "n": 250,
+        "tp": 578,
+        "fp": 143,
+        "fn": 173,
+        "precision": 0.8016644,
+        "recall": 0.7696405,
+        "f1": 0.7853261,
+        "pv_f1": 0.8007519
+      },
+      {
+        "epoch": 5,
+        "step": 1205,
+        "n": 250,
+        "tp": 570,
+        "fp": 148,
+        "fn": 181,
+        "precision": 0.7938719,
+        "recall": 0.758988,
+        "f1": 0.7760381,
+        "pv_f1": 0.7829181
+      }
+    ],
+    "initial_cache_error": 0.046779632568359375,
+    "wall_s": 53.79,
+    "trainable": 135808,
+    "peak_allocated_GiB": 5.5624,
+    "peak_reserved_GiB": 7.1523,
+    "config": {
+      "seed": 42,
+      "batch": 32,
+      "lr": 0.00045,
+      "epochs": 5,
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "variant": "without_poly",
+      "selected": 7681,
+      "possible_competitor_negatives": 1700,
+      "objective": "A/B cross entropy, per-sentence per-relation inverse sqrt frequency",
+      "validation_selection": "strict micro F1, removing exact train-text collisions, earliest tie",
+      "training_gold_sha": "d47261b29617fa748e190c70190f6a08676e6bc381a09fc2675419e7bb692ee5",
+      "train_prompt": "eaf8248958e4abf602b0f613789f2ec036417afff68032450910cf3d058e61b9",
+      "selection_n": 250,
+      "excluded_domain": "poly",
+      "training_domains": [
+        "electrolysis",
+        "graphene",
+        "pemfc",
+        "semi",
+        "sofc",
+        "steel"
+      ],
+      "selection_domains": [
+        "electrolysis",
+        "pemfc",
+        "semi",
+        "sofc",
+        "steel"
+      ],
+      "revision": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
+      "classes": [
+        "A",
+        "B"
+      ],
+      "quantization": "NF4-double-bf16",
+      "target": [
+        "model.layers.23.attention.q_a_proj",
+        "model.layers.23.attention.q_b_proj",
+        "model.layers.23.attention.kv_a_proj_with_mqa",
+        "model.layers.23.attention.kv_b_proj",
+        "model.layers.23.attention.g_proj",
+        "model.layers.23.attention.dense"
+      ],
+      "versions": {
+        "torch": "2.13.0",
+        "triton": "3.7.1",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.49.2",
+        "peft": "0.18.1",
+        "accelerate": "1.12.0",
+        "fla-core": "0.4.2",
+        "flash-linear-attention": "0.4.2"
+      },
+      "mode": "mla",
+      "prompt_mode": "context",
+      "train_script_sha": "3355dff56add9f96a9b84248b028439cb62abf5f8bbafdfcd5867835f967c868",
+      "attention_sha": "314c0413af1d6c4d730c24cc12f55efe011ce8736a9a5846aedd8f107e2f5ffc"
+    },
+    "selection": {
+      "epoch": 4,
+      "step": 964,
+      "n": 250,
+      "tp": 578,
+      "fp": 143,
+      "fn": 173,
+      "precision": 0.8016644,
+      "recall": 0.7696405,
+      "f1": 0.7853261,
+      "pv_f1": 0.8007519
+    },
+    "validation_check": {
+      "reload_max_delta": 0.0,
+      "reload_decision_disagreements": 0
+    }
+  },
+  "without_semi": {
+    "history": [
+      {
+        "epoch": 1,
+        "step": 253,
+        "n": 260,
+        "tp": 468,
+        "fp": 226,
+        "fn": 318,
+        "precision": 0.6743516,
+        "recall": 0.5954198,
+        "f1": 0.6324324,
+        "pv_f1": 0.6896552
+      },
+      {
+        "epoch": 2,
+        "step": 506,
+        "n": 260,
+        "tp": 531,
+        "fp": 136,
+        "fn": 255,
+        "precision": 0.7961019,
+        "recall": 0.6755725,
+        "f1": 0.7309016,
+        "pv_f1": 0.7321063
+      },
+      {
+        "epoch": 3,
+        "step": 759,
+        "n": 260,
+        "tp": 628,
+        "fp": 202,
+        "fn": 158,
+        "precision": 0.7566265,
+        "recall": 0.7989822,
+        "f1": 0.7772277,
+        "pv_f1": 0.7687188
+      },
+      {
+        "epoch": 4,
+        "step": 1012,
+        "n": 260,
+        "tp": 596,
+        "fp": 138,
+        "fn": 190,
+        "precision": 0.8119891,
+        "recall": 0.7582697,
+        "f1": 0.7842105,
+        "pv_f1": 0.7877629
+      },
+      {
+        "epoch": 5,
+        "step": 1265,
+        "n": 260,
+        "tp": 625,
+        "fp": 163,
+        "fn": 161,
+        "precision": 0.7931472,
+        "recall": 0.7951654,
+        "f1": 0.794155,
+        "pv_f1": 0.780037
+      }
+    ],
+    "initial_cache_error": 0.046779632568359375,
+    "wall_s": 49.55,
+    "trainable": 135808,
+    "peak_allocated_GiB": 5.5624,
+    "peak_reserved_GiB": 7.1523,
+    "config": {
+      "seed": 42,
+      "batch": 32,
+      "lr": 0.00045,
+      "epochs": 5,
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "variant": "without_semi",
+      "selected": 8085,
+      "possible_competitor_negatives": 1619,
+      "objective": "A/B cross entropy, per-sentence per-relation inverse sqrt frequency",
+      "validation_selection": "strict micro F1, removing exact train-text collisions, earliest tie",
+      "training_gold_sha": "d47261b29617fa748e190c70190f6a08676e6bc381a09fc2675419e7bb692ee5",
+      "train_prompt": "eaf8248958e4abf602b0f613789f2ec036417afff68032450910cf3d058e61b9",
+      "selection_n": 260,
+      "excluded_domain": "semi",
+      "training_domains": [
+        "electrolysis",
+        "graphene",
+        "pemfc",
+        "poly",
+        "sofc",
+        "steel"
+      ],
+      "selection_domains": [
+        "electrolysis",
+        "pemfc",
+        "poly",
+        "sofc",
+        "steel"
+      ],
+      "revision": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
+      "classes": [
+        "A",
+        "B"
+      ],
+      "quantization": "NF4-double-bf16",
+      "target": [
+        "model.layers.23.attention.q_a_proj",
+        "model.layers.23.attention.q_b_proj",
+        "model.layers.23.attention.kv_a_proj_with_mqa",
+        "model.layers.23.attention.kv_b_proj",
+        "model.layers.23.attention.g_proj",
+        "model.layers.23.attention.dense"
+      ],
+      "versions": {
+        "torch": "2.13.0",
+        "triton": "3.7.1",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.49.2",
+        "peft": "0.18.1",
+        "accelerate": "1.12.0",
+        "fla-core": "0.4.2",
+        "flash-linear-attention": "0.4.2"
+      },
+      "mode": "mla",
+      "prompt_mode": "context",
+      "train_script_sha": "3355dff56add9f96a9b84248b028439cb62abf5f8bbafdfcd5867835f967c868",
+      "attention_sha": "314c0413af1d6c4d730c24cc12f55efe011ce8736a9a5846aedd8f107e2f5ffc"
+    },
+    "selection": {
+      "epoch": 5,
+      "step": 1265,
+      "n": 260,
+      "tp": 625,
+      "fp": 163,
+      "fn": 161,
+      "precision": 0.7931472,
+      "recall": 0.7951654,
+      "f1": 0.794155,
+      "pv_f1": 0.780037
+    },
+    "validation_check": {
+      "reload_max_delta": 0.0,
+      "reload_decision_disagreements": 0
+    }
+  },
+  "without_sofc": {
+    "history": [
+      {
+        "epoch": 1,
+        "step": 309,
+        "n": 233,
+        "tp": 482,
+        "fp": 224,
+        "fn": 243,
+        "precision": 0.6827195,
+        "recall": 0.6648276,
+        "f1": 0.6736548,
+        "pv_f1": 0.6924644
+      },
+      {
+        "epoch": 2,
+        "step": 618,
+        "n": 233,
+        "tp": 591,
+        "fp": 247,
+        "fn": 134,
+        "precision": 0.7052506,
+        "recall": 0.8151724,
+        "f1": 0.756238,
+        "pv_f1": 0.7528958
+      },
+      {
+        "epoch": 3,
+        "step": 927,
+        "n": 233,
+        "tp": 546,
+        "fp": 141,
+        "fn": 179,
+        "precision": 0.7947598,
+        "recall": 0.7531034,
+        "f1": 0.7733711,
+        "pv_f1": 0.7587477
+      },
+      {
+        "epoch": 4,
+        "step": 1236,
+        "n": 233,
+        "tp": 581,
+        "fp": 142,
+        "fn": 144,
+        "precision": 0.8035961,
+        "recall": 0.8013793,
+        "f1": 0.8024862,
+        "pv_f1": 0.7827715
+      },
+      {
+        "epoch": 5,
+        "step": 1545,
+        "n": 233,
+        "tp": 562,
+        "fp": 104,
+        "fn": 163,
+        "precision": 0.8438438,
+        "recall": 0.7751724,
+        "f1": 0.8080518,
+        "pv_f1": 0.7870183
+      }
+    ],
+    "initial_cache_error": 0.046779632568359375,
+    "wall_s": 64.83,
+    "trainable": 135808,
+    "peak_allocated_GiB": 5.5624,
+    "peak_reserved_GiB": 7.1523,
+    "config": {
+      "seed": 42,
+      "batch": 32,
+      "lr": 0.00045,
+      "epochs": 5,
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "variant": "without_sofc",
+      "selected": 9877,
+      "possible_competitor_negatives": 2309,
+      "objective": "A/B cross entropy, per-sentence per-relation inverse sqrt frequency",
+      "validation_selection": "strict micro F1, removing exact train-text collisions, earliest tie",
+      "training_gold_sha": "d47261b29617fa748e190c70190f6a08676e6bc381a09fc2675419e7bb692ee5",
+      "train_prompt": "eaf8248958e4abf602b0f613789f2ec036417afff68032450910cf3d058e61b9",
+      "selection_n": 233,
+      "excluded_domain": "sofc",
+      "training_domains": [
+        "electrolysis",
+        "graphene",
+        "pemfc",
+        "poly",
+        "semi",
+        "steel"
+      ],
+      "selection_domains": [
+        "electrolysis",
+        "pemfc",
+        "poly",
+        "semi",
+        "steel"
+      ],
+      "revision": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
+      "classes": [
+        "A",
+        "B"
+      ],
+      "quantization": "NF4-double-bf16",
+      "target": [
+        "model.layers.23.attention.q_a_proj",
+        "model.layers.23.attention.q_b_proj",
+        "model.layers.23.attention.kv_a_proj_with_mqa",
+        "model.layers.23.attention.kv_b_proj",
+        "model.layers.23.attention.g_proj",
+        "model.layers.23.attention.dense"
+      ],
+      "versions": {
+        "torch": "2.13.0",
+        "triton": "3.7.1",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.49.2",
+        "peft": "0.18.1",
+        "accelerate": "1.12.0",
+        "fla-core": "0.4.2",
+        "flash-linear-attention": "0.4.2"
+      },
+      "mode": "mla",
+      "prompt_mode": "context",
+      "train_script_sha": "3355dff56add9f96a9b84248b028439cb62abf5f8bbafdfcd5867835f967c868",
+      "attention_sha": "314c0413af1d6c4d730c24cc12f55efe011ce8736a9a5846aedd8f107e2f5ffc"
+    },
+    "selection": {
+      "epoch": 5,
+      "step": 1545,
+      "n": 233,
+      "tp": 562,
+      "fp": 104,
+      "fn": 163,
+      "precision": 0.8438438,
+      "recall": 0.7751724,
+      "f1": 0.8080518,
+      "pv_f1": 0.7870183
+    },
+    "validation_check": {
+      "reload_max_delta": 0.0,
+      "reload_decision_disagreements": 0
+    }
+  },
+  "without_steel": {
+    "history": [
+      {
+        "epoch": 1,
+        "step": 279,
+        "n": 206,
+        "tp": 264,
+        "fp": 80,
+        "fn": 316,
+        "precision": 0.7674419,
+        "recall": 0.4551724,
+        "f1": 0.5714286,
+        "pv_f1": 0.6727273
+      },
+      {
+        "epoch": 2,
+        "step": 558,
+        "n": 206,
+        "tp": 373,
+        "fp": 91,
+        "fn": 207,
+        "precision": 0.8038793,
+        "recall": 0.6431034,
+        "f1": 0.7145594,
+        "pv_f1": 0.7362637
+      },
+      {
+        "epoch": 3,
+        "step": 837,
+        "n": 206,
+        "tp": 382,
+        "fp": 97,
+        "fn": 198,
+        "precision": 0.7974948,
+        "recall": 0.6586207,
+        "f1": 0.7214353,
+        "pv_f1": 0.7232704
+      },
+      {
+        "epoch": 4,
+        "step": 1116,
+        "n": 206,
+        "tp": 449,
+        "fp": 87,
+        "fn": 131,
+        "precision": 0.8376866,
+        "recall": 0.7741379,
+        "f1": 0.8046595,
+        "pv_f1": 0.7650602
+      },
+      {
+        "epoch": 5,
+        "step": 1395,
+        "n": 206,
+        "tp": 475,
+        "fp": 99,
+        "fn": 105,
+        "precision": 0.8275261,
+        "recall": 0.8189655,
+        "f1": 0.8232236,
+        "pv_f1": 0.8189415
+      }
+    ],
+    "initial_cache_error": 0.046779632568359375,
+    "wall_s": 57.06,
+    "trainable": 135808,
+    "peak_allocated_GiB": 5.5624,
+    "peak_reserved_GiB": 7.1523,
+    "config": {
+      "seed": 42,
+      "batch": 32,
+      "lr": 0.00045,
+      "epochs": 5,
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "variant": "without_steel",
+      "selected": 8898,
+      "possible_competitor_negatives": 2112,
+      "objective": "A/B cross entropy, per-sentence per-relation inverse sqrt frequency",
+      "validation_selection": "strict micro F1, removing exact train-text collisions, earliest tie",
+      "training_gold_sha": "d47261b29617fa748e190c70190f6a08676e6bc381a09fc2675419e7bb692ee5",
+      "train_prompt": "eaf8248958e4abf602b0f613789f2ec036417afff68032450910cf3d058e61b9",
+      "selection_n": 206,
+      "excluded_domain": "steel",
+      "training_domains": [
+        "electrolysis",
+        "graphene",
+        "pemfc",
+        "poly",
+        "semi",
+        "sofc"
+      ],
+      "selection_domains": [
+        "electrolysis",
+        "pemfc",
+        "poly",
+        "semi",
+        "sofc"
+      ],
+      "revision": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
+      "classes": [
+        "A",
+        "B"
+      ],
+      "quantization": "NF4-double-bf16",
+      "target": [
+        "model.layers.23.attention.q_a_proj",
+        "model.layers.23.attention.q_b_proj",
+        "model.layers.23.attention.kv_a_proj_with_mqa",
+        "model.layers.23.attention.kv_b_proj",
+        "model.layers.23.attention.g_proj",
+        "model.layers.23.attention.dense"
+      ],
+      "versions": {
+        "torch": "2.13.0",
+        "triton": "3.7.1",
+        "transformers": "4.57.6",
+        "bitsandbytes": "0.49.2",
+        "peft": "0.18.1",
+        "accelerate": "1.12.0",
+        "fla-core": "0.4.2",
+        "flash-linear-attention": "0.4.2"
+      },
+      "mode": "mla",
+      "prompt_mode": "context",
+      "train_script_sha": "3355dff56add9f96a9b84248b028439cb62abf5f8bbafdfcd5867835f967c868",
+      "attention_sha": "314c0413af1d6c4d730c24cc12f55efe011ce8736a9a5846aedd8f107e2f5ffc"
+    },
+    "selection": {
+      "epoch": 5,
+      "step": 1395,
+      "n": 206,
+      "tp": 475,
+      "fp": 99,
+      "fn": 105,
+      "precision": 0.8275261,
+      "recall": 0.8189655,
+      "f1": 0.8232236,
+      "pv_f1": 0.8189415
+    },
+    "validation_check": {
+      "reload_max_delta": 0.0,
+      "reload_decision_disagreements": 0
+    }
+  }
+}

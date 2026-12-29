@@ -1,0 +1,2822 @@
+{
+  "marker": "Standalone synthetic diagnostics only; excluded from model selection and test F1",
+  "suite_sha256": "3c4dbc3476e7de6c5c24c2dc9ff43f141b2a0ada6fa900458a9405ba62fa44a7",
+  "prompt_mode": "context",
+  "adapter_sha": "9b4db6151438147c169662374f1e64393e6d6ee7485a727636b0882cc258ad66",
+  "summary": {
+    "base": {
+      "reference": {
+        "pairs": 8,
+        "paired_exact": 0,
+        "sentence_exact": 2,
+        "unchanged_pairs": 0,
+        "paired_decisions": 32,
+        "decision_flips": 12,
+        "correct_on_both": 12
+      },
+      "role": {
+        "pairs": 8,
+        "paired_exact": 0,
+        "sentence_exact": 0,
+        "unchanged_pairs": 2,
+        "paired_decisions": 32,
+        "decision_flips": 9,
+        "correct_on_both": 7
+      }
+    },
+    "tuned": {
+      "reference": {
+        "pairs": 8,
+        "paired_exact": 0,
+        "sentence_exact": 7,
+        "unchanged_pairs": 0,
+        "paired_decisions": 32,
+        "decision_flips": 19,
+        "correct_on_both": 19
+      },
+      "role": {
+        "pairs": 8,
+        "paired_exact": 0,
+        "sentence_exact": 3,
+        "unchanged_pairs": 6,
+        "paired_decisions": 32,
+        "decision_flips": 2,
+        "correct_on_both": 2
+      }
+    },
+    "logit": {
+      "reference": {
+        "pairs": 8,
+        "paired_exact": 0,
+        "sentence_exact": 0,
+        "unchanged_pairs": 8,
+        "paired_decisions": 32,
+        "decision_flips": 0,
+        "correct_on_both": 0
+      },
+      "role": {
+        "pairs": 8,
+        "paired_exact": 0,
+        "sentence_exact": 3,
+        "unchanged_pairs": 8,
+        "paired_decisions": 32,
+        "decision_flips": 0,
+        "correct_on_both": 0
+      }
+    }
+  },
+  "decisions": {
+    "base": {
+      "reference-00-0:0:74": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 2.04180908203125,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -2.1426925659179688,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.19618988037109375,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 0.47837257385253906,
+          "accepted": true
+        }
+      ],
+      "reference-00-1:0:74": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -1.7881889343261719,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -0.11841964721679688,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.8350963592529297,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 1.1253585815429688,
+          "accepted": true
+        }
+      ],
+      "reference-01-0:0:73": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 1.3202705383300781,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -1.7479801177978516,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.5046730041503906,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 0.5782146453857422,
+          "accepted": true
+        }
+      ],
+      "reference-01-1:0:73": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -1.5436172485351562,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 0.40996742248535156,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 1.8191146850585938,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 0.6462574005126953,
+          "accepted": true
+        }
+      ],
+      "reference-02-0:0:80": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.37757301330566406,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -2.0073318481445312,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.28905487060546875,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 2.096132278442383,
+          "accepted": true
+        }
+      ],
+      "reference-02-1:0:80": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -2.0005664825439453,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -0.7573280334472656,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 3.249248504638672,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 0.5085868835449219,
+          "accepted": true
+        }
+      ],
+      "reference-03-0:0:74": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.39239501953125,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -2.390409469604492,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.08244132995605469,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 0.23029518127441406,
+          "accepted": true
+        }
+      ],
+      "reference-03-1:0:74": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -1.6991348266601562,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -0.8687629699707031,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.12878990173339844,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 0.8637981414794922,
+          "accepted": true
+        }
+      ],
+      "reference-04-0:0:76": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.7197856903076172,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -2.099071502685547,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.6064453125,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 0.09138298034667969,
+          "accepted": true
+        }
+      ],
+      "reference-04-1:0:76": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -0.4186515808105469,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -0.12174034118652344,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 1.2824287414550781,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -0.23359107971191406,
+          "accepted": false
+        }
+      ],
+      "reference-05-0:0:81": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 1.6973190307617188,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -1.997171401977539,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.37762451171875,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 2.0550308227539062,
+          "accepted": true
+        }
+      ],
+      "reference-05-1:0:81": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -1.697530746459961,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -0.15331077575683594,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 1.8282241821289062,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 0.7134132385253906,
+          "accepted": true
+        }
+      ],
+      "reference-06-0:0:76": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 1.0896949768066406,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -1.043426513671875,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -0.21950721740722656,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 1.0423927307128906,
+          "accepted": true
+        }
+      ],
+      "reference-06-1:0:76": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -1.1953811645507812,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -0.551788330078125,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 1.9118499755859375,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 1.1419010162353516,
+          "accepted": true
+        }
+      ],
+      "reference-07-0:0:77": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.9048919677734375,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -2.1609973907470703,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -0.3902721405029297,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 0.9791336059570312,
+          "accepted": true
+        }
+      ],
+      "reference-07-1:0:77": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -1.7326126098632812,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -0.09927558898925781,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 1.1645145416259766,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 0.38852500915527344,
+          "accepted": true
+        }
+      ],
+      "role-00-0:0:88": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 1.595602035522461,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": -0.3291149139404297,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -0.07511520385742188,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": -0.8543987274169922,
+          "accepted": false
+        }
+      ],
+      "role-00-1:0:88": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 1.3176345825195312,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 0.15948104858398438,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": 0.46893882751464844,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": -0.6813182830810547,
+          "accepted": false
+        }
+      ],
+      "role-01-0:0:83": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 1.8988037109375,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": -0.34517860412597656,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": 0.043548583984375,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": -1.1031723022460938,
+          "accepted": false
+        }
+      ],
+      "role-01-1:0:83": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 0.7365512847900391,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": -0.10244369506835938,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": 0.9138431549072266,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": -1.1576118469238281,
+          "accepted": false
+        }
+      ],
+      "role-02-0:0:88": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 1.7222785949707031,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": -0.3171653747558594,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -0.0034236907958984375,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": -0.8722553253173828,
+          "accepted": false
+        }
+      ],
+      "role-02-1:0:88": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 1.7284660339355469,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 0.9168510437011719,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": 0.1253376007080078,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": -0.5341377258300781,
+          "accepted": false
+        }
+      ],
+      "role-03-0:0:83": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 0.560333251953125,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": -0.6108627319335938,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": 0.3763236999511719,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": -0.6410770416259766,
+          "accepted": false
+        }
+      ],
+      "role-03-1:0:83": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 0.63409423828125,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": -0.9314384460449219,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -0.2270793914794922,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": -0.7486171722412109,
+          "accepted": false
+        }
+      ],
+      "role-04-0:0:86": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 1.712188720703125,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": -0.28473854064941406,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": 0.0061626434326171875,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": -0.4414501190185547,
+          "accepted": false
+        }
+      ],
+      "role-04-1:0:86": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 1.7568283081054688,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 0.6414947509765625,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": 0.36931800842285156,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": -0.31027793884277344,
+          "accepted": false
+        }
+      ],
+      "role-05-0:0:80": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 1.4523277282714844,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 0.07223892211914062,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -0.8256359100341797,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": -0.6839885711669922,
+          "accepted": false
+        }
+      ],
+      "role-05-1:0:80": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 1.0028553009033203,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": -0.0469970703125,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": 0.6001510620117188,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": -0.45484161376953125,
+          "accepted": false
+        }
+      ],
+      "role-06-0:0:86": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 1.7054386138916016,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": -0.11911582946777344,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": 0.18108177185058594,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": -1.0320968627929688,
+          "accepted": false
+        }
+      ],
+      "role-06-1:0:86": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 1.4867935180664062,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 0.5620994567871094,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": 0.7875137329101562,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": -0.4503364562988281,
+          "accepted": false
+        }
+      ],
+      "role-07-0:0:80": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 2.255777359008789,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 0.376739501953125,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": 0.0658721923828125,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": -0.4988899230957031,
+          "accepted": false
+        }
+      ],
+      "role-07-1:0:80": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 1.7191638946533203,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 0.3305377960205078,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": 0.9471092224121094,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": -0.4870586395263672,
+          "accepted": false
+        }
+      ]
+    },
+    "tuned": {
+      "reference-00-0:0:74": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 3.3574905395507812,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -3.2822818756103516,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -1.3462600708007812,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 1.333383560180664,
+          "accepted": true
+        }
+      ],
+      "reference-00-1:0:74": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -2.6644821166992188,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -0.04215049743652344,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 2.897195816040039,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 1.6695976257324219,
+          "accepted": true
+        }
+      ],
+      "reference-01-0:0:73": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 1.4672279357910156,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -2.7635040283203125,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -0.475341796875,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 2.233877182006836,
+          "accepted": true
+        }
+      ],
+      "reference-01-1:0:73": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -2.669485092163086,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 0.8254146575927734,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 4.307207107543945,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 0.1217498779296875,
+          "accepted": true
+        }
+      ],
+      "reference-02-0:0:80": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.8466587066650391,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -3.3626632690429688,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -0.8722705841064453,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 1.9653434753417969,
+          "accepted": true
+        }
+      ],
+      "reference-02-1:0:80": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -3.267192840576172,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -1.533782958984375,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 5.513998031616211,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -1.2415485382080078,
+          "accepted": false
+        }
+      ],
+      "reference-03-0:0:74": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.5828361511230469,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -3.5046653747558594,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.43756866455078125,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 1.7979545593261719,
+          "accepted": true
+        }
+      ],
+      "reference-03-1:0:74": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -3.0011558532714844,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -1.0004730224609375,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.7937126159667969,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 1.2474136352539062,
+          "accepted": true
+        }
+      ],
+      "reference-04-0:0:76": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.8573951721191406,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -3.257783889770508,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 1.0030632019042969,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 0.3132648468017578,
+          "accepted": true
+        }
+      ],
+      "reference-04-1:0:76": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -0.7403469085693359,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 0.5001564025878906,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 4.673763275146484,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -0.9782581329345703,
+          "accepted": false
+        }
+      ],
+      "reference-05-0:0:81": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.8522052764892578,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -3.854745864868164,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -0.8342494964599609,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 1.3768997192382812,
+          "accepted": true
+        }
+      ],
+      "reference-05-1:0:81": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -2.9834461212158203,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -1.4011039733886719,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 2.712085723876953,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -0.6656360626220703,
+          "accepted": false
+        }
+      ],
+      "reference-06-0:0:76": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 0.6538581848144531,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -1.7743682861328125,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -0.6880607604980469,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 1.4808177947998047,
+          "accepted": true
+        }
+      ],
+      "reference-06-1:0:76": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -2.0662364959716797,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -0.6212959289550781,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 3.9725303649902344,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 2.095195770263672,
+          "accepted": true
+        }
+      ],
+      "reference-07-0:0:77": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 1.3068504333496094,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -3.179899215698242,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -0.4960441589355469,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 2.602357864379883,
+          "accepted": true
+        }
+      ],
+      "reference-07-1:0:77": [
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": -3.060434341430664,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": -0.7238254547119141,
+          "accepted": false
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            2
+          ],
+          "a_minus_b": 3.4373035430908203,
+          "accepted": true
+        },
+        {
+          "edge": [
+            1,
+            "propertyValue",
+            3
+          ],
+          "a_minus_b": 0.5871486663818359,
+          "accepted": true
+        }
+      ],
+      "role-00-0:0:88": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": -1.3402862548828125,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 0.6451072692871094,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -3.7909793853759766,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": 3.798245429992676,
+          "accepted": true
+        }
+      ],
+      "role-00-1:0:88": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": -1.9983539581298828,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 1.0928401947021484,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -2.9902782440185547,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": 3.9311389923095703,
+          "accepted": true
+        }
+      ],
+      "role-01-0:0:83": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 0.2248249053955078,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 0.7689056396484375,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -3.1614322662353516,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": 2.9755048751831055,
+          "accepted": true
+        }
+      ],
+      "role-01-1:0:83": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": -0.9949226379394531,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 0.9116039276123047,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -1.7073822021484375,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": 2.6252317428588867,
+          "accepted": true
+        }
+      ],
+      "role-02-0:0:88": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": -1.5513114929199219,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 1.0204486846923828,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -3.512491226196289,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": 2.9556617736816406,
+          "accepted": true
+        }
+      ],
+      "role-02-1:0:88": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": -0.9975929260253906,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 1.1730899810791016,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -3.0969295501708984,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": 2.3511486053466797,
+          "accepted": true
+        }
+      ],
+      "role-03-0:0:83": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": -2.036327362060547,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 2.0199947357177734,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -2.625579833984375,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": 3.443002700805664,
+          "accepted": true
+        }
+      ],
+      "role-03-1:0:83": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": -2.096487045288086,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 1.4192066192626953,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -2.957733154296875,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": 3.434520721435547,
+          "accepted": true
+        }
+      ],
+      "role-04-0:0:86": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 1.27154541015625,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": -1.1567630767822266,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -3.4492835998535156,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": 3.692549705505371,
+          "accepted": true
+        }
+      ],
+      "role-04-1:0:86": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 2.3137168884277344,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": -1.0245838165283203,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -2.3097267150878906,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": 3.072554588317871,
+          "accepted": true
+        }
+      ],
+      "role-05-0:0:80": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 1.0588417053222656,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": -1.0440311431884766,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -3.5645580291748047,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": 2.0922327041625977,
+          "accepted": true
+        }
+      ],
+      "role-05-1:0:80": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 0.6767063140869141,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": -1.2750015258789062,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -1.6551647186279297,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": 1.0360851287841797,
+          "accepted": true
+        }
+      ],
+      "role-06-0:0:86": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": -0.41083717346191406,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 0.8590793609619141,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -2.409616470336914,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": 2.071033477783203,
+          "accepted": true
+        }
+      ],
+      "role-06-1:0:86": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": -1.3944854736328125,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": 0.6889019012451172,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -0.8766860961914062,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": 1.169891357421875,
+          "accepted": true
+        }
+      ],
+      "role-07-0:0:80": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": 0.2692546844482422,
+          "accepted": true
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": -0.8490581512451172,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -1.6887187957763672,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": 0.9237632751464844,
+          "accepted": true
+        }
+      ],
+      "role-07-1:0:80": [
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            1
+          ],
+          "a_minus_b": -0.07617568969726562,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            1
+          ],
+          "a_minus_b": -0.6265983581542969,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "measuresProperty",
+            2
+          ],
+          "a_minus_b": -0.41803932189941406,
+          "accepted": false
+        },
+        {
+          "edge": [
+            0,
+            "conditionProperty",
+            2
+          ],
+          "a_minus_b": 0.3366069793701172,
+          "accepted": true
+        }
+      ]
+    }
+  },
+  "cpu": {
+    "reference-00-0:0:74": [
+      [
+        1,
+        "propertyValue",
+        2
+      ]
+    ],
+    "reference-00-1:0:74": [
+      [
+        1,
+        "propertyValue",
+        2
+      ]
+    ],
+    "reference-01-0:0:73": [
+      [
+        1,
+        "propertyValue",
+        2
+      ]
+    ],
+    "reference-01-1:0:73": [
+      [
+        1,
+        "propertyValue",
+        2
+      ]
+    ],
+    "reference-02-0:0:80": [
+      [
+        1,
+        "propertyValue",
+        2
+      ]
+    ],
+    "reference-02-1:0:80": [
+      [
+        1,
+        "propertyValue",
+        2
+      ]
+    ],
+    "reference-03-0:0:74": [
+      [
+        1,
+        "propertyValue",
+        2
+      ]
+    ],
+    "reference-03-1:0:74": [
+      [
+        1,
+        "propertyValue",
+        2
+      ]
+    ],
+    "reference-04-0:0:76": [
+      [
+        1,
+        "propertyValue",
+        2
+      ]
+    ],
+    "reference-04-1:0:76": [
+      [
+        1,
+        "propertyValue",
+        2
+      ]
+    ],
+    "reference-05-0:0:81": [
+      [
+        1,
+        "propertyValue",
+        2
+      ]
+    ],
+    "reference-05-1:0:81": [
+      [
+        1,
+        "propertyValue",
+        2
+      ]
+    ],
+    "reference-06-0:0:76": [
+      [
+        1,
+        "propertyValue",
+        2
+      ]
+    ],
+    "reference-06-1:0:76": [
+      [
+        1,
+        "propertyValue",
+        2
+      ]
+    ],
+    "reference-07-0:0:77": [
+      [
+        1,
+        "propertyValue",
+        2
+      ]
+    ],
+    "reference-07-1:0:77": [
+      [
+        1,
+        "propertyValue",
+        2
+      ]
+    ],
+    "role-00-0:0:88": [
+      [
+        0,
+        "measuresProperty",
+        1
+      ],
+      [
+        0,
+        "measuresProperty",
+        2
+      ]
+    ],
+    "role-00-1:0:88": [
+      [
+        0,
+        "measuresProperty",
+        1
+      ],
+      [
+        0,
+        "measuresProperty",
+        2
+      ]
+    ],
+    "role-01-0:0:83": [
+      [
+        0,
+        "measuresProperty",
+        1
+      ],
+      [
+        0,
+        "measuresProperty",
+        2
+      ]
+    ],
+    "role-01-1:0:83": [
+      [
+        0,
+        "measuresProperty",
+        1
+      ],
+      [
+        0,
+        "measuresProperty",
+        2
+      ]
+    ],
+    "role-02-0:0:88": [
+      [
+        0,
+        "conditionProperty",
+        2
+      ],
+      [
+        0,
+        "measuresProperty",
+        1
+      ]
+    ],
+    "role-02-1:0:88": [
+      [
+        0,
+        "conditionProperty",
+        2
+      ],
+      [
+        0,
+        "measuresProperty",
+        1
+      ]
+    ],
+    "role-03-0:0:83": [
+      [
+        0,
+        "conditionProperty",
+        2
+      ],
+      [
+        0,
+        "measuresProperty",
+        1
+      ]
+    ],
+    "role-03-1:0:83": [
+      [
+        0,
+        "conditionProperty",
+        2
+      ],
+      [
+        0,
+        "measuresProperty",
+        1
+      ]
+    ],
+    "role-04-0:0:86": [
+      [
+        0,
+        "conditionProperty",
+        2
+      ],
+      [
+        0,
+        "measuresProperty",
+        1
+      ],
+      [
+        0,
+        "measuresProperty",
+        2
+      ]
+    ],
+    "role-04-1:0:86": [
+      [
+        0,
+        "conditionProperty",
+        2
+      ],
+      [
+        0,
+        "measuresProperty",
+        1
+      ],
+      [
+        0,
+        "measuresProperty",
+        2
+      ]
+    ],
+    "role-05-0:0:80": [
+      [
+        0,
+        "measuresProperty",
+        1
+      ],
+      [
+        0,
+        "measuresProperty",
+        2
+      ]
+    ],
+    "role-05-1:0:80": [
+      [
+        0,
+        "measuresProperty",
+        1
+      ],
+      [
+        0,
+        "measuresProperty",
+        2
+      ]
+    ],
+    "role-06-0:0:86": [
+      [
+        0,
+        "conditionProperty",
+        2
+      ],
+      [
+        0,
+        "measuresProperty",
+        1
+      ]
+    ],
+    "role-06-1:0:86": [
+      [
+        0,
+        "conditionProperty",
+        2
+      ],
+      [
+        0,
+        "measuresProperty",
+        1
+      ]
+    ],
+    "role-07-0:0:80": [
+      [
+        0,
+        "measuresProperty",
+        1
+      ],
+      [
+        0,
+        "measuresProperty",
+        2
+      ]
+    ],
+    "role-07-1:0:80": [
+      [
+        0,
+        "measuresProperty",
+        1
+      ],
+      [
+        0,
+        "measuresProperty",
+        2
+      ]
+    ]
+  }
+}

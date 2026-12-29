@@ -1,0 +1,121 @@
+{
+  "without_electrolysis": {
+    "adapter_sha": "e396efbba49699e747f8a3d96158f2be8862a7deba678f605f528cf8179c034d",
+    "adapter_config_sha": "2a820d8e8ee1ec81234a42f2aef3d307e90232db362f38bc565494c9f69a6864",
+    "config_sha": "c27b4f704983dbf9b11033c2ff7d0bc57dbd7b1eb52f263620682f4c7d17ac02",
+    "selection": {
+      "epoch": 5,
+      "step": 1540,
+      "n": 258,
+      "tp": 627,
+      "fp": 169,
+      "fn": 159,
+      "precision": 0.7876884,
+      "recall": 0.7977099,
+      "f1": 0.7926675,
+      "pv_f1": 0.7781955
+    }
+  },
+  "without_graphene": {
+    "adapter_sha": "0ff42c5736ba430f6ebd3031fd807bd5debfcc0a2749ca1c1dfe84118f19c70e",
+    "adapter_config_sha": "2a820d8e8ee1ec81234a42f2aef3d307e90232db362f38bc565494c9f69a6864",
+    "config_sha": "82f3a5b2e1ac6fdf3cfff6bd96af55f7e7e4b1694436fbdfbf11aaf8af60ba44",
+    "selection": {
+      "epoch": 5,
+      "step": 1575,
+      "n": 290,
+      "tp": 693,
+      "fp": 145,
+      "fn": 181,
+      "precision": 0.826969,
+      "recall": 0.7929062,
+      "f1": 0.8095794,
+      "pv_f1": 0.8108108
+    }
+  },
+  "without_pemfc": {
+    "adapter_sha": "45824efaed460feaac409795c7c69c4457e41cea90f1e4151cc758dc07060a66",
+    "adapter_config_sha": "2a820d8e8ee1ec81234a42f2aef3d307e90232db362f38bc565494c9f69a6864",
+    "config_sha": "63b62e912ed2cd7593fd1a6c6755bcad21de1368b793452ee600ff8cabef91c7",
+    "selection": {
+      "epoch": 5,
+      "step": 1345,
+      "n": 243,
+      "tp": 566,
+      "fp": 141,
+      "fn": 176,
+      "precision": 0.8005658,
+      "recall": 0.7628032,
+      "f1": 0.7812284,
+      "pv_f1": 0.7913669
+    }
+  },
+  "without_poly": {
+    "adapter_sha": "7bebf8470b22e0b9a1b5129c4d81d0641224667d9965dc50652580ed1b326995",
+    "adapter_config_sha": "2a820d8e8ee1ec81234a42f2aef3d307e90232db362f38bc565494c9f69a6864",
+    "config_sha": "f4fcc36d6378d5f3dd0e7db0b791892d00fe3cb702557a64318161306e4f6760",
+    "selection": {
+      "epoch": 4,
+      "step": 964,
+      "n": 250,
+      "tp": 578,
+      "fp": 143,
+      "fn": 173,
+      "precision": 0.8016644,
+      "recall": 0.7696405,
+      "f1": 0.7853261,
+      "pv_f1": 0.8007519
+    }
+  },
+  "without_semi": {
+    "adapter_sha": "15ce699ccba2e953c9892d733cc50906cdebbff4d8993ec502bee5738b6b5a8c",
+    "adapter_config_sha": "2a820d8e8ee1ec81234a42f2aef3d307e90232db362f38bc565494c9f69a6864",
+    "config_sha": "9c370326105ecf841e056494577d11fb731a46fb6fe14c88393fff38dd157bb9",
+    "selection": {
+      "epoch": 5,
+      "step": 1265,
+      "n": 260,
+      "tp": 625,
+      "fp": 163,
+      "fn": 161,
+      "precision": 0.7931472,
+      "recall": 0.7951654,
+      "f1": 0.794155,
+      "pv_f1": 0.780037
+    }
+  },
+  "without_sofc": {
+    "adapter_sha": "ff9042b9a9e21a71811d986ac5f7a7e156805d5ca941df49b3f1e8f5c1ae7f1d",
+    "adapter_config_sha": "2a820d8e8ee1ec81234a42f2aef3d307e90232db362f38bc565494c9f69a6864",
+    "config_sha": "045e16b157ea966f95d7de45138546954082d1366950b50cdefdcf7b4a7b3a73",
+    "selection": {
+      "epoch": 5,
+      "step": 1545,
+      "n": 233,
+      "tp": 562,
+      "fp": 104,
+      "fn": 163,
+      "precision": 0.8438438,
+      "recall": 0.7751724,
+      "f1": 0.8080518,
+      "pv_f1": 0.7870183
+    }
+  },
+  "without_steel": {
+    "adapter_sha": "f2d28308360af26082ec6b76b1d1dd3540eb6aa626de4049a75e8a66cd3c0085",
+    "adapter_config_sha": "2a820d8e8ee1ec81234a42f2aef3d307e90232db362f38bc565494c9f69a6864",
+    "config_sha": "34b7f1185a9fbb834d9bac3b2996be73cc61b52d089691c66127e2782abfff60",
+    "selection": {
+      "epoch": 5,
+      "step": 1395,
+      "n": 206,
+      "tp": 475,
+      "fp": 99,
+      "fn": 105,
+      "precision": 0.8275261,
+      "recall": 0.8189655,
+      "f1": 0.8232236,
+      "pv_f1": 0.8189415
+    }
+  }
+}

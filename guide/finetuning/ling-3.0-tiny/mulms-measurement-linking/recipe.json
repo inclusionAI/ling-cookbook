@@ -1,0 +1,9 @@
+{
+  "mode": "mla",
+  "batch": 32,
+  "epochs": 5,
+  "rank": 8,
+  "dropout": 0.05,
+  "seed": 42,
+  "lr": 0.00045
+}

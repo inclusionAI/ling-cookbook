@@ -1,0 +1,18 @@
+{
+  "prompt_mode": "context",
+  "count": 1795,
+  "tokens": 395915,
+  "lengths": [
+    149,
+    214,
+    287,
+    308,
+    351
+  ],
+  "class_ids": [
+    32,
+    33
+  ],
+  "input_sha": "b64ada046a3979f2eafbbd9c0b6d18d7bd08f6af47638b239dcd2d55a68e3541",
+  "prompt_sha": "af7eebcf8f0c22887eb9fade1dafa41f208e86b19526baed37db16b3f58a15bb"
+}

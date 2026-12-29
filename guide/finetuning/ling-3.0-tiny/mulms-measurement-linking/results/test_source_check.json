@@ -1,0 +1,50 @@
+{
+  "eligible": 241,
+  "methods": {
+    "base": {
+      "fn": 218,
+      "fp": 308,
+      "tp": 426
+    },
+    "calibrated": {
+      "fn": 86,
+      "fp": 541,
+      "tp": 558
+    },
+    "lodo": {
+      "fn": 142,
+      "fp": 138,
+      "tp": 502
+    },
+    "lodo_logit": {
+      "fn": 169,
+      "fp": 181,
+      "tp": 475
+    },
+    "logit": {
+      "fn": 168,
+      "fp": 180,
+      "tp": 476
+    },
+    "no_competitors": {
+      "fn": 110,
+      "fp": 173,
+      "tp": 534
+    },
+    "random_drop": {
+      "fn": 127,
+      "fp": 163,
+      "tp": 517
+    },
+    "tuned": {
+      "fn": 117,
+      "fp": 157,
+      "tp": 527
+    }
+  },
+  "source_gold_by_label": {
+    "conditionProperty": 148,
+    "measuresProperty": 278,
+    "propertyValue": 218
+  }
+}
