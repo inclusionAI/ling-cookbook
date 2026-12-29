@@ -1,0 +1,138 @@
+{
+  "mode": "finetuned_lora",
+  "model_id": "inclusionAI/Ling-3.0-tiny",
+  "adapter_dir": "outputs/lora_r16_bf16/best_adapter",
+  "scifact_dev_full": {
+    "n": 339,
+    "schema_valid_rate": 100.0,
+    "verdict_accuracy": 79.35,
+    "verdict_macro_f1": 77.66,
+    "per_class": {
+      "SUPPORT": {
+        "precision": 75.0,
+        "recall": 91.3,
+        "f1": 82.35
+      },
+      "CONTRADICT": {
+        "precision": 73.44,
+        "recall": 66.2,
+        "f1": 69.63
+      },
+      "NOT_ENOUGH_INFO": {
+        "precision": 89.72,
+        "recall": 73.85,
+        "f1": 81.01
+      }
+    },
+    "abstract_label_only": {
+      "precision": 74.57,
+      "recall": 82.78,
+      "f1": 78.46
+    },
+    "abstract_rationalized": {
+      "precision": 60.78,
+      "recall": 67.46,
+      "f1": 63.95
+    },
+    "sentence_selection": {
+      "precision": 60.78,
+      "recall": 38.52,
+      "f1": 47.16
+    },
+    "nei_count": 130,
+    "nei_hallucination_rate": 26.15,
+    "nei_rejection_accuracy": 73.85,
+    "confusion": {
+      "CONTRADICT->CONTRADICT": 47,
+      "CONTRADICT->NOT_ENOUGH_INFO": 7,
+      "CONTRADICT->SUPPORT": 17,
+      "NOT_ENOUGH_INFO->CONTRADICT": 9,
+      "NOT_ENOUGH_INFO->NOT_ENOUGH_INFO": 96,
+      "NOT_ENOUGH_INFO->SUPPORT": 25,
+      "SUPPORT->CONTRADICT": 8,
+      "SUPPORT->NOT_ENOUGH_INFO": 4,
+      "SUPPORT->SUPPORT": 126
+    }
+  },
+  "scifact_dev_unseen_docs": {
+    "n": 123,
+    "schema_valid_rate": 100.0,
+    "verdict_accuracy": 73.98,
+    "verdict_macro_f1": 70.86,
+    "per_class": {
+      "SUPPORT": {
+        "precision": 70.59,
+        "recall": 94.12,
+        "f1": 80.67
+      },
+      "CONTRADICT": {
+        "precision": 65.0,
+        "recall": 56.52,
+        "f1": 60.47
+      },
+      "NOT_ENOUGH_INFO": {
+        "precision": 85.71,
+        "recall": 61.22,
+        "f1": 71.43
+      }
+    },
+    "abstract_label_only": {
+      "precision": 69.32,
+      "recall": 82.43,
+      "f1": 75.31
+    },
+    "abstract_rationalized": {
+      "precision": 54.55,
+      "recall": 64.86,
+      "f1": 59.26
+    },
+    "sentence_selection": {
+      "precision": 54.55,
+      "recall": 35.56,
+      "f1": 43.05
+    },
+    "nei_count": 49,
+    "nei_hallucination_rate": 38.78,
+    "nei_rejection_accuracy": 61.22,
+    "confusion": {
+      "CONTRADICT->CONTRADICT": 13,
+      "CONTRADICT->NOT_ENOUGH_INFO": 3,
+      "CONTRADICT->SUPPORT": 7,
+      "NOT_ENOUGH_INFO->CONTRADICT": 6,
+      "NOT_ENOUGH_INFO->NOT_ENOUGH_INFO": 30,
+      "NOT_ENOUGH_INFO->SUPPORT": 13,
+      "SUPPORT->CONTRADICT": 1,
+      "SUPPORT->NOT_ENOUGH_INFO": 2,
+      "SUPPORT->SUPPORT": 48
+    }
+  },
+  "performance": {
+    "total_samples": 339,
+    "batch_size": 16,
+    "total_sec": 23.72,
+    "mean_ms_per_sample": 69.2,
+    "p95_ms_per_sample": 128.1,
+    "mean_gen_tokens": 17.8,
+    "peak_vram_gb": 24.94
+  },
+  "hard_neg_nei_stress": {
+    "n": 150,
+    "schema_valid_rate": 100.0,
+    "nei_rejection_accuracy": 86.67,
+    "nei_hallucination_rate": 13.33,
+    "confusion": {
+      "NOT_ENOUGH_INFO->CONTRADICT": 4,
+      "NOT_ENOUGH_INFO->NOT_ENOUGH_INFO": 130,
+      "NOT_ENOUGH_INFO->SUPPORT": 16
+    },
+    "performance": {
+      "total_samples": 150,
+      "batch_size": 16,
+      "total_sec": 9.51,
+      "mean_ms_per_sample": 62.7,
+      "p95_ms_per_sample": 82.9,
+      "mean_gen_tokens": 17.9,
+      "peak_vram_gb": 26.87
+    }
+  }
+}
