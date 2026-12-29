@@ -1,7 +1,0 @@
-.env/
-.venv/
-.cache/
-__pycache__/
-models/
-runs/
-assets/

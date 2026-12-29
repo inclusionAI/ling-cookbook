@@ -131,28 +131,7 @@
 | 模型 | 设备 | 框架 | 方法 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | Ling-3.0-tiny | Apple Silicon Mac (≥ 16GB) | AReno (MLX) | 4-bit QLoRA (SFT) | [文档: 基于 AReno 微调模拟组合支付决策](guide/finetuning/ling-3.0-tiny/mac-mlx-payment-lora-zh.ipynb) |
-| Ling-3.0-tiny | 8× NVIDIA H20 (96GB) | AReno | LoRA (SFT) | [文档: 全双工语音对话（话轮管理）](guide/finetuning/ling-3.0-tiny/full-duplex-turn-taking-lora/full-duplex-turn-taking-lora-zh.ipynb) |
-| Ling-3.0-tiny | Google Colab L4 (22GB) / T4 (15GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [文档: Agent 工具调用安全（用云端平台微调）](guide/finetuning/ling-3.0-tiny/agent-tool-safety-qlora/agent-tool-safety-qlora-zh.ipynb) |
-| Ling-3.0-tiny | 单卡 GPU (≥ 16GB) 训练 / Mac MLX 推理 | AReno | LoRA（SFT + JEV 决策头） | [文档: Agent 安全闸门（放行 / 询问 / 拦截决策模型）](guide/finetuning/ling-3.0-tiny/agent-safety-gate/agent-safety-gate-zh.ipynb) |
-| Ling-3.0-tiny | 单卡 NVIDIA A10 (24GB) | Transformers + PEFT | 原生 BF16 LoRA (SFT) | [文档: 通用工具调用路由（Open-Schema Tool Router + BFCL 评测）](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router-zh.ipynb) |
-| Ling-3.0-tiny | 单卡 NVIDIA RTX 4090 (24GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [文档: 可追溯的对话记忆更新引擎](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory-zh.ipynb) |
-| Ling-3.0-tiny | 单卡 NVIDIA A100 (40GB/80GB) 或双卡 RTX 5090 | Transformers + PEFT | 原生 BF16 LoRA（SFT + Recall-RLVR GRPO） | [文档: Agent 长上下文无损块抽取压缩](guide/finetuning/ling-3.0-tiny/agent-context-compressor/agent-context-compressor-zh.ipynb) |
-| Ling-3.0-tiny | 单卡 NVIDIA RTX 4090 / A10 (24GB) | Transformers + PEFT | 原生 BF16 LoRA (SFT) | [文档: 科学声明核查与论文证据句定位](guide/finetuning/ling-3.0-tiny/scientific-claim-verifier/scientific-claim-verifier-zh.ipynb) |
-| Ling-3.0-tiny | 免费 Kaggle / Colab T4 (16GB) 训练 / ≥ 8GB GPU 推理 | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [文档: Python 运行报错根因诊断与单行修复](guide/finetuning/ling-3.0-tiny/python-traceback-diagnosis/python-traceback-diagnosis-zh.ipynb) |
-| Ling-3.0-tiny | 免费 Kaggle 双 T4 / Colab T4 (15GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [文档: 对话长期记忆增益判别器（MemoryCritic）](guide/finetuning/ling-3.0-tiny/memorycritic/memorycritic-zh.ipynb) |
-| Ling-3.0-tiny | 单卡 NVIDIA RTX 5070 Ti / T4 (16GB) | Transformers + PEFT + bitsandbytes | 末层轻量 QLoRA（单前向 A/B Logit 判别） | [文档: 高速关系判别模型（材料科学测量链接）](guide/finetuning/ling-3.0-tiny/mulms-measurement-linking/mulms-measurement-linking-zh.ipynb) |
-
-#### 更多社区微调参考 (`guide/finetuning/ling-3.0-tiny/more-recipes/`)
-
-收录具有特定硬件算子适配、基线诊断或合成数据边界复盘参考价值的社区微调示例。
-
-| 模型 | 设备 | 框架 | 方法 | 说明 |
-| :--- | :--- | :--- | :--- | :--- |
-| Ling-3.0-tiny | Google Colab L4 (22GB) / T4 (15GB) | Transformers + PEFT | 原生 BF16 LoRA + 14 天日期速查表 | [参考: 中文群通知转日程 JSON 抽取](guide/finetuning/ling-3.0-tiny/more-recipes/notice-to-calendar-lora/notice-to-calendar-lora-zh.ipynb) |
-| Ling-3.0-tiny | 单卡 RTX 4090 D (24GB) / Colab T4 | Transformers + PEFT + NF4 专家打包 | 顶部 12 层 QLoRA（附确定性代码基线对照） | [参考: 光传输网多轮受控工具巡检](guide/finetuning/ling-3.0-tiny/more-recipes/optical-inspection-tool-lora/optical-inspection-tool-lora-zh.ipynb) |
-| Ling-3.0-tiny | 免费 Kaggle / Colab T4 (16GB, SM75) | Transformers + PEFT + `torch_kda` | 4-bit QLoRA（含提示词基线与类别偏置复盘） | [参考: 安全漏洞公告结构化分诊](guide/finetuning/ling-3.0-tiny/more-recipes/cve-triage-qlora/cve-triage-qlora-zh.ipynb) |
-| Ling-3.0-tiny | 免费 Kaggle / Colab T4 (16GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA（含开放陌生品牌泛化对照） | [参考: 中文商品标题属性抽取](guide/finetuning/ling-3.0-tiny/more-recipes/product-title-attr-qlora/product-title-attr-qlora-zh.ipynb) |
-| Ling-3.0-tiny | 免费 Kaggle T4 (16GB) / Colab L4 | Transformers + PEFT + bitsandbytes | 4-bit QLoRA（前置规划架构与数据分布复盘） | [参考: 电商多轮问答结构化查询规划器](guide/finetuning/ling-3.0-tiny/more-recipes/webshop-query-planner/webshop-query-planner-zh.ipynb) |
+| Ling-3.0-tiny | 云端 / 本地 GPU、Apple Silicon Mac 等 | AReno / Transformers + PEFT | LoRA / QLoRA / GRPO | [社区贡献微调教程目录（使用前请阅读内容安全提示）](guide/finetuning/ling-3.0-tiny/by-community/README-zh.md) |
 
 <a id="recommended-skills"></a>
 ### 部分能力 Agent Skill
@@ -185,19 +164,5 @@
 
 - 感谢 Nvidia 团队 [@ly01325](https://github.com/ly01325) 优化和提供 [SGLang Humming 优化部署指南](guide/local-deploy/ling-3.0-flash/dgx-spark-sglang-ling-3-flash-mxfp4-humming-zh.ipynb)，针对 Grace Blackwell (GB10 / SM121) 硬件实现了 Humming MoE 算子加速、在线 FP8 LM Head 与 MTP 投机解码协同优化。
 - 感谢 [@sofan110](https://github.com/sofan110) 提供 [基于 AReno 在 Mac 上微调 Ling-3.0-tiny 模拟组合支付决策指南](guide/finetuning/ling-3.0-tiny/mac-mlx-payment-lora-zh.ipynb)。
-- 感谢 [@Dayuxiaoshui](https://github.com/Dayuxiaoshui) 提供 [基于 AReno LoRA 微调 Ling-3.0-tiny 全双工语音对话话轮管理指南](guide/finetuning/ling-3.0-tiny/full-duplex-turn-taking-lora/full-duplex-turn-taking-lora-zh.ipynb)。
-- 感谢 [@lostlight530](https://github.com/lostlight530) 提供 [基于 Google Colab QLoRA 微调 Ling-3.0-tiny Agent 工具调用安全指南](guide/finetuning/ling-3.0-tiny/agent-tool-safety-qlora/agent-tool-safety-qlora-zh.ipynb)。
-- 感谢 [@EricChan2028](https://github.com/EricChan2028) 提供 [基于 AReno JEV 微调 Ling-3.0-tiny Agent 安全闸门决策模型指南](guide/finetuning/ling-3.0-tiny/agent-safety-gate/agent-safety-gate-zh.ipynb)。
-- 感谢 [@loulanrevo](https://github.com/loulanrevo) 提供 [单卡原生 BF16 LoRA 微调 Ling-3.0-tiny 通用工具调用路由指南](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router-zh.ipynb)。
-- 感谢 [@QuantumHW](https://github.com/QuantumHW) 提供 [单卡 QLoRA 微调 Ling-3.0-tiny 可追溯对话记忆更新引擎指南](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory-zh.ipynb)。
-- 感谢 [@Asterldz](https://github.com/Asterldz) 提供 [两阶段 BF16 LoRA + GRPO 微调 Ling-3.0-tiny Agent 长上下文无损块抽取压缩指南](guide/finetuning/ling-3.0-tiny/agent-context-compressor/agent-context-compressor-zh.ipynb)。
-- 感谢 [@yaodong-shen](https://github.com/yaodong-shen) 提供 [单卡原生 BF16 LoRA 微调 Ling-3.0-tiny 科学声明核查与论文证据句定位指南](guide/finetuning/ling-3.0-tiny/scientific-claim-verifier/scientific-claim-verifier-zh.ipynb)。
-- 感谢 [@Zeyu66666](https://github.com/Zeyu66666) 提供 [云端 T4 4-bit QLoRA 微调 Ling-3.0-tiny Python 运行报错根因诊断与单行修复指南](guide/finetuning/ling-3.0-tiny/python-traceback-diagnosis/python-traceback-diagnosis-zh.ipynb)。
-- 感谢 [@huoyiit](https://github.com/huoyiit) 提供 [4-bit QLoRA 微调 Ling-3.0-tiny 对话长期记忆增益判别器（MemoryCritic）指南](guide/finetuning/ling-3.0-tiny/memorycritic/memorycritic-zh.ipynb)。
-- 感谢 [@0iostream](https://github.com/0iostream) 提供 [末层轻量 QLoRA 单前向微调 Ling-3.0-tiny 材料科学测量关系判别模型指南](guide/finetuning/ling-3.0-tiny/mulms-measurement-linking/mulms-measurement-linking-zh.ipynb)。
-- 感谢 [@123456789532](https://github.com/123456789532) 提供 [结合确定性日历表微调 Ling-3.0-tiny 中文群通知转日程 JSON 抽取参考教程](guide/finetuning/ling-3.0-tiny/more-recipes/notice-to-calendar-lora/notice-to-calendar-lora-zh.ipynb)。
-- 感谢 [@ljh136123](https://github.com/ljh136123) 提供 [顶部注意力层 QLoRA 微调 Ling-3.0-tiny 光传输网多轮受控工具巡检参考教程](guide/finetuning/ling-3.0-tiny/more-recipes/optical-inspection-tool-lora/optical-inspection-tool-lora-zh.ipynb)。
-- 感谢 [@DdaiIsyy](https://github.com/DdaiIsyy) 提供 [免费 T4 4-bit QLoRA 微调 Ling-3.0-tiny 安全漏洞公告结构化分诊参考教程](guide/finetuning/ling-3.0-tiny/more-recipes/cve-triage-qlora/cve-triage-qlora-zh.ipynb)。
-- 感谢 [@startover666](https://github.com/startover666) 提供 [单卡 T4 QLoRA 微调 Ling-3.0-tiny 中文商品标题属性抽取参考教程](guide/finetuning/ling-3.0-tiny/more-recipes/product-title-attr-qlora/product-title-attr-qlora-zh.ipynb)。
-- 感谢 [@AaronYue77](https://github.com/AaronYue77) 提供 [4-bit QLoRA 微调 Ling-3.0-tiny 电商多轮问答结构化查询规划器参考教程](guide/finetuning/ling-3.0-tiny/more-recipes/webshop-query-planner/webshop-query-planner-zh.ipynb)。
+- 感谢社区开发者贡献的微调实践用例，完整名单与目录见 [社区贡献微调教程 (`by-community`)](guide/finetuning/ling-3.0-tiny/by-community/README-zh.md)。
 

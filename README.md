@@ -121,28 +121,7 @@ Practical recipes for fine-tuning and evaluating Ling models on local or cloud h
 | Model | Device | Framework | Method | Info |
 | :--- | :--- | :--- | :--- | :--- |
 | Ling-3.0-tiny | Apple Silicon Mac (≥ 16GB) | AReno (MLX) | 4-bit QLoRA (SFT) | [Recipe: Split-Payment Decision Fine-Tuning with AReno](guide/finetuning/ling-3.0-tiny/mac-mlx-payment-lora.ipynb) |
-| Ling-3.0-tiny | 8× NVIDIA H20 (96GB) | AReno | LoRA (SFT) | [Recipe: Full-Duplex Voice Dialogue (Turn-Taking)](guide/finetuning/ling-3.0-tiny/full-duplex-turn-taking-lora/full-duplex-turn-taking-lora.ipynb) |
-| Ling-3.0-tiny | Google Colab L4 (22GB) / T4 (15GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [Recipe: Agent Tool-Calling Safety (Cloud QLoRA Fine-Tuning)](guide/finetuning/ling-3.0-tiny/agent-tool-safety-qlora/agent-tool-safety-qlora.ipynb) |
-| Ling-3.0-tiny | Single GPU (≥ 16GB) Training / Mac MLX Inference | AReno | LoRA (SFT + JEV Decision Head) | [Recipe: Agent Safety Gate (Allow / Ask / Deny Decision Model)](guide/finetuning/ling-3.0-tiny/agent-safety-gate/agent-safety-gate.ipynb) |
-| Ling-3.0-tiny | Single NVIDIA A10 (24GB) | Transformers + PEFT | Native BF16 LoRA (SFT) | [Recipe: Open-Schema Tool Router (BFCL Official Eval)](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router.ipynb) |
-| Ling-3.0-tiny | Single NVIDIA RTX 4090 (24GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [Recipe: Traceable Dialogue Memory Update Engine](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory.ipynb) |
-| Ling-3.0-tiny | Single NVIDIA A100 (40GB/80GB) or 2× RTX 5090 | Transformers + PEFT | Native BF16 LoRA (SFT + Recall-RLVR GRPO) | [Recipe: Lossless Block-Pointer Agent Context Compression](guide/finetuning/ling-3.0-tiny/agent-context-compressor/agent-context-compressor.ipynb) |
-| Ling-3.0-tiny | Single NVIDIA RTX 4090 / A10 (24GB) | Transformers + PEFT | Native BF16 LoRA (SFT) | [Recipe: Scientific Claim Verification & Evidence Sentence Localization](guide/finetuning/ling-3.0-tiny/scientific-claim-verifier/scientific-claim-verifier.ipynb) |
-| Ling-3.0-tiny | Free Kaggle / Colab T4 (16GB) Train / ≥ 8GB GPU Infer | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [Recipe: Python Traceback Root-Cause Diagnosis & Single-Line Repair](guide/finetuning/ling-3.0-tiny/python-traceback-diagnosis/python-traceback-diagnosis.ipynb) |
-| Ling-3.0-tiny | Free Kaggle 2× T4 / Single Colab T4 (15GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [Recipe: Long-Term Dialogue Memory Gain Critic (MemoryCritic)](guide/finetuning/ling-3.0-tiny/memorycritic/memorycritic.ipynb) |
-| Ling-3.0-tiny | Single NVIDIA RTX 5070 Ti / T4 (16GB) | Transformers + PEFT + bitsandbytes | Last-Layer QLoRA (Single-Forward A/B Logit Decision) | [Recipe: High-Throughput Relation Decision Model (Materials Measurement Linking)](guide/finetuning/ling-3.0-tiny/mulms-measurement-linking/mulms-measurement-linking.ipynb) |
-
-#### More Community Reference Recipes (`guide/finetuning/ling-3.0-tiny/more-recipes/`)
-
-Additional community fine-tuning examples curated for hardware adaptation patterns, baseline evaluation diagnostics, and synthetic-vs-real dataset boundary analyses.
-
-| Model | Device | Framework | Method | Info |
-| :--- | :--- | :--- | :--- | :--- |
-| Ling-3.0-tiny | Google Colab L4 (22GB) / T4 (15GB) | Transformers + PEFT | Native BF16 LoRA + 14-Day Date Lookup Table | [Reference: Chinese Notice-to-Calendar JSON Extraction](guide/finetuning/ling-3.0-tiny/more-recipes/notice-to-calendar-lora/notice-to-calendar-lora.ipynb) |
-| Ling-3.0-tiny | Single RTX 4090 D (24GB) / Colab T4 | Transformers + PEFT + Packed NF4 Experts | Top-12-Layer QLoRA (vs. Deterministic Rule Baseline) | [Reference: Multi-Turn Optical Network Inspection Tool-Calling](guide/finetuning/ling-3.0-tiny/more-recipes/optical-inspection-tool-lora/optical-inspection-tool-lora.ipynb) |
-| Ling-3.0-tiny | Free Kaggle / Colab T4 (16GB, SM75) | Transformers + PEFT + `torch_kda` | 4-bit QLoRA (Prompt Hygiene & Class-Imbalance Audit) | [Reference: Structured CVE Advisory Triage](guide/finetuning/ling-3.0-tiny/more-recipes/cve-triage-qlora/cve-triage-qlora.ipynb) |
-| Ling-3.0-tiny | Free Kaggle / Colab T4 (16GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (In-Vocab vs. Unseen-Brand OOD Analysis) | [Reference: Chinese Product-Title Attribute Extraction](guide/finetuning/ling-3.0-tiny/more-recipes/product-title-attr-qlora/product-title-attr-qlora.ipynb) |
-| Ling-3.0-tiny | Free Kaggle T4 (16GB) / Colab L4 | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (Query-Planner Heuristic & Dataset Critique) | [Reference: E-Commerce Multi-Turn RAG Query Planner](guide/finetuning/ling-3.0-tiny/more-recipes/webshop-query-planner/webshop-query-planner.ipynb) |
+| Ling-3.0-tiny | Cloud / Local GPUs, Apple Silicon Mac, etc. | AReno / Transformers + PEFT | LoRA / QLoRA / GRPO | [Community-Contributed Fine-Tuning Recipes (Review Content Safety Notice Before Use)](guide/finetuning/ling-3.0-tiny/by-community/README.md) |
 
 <a id="recommended-skills"></a>
 ### Agent Skills for Specialized Capabilities
@@ -175,18 +154,4 @@ After editing files under `src/`, run `python3 scripts/compile_notebooks.py` to 
 
 - Special thanks to the NVIDIA team [@ly01325](https://github.com/ly01325) for optimizing and contributing the [SGLang Humming Deployment Guide](guide/local-deploy/ling-3.0-flash/dgx-spark-sglang-ling-3-flash-mxfp4-humming.ipynb), delivering Humming MoE operator acceleration, online FP8 LM Head, and MTP speculative decoding synergy on Grace Blackwell (GB10 / SM121) hardware.
 - Thanks to [@sofan110](https://github.com/sofan110) for contributing the [Split-Payment Decision Fine-Tuning Guide on Mac with AReno](guide/finetuning/ling-3.0-tiny/mac-mlx-payment-lora.ipynb).
-- Thanks to [@Dayuxiaoshui](https://github.com/Dayuxiaoshui) for contributing the [Full-Duplex Voice Dialogue Turn-Taking LoRA Fine-Tuning Guide](guide/finetuning/ling-3.0-tiny/full-duplex-turn-taking-lora/full-duplex-turn-taking-lora.ipynb).
-- Thanks to [@lostlight530](https://github.com/lostlight530) for contributing the [Agent Tool-Calling Safety Cloud QLoRA Fine-Tuning Guide](guide/finetuning/ling-3.0-tiny/agent-tool-safety-qlora/agent-tool-safety-qlora.ipynb).
-- Thanks to [@EricChan2028](https://github.com/EricChan2028) for contributing the [Agent Safety Gate AReno JEV Decision Model Fine-Tuning Guide](guide/finetuning/ling-3.0-tiny/agent-safety-gate/agent-safety-gate.ipynb).
-- Thanks to [@loulanrevo](https://github.com/loulanrevo) for contributing the [Open-Schema Tool Router Single-GPU Native BF16 LoRA Fine-Tuning Guide](guide/finetuning/ling-3.0-tiny/open-schema-tool-router/open-schema-tool-router.ipynb).
-- Thanks to [@QuantumHW](https://github.com/QuantumHW) for contributing the [Traceable Dialogue Memory Update Engine Single-GPU QLoRA Fine-Tuning Guide](guide/finetuning/ling-3.0-tiny/traceable-dialogue-memory/traceable-dialogue-memory.ipynb).
-- Thanks to [@Asterldz](https://github.com/Asterldz) for contributing the [Lossless Block-Pointer Agent Context Compression Two-Stage BF16 LoRA + GRPO Guide](guide/finetuning/ling-3.0-tiny/agent-context-compressor/agent-context-compressor.ipynb).
-- Thanks to [@yaodong-shen](https://github.com/yaodong-shen) for contributing the [Scientific Claim Verification and Evidence Sentence Localization BF16 LoRA Guide](guide/finetuning/ling-3.0-tiny/scientific-claim-verifier/scientific-claim-verifier.ipynb).
-- Thanks to [@Zeyu66666](https://github.com/Zeyu66666) for contributing the [Python Traceback Root-Cause Diagnosis and Single-Line Repair 4-bit QLoRA Guide](guide/finetuning/ling-3.0-tiny/python-traceback-diagnosis/python-traceback-diagnosis.ipynb).
-- Thanks to [@huoyiit](https://github.com/huoyiit) for contributing the [MemoryCritic Long-Term Dialogue Memory Gain Critic 4-bit QLoRA Guide](guide/finetuning/ling-3.0-tiny/memorycritic/memorycritic.ipynb).
-- Thanks to [@0iostream](https://github.com/0iostream) for contributing the [High-Throughput Materials Measurement Relation Decision Model Last-Layer QLoRA Guide](guide/finetuning/ling-3.0-tiny/mulms-measurement-linking/mulms-measurement-linking.ipynb).
-- Thanks to [@123456789532](https://github.com/123456789532) for contributing the [Chinese Notice-to-Calendar JSON Extraction Reference Tutorial](guide/finetuning/ling-3.0-tiny/more-recipes/notice-to-calendar-lora/notice-to-calendar-lora.ipynb).
-- Thanks to [@ljh136123](https://github.com/ljh136123) for contributing the [Multi-Turn Optical Network Inspection Tool-Calling Reference Tutorial](guide/finetuning/ling-3.0-tiny/more-recipes/optical-inspection-tool-lora/optical-inspection-tool-lora.ipynb).
-- Thanks to [@DdaiIsyy](https://github.com/DdaiIsyy) for contributing the [Structured CVE Advisory Triage Free-T4 QLoRA Reference Tutorial](guide/finetuning/ling-3.0-tiny/more-recipes/cve-triage-qlora/cve-triage-qlora.ipynb).
-- Thanks to [@startover666](https://github.com/startover666) for contributing the [Chinese Product-Title Attribute Extraction QLoRA Reference Tutorial](guide/finetuning/ling-3.0-tiny/more-recipes/product-title-attr-qlora/product-title-attr-qlora.ipynb).
-- Thanks to [@AaronYue77](https://github.com/AaronYue77) for contributing the [E-Commerce Multi-Turn RAG Query Planner QLoRA Reference Tutorial](guide/finetuning/ling-3.0-tiny/more-recipes/webshop-query-planner/webshop-query-planner.ipynb).
+- Thanks to all community developers who contributed fine-tuning recipes; see the full index and contributor list in [Community-Contributed Fine-Tuning Recipes (`by-community`)](guide/finetuning/ling-3.0-tiny/by-community/README.md).
