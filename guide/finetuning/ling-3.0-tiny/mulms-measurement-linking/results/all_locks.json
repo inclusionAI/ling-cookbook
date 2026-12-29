@@ -1,0 +1,14 @@
+{
+  "input_mode": "context",
+  "criteria": "Maximum overlap-filtered validation micro F1 for full training; plain wins ties",
+  "dev_locks": 16,
+  "synthetic_sha": "3c4dbc3476e7de6c5c24c2dc9ff43f141b2a0ada6fa900458a9405ba62fa44a7",
+  "prompt_sha": "af7eebcf8f0c22887eb9fade1dafa41f208e86b19526baed37db16b3f58a15bb",
+  "training_locks": {
+    "validation_modes.json": "6ff36f4b9fae149f5b88a5971fcdf01f5afff38bfb742ed79f00873811dbdb7d",
+    "frozen.json": "4498763121fbf16150d888bb1f73a1ab053862c661e0c1d8c2cc88ac4d2e539a",
+    "domain_frozen.json": "2cb591992fd309174810792295720f254219dc7b322abc07bb5b03ffa0b0878f",
+    "replica_frozen.json": "3118b367e82d12cae1d1bde78a9828b724c6e5f22ab7208e3bffd7b656787712",
+    "thresholds.json": "59ec058b1b837aadd979d3b10cb9d71967576cf217b6e1ebafec186bdaafb29e"
+  }
+}

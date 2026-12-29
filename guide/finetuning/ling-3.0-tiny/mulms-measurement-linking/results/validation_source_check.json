@@ -1,0 +1,45 @@
+{
+  "eligible": 291,
+  "methods": {
+    "base": {
+      "fn": 319,
+      "fp": 355,
+      "tp": 556
+    },
+    "calibrated": {
+      "fn": 134,
+      "fp": 625,
+      "tp": 741
+    },
+    "dense_control": {
+      "fn": 300,
+      "fp": 184,
+      "tp": 575
+    },
+    "logit": {
+      "fn": 225,
+      "fp": 194,
+      "tp": 650
+    },
+    "no_competitors": {
+      "fn": 160,
+      "fp": 267,
+      "tp": 715
+    },
+    "random_drop": {
+      "fn": 200,
+      "fp": 205,
+      "tp": 675
+    },
+    "tuned": {
+      "fn": 162,
+      "fp": 167,
+      "tp": 713
+    }
+  },
+  "source_gold_by_label": {
+    "conditionProperty": 247,
+    "measuresProperty": 316,
+    "propertyValue": 312
+  }
+}

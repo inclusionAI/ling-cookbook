@@ -1,0 +1,108 @@
+{
+  "137": {
+    "tuned": {
+      "adapter_sha": "0e5149f423d43cbafea4cef91a9ae4a288981b44207e442f7b1164d2486cc9a6",
+      "adapter_config_sha": "835d8bf191bea37a77240c95c18ae03814aed553c7dfb2e394ab7b7fef6edaaa",
+      "config_sha": "a1f801cd3465ea626e82c3ebd1768101a0d533a22c1f0d5566fe5b6ec229c704",
+      "selection": {
+        "epoch": 4,
+        "step": 1316,
+        "n": 290,
+        "tp": 692,
+        "fp": 174,
+        "fn": 182,
+        "precision": 0.7990762,
+        "recall": 0.791762,
+        "f1": 0.7954023,
+        "pv_f1": 0.7824675
+      }
+    },
+    "random_drop": {
+      "adapter_sha": "b5f7d8bee38e83c170e940bddee4306f32f55c0c0b1dc750223f1b870b6bda29",
+      "adapter_config_sha": "835d8bf191bea37a77240c95c18ae03814aed553c7dfb2e394ab7b7fef6edaaa",
+      "config_sha": "273436f8c68c06549306fa991b66a2b9966a7593a15ca8c6bd8113702ebcd43d",
+      "selection": {
+        "epoch": 5,
+        "step": 1265,
+        "n": 290,
+        "tp": 717,
+        "fp": 231,
+        "fn": 157,
+        "precision": 0.7563291,
+        "recall": 0.8203661,
+        "f1": 0.7870472,
+        "pv_f1": 0.759887
+      }
+    },
+    "no_competitors": {
+      "adapter_sha": "50267f59ffb663159db14a7990ac4f87d0e816060da0047209aba0454b302cfe",
+      "adapter_config_sha": "835d8bf191bea37a77240c95c18ae03814aed553c7dfb2e394ab7b7fef6edaaa",
+      "config_sha": "7ec0af64df79a381872135691879f704c0536edc7565ba89a860da972fedb322",
+      "selection": {
+        "epoch": 5,
+        "step": 1265,
+        "n": 290,
+        "tp": 745,
+        "fp": 337,
+        "fn": 129,
+        "precision": 0.6885397,
+        "recall": 0.8524027,
+        "f1": 0.7617587,
+        "pv_f1": 0.695962
+      }
+    }
+  },
+  "2026": {
+    "tuned": {
+      "adapter_sha": "f122f76dc825bac7ff6d0abc4b75c8c9dd09f82f21f9fd9a772391e3402b95d3",
+      "adapter_config_sha": "835d8bf191bea37a77240c95c18ae03814aed553c7dfb2e394ab7b7fef6edaaa",
+      "config_sha": "65379a555dc7e2ab9396e7dd019b523445514655be4c3f3a57182d74265b7522",
+      "selection": {
+        "epoch": 3,
+        "step": 987,
+        "n": 290,
+        "tp": 728,
+        "fp": 206,
+        "fn": 146,
+        "precision": 0.7794433,
+        "recall": 0.8329519,
+        "f1": 0.8053097,
+        "pv_f1": 0.7936508
+      }
+    },
+    "random_drop": {
+      "adapter_sha": "f22fe0483a4ccb7f7c5850fed6d5cb5177a33d0ee1f1e10ea93f4c6451ed3e26",
+      "adapter_config_sha": "835d8bf191bea37a77240c95c18ae03814aed553c7dfb2e394ab7b7fef6edaaa",
+      "config_sha": "55e382a28a7cdbd31e5b18c83468b32b176fee1b9b4364a829651305f2730d83",
+      "selection": {
+        "epoch": 4,
+        "step": 1012,
+        "n": 290,
+        "tp": 696,
+        "fp": 188,
+        "fn": 178,
+        "precision": 0.7873303,
+        "recall": 0.7963387,
+        "f1": 0.7918089,
+        "pv_f1": 0.7694611
+      }
+    },
+    "no_competitors": {
+      "adapter_sha": "e0362bae4fdf11cfe6bbe2342d7d1ac878977836dfed059b35a207f8ee5448ad",
+      "adapter_config_sha": "835d8bf191bea37a77240c95c18ae03814aed553c7dfb2e394ab7b7fef6edaaa",
+      "config_sha": "4ea4ccd6050c5b9585fdc6f646223186c2eb3f327c18a02361b69d99d8ac6583",
+      "selection": {
+        "epoch": 4,
+        "step": 1012,
+        "n": 290,
+        "tp": 755,
+        "fp": 289,
+        "fn": 119,
+        "precision": 0.7231801,
+        "recall": 0.8638444,
+        "f1": 0.7872784,
+        "pv_f1": 0.7513228
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "propertyValue": {
+    "n": 1335,
+    "tp": 995,
+    "fp": 707,
+    "fn": 256,
+    "precision": 0.5846063,
+    "recall": 0.7953637,
+    "f1": 0.673891
+  },
+  "multi:pv": {
+    "n": 317,
+    "tp": 563,
+    "fp": 450,
+    "fn": 239,
+    "precision": 0.5557749,
+    "recall": 0.701995,
+    "f1": 0.6203857
+  },
+  "not_nearest": {
+    "n": 160,
+    "tp": 212,
+    "fp": 313,
+    "fn": 256,
+    "precision": 0.4038095,
+    "recall": 0.4529915,
+    "f1": 0.4269889
+  },
+  "ambiguous_owner_exact": 0.7208288,
+  "competing_owner_fp": 0.103434
+}

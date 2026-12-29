@@ -1,0 +1,4 @@
+{"doc":"demo-a","begin":100,"marked":"At a [PROPERTY]temperature[/PROPERTY] of [VALUE]300 K[/VALUE], we [MEASUREMENT]measured[/MEASUREMENT] a [PROPERTY]resistance[/PROPERTY] of [VALUE]20 Ω[/VALUE]."}
+{"doc":"demo-b","begin":0,"marked":"The [PROPERTY]length[/PROPERTY] and [PROPERTY]width[/PROPERTY] were [VALUE]18 mm[/VALUE] and [VALUE]4 mm[/VALUE], respectively."}
+{"doc":"demo-c","begin":30,"marked":"The first film had a [PROPERTY]thickness[/PROPERTY] of [VALUE]8 nm[/VALUE], while the second film had a [PROPERTY]thickness[/PROPERTY] of [VALUE]9 nm[/VALUE]."}
+{"doc":"demo-d","begin":0,"marked":"The [PROPERTY]density[/PROPERTY] was not reported, and the annotation [VALUE]12[/VALUE] denotes a sample identifier."}

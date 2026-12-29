@@ -1,0 +1,160 @@
+{
+  "train": {
+    "input_sha": "e51c6032b984334238c69a32f4c6825948391b5277f89774bc19bfb5bb3565be",
+    "gt_sha": "d47261b29617fa748e190c70190f6a08676e6bc381a09fc2675419e7bb692ee5",
+    "invariance": {
+      "seed": 42,
+      "sentences_shuffled": 1335,
+      "queries": 10504,
+      "local_pair_ids_changed": 10334,
+      "identical_model_prompts": 10504,
+      "sha256": "f1732afa381f6f5d1b37638430e3391bd312db22af77064c23704ef1532f800b"
+    },
+    "ownership": {
+      "value_owner_count": {
+        "0": 457,
+        "1": 1239,
+        "2": 6
+      },
+      "competitor_pv": 2417,
+      "pv_with_unassigned_value": 1014,
+      "sentences_with_competitors": 413,
+      "top_two_competitor_counts": [
+        308,
+        136
+      ],
+      "sentences_affected_by_string_merge": 15
+    },
+    "negative_pv": {
+      "competing_property": 2417,
+      "other_unlinked": 924,
+      "overlapping_value_same_property": 90
+    },
+    "prior_equal_samples": 0,
+    "prior_equal_number_masked_samples": 0,
+    "unseen_domains": [
+      "electrolysis",
+      "graphene",
+      "pemfc",
+      "poly",
+      "semi",
+      "sofc",
+      "steel"
+    ],
+    "domain_sentence_counts": {
+      "electrolysis": 106,
+      "graphene": 78,
+      "steel": 253,
+      "semi": 250,
+      "poly": 325,
+      "pemfc": 229,
+      "sofc": 94
+    },
+    "arms": {
+      "tuned": {
+        "n": 10504,
+        "competitor_retained": 2417,
+        "positive_retained": 3966,
+        "competitor_weight_fraction": 0.1172553226351738
+      },
+      "random_drop": {
+        "n": 8087,
+        "competitor_retained": 727,
+        "positive_retained": 3966,
+        "competitor_weight_fraction": 0.04060851037502289
+      },
+      "no_competitors": {
+        "n": 8087,
+        "competitor_retained": 0,
+        "positive_retained": 3966,
+        "competitor_weight_fraction": 0.0
+      }
+    }
+  },
+  "validation": {
+    "input_sha": "13f14260c98caed3b6d4bc315e1294ea382f412d1589628a83d296fd1856052f",
+    "gt_sha": "3cf02813b6b82ba7f6b40bbb1ece3427d9577a21e4f1c650b731d57f5fe4f173",
+    "invariance": {
+      "seed": 42,
+      "sentences_shuffled": 291,
+      "queries": 2370,
+      "local_pair_ids_changed": 2323,
+      "identical_model_prompts": 2370,
+      "sha256": "5297ce8f7f10a1b7d5f9394a77d5b40ccaeb74ae03dff03ddc9f50adb324fd37"
+    },
+    "ownership": {
+      "value_owner_count": {
+        "0": 147,
+        "1": 312
+      },
+      "competitor_pv": 468,
+      "pv_with_unassigned_value": 410,
+      "sentences_with_competitors": 99,
+      "top_two_competitor_counts": [
+        30,
+        16
+      ],
+      "sentences_affected_by_string_merge": 3
+    },
+    "negative_pv": {
+      "competing_property": 468,
+      "other_unlinked": 398,
+      "overlapping_value_same_property": 12
+    },
+    "prior_equal_samples": 1,
+    "prior_equal_number_masked_samples": 1,
+    "unseen_domains": [],
+    "domain_sentence_counts": {
+      "electrolysis": 32,
+      "steel": 84,
+      "pemfc": 48,
+      "poly": 40,
+      "semi": 30,
+      "sofc": 57
+    }
+  },
+  "test": {
+    "input_sha": "b64ada046a3979f2eafbbd9c0b6d18d7bd08f6af47638b239dcd2d55a68e3541",
+    "gt_sha": "8c251a95c1925f2737edb2dfb4bbb7e6e04c5a820626c800fc20807a29ae676e",
+    "invariance": {
+      "seed": 42,
+      "sentences_shuffled": 241,
+      "queries": 1795,
+      "local_pair_ids_changed": 1745,
+      "identical_model_prompts": 1795,
+      "sha256": "9708575fd34e1469eadd6bb54ea58757c1e11fd2c4f44bb74b054999b1f1fd11"
+    },
+    "ownership": {
+      "value_owner_count": {
+        "0": 125,
+        "1": 214,
+        "2": 2
+      },
+      "competitor_pv": 313,
+      "pv_with_unassigned_value": 272,
+      "sentences_with_competitors": 69,
+      "top_two_competitor_counts": [
+        20,
+        20
+      ],
+      "sentences_affected_by_string_merge": 5
+    },
+    "negative_pv": {
+      "competing_property": 313,
+      "other_unlinked": 252,
+      "overlapping_value_same_property": 20
+    },
+    "prior_equal_samples": 0,
+    "prior_equal_number_masked_samples": 0,
+    "unseen_domains": [],
+    "domain_sentence_counts": {
+      "electrolysis": 33,
+      "graphene": 34,
+      "pemfc": 64,
+      "poly": 10,
+      "semi": 20,
+      "sofc": 30,
+      "steel": 50
+    }
+  }
+}

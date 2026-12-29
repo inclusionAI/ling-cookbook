@@ -1,0 +1,569 @@
+{
+  "adapter_sha": "9b4db6151438147c169662374f1e64393e6d6ee7485a727636b0882cc258ad66",
+  "base": {
+    "logits": [
+      20.76421356201172,
+      20.861526489257812
+    ],
+    "probabilities": [
+      0.47569093108177185,
+      0.5243090391159058
+    ],
+    "prediction": "B",
+    "expected": "A",
+    "loss": 0.7429869174957275,
+    "derivative_logits": [
+      -0.5243090689182281,
+      0.5243090391159058
+    ]
+  },
+  "isolated": [
+    {
+      "step": 1,
+      "lr": 0.00045,
+      "grad_norm": 0.7248564958572388,
+      "before": {
+        "logits": [
+          20.767921447753906,
+          20.865148544311523
+        ],
+        "probabilities": [
+          0.4757123589515686,
+          0.5242876410484314
+        ],
+        "prediction": "B",
+        "expected": "A",
+        "loss": 0.7429419159889221,
+        "derivative_logits": [
+          -0.5242876410484314,
+          0.5242876410484314
+        ]
+      },
+      "param": {
+        "name": "base_model.model.model.layers.23.attention.kv_b_proj.lora_B.default.weight",
+        "index": [
+          387,
+          6
+        ],
+        "before": 0.0,
+        "single_contribution": 0.06823642551898956,
+        "gradient_after_clipping": 0.06823642551898956,
+        "after": -0.0004499998758547008
+      },
+      "after": {
+        "logits": [
+          20.793779373168945,
+          20.82927131652832
+        ],
+        "probabilities": [
+          0.4911279082298279,
+          0.5088720321655273
+        ],
+        "prediction": "B",
+        "expected": "A",
+        "loss": 0.7110506892204285,
+        "derivative_logits": [
+          -0.5088720917701721,
+          0.5088720321655273
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "lr": 0.00045,
+      "grad_norm": 0.7863215208053589,
+      "before": {
+        "logits": [
+          20.794618606567383,
+          20.82853126525879
+        ],
+        "probabilities": [
+          0.4915226101875305,
+          0.5084773302078247
+        ],
+        "prediction": "B",
+        "expected": "A",
+        "loss": 0.7102473378181458,
+        "derivative_logits": [
+          -0.5084773898124695,
+          0.5084773302078247
+        ]
+      },
+      "param": {
+        "name": "base_model.model.model.layers.23.attention.kv_b_proj.lora_B.default.weight",
+        "index": [
+          387,
+          6
+        ],
+        "before": -0.0004499998758547008,
+        "single_contribution": 0.06689705699682236,
+        "gradient_after_clipping": 0.06689705699682236,
+        "after": -0.000899743172340095
+      },
+      "after": {
+        "logits": [
+          20.894363403320312,
+          20.762788772583008
+        ],
+        "probabilities": [
+          0.5328462719917297,
+          0.46715372800827026
+        ],
+        "prediction": "A",
+        "expected": "A",
+        "loss": 0.6295223236083984,
+        "derivative_logits": [
+          -0.46715372800827026,
+          0.46715372800827026
+        ]
+      }
+    }
+  ],
+  "replay": {
+    "initial": {
+      "logits": [
+        20.78782081604004,
+        20.884506225585938
+      ],
+      "probabilities": [
+        0.475847452878952,
+        0.5241525173187256
+      ],
+      "prediction": "B",
+      "expected": "A",
+      "loss": 0.7426579594612122,
+      "derivative_logits": [
+        -0.524152547121048,
+        0.5241525173187256
+      ]
+    },
+    "records": [
+      {
+        "epoch": 1,
+        "batch": 265,
+        "row_in_batch": 24,
+        "step": 265,
+        "batch_size": 32,
+        "lr": 0.0004399765164362656,
+        "weight": 0.9936888217926025,
+        "observed_in_training": {
+          "logits": [
+            21.325754165649414,
+            20.674785614013672
+          ],
+          "probabilities": [
+            0.6572287082672119,
+            0.3427713215351105
+          ],
+          "prediction": "A",
+          "expected": "A",
+          "loss": 0.4197232127189636,
+          "derivative_logits": [
+            -0.3427712917327881,
+            0.3427713215351105
+          ],
+          "weighted_loss_contribution": 0.013033571653068066
+        },
+        "eval_before": {
+          "logits": [
+            21.299461364746094,
+            20.683095932006836
+          ],
+          "probabilities": [
+            0.6493914723396301,
+            0.3506084978580475
+          ],
+          "prediction": "A",
+          "expected": "A",
+          "loss": 0.4317195415496826,
+          "derivative_logits": [
+            -0.3506085276603699,
+            0.3506084978580475
+          ]
+        },
+        "eval_after": {
+          "logits": [
+            21.288986206054688,
+            20.753463745117188
+          ],
+          "probabilities": [
+            0.630770206451416,
+            0.369229793548584
+          ],
+          "prediction": "A",
+          "expected": "A",
+          "loss": 0.46081364154815674,
+          "derivative_logits": [
+            -0.369229793548584,
+            0.369229793548584
+          ]
+        },
+        "parameter": {
+          "name": "base_model.model.model.layers.23.attention.kv_a_proj_with_mqa.lora_B.default.weight",
+          "index": [
+            148,
+            1
+          ],
+          "before": 0.001726059359498322,
+          "single_contribution": 0.005453827790915966,
+          "batch_gradient_before_clipping": -0.05069104954600334,
+          "batch_gradient_after_clipping": -0.05069104954600334,
+          "after": 0.00212434446439147,
+          "moment1_after": -0.017512351274490356,
+          "moment2_after": 8.715749572729692e-05
+        },
+        "batch_loss": 0.6979876756668091,
+        "grad_norm": 0.40770918130874634,
+        "logged": [
+          0.6979876756668091,
+          0.40770918130874634,
+          0.0004399765164362656
+        ],
+        "epoch_end": {
+          "logits": [
+            21.434467315673828,
+            20.471403121948242
+          ],
+          "probabilities": [
+            0.7237348556518555,
+            0.27626511454582214
+          ],
+          "prediction": "A",
+          "expected": "A",
+          "loss": 0.3233301639556885,
+          "derivative_logits": [
+            -0.27626514434814453,
+            0.27626511454582214
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "batch": 185,
+        "row_in_batch": 8,
+        "step": 514,
+        "batch_size": 32,
+        "lr": 0.00038997160296181397,
+        "weight": 0.9936888217926025,
+        "observed_in_training": {
+          "logits": [
+            21.08735466003418,
+            20.91592788696289
+          ],
+          "probabilities": [
+            0.5427520275115967,
+            0.45724794268608093
+          ],
+          "prediction": "A",
+          "expected": "A",
+          "loss": 0.6111027598381042,
+          "derivative_logits": [
+            -0.4572479724884033,
+            0.45724794268608093
+          ],
+          "weighted_loss_contribution": 0.01897643506526947
+        },
+        "eval_before": {
+          "logits": [
+            21.102872848510742,
+            20.776901245117188
+          ],
+          "probabilities": [
+            0.5807788968086243,
+            0.4192211329936981
+          ],
+          "prediction": "A",
+          "expected": "A",
+          "loss": 0.5433851480484009,
+          "derivative_logits": [
+            -0.41922110319137573,
+            0.4192211329936981
+          ]
+        },
+        "eval_after": {
+          "logits": [
+            21.180789947509766,
+            20.910926818847656
+          ],
+          "probabilities": [
+            0.5670592784881592,
+            0.43294069170951843
+          ],
+          "prediction": "A",
+          "expected": "A",
+          "loss": 0.5672914385795593,
+          "derivative_logits": [
+            -0.4329407215118408,
+            0.43294069170951843
+          ]
+        },
+        "parameter": {
+          "name": "base_model.model.model.layers.23.attention.g_proj.lora_B.default.weight",
+          "index": [
+            14,
+            2
+          ],
+          "before": -0.028567524626851082,
+          "single_contribution": -0.012844855897128582,
+          "batch_gradient_before_clipping": -0.1369367092847824,
+          "batch_gradient_after_clipping": -0.0869176834821701,
+          "after": -0.028425391763448715,
+          "moment1_after": -0.004408609587699175,
+          "moment2_after": 5.891674663871527e-05
+        },
+        "batch_loss": 0.5649188756942749,
+        "grad_norm": 1.5754749774932861,
+        "logged": [
+          0.5649188756942749,
+          1.5754749774932861,
+          0.00038997160296181397
+        ],
+        "epoch_end": {
+          "logits": [
+            21.274826049804688,
+            19.799198150634766
+          ],
+          "probabilities": [
+            0.8139113187789917,
+            0.1860887110233307
+          ],
+          "prediction": "A",
+          "expected": "A",
+          "loss": 0.20590385794639587,
+          "derivative_logits": [
+            -0.1860886812210083,
+            0.1860887110233307
+          ]
+        }
+      },
+      {
+        "epoch": 3,
+        "batch": 63,
+        "row_in_batch": 23,
+        "step": 721,
+        "batch_size": 32,
+        "lr": 0.00032471782019866666,
+        "weight": 0.9936888217926025,
+        "observed_in_training": {
+          "logits": [
+            20.972286224365234,
+            19.96183204650879
+          ],
+          "probabilities": [
+            0.7331089973449707,
+            0.2668909728527069
+          ],
+          "prediction": "A",
+          "expected": "A",
+          "loss": 0.3104608952999115,
+          "derivative_logits": [
+            -0.2668910026550293,
+            0.2668909728527069
+          ],
+          "weighted_loss_contribution": 0.00964067131280899
+        },
+        "eval_before": {
+          "logits": [
+            20.91455078125,
+            19.913442611694336
+          ],
+          "probabilities": [
+            0.7312764525413513,
+            0.26872360706329346
+          ],
+          "prediction": "A",
+          "expected": "A",
+          "loss": 0.31296369433403015,
+          "derivative_logits": [
+            -0.2687235474586487,
+            0.26872360706329346
+          ]
+        },
+        "eval_after": {
+          "logits": [
+            20.92471694946289,
+            19.93151092529297
+          ],
+          "probabilities": [
+            0.7297207117080688,
+            0.27027928829193115
+          ],
+          "prediction": "A",
+          "expected": "A",
+          "loss": 0.31509339809417725,
+          "derivative_logits": [
+            -0.27027928829193115,
+            0.27027928829193115
+          ]
+        },
+        "parameter": {
+          "name": "base_model.model.model.layers.23.attention.g_proj.lora_B.default.weight",
+          "index": [
+            14,
+            2
+          ],
+          "before": -0.046325549483299255,
+          "single_contribution": -0.02810572274029255,
+          "batch_gradient_before_clipping": 0.5845651030540466,
+          "batch_gradient_after_clipping": 0.09927094727754593,
+          "after": -0.04634317010641098,
+          "moment1_after": 0.003780059516429901,
+          "moment2_after": 0.0024520617444068193
+        },
+        "batch_loss": 0.6354268789291382,
+        "grad_norm": 5.888580799102783,
+        "logged": [
+          0.6354268789291382,
+          5.888580799102783,
+          0.00032471782019866666
+        ],
+        "epoch_end": {
+          "logits": [
+            21.591815948486328,
+            19.907062530517578
+          ],
+          "probabilities": [
+            0.8435329794883728,
+            0.15646706521511078
+          ],
+          "prediction": "A",
+          "expected": "A",
+          "loss": 0.17015628516674042,
+          "derivative_logits": [
+            -0.1564670205116272,
+            0.15646706521511078
+          ]
+        }
+      },
+      {
+        "epoch": 4,
+        "batch": 203,
+        "row_in_batch": 6,
+        "step": 1190,
+        "batch_size": 32,
+        "lr": 0.00016190388526219314,
+        "weight": 0.9936888217926025,
+        "observed_in_training": {
+          "logits": [
+            21.872411727905273,
+            19.667993545532227
+          ],
+          "probabilities": [
+            0.9006455540657043,
+            0.09935443103313446
+          ],
+          "prediction": "A",
+          "expected": "A",
+          "loss": 0.10464349389076233,
+          "derivative_logits": [
+            -0.09935444593429565,
+            0.09935443103313446
+          ],
+          "weighted_loss_contribution": 0.0032494713086634874
+        },
+        "eval_before": {
+          "logits": [
+            21.71994972229004,
+            19.953351974487305
+          ],
+          "probabilities": [
+            0.8540340662002563,
+            0.14596593379974365
+          ],
+          "prediction": "A",
+          "expected": "A",
+          "loss": 0.15778419375419617,
+          "derivative_logits": [
+            -0.14596593379974365,
+            0.14596593379974365
+          ]
+        },
+        "eval_after": {
+          "logits": [
+            21.63631248474121,
+            20.033580780029297
+          ],
+          "probabilities": [
+            0.8323999047279358,
+            0.16760016977787018
+          ],
+          "prediction": "A",
+          "expected": "A",
+          "loss": 0.18344229459762573,
+          "derivative_logits": [
+            -0.1676000952720642,
+            0.16760016977787018
+          ]
+        },
+        "parameter": {
+          "name": "base_model.model.model.layers.23.attention.g_proj.lora_B.default.weight",
+          "index": [
+            3,
+            2
+          ],
+          "before": -0.007467728108167648,
+          "single_contribution": 0.006825565360486507,
+          "batch_gradient_before_clipping": -0.03042479231953621,
+          "batch_gradient_after_clipping": -0.014464357867836952,
+          "after": -0.00746588921174407,
+          "moment1_after": -0.0003636959590949118,
+          "moment2_after": 0.0007231113268062472
+        },
+        "batch_loss": 0.207550048828125,
+        "grad_norm": 2.103430986404419,
+        "logged": [
+          0.207550048828125,
+          2.103430986404419,
+          0.00016190388526219314
+        ],
+        "epoch_end": {
+          "logits": [
+            21.95123291015625,
+            19.769676208496094
+          ],
+          "probabilities": [
+            0.8985810279846191,
+            0.10141897201538086
+          ],
+          "prediction": "A",
+          "expected": "A",
+          "loss": 0.10693839192390442,
+          "derivative_logits": [
+            -0.10141897201538086,
+            0.10141897201538086
+          ]
+        }
+      }
+    ],
+    "checkpoint_epoch": 4,
+    "checkpoint_max_delta": 0.0,
+    "logged_steps_checked": 1316,
+    "max_abs_error_loss_norm_lr": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "full_replay_matches": true
+  },
+  "released_adapter": {
+    "logits": [
+      21.95123291015625,
+      19.769676208496094
+    ],
+    "probabilities": [
+      0.8985810279846191,
+      0.10141897201538086
+    ],
+    "prediction": "A",
+    "expected": "A",
+    "loss": 0.10693839192390442,
+    "derivative_logits": [
+      -0.10141897201538086,
+      0.10141897201538086
+    ]
+  },
+  "vram": {
+    "peak_allocated_GiB": 5.5655,
+    "peak_reserved_GiB": 6.1445
+  }
+}
