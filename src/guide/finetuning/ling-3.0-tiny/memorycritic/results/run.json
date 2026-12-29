@@ -1,0 +1,91 @@
+{
+  "schema": "memorycritic-results/1",
+  "manifest_sha256": "1ffbc15ddea6f97054ce03589a666706378b2c66b9d4fda7ec191c604d71f411",
+  "cache_key": "e61f80845febced682a9104ac477c5d7c74649337ae11cdf4aeb1f8b304b4c86",
+  "versions": {
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.49.2",
+    "fla-core": "0.4.2",
+    "flash-linear-attention": "0.4.2",
+    "huggingface-hub": "0.36.2",
+    "peft": "0.18.1",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "triton": "3.6.0"
+  },
+  "gpu": [
+    "0, Tesla T4, 14912",
+    "1, Tesla T4, 14912"
+  ],
+  "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "scoring": "ADD if score >= validation threshold. Maximize macro F1, accuracy, threshold.",
+  "ablation": "Replace selected_memories with [], reuse exact prompt, keep original reference.",
+  "inference": "2 independent GPUs, greedy generation, same parameters as manifest.run",
+  "manifest": {
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "run": {
+      "accumulation": 1,
+      "alpha": 16,
+      "best_epoch": 3,
+      "criterion": "macro_f1, flip, stable",
+      "do_sample": false,
+      "dropout": 0.05,
+      "enable_thinking": false,
+      "epochs": 3,
+      "gpu": "Tesla T4",
+      "kda_inference": "fused_recurrent",
+      "kda_train": "chunk_kda",
+      "lr": 0.0002,
+      "max_grad_norm": 1.0,
+      "max_length": 512,
+      "max_new_tokens": 24,
+      "micro_batch": 8,
+      "model": "inclusionAI/Ling-3.0-tiny",
+      "optimizer": "AdamW",
+      "quantization": "double NF4 / fp16",
+      "r": 8,
+      "revision": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
+      "schedule": "cosine",
+      "schema": 2,
+      "seed": 42,
+      "strategy": "DDP",
+      "targets": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "train_sha": "3c80b70f9004067ffc360faef229c7746038a6910716446688446b11438012f8",
+      "validation_sha": "6d56caaf5a0abf9da4fd4cc12e0e596dd20d76e1294cde068fe3e82e462b301a",
+      "versions": {
+        "accelerate": "1.15.0",
+        "bitsandbytes": "0.49.2",
+        "fla-core": "0.4.2",
+        "flash-linear-attention": "0.4.2",
+        "huggingface-hub": "0.36.2",
+        "peft": "0.18.1",
+        "torch": "2.11.0+cu130",
+        "transformers": "4.57.6",
+        "triton": "3.6.0"
+      },
+      "warmup": 10,
+      "weight_decay": 0.01,
+      "world_size": 2
+    },
+    "schema": "memorycritic-eval/1",
+    "sha256": {
+      "NOTICE.txt": "b1e7c5a0a5caec62ee497ac4703e9ab80da66c7079e0dcd08f2c000f631a5bbf",
+      "adapter/adapter_config.json": "e491447d09f231092edf353b9bb360867153f5849a8ba94039478f8951452c19",
+      "adapter/adapter_model.safetensors": "a0ec2e8010321d6fcec756299e16ae383e0740a1a8a4b8a1bca36ab52b8bc745",
+      "cosine.json": "2f4c525c7269f92c0c462f17a845d39c74d9cd8383777f37cbb23c6988433793",
+      "test-inputs.jsonl": "d1dd58aaa164c3c4e3be8a3246cb229846dde27c0aa4245a5ac8b1f33a62f639",
+      "test-scoring.json": "08754d956a8120a75e1140381c570631e8501f6c0c570469af62453c878fff39",
+      "validation-inputs.jsonl": "5e82144f1daaf27c8d1f4b26fad149c5331465b14176fdda24f8f8c3b67020ef",
+      "validation-labels.json": "3f678941a44bdd441e6a73a3602a43621eb7e66d52bf83d4ec5c2ed55a5bc85e"
+    },
+    "test_sha": "28d43c5844a64d725d8c8be80b7a9a80fdd144ddc537623cd2dd3f595575d64a",
+    "training_zip_sha": "3d0dbc616ffae3945ece34fc040a58bb519dfe87baaeb394641384aa2efd173b"
+  }
+}

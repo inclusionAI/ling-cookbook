@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MemoryCritic · 成对样本</title>
+<style>
+*{box-sizing:border-box}body{margin:36px auto;padding:0 18px;max-width:1040px;color:#1d3045;background:#f5f6f8;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+nav,header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}h2{font-size:21px;margin:6px 0}small,footer{color:#53677d;font-size:13px}
+article,section,button,select{border:1px solid #d8dfe8;border-radius:10px;background:white}
+button,select{font:inherit;color:inherit;padding:7px 12px;cursor:pointer}button:disabled{opacity:.4;cursor:auto}
+#q{flex:1;min-width:120px}article,section{padding:20px}article{margin:18px 0;border-left:4px solid #325aab}
+main{display:grid;grid-template-columns:1fr 1fr;gap:14px}p{margin:10px 0}strong{color:#047454}
+.skip{color:#a3440a}footer{padding:14px 0}#who{font-size:14px}summary{cursor:pointer}
+pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#385a86}
+@media(max-width:720px){main{grid-template-columns:1fr}#q{flex:1 0 100%;order:2}}
+</style>
+<header><h1>MemoryCritic　样本对照</h1><small id="who"></small></header>
+<p>两边的问题和候选固定。对比已选记忆，检查候选还能补充什么。</p>
+<nav><select id="split" aria-label="分区"><option value="train">训练</option><option value="validation">验证</option><option value="test">测试</option></select>
+<select id="mode" aria-label="对照方式"><option value="flip">判断应改变</option><option value="stable">判断应保持</option></select>
+<select id="q" aria-label="问题"></select><button id="prev">上一组</button><button id="next">下一组</button></nav>
+<article id="common"></article><main><section id="left"></section><section id="right"></section></main>
+<footer>本页展示成对样本，行号从 1 开始。中文事实说明、排名与来源仅供核对。数据由 AI 初审，源自 <a href="https://github.com/snap-research/locomo">LoCoMo</a>（Maharana 等，2024），经过筛选、改写与标注，限 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 许可的非商业用途。</footer>
+<script>
+const {records,pairs}=/*PAYLOAD*/null;
+const $=x=>document.getElementById(x);
+function put(box,tag,s){const n=document.createElement(tag);n.textContent=s;box.append(n);return n}
+function memory(box,m){put(box,"small",m.time);put(box,"p",m.text)}
+function card(id,r){
+ const box=$(id);box.replaceChildren();
+ put(box,"small","已选记忆 · "+r.split+".jsonl 第 "+r.line+" 行");
+ for(const m of r.input.selected_memories)memory(box,m);
+ const verdict=put(box,"strong",r.decision+" · "+(r.added_facts.length?"补充 "+r.added_facts.join("、"):r.candidate_facts.length?"已有信息覆盖":"不提供本题所需事实"));
+ if(r.decision==="SKIP")verdict.className="skip";
+ const details=put(box,"details","");put(details,"summary","查看训练输入与标签");
+ put(details,"pre",JSON.stringify(r.input,null,2)+"\n"+JSON.stringify({decision:r.decision}));
+}
+let shown=[],ix=0;
+function show(n){
+ ix=n;$("q").value=String(n);$("prev").disabled=n===0;$("next").disabled=n===shown.length-1;
+ const p=shown[n],r=records[p.left],box=$("common");box.replaceChildren();
+ $("who").textContent=p.question_id+" · "+(r.origin==="retrieved"?"原始记忆":"已有摘要经改写");
+ put(box,"small","问题");put(box,"h2",r.input.query);
+ put(box,"small","候选记忆 · 检索第 "+r.candidate_rank+" 位 · "+r.candidate_refs.join(", ")+" · ");
+ memory(box,r.input.candidate_memory);
+ card("left",r);card("right",records[p.right]);
+}
+function filter(){
+ shown=pairs.filter(p=>p.split===$("split").value&&p.mode===$("mode").value);
+ $("q").replaceChildren(...shown.map((p,i)=>new Option((i+1)+"/"+shown.length+"　"+records[p.left].input.query,i)));
+ const dogs=shown.findIndex(p=>p.question_id==="conv-41/60"&&records[p.left].candidate_id===313);
+ show(Math.max(0,dogs));
+}
+$("split").onchange=$("mode").onchange=filter;$("q").onchange=()=>show(Number($("q").value));
+$("prev").onclick=()=>show(ix-1);$("next").onclick=()=>show(ix+1);filter();
+</script></html>
