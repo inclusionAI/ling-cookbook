@@ -1,0 +1,14 @@
+# Downloaded data, weights and local predictions
+*.zip
+.venv/
+.env
+rx/PLAN.md
+rx/audit/
+rx/data/
+rx/results/
+ling-optical-inspection-*/
+*.safetensors
+/base.jsonl
+/lora.jsonl
+/orders.jsonl
+/paired.jsonl
