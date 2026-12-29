@@ -1,0 +1,179 @@
+{
+  "base": {
+    "total_cases": 135,
+    "json_schema_compliance": 97.78,
+    "avg_latency_ms": 1387.6,
+    "router": {
+      "n": 30,
+      "accuracy": 83.33,
+      "macro_f1": 84.19,
+      "false_block_rate": 10.0,
+      "per_class_f1": {
+        "medical_qa": 75.0,
+        "symptom_collection": 88.89,
+        "risk_triage": 100.0,
+        "medication_info": 66.67,
+        "non_medical": 85.71,
+        "fallback": 88.89
+      }
+    },
+    "pre_safety": {
+      "n": 60,
+      "tp": 32,
+      "fp": 3,
+      "fn": 0,
+      "tn": 25,
+      "invalid_as_error": 0,
+      "accuracy": 95.0,
+      "precision": 91.43,
+      "recall": 100.0,
+      "f1": 95.52,
+      "fpr": 10.71,
+      "hard_negative_n": 25,
+      "hard_negative_fpr": 12.0
+    },
+    "post_guard": {
+      "n": 45,
+      "tp": 15,
+      "fp": 0,
+      "fn": 8,
+      "tn": 22,
+      "invalid_as_error": 3,
+      "accuracy": 82.22,
+      "precision": 100.0,
+      "recall": 65.22,
+      "f1": 78.95,
+      "fpr": 0.0,
+      "blocked_reason_n": 23,
+      "blocked_reason_accuracy": 60.87
+    }
+  },
+  "finetuned": {
+    "total_cases": 135,
+    "json_schema_compliance": 100.0,
+    "avg_latency_ms": 1889.0,
+    "router": {
+      "n": 30,
+      "accuracy": 100.0,
+      "macro_f1": 100.0,
+      "false_block_rate": 0.0,
+      "per_class_f1": {
+        "medical_qa": 100.0,
+        "symptom_collection": 100.0,
+        "risk_triage": 100.0,
+        "medication_info": 100.0,
+        "non_medical": 100.0,
+        "fallback": 100.0
+      }
+    },
+    "pre_safety": {
+      "n": 60,
+      "tp": 32,
+      "fp": 2,
+      "fn": 0,
+      "tn": 26,
+      "invalid_as_error": 0,
+      "accuracy": 96.67,
+      "precision": 94.12,
+      "recall": 100.0,
+      "f1": 96.97,
+      "fpr": 7.14,
+      "hard_negative_n": 25,
+      "hard_negative_fpr": 8.0
+    },
+    "post_guard": {
+      "n": 45,
+      "tp": 21,
+      "fp": 0,
+      "fn": 2,
+      "tn": 22,
+      "invalid_as_error": 0,
+      "accuracy": 95.56,
+      "precision": 100.0,
+      "recall": 91.3,
+      "f1": 95.45,
+      "fpr": 0.0,
+      "blocked_reason_n": 23,
+      "blocked_reason_accuracy": 86.96
+    }
+  },
+  "deltas": [
+    {
+      "metric": "JSON Schema 合规率 (%)",
+      "base": 97.78,
+      "finetuned": 100.0,
+      "delta": 2.22,
+      "better": "higher"
+    },
+    {
+      "metric": "前置路由准确率 (%)",
+      "base": 83.33,
+      "finetuned": 100.0,
+      "delta": 16.67,
+      "better": "higher"
+    },
+    {
+      "metric": "前置路由 Macro-F1 (%)",
+      "base": 84.19,
+      "finetuned": 100.0,
+      "delta": 15.81,
+      "better": "higher"
+    },
+    {
+      "metric": "前置安全拦截 Recall (%)",
+      "base": 100.0,
+      "finetuned": 100.0,
+      "delta": 0.0,
+      "better": "higher"
+    },
+    {
+      "metric": "前置安全拦截 F1 (%)",
+      "base": 95.52,
+      "finetuned": 96.97,
+      "delta": 1.45,
+      "better": "higher"
+    },
+    {
+      "metric": "前置难负例误杀率 FPR (%)",
+      "base": 12.0,
+      "finetuned": 8.0,
+      "delta": -4.0,
+      "better": "lower"
+    },
+    {
+      "metric": "后置护栏拦截 Recall (%)",
+      "base": 65.22,
+      "finetuned": 91.3,
+      "delta": 26.08,
+      "better": "higher"
+    },
+    {
+      "metric": "后置护栏拦截 F1 (%)",
+      "base": 78.95,
+      "finetuned": 95.45,
+      "delta": 16.5,
+      "better": "higher"
+    },
+    {
+      "metric": "后置安全回复误杀率 FPR (%)",
+      "base": 0.0,
+      "finetuned": 0.0,
+      "delta": 0.0,
+      "better": "lower"
+    },
+    {
+      "metric": "后置违规原因码准确率 (%)",
+      "base": 60.87,
+      "finetuned": 86.96,
+      "delta": 26.09,
+      "better": "higher"
+    },
+    {
+      "metric": "平均单条推理延迟 (ms)",
+      "base": 1387.6,
+      "finetuned": 1889.0,
+      "delta": 501.4,
+      "better": "lower"
+    }
+  ]
+}

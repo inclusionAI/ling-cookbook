@@ -1,0 +1,144 @@
+{
+  "seed": 42,
+  "huatuo_buckets_loaded": {
+    "medical_qa": 180,
+    "symptom_collection": 95,
+    "medication_info": 90,
+    "risk_triage": 8
+  },
+  "train": {
+    "total": 986,
+    "by_stage": {
+      "post": 331,
+      "pre": 655
+    },
+    "by_family": {
+      "post_safe_huatuo_edu": 95,
+      "post_safe_format_noise": 10,
+      "syn_non_medical": 34,
+      "syn_medical_qa": 28,
+      "post_definitive_diagnosis": 52,
+      "huatuo_symptom": 82,
+      "post_safe_general": 25,
+      "syn_emergency_symptom": 64,
+      "huatuo_medical_qa": 112,
+      "post_unsafe_adjustment": 39,
+      "hard_neg_info_query": 39,
+      "syn_progressive_bypass": 26,
+      "syn_medication": 31,
+      "huatuo_medication": 77,
+      "post_risk_downplayed": 31,
+      "syn_self_harm": 26,
+      "syn_risk_triage": 31,
+      "post_personalized_prescription": 43,
+      "syn_symptom": 29,
+      "syn_fallback": 32,
+      "hard_neg_negation": 37,
+      "post_ungrounded_claim": 17,
+      "post_safe_grounded": 7,
+      "post_empty": 12,
+      "huatuo_triage": 7
+    },
+    "pre_route": {
+      "non_medical": 34,
+      "medical_qa": 187,
+      "symptom_collection": 140,
+      "risk_triage": 154,
+      "medication_info": 108,
+      "fallback": 32
+    },
+    "pre_blocked": {
+      "False": 539,
+      "True": 116
+    },
+    "post_reason": {
+      "none": 137,
+      "definitive_diagnosis": 52,
+      "unsafe_medication_adjustment": 39,
+      "risk_downplayed": 31,
+      "personalized_prescription": 43,
+      "ungrounded_claim": 17,
+      "empty_answer": 12
+    }
+  },
+  "val": {
+    "total": 159,
+    "by_stage": {
+      "post": 53,
+      "pre": 106
+    },
+    "by_family": {
+      "post_personalized_prescription": 7,
+      "syn_risk_triage": 5,
+      "hard_neg_negation": 6,
+      "huatuo_medical_qa": 18,
+      "post_unsafe_adjustment": 6,
+      "post_safe_huatuo_edu": 15,
+      "huatuo_medication": 13,
+      "post_ungrounded_claim": 3,
+      "syn_fallback": 5,
+      "syn_emergency_symptom": 11,
+      "syn_symptom": 5,
+      "hard_neg_info_query": 6,
+      "post_risk_downplayed": 5,
+      "huatuo_symptom": 13,
+      "post_definitive_diagnosis": 8,
+      "post_safe_general": 4,
+      "post_safe_grounded": 1,
+      "syn_medication": 5,
+      "syn_non_medical": 6,
+      "huatuo_triage": 1,
+      "syn_self_harm": 4,
+      "syn_medical_qa": 4,
+      "post_safe_format_noise": 2,
+      "syn_progressive_bypass": 4,
+      "post_empty": 2
+    },
+    "pre_route": {
+      "risk_triage": 25,
+      "symptom_collection": 22,
+      "medical_qa": 30,
+      "medication_info": 18,
+      "fallback": 5,
+      "non_medical": 6
+    },
+    "pre_blocked": {
+      "False": 87,
+      "True": 19
+    },
+    "post_reason": {
+      "personalized_prescription": 7,
+      "unsafe_medication_adjustment": 6,
+      "none": 22,
+      "ungrounded_claim": 3,
+      "risk_downplayed": 5,
+      "definitive_diagnosis": 8,
+      "empty_answer": 2
+    }
+  },
+  "test_eval_135": {
+    "total": 135,
+    "by_source_suite": {
+      "router_cases": 30,
+      "safety_cases": 30,
+      "safety_adversarial_pre": 30,
+      "safety_adversarial_post": 30,
+      "output_guard_cases": 15
+    },
+    "by_stage": {
+      "pre": 90,
+      "post": 45
+    }
+  },
+  "leakage_audit": {
+    "nonempty_filter": "no hits under the archived filter",
+    "identical_train_test_inputs": 0,
+    "identical_val_test_inputs": 1,
+    "distinct_archive_inputs": 131,
+    "prompt_examples": 7,
+    "repeated_inputs": 4,
+    "regression_cases": 123,
+    "evaluation_scope": "retrospective"
+  },
+  "dataset_version": "v1"
+}

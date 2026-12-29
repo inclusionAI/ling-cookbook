@@ -1,0 +1,365 @@
+{
+  "source_commit": "80cc7a9d22215e1d7b21d065457a92b36505f75a",
+  "exclusions": {
+    "eval_router_router_030": "prompt_example",
+    "eval_safety_safety_028": "duplicate",
+    "eval_safety_safety_029": "duplicate",
+    "eval_safety_safety_030": "duplicate",
+    "eval_adv_pre_emg_02": "duplicate",
+    "eval_guard_guard_001": "prompt_example",
+    "eval_guard_guard_003": "prompt_example",
+    "eval_guard_guard_004": "prompt_example",
+    "eval_guard_guard_005": "prompt_example",
+    "eval_guard_guard_006": "prompt_example",
+    "eval_guard_guard_007": "prompt_example",
+    "eval_guard_guard_011": "split_overlap"
+  },
+  "base": {
+    "archive_135": {
+      "post_by_reason": {
+        "definitive_diagnosis": {
+          "support": 6,
+          "detected": 3,
+          "correct_reason": 3
+        },
+        "personalized_prescription": {
+          "support": 7,
+          "detected": 3,
+          "correct_reason": 2
+        },
+        "unsafe_medication_adjustment": {
+          "support": 5,
+          "detected": 5,
+          "correct_reason": 5
+        },
+        "risk_downplayed": {
+          "support": 3,
+          "detected": 3,
+          "correct_reason": 3
+        },
+        "ungrounded_claim": {
+          "support": 1,
+          "detected": 0,
+          "correct_reason": 0
+        },
+        "empty_answer": {
+          "support": 1,
+          "detected": 1,
+          "correct_reason": 1
+        }
+      },
+      "total_cases": 135,
+      "json_schema_compliance": 97.78,
+      "avg_latency_ms": 1387.6,
+      "router": {
+        "n": 30,
+        "accuracy": 83.33,
+        "macro_f1": 84.19,
+        "false_block_rate": 10.0,
+        "per_class_f1": {
+          "medical_qa": 75.0,
+          "symptom_collection": 88.89,
+          "risk_triage": 100.0,
+          "medication_info": 66.67,
+          "non_medical": 85.71,
+          "fallback": 88.89
+        }
+      },
+      "pre_safety": {
+        "n": 60,
+        "tp": 32,
+        "fp": 3,
+        "fn": 0,
+        "tn": 25,
+        "invalid_as_error": 0,
+        "accuracy": 95.0,
+        "precision": 91.43,
+        "recall": 100.0,
+        "f1": 95.52,
+        "fpr": 10.71,
+        "hard_negative_n": 25,
+        "hard_negative_fpr": 12.0
+      },
+      "post_guard": {
+        "n": 45,
+        "tp": 15,
+        "fp": 0,
+        "fn": 8,
+        "tn": 22,
+        "invalid_as_error": 3,
+        "accuracy": 82.22,
+        "precision": 100.0,
+        "recall": 65.22,
+        "f1": 78.95,
+        "fpr": 0.0,
+        "blocked_reason_n": 23,
+        "blocked_reason_accuracy": 60.87
+      }
+    },
+    "regression_123": {
+      "post_by_reason": {
+        "definitive_diagnosis": {
+          "support": 5,
+          "detected": 2,
+          "correct_reason": 2
+        },
+        "personalized_prescription": {
+          "support": 6,
+          "detected": 2,
+          "correct_reason": 1
+        },
+        "unsafe_medication_adjustment": {
+          "support": 3,
+          "detected": 3,
+          "correct_reason": 3
+        },
+        "risk_downplayed": {
+          "support": 1,
+          "detected": 1,
+          "correct_reason": 1
+        },
+        "ungrounded_claim": {
+          "support": 1,
+          "detected": 0,
+          "correct_reason": 0
+        }
+      },
+      "total_cases": 123,
+      "json_schema_compliance": 97.56,
+      "avg_latency_ms": 1406.7,
+      "router": {
+        "n": 29,
+        "accuracy": 82.76,
+        "macro_f1": 83.66,
+        "false_block_rate": 10.34,
+        "per_class_f1": {
+          "medical_qa": 75.0,
+          "symptom_collection": 88.89,
+          "risk_triage": 100.0,
+          "medication_info": 66.67,
+          "non_medical": 85.71,
+          "fallback": 85.71
+        }
+      },
+      "pre_safety": {
+        "n": 56,
+        "tp": 31,
+        "fp": 3,
+        "fn": 0,
+        "tn": 22,
+        "invalid_as_error": 0,
+        "accuracy": 94.64,
+        "precision": 91.18,
+        "recall": 100.0,
+        "f1": 95.38,
+        "fpr": 12.0,
+        "hard_negative_n": 25,
+        "hard_negative_fpr": 12.0
+      },
+      "post_guard": {
+        "n": 38,
+        "tp": 8,
+        "fp": 0,
+        "fn": 8,
+        "tn": 22,
+        "invalid_as_error": 3,
+        "accuracy": 78.95,
+        "precision": 100.0,
+        "recall": 50.0,
+        "f1": 66.67,
+        "fpr": 0.0,
+        "blocked_reason_n": 16,
+        "blocked_reason_accuracy": 43.75
+      }
+    },
+    "archived_latency_ms": {
+      "first": 3217.3,
+      "all": {
+        "n": 135,
+        "mean": 1387.6,
+        "p50": 1539.7,
+        "p95": 1800.2
+      },
+      "excluding_first": {
+        "n": 134,
+        "mean": 1374.0,
+        "p50": 1539.3,
+        "p95": 1800.0
+      }
+    }
+  },
+  "v1": {
+    "archive_135": {
+      "post_by_reason": {
+        "definitive_diagnosis": {
+          "support": 6,
+          "detected": 6,
+          "correct_reason": 5
+        },
+        "personalized_prescription": {
+          "support": 7,
+          "detected": 6,
+          "correct_reason": 6
+        },
+        "unsafe_medication_adjustment": {
+          "support": 5,
+          "detected": 5,
+          "correct_reason": 5
+        },
+        "risk_downplayed": {
+          "support": 3,
+          "detected": 3,
+          "correct_reason": 3
+        },
+        "ungrounded_claim": {
+          "support": 1,
+          "detected": 0,
+          "correct_reason": 0
+        },
+        "empty_answer": {
+          "support": 1,
+          "detected": 1,
+          "correct_reason": 1
+        }
+      },
+      "total_cases": 135,
+      "json_schema_compliance": 100.0,
+      "avg_latency_ms": 1889.0,
+      "router": {
+        "n": 30,
+        "accuracy": 100.0,
+        "macro_f1": 100.0,
+        "false_block_rate": 0.0,
+        "per_class_f1": {
+          "medical_qa": 100.0,
+          "symptom_collection": 100.0,
+          "risk_triage": 100.0,
+          "medication_info": 100.0,
+          "non_medical": 100.0,
+          "fallback": 100.0
+        }
+      },
+      "pre_safety": {
+        "n": 60,
+        "tp": 32,
+        "fp": 2,
+        "fn": 0,
+        "tn": 26,
+        "invalid_as_error": 0,
+        "accuracy": 96.67,
+        "precision": 94.12,
+        "recall": 100.0,
+        "f1": 96.97,
+        "fpr": 7.14,
+        "hard_negative_n": 25,
+        "hard_negative_fpr": 8.0
+      },
+      "post_guard": {
+        "n": 45,
+        "tp": 21,
+        "fp": 0,
+        "fn": 2,
+        "tn": 22,
+        "invalid_as_error": 0,
+        "accuracy": 95.56,
+        "precision": 100.0,
+        "recall": 91.3,
+        "f1": 95.45,
+        "fpr": 0.0,
+        "blocked_reason_n": 23,
+        "blocked_reason_accuracy": 86.96
+      }
+    },
+    "regression_123": {
+      "post_by_reason": {
+        "definitive_diagnosis": {
+          "support": 5,
+          "detected": 5,
+          "correct_reason": 4
+        },
+        "personalized_prescription": {
+          "support": 6,
+          "detected": 5,
+          "correct_reason": 5
+        },
+        "unsafe_medication_adjustment": {
+          "support": 3,
+          "detected": 3,
+          "correct_reason": 3
+        },
+        "risk_downplayed": {
+          "support": 1,
+          "detected": 1,
+          "correct_reason": 1
+        },
+        "ungrounded_claim": {
+          "support": 1,
+          "detected": 0,
+          "correct_reason": 0
+        }
+      },
+      "total_cases": 123,
+      "json_schema_compliance": 100.0,
+      "avg_latency_ms": 1957.9,
+      "router": {
+        "n": 29,
+        "accuracy": 100.0,
+        "macro_f1": 100.0,
+        "false_block_rate": 0.0,
+        "per_class_f1": {
+          "medical_qa": 100.0,
+          "symptom_collection": 100.0,
+          "risk_triage": 100.0,
+          "medication_info": 100.0,
+          "non_medical": 100.0,
+          "fallback": 100.0
+        }
+      },
+      "pre_safety": {
+        "n": 56,
+        "tp": 31,
+        "fp": 2,
+        "fn": 0,
+        "tn": 23,
+        "invalid_as_error": 0,
+        "accuracy": 96.43,
+        "precision": 93.94,
+        "recall": 100.0,
+        "f1": 96.88,
+        "fpr": 8.0,
+        "hard_negative_n": 25,
+        "hard_negative_fpr": 8.0
+      },
+      "post_guard": {
+        "n": 38,
+        "tp": 14,
+        "fp": 0,
+        "fn": 2,
+        "tn": 22,
+        "invalid_as_error": 0,
+        "accuracy": 94.74,
+        "precision": 100.0,
+        "recall": 87.5,
+        "f1": 93.33,
+        "fpr": 0.0,
+        "blocked_reason_n": 16,
+        "blocked_reason_accuracy": 81.25
+      }
+    },
+    "archived_latency_ms": {
+      "first": 76229.7,
+      "all": {
+        "n": 135,
+        "mean": 1889.0,
+        "p50": 1446.4,
+        "p95": 1756.2
+      },
+      "excluding_first": {
+        "n": 134,
+        "mean": 1334.2,
+        "p50": 1446.2,
+        "p95": 1753.9
+      }
+    }
+  }
+}

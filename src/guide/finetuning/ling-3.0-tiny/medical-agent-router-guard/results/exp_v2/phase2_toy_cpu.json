@@ -1,0 +1,37 @@
+{
+  "toy_numerical_verification": {
+    "scope": "Toy BailingMoeV3ForCausalLM (vocab=1024, hidden=64, experts=8, top_k=2, bf16) — numerical/autograd equivalence ONLY; does NOT extrapolate 7.9B VRAM/throughput.",
+    "device": "cpu",
+    "dtype": "torch.bfloat16",
+    "label_mask_and_padding_check": {
+      "padded_seq_len": 16,
+      "multiple_of_8": true,
+      "shifted_supervised_tokens": 7,
+      "padding_leaked_into_labels": 0,
+      "status": "PASS"
+    },
+    "moe_forward_alignment": {
+      "max_abs_diff": 0.001953,
+      "mean_abs_diff": 8e-05,
+      "cosine_similarity": 0.999998,
+      "infer_last_token_logits_max_abs_diff": 0.007812
+    },
+    "loss_alignment": {
+      "native_loss_mean": 7.091219,
+      "patched_loss_mean": 7.091848,
+      "abs_diff_mean": 0.000628,
+      "abs_diff_num_items_in_batch": 0.000314
+    },
+    "trainable_gradient_alignment": {
+      "max_abs_err_across_params": 0.000488,
+      "max_rel_l2_err_across_params": 0.003471,
+      "per_param": {
+        "model.attn_proj.weight": {
+          "max_abs_err": 0.000488,
+          "rel_l2_err": 0.003471
+        }
+      }
+    },
+    "status": "PASS"
+  }
+}

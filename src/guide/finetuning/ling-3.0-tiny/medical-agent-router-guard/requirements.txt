@@ -1,0 +1,10 @@
+# GPU path: Linux, Python 3.12, CUDA-enabled PyTorch 2.13 (install with the matching CUDA build).
+# The historical replay and the dataset audit require only Python 3.10+.
+transformers==4.57.6
+peft==0.18.1
+accelerate==1.10.1
+safetensors>=0.4.5
+pyyaml>=6.0
+einops>=0.8.0
+matplotlib>=3.8.0
+# Install flash-linear-attention==0.4.2 fla-core==0.4.2 separately with --no-deps.
