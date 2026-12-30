@@ -93,6 +93,18 @@ Recipes for deploying Ling models for local inference across consumer and workst
 | Ming-3.0-audio-tiny | Apple Silicon Mac | MLX-Audio | BF16 / 8-bit / 4-bit | [Recipe: MLX-Audio On-Device Deployment Guide](guide/local-deploy/ming-3.0-audio/mac-mlx-ming-3-0-audio-tiny.ipynb) |
 | Ming-3.0-asr-tiny | Apple Silicon Mac | MLX-Audio | BF16 / 8-bit / 4-bit | [Recipe: MLX-Audio On-Device Deployment Guide](guide/local-deploy/ming-3.0-asr/mac-mlx-ming-3-0-asr-tiny.ipynb) |
 
+<a id="ming-image-02"></a>
+#### Ming-Image-0.2 Visual Design
+
+<p align="right">
+  <b>English</b> | <a href="README-zh.md#ming-image-02">简体中文</a>
+</p>
+
+| Model | Device | Framework | Quant | Info |
+| :--- | :--- | :--- | :--- | :--- |
+| Ming-Image-0.2-Design | Apple Silicon Mac (≥ 16GB) | MLX (Pure Python) | Q8 MLLM + BF16 DiT | [Recipe: MLX On-Device Deployment Guide](guide/local-deploy/ming-image-0.2-design/mac-mlx-ming-image-0-2-design.ipynb) |
+| Ming-Image-0.2-Design-Layer | Apple Silicon Mac (≥ 16GB) | MLX (Pure Python) | Q8 MLLM + BF16 DiT | [Recipe: MLX On-Device Deployment Guide](guide/local-deploy/ming-image-0.2-design-layer/mac-mlx-ming-image-0-2-design-layer.ipynb) |
+
 <a id="model-usage"></a>
 ### Model Usage & Prompting Guides (`guide/model-usage/`)
 
@@ -108,6 +120,8 @@ Hardware-agnostic prompting patterns, parameter and channel selection, long-form
 | Ming-3.0-tts-0.5B | Usage & Prompting Guide | Emotion control, reference audio & cross-model voice transfer, paralinguistic tags, auto-chunked long-form cloning | [Guide: Ming-3.0-tts-0.5B Usage & Prompting Guide](guide/model-usage/ming-3.0-tts-0.5b/ming-3-0-tts-0-5b.ipynb) |
 | Ming-3.0-audio-tiny (9.3B) | Usage & Prompting Guide | Short/long audio understanding, thinking-mode QA, multi-audio comparison, spoken dialogue tags & Talker control | [Guide: Ming-3.0-audio-tiny (9.3B) Usage & Prompting Guide](guide/model-usage/ming-3.0-audio/ming-3-0-audio-tiny.ipynb) |
 | Ming-3.0-asr-tiny (~8.6B–9B) | Usage & Prompting Guide | Context ASR hotwords & language hints, long-audio silence chunking, regional English accents & array sample rate | [Guide: Ming-3.0-asr-tiny (~8.6B–9B) Usage & Prompting Guide](guide/model-usage/ming-3.0-asr-tiny/ming-3-0-asr-tiny.ipynb) |
+| Ming-Image-0.2-Design | Usage & Prompting Guide | Figma JSON layout control, native RGBA generation & edit alpha gating, blank-bottle relabeling, vision-only style transfer, accessory anchoring & 2048 text | [Guide: Ming-Image-0.2-Design Usage & Prompting Guide](guide/model-usage/ming-image-0.2-design/ming-image-0-2-design.ipynb) |
+| Ming-Image-0.2-Design-Layer | Usage & Decomposition Guide | Physical Z-order, 0–999 bounding boxes & shadow splitting, 2D rigging splits, object & speech-bubble removal, row card grouping, surgical single-layer editing & `.ora` export | [Guide: Ming-Image-0.2-Design-Layer Usage & Decomposition Guide](guide/model-usage/ming-image-0.2-design-layer/ming-image-0-2-design-layer.ipynb) |
 
 <a id="finetuning"></a>
 ### Post-Training & Fine-Tuning (`guide/finetuning/`)

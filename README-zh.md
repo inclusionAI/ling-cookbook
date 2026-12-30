@@ -96,6 +96,10 @@
 <a id="ming-image-02"></a>
 #### Ming-Image-0.2 视觉设计系列
 
+<p align="right">
+  <a href="README.md#ming-image-02">English</a> | <b>简体中文</b>
+</p>
+
 | 模型 | 设备 | 框架 | 量化 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | Ming-Image-0.2-Design | Apple Silicon Mac (≥ 16GB) | MLX (纯 Python) | Q8 MLLM + BF16 DiT | [文档: MLX 端侧部署指南](guide/local-deploy/ming-image-0.2-design/mac-mlx-ming-image-0-2-design-zh.ipynb) |
