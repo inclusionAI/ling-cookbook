@@ -65,6 +65,9 @@ export async function handleOpenAiWireProxy(options: {
   res.on("close", () => {
     if (!res.writableEnded) abortCtrl.abort();
   });
+  res.on("error", () => {
+    abortCtrl.abort();
+  });
 
   await acquireSingleLane(async () => {
     if (abortCtrl.signal.aborted) return;
@@ -132,6 +135,7 @@ export async function handleOpenAiWireProxy(options: {
         }
 
         const ct = upRes.headers.get("content-type") || "application/json";
+        if (abortCtrl.signal.aborted || res.destroyed || res.writableEnded) return;
         res.writeHead(upRes.status, {
           "Content-Type": ct,
           "Cache-Control": "no-cache",
@@ -140,11 +144,13 @@ export async function handleOpenAiWireProxy(options: {
         if (upRes.body) {
           const nodeStream = Readable.fromWeb(upRes.body as any);
           for await (const chunk of nodeStream) {
-            if (abortCtrl.signal.aborted) break;
+            if (abortCtrl.signal.aborted || res.destroyed || res.writableEnded) break;
             res.write(chunk);
           }
         }
-        res.end();
+        if (!res.writableEnded && !res.destroyed) {
+          res.end();
+        }
         options.onPacketCompleted?.({
           stageId,
           model: parsed.model,
@@ -154,20 +160,36 @@ export async function handleOpenAiWireProxy(options: {
         return;
       } catch (err) {
         if (abortCtrl.signal.aborted) return;
+        const msg = err instanceof Error ? err.message : String(err);
+
+        // Once response headers have been sent to the downstream client, we cannot retry or
+        // call writeHead again; destroy the stream cleanly so the client sees a truncated stream
+        // instead of crashing the server with ERR_HTTP_HEADERS_SENT or corrupting SSE output.
+        if (res.headersSent) {
+          console.warn(
+            `[wire-proxy:${stageId}] upstream stream interrupted after headers sent (${msg}); closing downstream response.`
+          );
+          if (!res.destroyed) {
+            res.destroy();
+          }
+          return;
+        }
+
         if (attempt < maxAttempts) {
           const backoffMs = Math.min(25_000, 2000 * attempt);
-          console.warn(`[wire-proxy:${stageId}] network error (${err instanceof Error ? err.message : String(err)}); retrying in ${backoffMs}ms...`);
+          console.warn(`[wire-proxy:${stageId}] network error (${msg}); retrying in ${backoffMs}ms...`);
           await sleep(backoffMs, abortCtrl.signal);
           continue;
         }
-        if (!res.headersSent) {
+
+        if (!res.writableEnded && !res.destroyed) {
           res.writeHead(502, { "Content-Type": "application/json" });
+          res.end(
+            JSON.stringify({
+              error: { message: msg },
+            })
+          );
         }
-        res.end(
-          JSON.stringify({
-            error: { message: err instanceof Error ? err.message : String(err) },
-          })
-        );
         return;
       }
     }

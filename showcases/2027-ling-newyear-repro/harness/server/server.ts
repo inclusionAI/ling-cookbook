@@ -48,6 +48,11 @@ function loadDotEnvIfPresent(projectDir: string): void {
 }
 
 function sendJson(res: http.ServerResponse, status: number, body: unknown): void {
+  if (res.writableEnded || res.destroyed) return;
+  if (res.headersSent) {
+    res.destroy();
+    return;
+  }
   res.writeHead(status, {
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "no-store",
@@ -76,7 +81,11 @@ function serveStaticFile(res: http.ServerResponse, rootDir: string, relSubPath: 
     "Content-Type": MIME[ext] || "application/octet-stream",
     "Cache-Control": "no-cache",
   });
-  fs.createReadStream(candidate).pipe(res);
+  const stream = fs.createReadStream(candidate);
+  stream.on("error", () => {
+    if (!res.destroyed) res.destroy();
+  });
+  stream.pipe(res);
   return true;
 }
 
@@ -314,7 +323,14 @@ export async function startOpenReproServer(customPort?: number) {
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
       res.end("Not found");
     } catch (err) {
-      sendJson(res, 500, { error: err instanceof Error ? err.message : String(err) });
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error(`[server] Request error (${req.method} ${req.url}): ${msg}`);
+      if (res.writableEnded || res.destroyed) return;
+      if (res.headersSent) {
+        res.destroy();
+        return;
+      }
+      sendJson(res, 500, { error: msg });
     }
   });
 
