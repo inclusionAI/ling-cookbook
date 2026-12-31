@@ -1,0 +1,8 @@
+{
+  "name": "ling-excel-formula-repair-sandbox",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "hyperformula": "3.5.0"
+  }
+}
