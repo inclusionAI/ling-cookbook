@@ -1,0 +1,313 @@
+{
+  "generatedAt": "2026-12-30T04:12:07.968Z",
+  "pipeline": "Poly Haven CC0 API -> Headless Blender 5.x Pivot/Scale/Decimate Normalizer & Organic Foliage Builder -> Single-File GLB + 1K PBR Maps",
+  "models": [
+    {
+      "id": "alarm_clock_01",
+      "license": "CC0 1.0 (Poly Haven)",
+      "role": "Desk vintage brass mechanical clock companion",
+      "url": "/assets/models/alarm_clock_01.glb",
+      "fileSizeKB": 2507.7,
+      "originalTriangles": 8985,
+      "finalTriangles": 8985,
+      "scaleApplied": 0.94743,
+      "rawHeightMeters": 0.1742,
+      "sizeMeters": {
+        "width": 0.1247,
+        "height": 0.165,
+        "depth": 0.0632
+      },
+      "pivot": "bottom-center (0, 0, 0) in Three.js Y-up",
+      "materials": [
+        "alarm_clock_01",
+        "alarm_clock_01_Glass"
+      ]
+    },
+    {
+      "id": "brass_candleholders",
+      "license": "CC0 1.0 (Poly Haven)",
+      "role": "Desk ornate brass candleholders",
+      "url": "/assets/models/brass_candleholders.glb",
+      "fileSizeKB": 8442.6,
+      "originalTriangles": 41936,
+      "finalTriangles": 7999,
+      "scaleApplied": 0.28734,
+      "rawHeightMeters": 0.8353,
+      "sizeMeters": {
+        "width": 0.3029,
+        "height": 0.24,
+        "depth": 0.1047
+      },
+      "pivot": "bottom-center (0, 0, 0) in Three.js Y-up",
+      "materials": [
+        "brass_candleholders_01",
+        "brass_candleholders_02",
+        "brass_candleholders_03",
+        "brass_candleholders_candles",
+        "brass_candleholders_flame"
+      ]
+    },
+    {
+      "id": "vintage_oil_lamp",
+      "license": "CC0 1.0 (Poly Haven)",
+      "role": "Desk warm amber vintage brass oil lamp",
+      "url": "/assets/models/vintage_oil_lamp.glb",
+      "fileSizeKB": 2305.6,
+      "originalTriangles": 7208,
+      "finalTriangles": 7208,
+      "scaleApplied": 0.42413,
+      "rawHeightMeters": 0.8016,
+      "sizeMeters": {
+        "width": 0.0933,
+        "height": 0.34,
+        "depth": 0.0933
+      },
+      "pivot": "bottom-center (0, 0, 0) in Three.js Y-up",
+      "materials": [
+        "vintage_oil_lamp",
+        "vintage_oil_lamp_flame",
+        "vintage_oil_lamp_glass"
+      ]
+    },
+    {
+      "id": "tea_set_01",
+      "license": "CC0 1.0 (Poly Haven)",
+      "role": "Desk steaming porcelain New Year tea set",
+      "url": "/assets/models/tea_set_01.glb",
+      "fileSizeKB": 1533.1,
+      "originalTriangles": 40296,
+      "finalTriangles": 8992,
+      "scaleApplied": 0.87882,
+      "rawHeightMeters": 0.165,
+      "sizeMeters": {
+        "width": 0.8072,
+        "height": 0.1451,
+        "depth": 0.4254
+      },
+      "pivot": "bottom-center (0, 0, 0) in Three.js Y-up",
+      "materials": [
+        "tea_set_01"
+      ]
+    },
+    {
+      "id": "book_encyclopedia_set_01",
+      "license": "CC0 1.0 (Poly Haven)",
+      "role": "Desk leather-bound gilded book stack",
+      "url": "/assets/models/book_encyclopedia_set_01.glb",
+      "fileSizeKB": 1041.8,
+      "originalTriangles": 67306,
+      "finalTriangles": 5983,
+      "scaleApplied": 0.88452,
+      "rawHeightMeters": 0.2374,
+      "sizeMeters": {
+        "width": 0.4876,
+        "height": 0.21,
+        "depth": 0.1447
+      },
+      "pivot": "bottom-center (0, 0, 0) in Three.js Y-up",
+      "materials": [
+        "book_encyclopedia_set_01_cover",
+        "book_encyclopedia_set_01_paper"
+      ]
+    },
+    {
+      "id": "chinese_chandelier",
+      "license": "CC0 1.0 (Poly Haven)",
+      "role": "Aoshan pagoda & canal pavilion carved palace lantern",
+      "url": "/assets/models/chinese_chandelier.glb",
+      "fileSizeKB": 2117.8,
+      "originalTriangles": 7828,
+      "finalTriangles": 7828,
+      "scaleApplied": 1.2296,
+      "rawHeightMeters": 0.7482,
+      "sizeMeters": {
+        "width": 1.0801,
+        "height": 0.92,
+        "depth": 1.0805
+      },
+      "pivot": "bottom-center (0, 0, 0) in Three.js Y-up",
+      "materials": [
+        "chinese_chandelier"
+      ]
+    },
+    {
+      "id": "street_lamp_01",
+      "license": "CC0 1.0 (Poly Haven)",
+      "role": "Aurora winter street cast-iron festive streetlamp",
+      "url": "/assets/models/street_lamp_01.glb",
+      "fileSizeKB": 2361.2,
+      "originalTriangles": 30610,
+      "finalTriangles": 7000,
+      "scaleApplied": 0.99469,
+      "rawHeightMeters": 3.8706,
+      "sizeMeters": {
+        "width": 0.7004,
+        "height": 3.8502,
+        "depth": 0.3837
+      },
+      "pivot": "bottom-center (0, 0, 0) in Three.js Y-up",
+      "materials": [
+        "street_lamp_01",
+        "street_lamp_01_bulb",
+        "street_lamp_01_glass"
+      ]
+    },
+    {
+      "id": "boulder_01",
+      "license": "CC0 1.0 (Poly Haven)",
+      "role": "Lake shoreline, mountain tunnel abutment, and alpine embankment rock boulder",
+      "url": "/assets/models/boulder_01.glb",
+      "fileSizeKB": 4122.1,
+      "originalTriangles": 66122,
+      "finalTriangles": 26614,
+      "scaleApplied": 1.44447,
+      "rawHeightMeters": 1.0038,
+      "sizeMeters": {
+        "width": 1.842,
+        "height": 1.4586,
+        "depth": 2.6545
+      },
+      "pivot": "bottom-center (0, 0, 0) in Three.js Y-up",
+      "materials": [
+        "boulder_01"
+      ]
+    },
+    {
+      "id": "rock_07",
+      "license": "CC0 1.0 (Poly Haven)",
+      "role": "Jiangnan canal shore, pagoda island reef, and winter bluff accent rock",
+      "url": "/assets/models/rock_07.glb",
+      "fileSizeKB": 1518.2,
+      "originalTriangles": 14844,
+      "finalTriangles": 4000,
+      "scaleApplied": 8.00166,
+      "rawHeightMeters": 0.1437,
+      "sizeMeters": {
+        "width": 1.3502,
+        "height": 1.1492,
+        "depth": 2.5625
+      },
+      "pivot": "bottom-center (0, 0, 0) in Three.js Y-up",
+      "materials": [
+        "rock_07"
+      ]
+    },
+    {
+      "id": "snow_pine_tree_01",
+      "license": "CC0 1.0 (Poly Haven bark_brown_02 & snow_02 PBR + Blender Organic Spruce/Pine Mesh)",
+      "role": "Organic winter pine tree with drooping needle-cluster boughs & irregular snow pillows",
+      "url": "/assets/models/snow_pine_tree_01.glb",
+      "fileSizeKB": 3659.1,
+      "originalTriangles": 18709,
+      "finalTriangles": 18709,
+      "scaleApplied": 1.01042,
+      "rawHeightMeters": 5.7402,
+      "sizeMeters": {
+        "width": 3.9255,
+        "height": 5.8,
+        "depth": 3.9873
+      },
+      "pivot": "bottom-center (0, 0, 0) in Three.js Y-up",
+      "materials": [
+        "snow_pine_bark",
+        "snow_pine_drifts",
+        "snow_pine_needles"
+      ]
+    },
+    {
+      "id": "plum_blossom_tree_01",
+      "license": "CC0 1.0 (Poly Haven chinese_cedar_bark PBR + Blender Sculpted 5-Petal Jiangnan Plum Tree)",
+      "role": "Gnarled S-curved Jiangnan winter plum tree with 5-petal concave blossoms, golden stamens, buds & snow",
+      "url": "/assets/models/plum_blossom_tree_01.glb",
+      "fileSizeKB": 3523.5,
+      "originalTriangles": 10474,
+      "finalTriangles": 10474,
+      "scaleApplied": 1.02748,
+      "rawHeightMeters": 4.3796,
+      "sizeMeters": {
+        "width": 5.8025,
+        "height": 4.5,
+        "depth": 5.7832
+      },
+      "pivot": "bottom-center (0, 0, 0) in Three.js Y-up",
+      "materials": [
+        "plum_blossom_petals",
+        "plum_branch_snow",
+        "plum_crimson_buds",
+        "plum_gnarled_bark",
+        "plum_golden_stamens"
+      ]
+    }
+  ],
+  "hdris": [
+    {
+      "id": "christmas_photo_studio_04",
+      "license": "CC0 1.0 (Poly Haven)",
+      "role": "Warm indoor study brass & porcelain reflection IBL",
+      "url": "/assets/hdri/christmas_photo_studio_04_1k.hdr",
+      "fileSizeKB": 1504.2
+    },
+    {
+      "id": "blaubeuren_night",
+      "license": "CC0 1.0 (Poly Haven)",
+      "role": "Crisp nocturnal winter village & canal reflection IBL",
+      "url": "/assets/hdri/blaubeuren_night_1k.hdr",
+      "fileSizeKB": 1778.1
+    }
+  ],
+  "textures": [
+    {
+      "id": "cobblestone_floor_01",
+      "license": "CC0 1.0 (Poly Haven)",
+      "role": "Aurora winter village street weathered cobblestone road PBR maps",
+      "maps": {
+        "diffuse": "/assets/textures/cobblestone_floor_01_diff_1k.jpg",
+        "nor_gl": "/assets/textures/cobblestone_floor_01_nor_gl_1k.jpg",
+        "rough": "/assets/textures/cobblestone_floor_01_rough_1k.jpg"
+      },
+      "totalSizeKB": 1535.8
+    },
+    {
+      "id": "brick_pavement_02",
+      "license": "CC0 1.0 (Poly Haven)",
+      "role": "Jiangnan bluestone plaza, canal quay walkways, and arch bridge deck PBR maps",
+      "maps": {
+        "diffuse": "/assets/textures/brick_pavement_02_diff_1k.jpg",
+        "nor_gl": "/assets/textures/brick_pavement_02_nor_gl_1k.jpg",
+        "rough": "/assets/textures/brick_pavement_02_rough_1k.jpg"
+      },
+      "totalSizeKB": 2420
+    },
+    {
+      "id": "snow_02",
+      "license": "CC0 1.0 (Poly Haven)",
+      "role": "Wind-sculpted granular alpine snow terrain & snowdrift PBR maps",
+      "maps": {
+        "diffuse": "/assets/textures/snow_02_diff_1k.jpg",
+        "nor_gl": "/assets/textures/snow_02_nor_gl_1k.jpg",
+        "rough": "/assets/textures/snow_02_rough_1k.jpg"
+      },
+      "totalSizeKB": 1517
+    },
+    {
+      "id": "rock_face_03",
+      "license": "CC0 1.0 (Poly Haven)",
+      "role": "Triplanar alpine mountain cliff & rocky headland PBR maps",
+      "maps": {
+        "diffuse": "/assets/textures/rock_face_03_diff_1k.jpg",
+        "nor_gl": "/assets/textures/rock_face_03_nor_gl_1k.jpg",
+        "rough": "/assets/textures/rock_face_03_rough_1k.jpg"
+      },
+      "totalSizeKB": 2649.2
+    },
+    {
+      "id": "waternormals",
+      "license": "CC0 1.0 (Procedural Blender Multi-Octave Wave Normal Map)",
+      "role": "Seamless isotropic water normal map for Three.js Water / wave-perturbed lake Reflector",
+      "maps": {
+        "nor_gl": "/assets/textures/waternormals.jpg"
+      },
+      "totalSizeKB": 32.4
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "recordedAt": "2026-12-30T10:20:05.334Z",
+  "model": "Ling-3.3-flash",
+  "stages": [
+    {
+      "id": "world-environment-artist",
+      "targetFile": "src/generated/environmentAndSky.ts",
+      "sha256": "678ac319b2dd878e3f9572204c7ab7d5fb7c7a9ca6ade130170bff7e6079036a",
+      "lines": 1909,
+      "turnCount": 92,
+      "summary": "Applied targeted finale/moon fixes to `src/generated/environmentAndSky.ts` and re-verified with `build_and_verify` (TypeScript + Vite clean, 0 runtime errors).\n\n1. **Concentric moon glow** — root cause was a sky-dome parallax bug: the shader used each vertex's world position as its view direction, so the procedural moon glow drifted away from the real moon mesh whenever the camera was off-centre. The sky vertex stage now emits `worldPos - cameraPosition`, and `update()` re-aims `uMoonDir` at the moon from the live camera position every frame. Verified: the glow halo is concentric with the moon disc in every inspection frame.\n\n2. **High sky year display** — two real defects fixed:\n   - `buildDigitData` produced numerals centred on the world origin and never applied `yearCenter`, so the display never actually moved. Positions are now baked with the display centre (and the vertical gold→white gradient is measured relative to it).\n   - The display centre was raised from the contract's 34 m to 104 m and the shell schedule re-timed, so the numerals read as a sky event well above the 15 m viaduct deck and the 30–70 m ridge instead of projecting onto the lake, while staying fully inside the finale frame.\n\n3. **Sustained finale shells** — the old schedule launched its last shells at 45.0–45.65 s, i.e. after the 46 s tour had already ended (only rockets, no bursts, in the last seconds). The closing sequence now launches 40.4–44.45 s against a 1.05–1.6 s rocket rise so every burst lands inside the tour, and the staggered 2.35–3.85 s lives keep 4–6 golden, violet-blue and silver-white shells blooming around the numerals at once. Finale-only shells also get a 1.7× spark size and 2.3× radiance gain so they read at 250–350 m wide-shot distances.\n\nAlso re-confirmed the untouched parts still hold: deterministic triplanar snow/rock valley, rippled planar-reflection lake with moon path, shoreline boulders/pines, GTAO + shadow + restrained bloom post chain, and the oblique 3D brand-emblem firework.",
+      "todos": [
+        {
+          "activeForm": "Implementing terrain height field and triplanar valley mesh",
+          "content": "Implement terrain height field + triplanar PBR valley mesh",
+          "status": "completed"
+        },
+        {
+          "activeForm": "Implementing sky, moon, water, and shoreline props",
+          "content": "Implement night sky dome, moon, lighting, water reflection, shoreline props",
+          "status": "completed"
+        },
+        {
+          "activeForm": "Implementing fireworks systems",
+          "content": "Implement brand-logo + 2026→2027 firework systems",
+          "status": "completed"
+        },
+        {
+          "activeForm": "Implementing post-processing and handle",
+          "content": "Implement post-processing chain (shadows/AO/bloom/grade) and environment handle",
+          "status": "completed"
+        },
+        {
+          "activeForm": "Running verification and refining visuals",
+          "content": "Run build_and_verify, inspect frames, refine visuals",
+          "status": "completed"
+        }
+      ],
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-12-30T10:08:34.497Z",
+        "summary": "Applied targeted finale/moon fixes to `src/generated/environmentAndSky.ts` and re-verified with `build_and_verify` (TypeScript + Vite clean, 0 runtime errors).\n\n1. **Concentric moon glow** — root cause was a sky-dome parallax bug: the shader used each vertex's world position as its view direction, so the procedural moon glow drifted away from the real moon mesh whenever the camera was off-centre. The sky vertex stage now emits `worldPos - cameraPosition`, and `update()` re-aims `uMoonDir` at the moon from the live camera position every frame. Verified: the glow halo is concentric with the moon disc in every inspection frame.\n\n2. **High sky year display** — two real defects fixed:\n   - `buildDigitData` produced numerals centred on the world origin and never applied `yearCenter`, so the display never actually moved. Positions are now baked with the display centre (and the vertical gold→white gradient is measured relative to it).\n   - The display centre was raised from the contract's 34 m to 104 m and the shell schedule re-timed, so the numerals read as a sky event well above the 15 m viaduct deck and the 30–70 m ridge instead of projecting onto the lake, while staying fully inside the finale frame.\n\n3. **Sustained finale shells** — the old schedule launched its last shells at 45.0–45.65 s, i.e. after the 46 s tour had already ended (only rockets, no bursts, in the last seconds). The closing sequence now launches 40.4–44.45 s against a 1.05–1.6 s rocket rise so every burst lands inside the tour, and the staggered 2.35–3.85 s lives keep 4–6 golden, violet-blue and silver-white shells blooming around the numerals at once. Finale-only shells also get a 1.7× spark size and 2.3× radiance gain so they read at 250–350 m wide-shot distances.\n\nAlso re-confirmed the untouched parts still hold: deterministic triplanar snow/rock valley, rippled planar-reflection lake with moon path, shoreline boulders/pines, GTAO + shadow + restrained bloom post chain, and the oblique 3D brand-emblem firework.",
+        "metrics": {
+          "buildOk": true,
+          "lines": 1909,
+          "sha256": "678ac319b2dd878e3f9572204c7ab7d5fb7c7a9ca6ade130170bff7e6079036a"
+        },
+        "screenshots": []
+      }
+    },
+    {
+      "id": "winter-village-architect",
+      "targetFile": "src/generated/winterVillage.ts",
+      "sha256": "b55ef65e11273e581c6205d2410d1ec8a71b35019eaea3d079c4ef76b21ab4ea",
+      "lines": 2143,
+      "turnCount": 55,
+      "summary": "Fixed outdoor pine clipping in the opening study by replacing the ineffective 3D placement check with a 14 m horizontal study-footprint exclusion and moving the two nearest fixed bluff pines outward. Ran build_and_verify successfully with zero runtime errors and confirmed the desk close-up has clear interior walls with no foliage clipping through them.",
+      "todos": [
+        {
+          "content": "Create shared PBR materials, procedural textures, and mesh helpers",
+          "status": "completed",
+          "activeForm": "Creating shared architecture and material helpers"
+        },
+        {
+          "content": "Build the furnished attic study, open window, and cabin wing",
+          "status": "completed",
+          "activeForm": "Building the attic study and cabin complex"
+        },
+        {
+          "content": "Build the snowy street, chalets, four-dial tower, pines, and swinging bell",
+          "status": "completed",
+          "activeForm": "Building the winter street and landmarks"
+        },
+        {
+          "content": "Wire deterministic animation and obstacle metadata",
+          "status": "completed",
+          "activeForm": "Wiring animation and obstacle metadata"
+        },
+        {
+          "content": "Run build_and_verify, inspect rendered frames, and refine defects",
+          "status": "completed",
+          "activeForm": "Verifying rendered frames and refining defects"
+        }
+      ],
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-12-30T10:09:44.669Z",
+        "summary": "Fixed outdoor pine clipping in the opening study by replacing the ineffective 3D placement check with a 14 m horizontal study-footprint exclusion and moving the two nearest fixed bluff pines outward. Ran build_and_verify successfully with zero runtime errors and confirmed the desk close-up has clear interior walls with no foliage clipping through them.",
+        "metrics": {
+          "buildOk": true,
+          "lines": 2143,
+          "sha256": "b55ef65e11273e581c6205d2410d1ec8a71b35019eaea3d079c4ef76b21ab4ea"
+        },
+        "screenshots": []
+      }
+    },
+    {
+      "id": "oriental-watertown-architect",
+      "targetFile": "src/generated/orientalWaterTown.ts",
+      "sha256": "86b8808f54ad3aeb95a50d237b686d46970ee03da11776708147899a0363c307",
+      "lines": 2237,
+      "turnCount": 58,
+      "summary": "Targeted viaduct portal revision complete. Removed all oversized generated rock domes and snow-cap meshes. Replaced them with compact PBR stone masonry tunnel portals featuring matching front/rear radial voussoirs, block-jointed jambs, keystones, dark vault interiors, and grounded retaining wing walls. Framed each end with 14 boulder_01 and 30 rock_07 pre-staged scanned asset placements, instanced and individually grounded using queryTerrainHeight. Preserved the curved viaduct, train, steam, and all other water-town systems. TypeScript compilation and build_and_verify succeeded with zero runtime errors; terrace, pagoda, and wide viaduct screenshots were inspected, confirming the domes are gone and both compact arch portals read clearly.",
+      "todos": [
+        {
+          "content": "Replace generated portal domes with compact masonry arches and scanned rock clusters",
+          "status": "completed",
+          "activeForm": "Replacing portal domes with masonry and scanned rocks"
+        },
+        {
+          "content": "Run build verification and inspect the wide viaduct view",
+          "status": "completed",
+          "activeForm": "Verifying the revised viaduct portals"
+        },
+        {
+          "content": "Complete the targeted stage update and provenance",
+          "status": "completed",
+          "activeForm": "Completing the targeted stage update"
+        }
+      ],
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-12-30T10:13:11.114Z",
+        "summary": "Targeted viaduct portal revision complete. Removed all oversized generated rock domes and snow-cap meshes. Replaced them with compact PBR stone masonry tunnel portals featuring matching front/rear radial voussoirs, block-jointed jambs, keystones, dark vault interiors, and grounded retaining wing walls. Framed each end with 14 boulder_01 and 30 rock_07 pre-staged scanned asset placements, instanced and individually grounded using queryTerrainHeight. Preserved the curved viaduct, train, steam, and all other water-town systems. TypeScript compilation and build_and_verify succeeded with zero runtime errors; terrace, pagoda, and wide viaduct screenshots were inspected, confirming the domes are gone and both compact arch portals read clearly.",
+        "metrics": {
+          "buildOk": true,
+          "lines": 2237,
+          "sha256": "86b8808f54ad3aeb95a50d237b686d46970ee03da11776708147899a0363c307"
+        },
+        "screenshots": []
+      }
+    },
+    {
+      "id": "cinematic-camera-director",
+      "targetFile": "src/generated/cameraChoreography.ts",
+      "sha256": "94d30d9e8f3a96dd35d9b07398a7f70ac9d19857ed66ee023c6522fb6778497e",
+      "lines": 784,
+      "turnCount": 40,
+      "summary": "Re-ran build_and_verify on the updated scene and inspected all 10 storyboard frames. The elevated finale cleanly frames the complete valley panorama together with the raised, legible 2027 sky display, moon, and multi-layer finale fireworks; the lake, Three Pools, pagoda, study cabins, and both viaduct portals remain visible below. No additional camera adjustment was needed. Final verification passed with zero runtime errors, zero collisions, 34.28 m/s² maximum sampled position acceleration, and zero 60 fps acceleration spikes above 120.",
+      "todos": [
+        {
+          "content": "Design time-parameterized six-act tracks and safe site-plan waypoints",
+          "status": "completed",
+          "activeForm": "Designing time-parameterized six-act tracks and safe waypoints"
+        },
+        {
+          "content": "Implement smooth camera samples, starlight orb/ribbon, and parallax snow",
+          "status": "completed",
+          "activeForm": "Implementing smooth camera samples, starlight orb/ribbon, and parallax snow"
+        },
+        {
+          "content": "Build and inspect storyboard framing plus motion/clearance diagnostics",
+          "status": "completed",
+          "activeForm": "Building and inspecting storyboard framing and diagnostics"
+        },
+        {
+          "content": "Refine any visual or motion defects and run final verification",
+          "status": "completed",
+          "activeForm": "Refining defects and running final verification"
+        }
+      ],
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-12-30T10:13:44.386Z",
+        "summary": "Re-ran build_and_verify on the updated scene and inspected all 10 storyboard frames. The elevated finale cleanly frames the complete valley panorama together with the raised, legible 2027 sky display, moon, and multi-layer finale fireworks; the lake, Three Pools, pagoda, study cabins, and both viaduct portals remain visible below. No additional camera adjustment was needed. Final verification passed with zero runtime errors, zero collisions, 34.28 m/s² maximum sampled position acceleration, and zero 60 fps acceleration spikes above 120.",
+        "metrics": {
+          "buildOk": true,
+          "lines": 784,
+          "sha256": "94d30d9e8f3a96dd35d9b07398a7f70ac9d19857ed66ee023c6522fb6778497e"
+        },
+        "screenshots": []
+      }
+    },
+    {
+      "id": "procedural-audio-composer",
+      "targetFile": "src/generated/stereoSoundtrack.ts",
+      "sha256": "d31bf0199596a43c82355b157d738ad9216a1eb2da9ebdc4476c3b04599b82dc",
+      "lines": 1070,
+      "turnCount": 12,
+      "summary": "Implemented src/generated/stereoSoundtrack.ts as a fully deterministic, procedural 48 kHz stereo score with exact-length Float32Array channels and no external audio. The 46-second arrangement includes clock ticks and celesta, winter sleigh bells and the 14.5 s golden bell, Jiangnan plucks/water spark crackles, viaduct rail pulses and the 33 s crystalline brand chord, followed by firework booms, three bronze tolls, and a fading D-major 2027 finale. Seeded noise, independent channel detuning, panning, delayed reflections, smooth fades, soft limiting, input validation, and peak normalization are included. TypeScript/Vite verification succeeded with zero runtime errors; audio probe measured maxDb -1.31, meanDb -18.16, stereoDiff 0.14 at 48 kHz. Tour motion/clearance reported zero collisions and zero acceleration spikes, with clean rendered study, canal, and finale frames.",
+      "todos": [
+        {
+          "content": "Implement deterministic stereo synthesis helpers and the six-section 46-second score",
+          "status": "completed",
+          "activeForm": "Implementing deterministic stereo synthesis and the 46-second score"
+        },
+        {
+          "content": "Add stereo widening, master dynamics, boundary fades, and input validation",
+          "status": "completed",
+          "activeForm": "Adding stereo widening, master dynamics, and validation"
+        },
+        {
+          "content": "Run TypeScript/Vite verification and audit audio and tour telemetry",
+          "status": "completed",
+          "activeForm": "Running build verification and auditing audio/tour telemetry"
+        },
+        {
+          "content": "Refine any defects and complete the audio-composer stage",
+          "status": "completed",
+          "activeForm": "Refining defects and completing the stage"
+        }
+      ],
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-12-30T10:01:51.940Z",
+        "summary": "Implemented src/generated/stereoSoundtrack.ts as a fully deterministic, procedural 48 kHz stereo score with exact-length Float32Array channels and no external audio. The 46-second arrangement includes clock ticks and celesta, winter sleigh bells and the 14.5 s golden bell, Jiangnan plucks/water spark crackles, viaduct rail pulses and the 33 s crystalline brand chord, followed by firework booms, three bronze tolls, and a fading D-major 2027 finale. Seeded noise, independent channel detuning, panning, delayed reflections, smooth fades, soft limiting, input validation, and peak normalization are included. TypeScript/Vite verification succeeded with zero runtime errors; audio probe measured maxDb -1.31, meanDb -18.16, stereoDiff 0.14 at 48 kHz. Tour motion/clearance reported zero collisions and zero acceleration spikes, with clean rendered study, canal, and finale frames.",
+        "metrics": {
+          "buildOk": true,
+          "lines": 1070,
+          "sha256": "d31bf0199596a43c82355b157d738ad9216a1eb2da9ebdc4476c3b04599b82dc"
+        },
+        "screenshots": []
+      }
+    }
+  ]
+}

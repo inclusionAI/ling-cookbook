@@ -154,6 +154,19 @@
 | `ling-gui-agent-skill` | Ling-3.0-flash-VL [OpenRouter](https://openrouter.ai/models/inclusionai/ling-3.0-flash-vl) [Hugging Face](https://huggingface.co/inclusionAI/Ling-3.0-flash-VL) [ModelScope](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-flash-VL) | 基于视觉定位与键鼠/触控操作的跨平台桌面与 Android GUI 自动化 | [README](resources/recommended-skills/ling-gui-agent-skill/README-zh.md) |
 | `ling-ui-design` | Ming-Image-0.1-Design [Hugging Face](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design) [ModelScope](https://www.modelscope.cn/models/inclusionAI/Ming-Image-0.1-Design)<br>Ming-Image-0.1-Design-Layer [Hugging Face](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design-Layer) [ModelScope](https://www.modelscope.cn/models/inclusionAI/Ming-Image-0.1-Design-Layer) | 视觉优先的前端界面生成、图层解耦、切图提取与浏览器端自动化校验 | [README](resources/recommended-skills/ling-ui-design/README.md) |
 
+<a id="showcases"></a>
+### 场景示例 (`showcases/`)
+
+独立可运行的交互示例，用来展示 Ling 系列模型按自然语言要求逐步完成整个项目的效果。
+
+<p align="right">
+  <a href="README.md#showcases">English</a> | <b>简体中文</b>
+</p>
+
+| 名字 | 演示模型 | 简单介绍 | 链接 |
+| :--- | :--- | :--- | :--- |
+| `2027-ling-newyear-repro` | Ling-3.3-flash | 用 Three.js 分 5 步从空白文件生成 46 秒 `2026 -> 2027` 跨年 3D 巡游短片，带网页实时预览与内置回放 | [README](showcases/2027-ling-newyear-repro/README.md#简体中文) |
+
 ---
 
 ## 构建文档

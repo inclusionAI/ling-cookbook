@@ -1,0 +1,36 @@
+{
+  "name": "2027-ling-newyear-repro",
+  "version": "1.0.0",
+  "description": "Three.js New Year (2026 -> 2027) 3D tour demo built step by step with an OpenAI-compatible model (default: Ling-3.3-flash).",
+  "type": "module",
+  "scripts": {
+    "start": "npm run build:ui && npx tsx harness/server/server.ts",
+    "dev:server": "npx tsx harness/server/server.ts",
+    "build:ui": "vite build --config vite.ui.config.ts",
+    "typecheck": "tsc --noEmit",
+    "verify:seed": "npx tsx harness/scripts/verifyCleanSeed.ts",
+    "synthesize:headless": "npx tsx harness/server/runHeadlessCli.ts",
+    "record:mp4": "npx tsx harness/scripts/recordOpenReproMp4.ts"
+  },
+  "dependencies": {
+    "@earendil-works/chord": "1.4.0",
+    "@earendil-works/pi-agent-core": "1.4.0",
+    "@earendil-works/pi-ai": "1.4.0",
+    "@earendil-works/pi-coding-agent": "1.4.0",
+    "@earendil-works/pi-durable": "1.4.0",
+    "@sinclair/typebox": "^0.34.0",
+    "pngjs": "^7.0.0",
+    "three": "^0.174.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.1",
+    "@types/pngjs": "^6.0.5",
+    "@types/three": "^0.174.0",
+    "@types/ws": "^8.5.14",
+    "playwright-core": "^1.51.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2"
+  }
+}

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Year 3D Grand Tour</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-group">
+        <h1 class="app-title">New Year 3D Grand Tour</h1>
+        <button
+          type="button"
+          class="help-trigger"
+          id="studio-help-btn"
+          popovertarget="studio-help-tip"
+          popovertargetaction="show"
+          aria-label="About this 3D demo"
+        >
+          ?
+        </button>
+        <div id="studio-help-tip" popover="hint" role="tooltip" class="help-popover">
+          Five sequential steps build a 46-second Three.js New Year 3D tour from empty starter files using pre-staged CC0 props and plain-English guides. Enter any OpenAI-compatible API URL, API Key, and model (default Ling-3.3-flash) to watch the 3D scene assemble live.
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="mode-switch" id="mode-switch" hidden>
+          <button type="button" id="btn-mode-demo" class="seg-btn">Bundled Replay</button>
+          <button type="button" id="btn-mode-live" class="seg-btn">Live Workspace</button>
+        </div>
+
+        <button
+          type="button"
+          class="conn-btn"
+          id="btn-open-api"
+          command="show-modal"
+          commandfor="api-dialog"
+        >
+          <span class="conn-dot" id="conn-dot"></span>
+          <span id="conn-label">Ling-3.3-flash (Configure API)</span>
+        </button>
+
+        <button type="button" class="primary-btn" id="btn-start-scratch">Build From Scratch</button>
+        <button type="button" class="secondary-btn" id="btn-resume" hidden>Resume</button>
+        <button type="button" class="danger-btn" id="btn-stop" hidden>Stop</button>
+      </div>
+    </header>
+
+    <main class="studio-grid">
+      <aside class="left-pane">
+        <section class="stages-list" id="stages-list" aria-label="Synthesis stages"></section>
+
+        <section class="todos-bar" id="todos-bar" hidden></section>
+
+        <section class="stream-container" id="stream-container" aria-label="Agent trajectory">
+          <div class="stream-steps" id="stream-steps"></div>
+          <div class="live-delta-box" id="live-delta-box" hidden></div>
+        </section>
+
+        <form class="steer-form" id="steer-form">
+          <input
+            type="text"
+            id="steer-input"
+            placeholder="Send custom instruction or refinement to selected stage..."
+            autocomplete="off"
+          />
+          <button type="submit" class="secondary-btn" id="btn-steer">Run Stage</button>
+        </form>
+      </aside>
+
+      <section class="right-pane">
+        <div class="tabs-bar">
+          <div class="tablist" id="main-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Workspace views">
+            <button type="button" role="tab" id="tab-preview" data-panel="panel-preview" aria-selected="true" focusgroupstart>
+              Live 3D World
+            </button>
+            <button type="button" role="tab" id="tab-files" data-panel="panel-files" aria-selected="false">
+              Workspace Files
+            </button>
+            <button type="button" role="tab" id="tab-prompts" data-panel="panel-prompts" aria-selected="false">
+              Prompts &amp; Skills
+            </button>
+          </div>
+          <div class="tabs-actions">
+            <span class="status-pill" id="preview-meta">Ready</span>
+            <button type="button" class="ghost-btn" id="btn-reload-preview">Reload Viewport</button>
+          </div>
+        </div>
+
+        <div class="panels-stack">
+          <div role="tabpanel" id="panel-preview" aria-labelledby="tab-preview" tabindex="0">
+            <div class="panel-inner preview-wrap">
+              <iframe id="preview-iframe" title="3D Grand Tour Live Preview" src="/live-preview/"></iframe>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-files" aria-labelledby="tab-files" hidden="until-found">
+            <div class="panel-inner files-layout">
+              <nav class="file-list" id="file-list" aria-label="Workspace files"></nav>
+              <pre class="code-viewer" id="code-viewer">Select a file to inspect source code.</pre>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-prompts" aria-labelledby="tab-prompts" hidden="until-found">
+            <div class="panel-inner prompts-viewer" id="prompts-viewer"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="api-dialog" closedby="closerequest" aria-labelledby="api-dialog-title">
+      <form id="api-form" method="dialog">
+        <div class="dialog-header">
+          <h1 id="api-dialog-title">Model &amp; OpenAI-Compatible API</h1>
+          <button type="button" class="icon-close-btn" id="btn-close-dialog" aria-label="Close dialog">&times;</button>
+        </div>
+
+        <div class="field-group">
+          <label for="input-api-url">API Base URL</label>
+          <input
+            type="url"
+            id="input-api-url"
+            name="apiUrl"
+            placeholder="https://api.example.com/v1"
+            required
+            autofocus
+          />
+          <span class="field-note">Standard OpenAI-compatible base URL (appends /chat/completions automatically).</span>
+        </div>
+
+        <div class="field-group">
+          <label for="input-api-key">API Key</label>
+          <input
+            type="password"
+            id="input-api-key"
+            name="apiKey"
+            placeholder="Enter API key"
+            autocomplete="off"
+          />
+          <span class="field-note" id="api-key-note">Kept in local memory only; never written to trajectory files.</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="input-model">Model</label>
+            <input type="text" id="input-model" name="model" value="Ling-3.3-flash" required />
+          </div>
+          <div class="field-group">
+            <label for="input-max-tokens">Max Output Tokens</label>
+            <input type="number" id="input-max-tokens" name="maxTokens" value="65536" min="8192" max="262144" step="4096" />
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="input-vision" checked />
+          <span>Send headless WebGL screenshots to model during verification (Multimodal Vision)</span>
+        </label>
+
+        <p class="dialog-error" id="dialog-error" hidden></p>
+
+        <div class="dialog-actions">
+          <button type="button" class="secondary-btn" id="btn-cancel-api">Cancel</button>
+          <button type="submit" class="primary-btn" id="btn-save-api">Save Connection</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="./app.ts"></script>
+  </body>
+</html>

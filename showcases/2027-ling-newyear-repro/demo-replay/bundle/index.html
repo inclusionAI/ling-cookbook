@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2026 to 2027 New Year 3D Grand Tour</title>
+    <style>
+      html, body, #app {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #080d1a;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      canvas { display: block; width: 100%; height: 100%; }
+      .tour-hud {
+        position: fixed;
+        left: 16px;
+        right: 16px;
+        bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: rgba(10, 15, 28, 0.76);
+        border: 1px solid rgba(180, 200, 235, 0.18);
+        color: #e9eef8;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        z-index: 10;
+        backdrop-filter: blur(8px);
+      }
+      .tour-hud button {
+        background: rgba(255, 255, 255, 0.1);
+        color: #f3f6fc;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 6px;
+        padding: 5px 11px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .tour-hud button:hover { background: rgba(255, 255, 255, 0.18); }
+      .tour-hud input[type="range"] { flex: 1; accent-color: #eab354; cursor: pointer; }
+      .tour-hud[hidden] { display: none; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-Cm5ze7mY.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

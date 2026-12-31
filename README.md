@@ -154,6 +154,19 @@ These agent skills and their associated models include:
 | `ling-gui-agent-skill` | Ling-3.0-flash-VL [OpenRouter](https://openrouter.ai/models/inclusionai/ling-3.0-flash-vl) [Hugging Face](https://huggingface.co/inclusionAI/Ling-3.0-flash-VL) [ModelScope](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-flash-VL) | Vision-grounded GUI automation across desktop (macOS/Win/Linux) and Android | [README](resources/recommended-skills/ling-gui-agent-skill/README.md) |
 | `ling-ui-design` | Ming-Image-0.1-Design [Hugging Face](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design) [ModelScope](https://www.modelscope.cn/models/inclusionAI/Ming-Image-0.1-Design)<br>Ming-Image-0.1-Design-Layer [Hugging Face](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design-Layer) [ModelScope](https://www.modelscope.cn/models/inclusionAI/Ming-Image-0.1-Design-Layer) | Visual-first web UI generation, layer decomposition, asset extraction, and browser validation | [README](resources/recommended-skills/ling-ui-design/README.md) |
 
+<a id="showcases"></a>
+### Showcases (`showcases/`)
+
+Standalone interactive demos showing how Ling models build complete projects step by step from plain-English prompts.
+
+<p align="right">
+  <b>English</b> | <a href="README-zh.md#showcases">简体中文</a>
+</p>
+
+| Name | Demo Model | Description | Link |
+| :--- | :--- | :--- | :--- |
+| `2027-ling-newyear-repro` | Ling-3.3-flash | 46-second Three.js New Year (`2026 -> 2027`) 3D tour built in five steps from empty files, with a browser preview and bundled replay | [README](showcases/2027-ling-newyear-repro/README.md) |
+
 ---
 
 ## Building Documentation
