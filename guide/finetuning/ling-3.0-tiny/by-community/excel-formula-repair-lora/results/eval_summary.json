@@ -1,0 +1,77 @@
+{
+  "model": "inclusionAI/Ling-3.0-tiny",
+  "adapter": "lora_r16_v3 (selected checkpoint-200)",
+  "hardware": "2x NVIDIA A100 40GB (BF16 DDP; single 24GB+ GPU compatible)",
+  "trainable_params": {
+    "count": 9346560,
+    "total": 7902736416,
+    "ratio_pct": 0.1183,
+    "targeted_linear_layers": 198,
+    "targeted_routed_experts": 0
+  },
+  "training": {
+    "train_samples": 1800,
+    "valid_samples": 180,
+    "zero_table_leakage": true,
+    "epochs": 3.0,
+    "lr": 0.0001,
+    "effective_batch_size": 16,
+    "elapsed_seconds": 3190.03,
+    "init_eval_loss": 0.32456,
+    "best_eval_loss": 0.03461
+  },
+  "benchmarks": {
+    "forep_568": {
+      "cases": 568,
+      "base_regenerate": {"exact_match": 0.0986, "esr": 0.8719, "strict_acc": 0.3523},
+      "base_repair": {"exact_match": 0.2518, "esr": 0.8662, "strict_acc": 0.5070, "lenient_acc": 0.5986, "per_error": {"#DIV/0!": "111/231", "#N/A": "44/134", "#NAME?": "114/147", "#REF!": "9/11", "#VALUE!": "10/45"}},
+      "sft_v3": {"exact_match": 0.4789, "esr": 0.9243, "strict_acc": 0.6989, "lenient_acc": 0.7606, "sec_per_case": 0.40, "avg_tokens": 16.5, "per_error": {"#DIV/0!": "145/231", "#N/A": "94/134", "#NAME?": "126/147", "#REF!": "8/11", "#VALUE!": "24/45"}},
+      "sft_v3_verified_feedback": {"exact_match": 0.4965, "esr": 0.9789, "strict_acc": 0.7236, "lenient_acc": 0.7852, "retried": 43, "per_error": {"#DIV/0!": "146/231", "#N/A": "94/134", "#NAME?": "137/147", "#REF!": "9/11", "#VALUE!": "25/45"}}
+    },
+    "forep_all_618": {
+      "cases": 618,
+      "sft_v3": {"exact_match": 0.4579, "esr": 0.9109, "strict_acc": 0.7131, "strict_n": 415, "strict_d": 582},
+      "sft_v3_verified_feedback": {"exact_match": 0.4693, "esr": 0.9693, "strict_acc": 0.7324, "strict_n": 427, "strict_d": 583, "lenient_acc": 0.7925}
+    },
+    "silent_blind_120": {
+      "cases": 120,
+      "tables_per_case": 3,
+      "base_repair": {"exact_match": 0.2750, "esr": 0.9304, "orig_acc": 0.6174, "multi_test_acc": 0.4000, "fixed_multi_acc": 0.3833, "orig_inflation_pp": -21.74},
+      "sft_v3": {"exact_match": 0.8750, "esr": 1.0000, "orig_acc": 0.9583, "multi_test_acc": 0.9583, "fixed_multi_acc": 0.9583, "orig_inflation_pp": 0.0, "per_error": {"silent_aggregate": "30/30", "silent_column": "27/30", "silent_condition": "29/30", "silent_range": "29/30"}}
+    },
+    "spreadsheetbench_v1_ood": {
+      "no_error_188": {
+        "cases": 188,
+        "base_repair": {"multi_test_acc": 0.5740, "fixed_multi_acc": 0.5160, "kept_unchanged": "63/188"},
+        "sft_v3": {"multi_test_acc": 0.8729, "fixed_multi_acc": 0.8404, "kept_unchanged": "141/188"}
+      },
+      "regen_188": {
+        "cases": 188,
+        "base_regen": {"esr": 0.8188, "multi_test_acc": 0.2174, "fixed_multi_acc": 0.1596},
+        "sft_v3_regen": {"esr": 0.9034, "multi_test_acc": 0.2345, "fixed_multi_acc": 0.1809}
+      },
+      "repair_53": {
+        "cases": 53,
+        "base_repair": {"esr": 0.8085, "orig_acc": 0.2979, "multi_test_acc": 0.1915, "fixed_multi_acc": 0.1698},
+        "sft_v3": {"esr": 0.7959, "orig_acc": 0.3265, "multi_test_acc": 0.1633, "fixed_multi_acc": 0.1509},
+        "sft_v3_verified_feedback": {"esr": 0.8571, "orig_acc": 0.3469, "multi_test_acc": 0.1837, "fixed_multi_acc": 0.1698, "v400_multi_acc": 0.2143}
+      }
+    },
+    "negative_ablation_v4_explain": {
+      "note": "Explanation+Formula 2-line SFT on identical 1,800/180 V3 data regressed accuracy and increased latency ~3x due to self-conditioning hallucination and loss dilution.",
+      "forep_568_strict": 0.6813,
+      "forep_618_strict": 0.6793,
+      "silent_120_multi": 0.9083,
+      "sec_per_case": 1.17,
+      "avg_tokens": 63.0
+    },
+    "linux_a100_eager_recipe_replay": {
+      "note": "End-to-end replay using the standalone recipe/ scripts on Ubuntu 22.04 + NVIDIA A100 40GB (attn_implementation='eager') + Node.js v22.22.0 sandbox.",
+      "batch1_vs_batch4_consistency": "4/4",
+      "demo_6_pass": {"base": "5/6", "sft_v3": "6/6"},
+      "forep_568_pass1": {"exact_match": 0.5035, "esr": 0.9278, "strict_acc": 0.7007, "lenient_acc": 0.7606, "strict_n": 398, "lenient_n": 432},
+      "forep_568_verified_feedback": {"exact_match": 0.5229, "esr": 0.9771, "strict_acc": 0.7201, "lenient_acc": 0.7817, "strict_n": 409, "lenient_n": 444},
+      "silent_blind_120": {"exact_match": 0.8833, "esr": 1.0000, "multi_test_acc": 0.9750, "multi_n": 117}
+    }
+  }
+}

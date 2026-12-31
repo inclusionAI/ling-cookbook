@@ -31,6 +31,7 @@
 | Ling-3.0-tiny | 免费 Kaggle / Colab T4 (16GB) 训练 / ≥ 8GB GPU 推理 | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [Python 运行报错根因诊断与单行修复](python-traceback-diagnosis/python-traceback-diagnosis-zh.ipynb) | [@Zeyu66666](https://github.com/Zeyu66666) |
 | Ling-3.0-tiny | 免费 Kaggle 双 T4 / Colab T4 (15GB) | Transformers + PEFT + bitsandbytes | 4-bit QLoRA (SFT) | [对话长期记忆增益判别器（MemoryCritic）](memorycritic/memorycritic-zh.ipynb) | [@huoyiit](https://github.com/huoyiit) |
 | Ling-3.0-tiny | 单卡 NVIDIA RTX 5070 Ti / T4 (16GB) | Transformers + PEFT + bitsandbytes | 末层轻量 QLoRA（单前向 A/B Logit 判别） | [高速关系判别模型（材料科学测量链接）](mulms-measurement-linking/mulms-measurement-linking-zh.ipynb) | [@0iostream](https://github.com/0iostream) |
+| Ling-3.0-tiny | 单卡 / 双卡 NVIDIA A100 (40GB) 或 ≥ 24GB 显卡 | Transformers + PEFT | 原生 BF16 Surgical MoE LoRA + 沙盒反馈闭环 | [上下文感知 Excel 公式自动修复（显式报错 + 静默多测）](excel-formula-repair-lora/excel-formula-repair-lora-zh.ipynb) | [@zhiguang127](https://github.com/zhiguang127) |
 
 ---
 
@@ -50,4 +51,4 @@
 
 ## 致谢
 
-感谢 [@Dayuxiaoshui](https://github.com/Dayuxiaoshui)、[@lostlight530](https://github.com/lostlight530)、[@EricChan2028](https://github.com/EricChan2028)、[@loulanrevo](https://github.com/loulanrevo)、[@QuantumHW](https://github.com/QuantumHW)、[@Asterldz](https://github.com/Asterldz)、[@yaodong-shen](https://github.com/yaodong-shen)、[@Zeyu66666](https://github.com/Zeyu66666)、[@huoyiit](https://github.com/huoyiit)、[@0iostream](https://github.com/0iostream)、[@123456789532](https://github.com/123456789532)、[@ljh136123](https://github.com/ljh136123)、[@DdaiIsyy](https://github.com/DdaiIsyy)、[@startover666](https://github.com/startover666) 与 [@AaronYue77](https://github.com/AaronYue77) 为 Ling 社区贡献以上微调实践用例。
+感谢 [@Dayuxiaoshui](https://github.com/Dayuxiaoshui)、[@lostlight530](https://github.com/lostlight530)、[@EricChan2028](https://github.com/EricChan2028)、[@loulanrevo](https://github.com/loulanrevo)、[@QuantumHW](https://github.com/QuantumHW)、[@Asterldz](https://github.com/Asterldz)、[@yaodong-shen](https://github.com/yaodong-shen)、[@Zeyu66666](https://github.com/Zeyu66666)、[@huoyiit](https://github.com/huoyiit)、[@0iostream](https://github.com/0iostream)、[@zhiguang127](https://github.com/zhiguang127)、[@123456789532](https://github.com/123456789532)、[@ljh136123](https://github.com/ljh136123)、[@DdaiIsyy](https://github.com/DdaiIsyy)、[@startover666](https://github.com/startover666) 与 [@AaronYue77](https://github.com/AaronYue77) 为 Ling 社区贡献以上微调实践用例。
